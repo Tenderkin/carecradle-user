@@ -1,0 +1,160 @@
+import { router } from "expo-router";
+import { useFormik } from "formik";
+import { useEffect, useRef, useState } from "react";
+import { Dimensions, Image, Text, TouchableOpacity, View } from "react-native";
+import Custombutton from "../../components/custombutton";
+import OTPinput from "../../components/customOTP";
+import images from "../../constants/images";
+import { VerifyOtp } from "../../constants/validations";
+import { useMutationEffect } from "../../hooks/ApiHook";
+import { useCustomMutation } from "../../hooks/customMutation";
+import { OTPVerificationApi } from "../../services/calls";
+export default function Verification() {
+  const { width } = Dimensions.get("window");
+  const [codes, setCodes] = useState(Array(4).fill(""));
+  const [errorMessages, setErrorMessages] = useState();
+  const refs = [
+    useRef(null),
+    useRef(null),
+    useRef(null),
+    useRef(null),
+    useRef(null),
+    useRef(null),
+  ];
+  const [timer, setTimer] = useState(60);
+  const [isDisabled, setIsDisabled] = useState(true);
+  const [ApiErr, setApiErr] = useState("");
+  const OTPMutation = useCustomMutation(OTPVerificationApi, "Login Success");
+  useMutationEffect({
+    isSuccess: OTPMutation.isSuccess,
+    isError: OTPMutation.isError,
+    onSuccess: async () => {
+      const successData = OTPMutation;
+      console.log("success ", successData?.data?.data?.otp);
+      const statusCode = OTPMutation.status;
+      if (successData?.status === "success" || statusCode === 200) {
+        router.push("/(profile)");
+      }
+    },
+    onError: () => {
+      console.log("-0-0-0-00-0-", OTPMutation);
+      const errorMsg =
+        OTPMutation.error?.response?.data.message || "Failed to add user!";
+      setApiErr(errorMsg);
+    },
+  });
+
+  useEffect(() => {
+    if (timer > 0) {
+      const interval = setInterval(() => {
+        setTimer((prev) => prev - 1);
+      }, 1000);
+
+      return () => clearInterval(interval); // Cleanup on unmount
+    } else {
+      setIsDisabled(false); // Enable button after 60 seconds
+    }
+  }, [timer]);
+  const { values, setFieldValue, handleSubmit, errors, touched } = useFormik({
+    initialValues: {
+      otp: "",
+    },
+    validationSchema: VerifyOtp,
+    onSubmit: (values) => {
+      console.log(values);
+      const data = new FormData();
+      data.append("otp", values.otp);
+      OTPMutation.mutate(data);
+    },
+  });
+  const onChangeCode = (text, index) => {
+    // Sanitize input to allow only numbers
+    setApiErr("");
+    const numericText = text.replace(/[^0-9]/g, "");
+
+    if (numericText.length > 1) {
+      setErrorMessages(undefined);
+
+      // Create a new codes array with all the numericText characters
+      const newCodes = numericText.split(""); // Split text into individual digits
+      setCodes(newCodes); // Set the new codes array
+      if (refs[5] && refs[5].current) {
+        refs[5].current.focus();
+      }
+      return;
+    }
+    setErrorMessages(undefined);
+    const newCodes = [...(codes || [])]; // Ensure codes is not undefined
+    newCodes[index] = numericText; // Update the specific index with numericText
+    setCodes(newCodes);
+
+    // After updating, focus the next input if necessary
+    if (
+      numericText !== "" &&
+      index < 5 &&
+      refs[index + 1] &&
+      refs[index + 1].current
+    ) {
+      refs[index + 1].current.focus();
+    }
+    setFieldValue("otp", newCodes.join(""));
+  };
+  return (
+    <View className="flex-1 justify-center">
+      <View
+        style={{ width: width * 0.76, height: width * 0.56 }}
+        className="self-center"
+      >
+        <Image
+          source={images.verify}
+          resizeMode="cover"
+          className="w-full h-full"
+        />
+      </View>
+      <View className="self-center mt-9">
+        <Text className="font-medium text-[28px] text-black">
+          OTP Verification
+        </Text>
+        <Text className="text-secondary text-[18px] font-medium mt-4">
+          Enter the OTP
+        </Text>
+        <Text className="text-[#888888] text-[14px] font-medium">
+          A 4 digit code is sent to your mobile number
+        </Text>
+      </View>
+
+      <OTPinput
+        codes={codes}
+        refs={refs}
+        errorMessages={errorMessages}
+        onChangeCode={onChangeCode}
+      />
+      {errors.otp && touched.otp && (
+        <Text className={` text-center mt-4 text-red-500 text-sm`}>
+          {errors.otp}
+        </Text>
+      )}
+      {ApiErr && <Text className="text-red-500 text-center">{ApiErr}</Text>}
+      <View className="mx-10 mt-20">
+        <Custombutton label={"Submit"} onPress={handleSubmit} />
+      </View>
+      {isDisabled ? (
+        <View className="self-center my-3">
+          <Text className="text-[13px] text-[#4F4F4F]">{timer} sec</Text>
+        </View>
+      ) : (
+        <View className="self-center my-3">
+          <TouchableOpacity
+            onPress={() => {
+              // ResendOTP.mutate();
+            }}
+          >
+            <Text className="text-[#4F4F4F] text-[14px] text-center my-4">
+              Resend OTP
+            </Text>
+          </TouchableOpacity>
+        </View>
+      )}
+    </View>
+  );
+}

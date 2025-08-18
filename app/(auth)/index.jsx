@@ -1,0 +1,141 @@
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import Checkbox from "expo-checkbox";
+import { router } from "expo-router";
+import { useFormik } from "formik";
+import { useState } from "react";
+import {
+  Dimensions,
+  Image,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from "react-native";
+import Custombutton from "../../components/custombutton";
+import images from "../../constants/images";
+import { LoginInYup } from "../../constants/validations";
+import { useMutationEffect } from "../../hooks/ApiHook";
+import { useCustomMutation } from "../../hooks/customMutation";
+import { loginRequest } from "../../services/calls";
+
+export default function Index() {
+  const { width } = Dimensions.get("window");
+  const [isChecked, setChecked] = useState(false);
+  const [err, setErr] = useState(false);
+  const [ApiErr, setApiErr] = useState("");
+  const Loginmutation = useCustomMutation(loginRequest, "Login Success");
+  useMutationEffect({
+    isSuccess: Loginmutation.isSuccess,
+    isError: Loginmutation.isError,
+    onSuccess: async () => {
+      const successData = Loginmutation;
+      console.log("success ", successData?.data?.data?.otp);
+      const statusCode = Loginmutation.status;
+      if (successData?.status === "success" || statusCode === 200) {
+        await AsyncStorage.setItem(
+          "nonverifiedtoken",
+          successData?.data?.data?.token
+        );
+        router.push("/verification");
+      }
+    },
+    onError: () => {
+      const errorMsg = Loginmutation.error?.message || "Failed to add user!";
+      setApiErr(errorMsg);
+    },
+  });
+  const { values, setFieldValue, errors, touched, handleBlur, handleSubmit } =
+    useFormik({
+      initialValues: {
+        phoneNumber: "",
+      },
+      validationSchema: LoginInYup,
+      onSubmit: () => {
+        const formdata = new FormData();
+        formdata.append("phoneNumber", values.phoneNumber);
+        if (!isChecked) {
+          console.log("-0-0-0");
+          setErr(true);
+          return;
+        } else {
+          Loginmutation.mutate(formdata);
+        }
+      },
+    });
+  return (
+    <View className="flex-1 justify-center ">
+      <View
+        style={{ width: width * 0.76, height: width * 0.56 }}
+        className="self-center"
+      >
+        <Image
+          source={images.mombaby}
+          resizeMode="cover"
+          className="w-full h-full"
+        />
+      </View>
+      <View className="mt-10 px-5">
+        <Text className="font-medium text-black text-[28px]">Login</Text>
+        <Text className="text-[#252525] text-[17px] mt-3">Mobile number</Text>
+        <View className="mt-2  flex-row items-center p-3 bg-[#FFFFFF]">
+          <View>
+            <Text className="text-[16px] text-[#252525]">+91</Text>
+          </View>
+          <View className="w-[1px] ml-2 h-full bg-[#888888]" />
+          <View className="pl-3 flex-1">
+            <TextInput
+              className=" text-black"
+              placeholder="Enter your number"
+              placeholderTextColor="#888888"
+              name="phoneNumber"
+              value={values.phoneNumber}
+              onChangeText={(e) => {
+                setFieldValue("phoneNumber", e);
+              }}
+              onBlur={handleBlur("phoneNumber")}
+              maxLength={10}
+            />
+          </View>
+        </View>
+        {errors.phoneNumber && touched.phoneNumber && (
+          <Text className="text-red-500 ">{errors.phoneNumber}</Text>
+        )}
+        <View className="flex flex-row mt-2 items-center gap-x-3">
+          <Checkbox
+            value={isChecked}
+            onValueChange={() => {
+              setChecked(!isChecked);
+              setErr(false);
+            }}
+            style={{
+              borderColor: err ? "red" : "",
+            }}
+          />
+          <Text
+            className={`font-medium ${err ? "text-red-500" : "text-[#252525]"} text-[13px]`}
+          >
+            Accept Terms & Condition
+          </Text>
+        </View>
+        {ApiErr && <Text className="text-red-500 text-center">{ApiErr}</Text>}
+        <Custombutton
+          label="Send OTP"
+          buttonstyles="my-8"
+          onPress={handleSubmit}
+        />
+        <TouchableOpacity className="flex flex-row items-center justify-center gap-x-3 border-[0.7px] p-3 rounded-md bg-white border-black">
+          <View className="w-7 h-7">
+            <Image
+              source={images.google}
+              className="h-full w-full"
+              resizeMode="cover"
+            />
+          </View>
+          <Text className="font-medium text-[#252525]">
+            Continue With Google
+          </Text>
+        </TouchableOpacity>
+      </View>
+    </View>
+  );
+}
