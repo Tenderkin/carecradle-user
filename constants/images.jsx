@@ -3,10 +3,14 @@ import mombaby from "../assets/images/auth/mombaby.png";
 import verify from "../assets/images/auth/verify.png";
 import profileframe from "../assets/images/main/profileframe.png";
 import frame from "../assets/images/main/frame.png";
+import BodyData from "../assets/images/main/bd.png"
+import activesub from "../assets/images/main/activesub.png"
 export default {
   mombaby,
   google,
   verify,
   profileframe,
   frame,
+  BodyData,
+  activesub
 };

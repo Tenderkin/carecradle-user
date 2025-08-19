@@ -15,6 +15,7 @@ export default function CustomHeader({ title, notification }) {
               style={{
                 paddingTop: insets.top + 15,
                 justifyContent: "space-between",
+                backgroundColor:"#f8f8ff"
               }}
               className="px-5 flex flex-row items-center justify-between gap-x-3"
             >

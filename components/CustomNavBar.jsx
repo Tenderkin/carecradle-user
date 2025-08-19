@@ -83,7 +83,9 @@ const CustomNavBar = ({ state, descriptors, navigation }) => {
             <HomeIcon color={"#5F47FF"} />
           </View>
         ) : (
-          <HomeIcon color={color} />
+          <View className="bg-white p-2 rounded-full">
+            <HomeIcon color={color} />
+          </View>
         );
       case "(subscription)":
         return isFocused ? (

@@ -68,8 +68,8 @@ export default function Index() {
           className="bg-white shadow-md rounded-lg"
           style={{ padding: 15, elevation: 6 }}
         >
-          <Text className="text-[20px] font-medium mb-2">UserName</Text>
-          <Text className="text-[20px] text-[#5D5D5D]">+9163455656</Text>
+          <Text className="text-[16px] font-medium mb-2">UserName</Text>
+          <Text className="text-[14px] text-[#5D5D5D]">+9163455656</Text>
         </View>
 
         <View className="flex flex-row  gap-x-3">
@@ -115,14 +115,13 @@ export default function Index() {
         <View className="bg-white p-3 px-4">
           {items.map((item, index) => {
             return (
-              <>
+              <View key={index}>
                 <TouchableOpacity
-                  key={index}
                   style={{
                     paddingVertical: 10,
                     justifyContent: "space-between",
                   }}
-                  className="flex flex-row items-center justify-between py-5 pb-3 gap-x-3 mb-2 border-b border-[#E5E5E5]"
+                  className="flex flex-row items-center justify-between py-5 pb-3 gap-x-3 mb-2"
                 >
                   <View className="flex flex-row items-center gap-x-3">
                     <View className="">{item.icon}</View>
@@ -131,7 +130,7 @@ export default function Index() {
                   <Entypo name="chevron-right" size={24} color="black" />
                 </TouchableOpacity>
                 {index !== items.length - 1 && <DashedLineIcon />}
-              </>
+              </View>
             );
           })}
         </View>
