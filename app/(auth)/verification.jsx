@@ -1,4 +1,4 @@
-import { router } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import { useFormik } from "formik";
 import { useEffect, useRef, useState } from "react";
 import { Dimensions, Image, Text, TouchableOpacity, View } from "react-native";
@@ -6,12 +6,15 @@ import Custombutton from "../../components/custombutton";
 import OTPinput from "../../components/customOTP";
 import images from "../../constants/images";
 import { VerifyOtp } from "../../constants/validations";
+import { useAuth } from "../../context/authContext";
 import { useMutationEffect } from "../../hooks/ApiHook";
 import { useCustomMutation } from "../../hooks/customMutation";
 import { OTPVerificationApi } from "../../services/calls";
 export default function Verification() {
   const { width } = Dimensions.get("window");
+  const { phoneNumber } = useLocalSearchParams();
   const [codes, setCodes] = useState(Array(4).fill(""));
+  const { HandleLogin } = useAuth();
   const [errorMessages, setErrorMessages] = useState();
   const refs = [
     useRef(null),
@@ -30,10 +33,10 @@ export default function Verification() {
     isError: OTPMutation.isError,
     onSuccess: async () => {
       const successData = OTPMutation;
-      console.log("success ", successData?.data?.data?.otp);
       const statusCode = OTPMutation.status;
       if (successData?.status === "success" || statusCode === 200) {
-        router.push("/(profile)");
+        await HandleLogin(phoneNumber);
+        router.push("/personalinfo");
       }
     },
     onError: () => {

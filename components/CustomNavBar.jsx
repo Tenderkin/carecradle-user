@@ -36,10 +36,12 @@ const CustomNavBar = ({ state, descriptors, navigation }) => {
             target: route.key,
             canPreventDefault: true,
           });
-
+          // if (route.name === "(profile)") {
           if (!isFocused && !event.defaultPrevented) {
             navigation.navigate(route.name, route.params);
+            // router.dismissAll();
           }
+          // }
         };
 
         return (

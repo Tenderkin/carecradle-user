@@ -1,0 +1,172 @@
+import { MaterialCommunityIcons } from "@expo/vector-icons";
+import { router } from "expo-router";
+import { useState } from "react";
+import {
+  ActivityIndicator,
+  Dimensions,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
+import Next3DaysCalender from "../../components/calenders/kycCalender";
+import CustomHeader from "../../components/customHeader";
+import Custombutton from "../../components/custombutton";
+import { useMutationEffect } from "../../hooks/ApiHook";
+import { useCustomMutation } from "../../hooks/customMutation";
+import { KYCSlot } from "../../services/calls";
+
+export default function Kycverification() {
+  const [selectedDate, setSelectedDate] = useState("");
+  const [selectedTimeSlot, setSelectedTimeSlot] = useState("9:00AM - 11:00AM");
+  const [err, setErr] = useState("");
+  const { width } = Dimensions.get("window");
+
+  const KYCSlotMutation = useCustomMutation(KYCSlot);
+
+  useMutationEffect({
+    isSuccess: KYCSlotMutation.isSuccess,
+    isError: KYCSlotMutation.isError,
+    onSuccess: async () => {
+      const successData = KYCSlotMutation;
+      const statusCode = KYCSlotMutation.status;
+      console.log("Profile Added", successData);
+      if (successData?.status === "success" || statusCode === 200) {
+        router.replace("/(home)");
+      }
+    },
+    onError: () => {
+      console.log("-0-0-0-00-0-", KYCSlotMutation);
+      const errorMsg =
+        KYCSlotMutation.error?.response?.data.message || "Failed to add user!";
+      // setApiErr(errorMsg);
+    },
+  });
+  return (
+    <View className="flex-1">
+      <CustomHeader title="KYC Verification Date" />
+
+      <Next3DaysCalender
+        setSelectedKYCDate={(date) => {
+          setSelectedDate(date);
+          setErr("");
+        }}
+      />
+
+      <View
+        className="bg-white p-4 rounded-lg "
+        style={{
+          marginHorizontal: 20,
+          padding: 10,
+          paddingVertical: 20,
+        }}
+      >
+        <Text className="font-medium text-[15px]">Selected Time Slot</Text>
+        <View
+          style={{
+            marginTop: 10,
+            flexDirection: "row",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: 10,
+          }}
+        >
+          <TouchableOpacity
+            style={{
+              width: width / 2.5,
+              flexDirection: "row",
+              alignItems: "center",
+              gap: 8,
+              backgroundColor:
+                selectedTimeSlot === "9:00AM - 11:00AM"
+                  ? "#DDE0FF"
+                  : "transparent",
+              borderWidth: 1,
+              borderColor:
+                selectedTimeSlot === "9:00AM - 11:00AM" ? "#4225AE" : "black",
+              borderRadius: 30,
+              paddingHorizontal: 12,
+              paddingVertical: 10,
+            }}
+            onPress={() => setSelectedTimeSlot("9:00AM - 11:00AM")}
+          >
+            <MaterialCommunityIcons
+              name="clock"
+              size={24}
+              color={`${selectedTimeSlot === "9:00AM - 11:00AM" ? "#5F47FF" : "black"}`}
+            />
+
+            <Text
+              style={{
+                fontSize: 12,
+                color: `${selectedTimeSlot === "9:00AM - 11:00AM" ? "#5F47FF" : "black"}`,
+              }}
+            >
+              9:00AM - 11:00AM
+            </Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={{
+              width: width / 2.5,
+              flexDirection: "row",
+              alignItems: "center",
+              gap: 8,
+              backgroundColor:
+                selectedTimeSlot === "11:00AM - 1:00PM"
+                  ? "#DDE0FF"
+                  : "transparent",
+              borderWidth: 1,
+              borderColor:
+                selectedTimeSlot === "11:00AM - 1:00PM" ? "#4225AE" : "black",
+              borderRadius: 30,
+              paddingHorizontal: 12,
+              paddingVertical: 10,
+            }}
+            onPress={() => setSelectedTimeSlot("11:00AM - 1:00PM")}
+          >
+            <MaterialCommunityIcons
+              name="clock"
+              size={24}
+              color={`${selectedTimeSlot === "11:00AM - 1:00PM" ? "#5F47FF" : "black"}`}
+            />
+
+            <Text
+              style={{
+                fontSize: 12,
+                color: `${selectedTimeSlot === "11:00AM - 1:00PM" ? "#5F47FF" : "black"}`,
+              }}
+            >
+              11:00AM - 1:00PM
+            </Text>
+          </TouchableOpacity>
+        </View>
+      </View>
+      <View className="mx-10">
+        {err ? (
+          <Text className="text-red-500 text-center my-3">{err}</Text>
+        ) : null}
+        <Custombutton
+          label={
+            KYCSlotMutation.isPending ? (
+              <ActivityIndicator color={"#fff"} />
+            ) : (
+              "Submit"
+            )
+          }
+          buttonstyles={"mt-10"}
+          onPress={() => {
+            if (!selectedDate) {
+              setErr("Please select the date");
+              return;
+            }
+            const data = {
+              kycVerificationDate: selectedDate,
+              kycTimeSlot: selectedTimeSlot,
+            };
+            KYCSlotMutation.mutate(data);
+          }}
+        />
+      </View>
+    </View>
+  );
+}

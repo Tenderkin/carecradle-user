@@ -36,7 +36,10 @@ export default function Index() {
           "nonverifiedtoken",
           successData?.data?.data?.token
         );
-        router.push("/verification");
+        router.push({
+          pathname: "/verification",
+          params: { phoneNumber: values.phoneNumber },
+        });
       }
     },
     onError: () => {
@@ -88,6 +91,7 @@ export default function Index() {
               placeholder="Enter your number"
               placeholderTextColor="#888888"
               name="phoneNumber"
+              keyboardType="number-pad"
               value={values.phoneNumber}
               onChangeText={(e) => {
                 setFieldValue("phoneNumber", e);

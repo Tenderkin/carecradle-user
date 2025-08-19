@@ -24,3 +24,13 @@ export const OTPVerificationApi = async (data) => {
   }
   return res;
 };
+// add profile
+export const AddProfielApi = async (data) => {
+  const res = await AxiosServices.request("/user/create-profile", "POST", data);
+  return res;
+};
+//kyc slot
+export const KYCSlot = async (data) => {
+  const res = await AxiosServices.request("/user/set-kyc-slot", "POST", data);
+  return res;
+};

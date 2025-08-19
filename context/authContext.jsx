@@ -1,0 +1,43 @@
+import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useContext, useEffect, useState } from "react";
+
+const { createContext } = require("react");
+
+const authcontext = createContext();
+
+export const useAuth = () => useContext(authcontext);
+
+export const AuthProvider = ({ children }) => {
+  const [token, setToken] = useState("");
+  const [phoneNumber, setPhoneNumber] = useState("");
+
+  useEffect(() => {
+    async function getToken() {
+      const token = await AsyncStorage.getItem("token");
+      setToken(token);
+    }
+    getToken();
+  }, []);
+
+  const HandleLogin = async (phoneNumber) => {
+    const token = await AsyncStorage.getItem("nonverifiedtoken");
+    setPhoneNumber(phoneNumber);
+    await AsyncStorage.setItem("phoneNumber", phoneNumber);
+    await AsyncStorage.setItem("token", token);
+    setToken(token);
+    await AsyncStorage.removeItem("nonverifiedtoken");
+  };
+  const HandleLogout = async () => {
+    await AsyncStorage.removeItem("token");
+    await AsyncStorage.removeItem("phoneNumber");
+    setPhoneNumber("");
+    setToken("");
+  };
+  return (
+    <authcontext.Provider
+      value={{ token, HandleLogin, HandleLogout, phoneNumber }}
+    >
+      {children}
+    </authcontext.Provider>
+  );
+};
