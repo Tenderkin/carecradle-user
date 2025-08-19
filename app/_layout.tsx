@@ -18,7 +18,7 @@ export default function RootLayout() {
   useEffect(() => {
     async function Check() {
       const token = await AsyncStorage.getItem("token");
-      if (!token) {
+      if (token) {
         router.replace("/(home)");
       } else {
         router.replace("/(auth)");
