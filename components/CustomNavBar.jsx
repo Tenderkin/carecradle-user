@@ -11,7 +11,8 @@ import SubscriptionIcon from "../assets/svgs/subIcon";
 const AnimatedTouchableOpacity =
   Animated.createAnimatedComponent(TouchableOpacity);
 
-const PRIMARY_COLOR = "#ffff";
+const PRIMARY_COLOR = "#f8f8ff";
+
 const SECONDARY_COLOR = "#5F47FF";
 
 const CustomNavBar = ({ state, descriptors, navigation }) => {
@@ -90,7 +91,9 @@ const CustomNavBar = ({ state, descriptors, navigation }) => {
             <SubscriptionIcon color={"#5F47FF"} />
           </View>
         ) : (
-          <SubscriptionIcon color={color} />
+          <View className="bg-white p-3 rounded-full">
+            <SubscriptionIcon color={color} />
+          </View>
         );
       case "(profile)":
         return isFocused ? (
@@ -98,7 +101,9 @@ const CustomNavBar = ({ state, descriptors, navigation }) => {
             <ProfileIcon color={"#5F47FF"} />
           </View>
         ) : (
-          <ProfileIcon color={color} />
+          <View className="bg-white p-3 rounded-full">
+            <ProfileIcon color={color} />
+          </View>
         );
 
       default:
@@ -114,7 +119,6 @@ const styles = StyleSheet.create({
     justifyContent: "space-evenly",
     alignItems: "center",
     backgroundColor: PRIMARY_COLOR,
-
     width: "100%",
     alignSelf: "center",
     bottom: 0,
@@ -124,7 +128,8 @@ const styles = StyleSheet.create({
     shadowColor: "#000",
     shadowOffset: { width: 0, height: 5 },
     shadowOpacity: 0.3,
-    shadowRadius: 5,
+    shadowRadius: 10,
+    elevation: 3,
   },
   tabItem: {
     flexDirection: "row",

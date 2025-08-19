@@ -1,9 +1,9 @@
-import { Text, View } from "react-native";
+import { ScrollView, Text } from "react-native";
 
 export default function index() {
   return (
-    <View>
+    <ScrollView className="bg-[#f8f8ff] flex-1">
       <Text>index</Text>
-    </View>
+    </ScrollView>
   );
 }

@@ -59,7 +59,7 @@ export default function Index() {
   ]);
   return (
     <ScrollView
-      className="flex-1"
+      className="flex-1 bg-[#f8f8ff]"
       contentContainerStyle={{ paddingBottom: 120 }}
     >
       <CustomHeader title="Profile" notification={true} />
