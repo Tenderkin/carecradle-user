@@ -19,7 +19,7 @@ export default function RootLayout() {
     async function Check() {
       const token = await AsyncStorage.getItem("token");
       if (token) {
-        router.replace("/(home)");
+        router.replace("/(subscription)");
       } else {
         router.replace("/(auth)");
       }

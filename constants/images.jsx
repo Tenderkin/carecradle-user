@@ -5,6 +5,7 @@ import profileframe from "../assets/images/main/profileframe.png";
 import frame from "../assets/images/main/frame.png";
 import BodyData from "../assets/images/main/bd.png"
 import activesub from "../assets/images/main/activesub.png"
+import videocall from "../assets/images/main/videocall.png"
 export default {
   mombaby,
   google,
@@ -12,5 +13,6 @@ export default {
   profileframe,
   frame,
   BodyData,
-  activesub
+  activesub,
+  videocall
 };

@@ -11,12 +11,14 @@ import { ActiveSubscriptionCard } from "../../../components/home/activesubscript
 import { FreeTrailCard } from "../../../components/home/freetrailcard";
 import { TodayBookingCard } from "../../../components/home/todaybooking";
 import { YourTodayBokkings } from "../../../components/ui/youtTodayBooking";
+import { JoinYogaSession } from "../../../components/home/yogasession";
+import { KYCStatus } from "../../../components/home/KYCstatus";
 
 export default function Index() {
   const insets = useSafeAreaInsets()
-  const {width}=Dimensions.get("window")
+  const { width } = Dimensions.get("window")
   return (
-    <ScrollView className="bg-[#f8f8ff] flex-1 " contentContainerStyle={{paddingBottom:100}}>
+    <ScrollView className="bg-[#f8f8ff] flex-1 " contentContainerStyle={{ paddingBottom: 100 }}>
       <Stack.Screen options={{
         header: () => {
           return (
@@ -35,19 +37,19 @@ export default function Index() {
         }
       }} />
       <View className="flex-1 mt-10">
-        <ActiveSubscriptionCard/>
-        <FreeTrailCard/>
-        {/* <TodayBookingCard/> */}
-        <YourTodayBokkings/>
-        <View className="flex flex-row items-center justify-between px-10">
+        <ActiveSubscriptionCard />
+        <FreeTrailCard />
+        <KYCStatus/>
+        <View className="flex flex-row items-center justify-between px-10 mb-6">
           <TouchableOpacity className="flex-1 shadow-lg  self-center" >
-            <BodyBata1/>
-            {/* <Image source={images.BodyData} /> */}
+            <BodyBata1 />
           </TouchableOpacity>
           <TouchableOpacity className="flex-1 shadow-lg" >
-            <UpdateSlot1/>
+            <UpdateSlot1 />
           </TouchableOpacity>
         </View>
+        <JoinYogaSession />
+        <YourTodayBokkings />
       </View>
     </ScrollView>
   );
