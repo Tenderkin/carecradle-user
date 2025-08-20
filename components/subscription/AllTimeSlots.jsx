@@ -1,0 +1,20 @@
+import { Text, TouchableOpacity, View } from "react-native"
+import ClockIcon from "../../assets/svgs/clock"
+
+
+
+export const AllTimeSlots = ({ selectedTimeSlot, setSelectedTimeSlot }) => {
+    return (
+        <View className="bg-white p-3 mx-4 rounded-lg" >
+            <Text className="font-medium text-[18px]">Select Time Slot</Text>
+            <View className="flex flex-row flex-wrap justify-between items-center gap-x-3 gap-y-2 mt-3">
+                <TouchableOpacity onPress={() => {
+                    setSelectedTimeSlot("10:00 AM - 11:00 AM")
+                }} className={`flex flex-row items-center gap-x-2 mt-3 ${selectedTimeSlot ? "bg-[#DDE0FF] border border-primary" : "bg-[#F6F6F6]"} p-3 rounded-3xl`}>
+                    <ClockIcon color={selectedTimeSlot && "#4225AE"} />
+                    <Text className={`text-[16px] ${selectedTimeSlot ? "text-primary" : ""}`}>10:00 AM - 11:00 AM</Text>
+                </TouchableOpacity>
+            </View>
+        </View>
+    )
+}

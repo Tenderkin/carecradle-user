@@ -32,7 +32,7 @@ export default function CustomHeader({ title, notification }) {
                 >
                   <Feather name="chevron-left" size={24} color="black" />
                 </TouchableOpacity>
-                <Text className="font-bold text-[16px]">{title}</Text>
+               {title && <Text className="font-bold text-[16px]">{title}</Text>}
               </View>
               {notification && (
                 <TouchableOpacity>
