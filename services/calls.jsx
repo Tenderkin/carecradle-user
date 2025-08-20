@@ -34,3 +34,8 @@ export const KYCSlot = async (data) => {
   const res = await AxiosServices.request("/user/set-kyc-slot", "POST", data);
   return res;
 };
+//all pacakges
+export const AllPackagesApi = async () => {
+  const res = await AxiosServices.request("/user/all-packages", "GET");
+  return res;
+};

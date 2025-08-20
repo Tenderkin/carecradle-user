@@ -5,11 +5,13 @@ export default function Custombutton({
   buttonstyles,
   onPress,
   textstyle,
+  disable = false,
 }) {
   return (
     <TouchableOpacity
       className={`bg-primary py-3 rounded-md ${buttonstyles}`}
       onPress={onPress}
+      disabled={disable}
     >
       <Text className={`text-center text-[#FEF2F2] ${textstyle}`}>{label}</Text>
     </TouchableOpacity>

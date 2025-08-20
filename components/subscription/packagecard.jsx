@@ -1,61 +1,67 @@
 import { Entypo, MaterialIcons } from "@expo/vector-icons"
-import { useState } from "react"
-import { Dimensions, Text, TouchableOpacity, View } from "react-native"
+import { useEffect, useState } from "react"
+import { Dimensions, Image, Text, TouchableOpacity, View } from "react-native"
 
 
 
-export const PackageCard = () => {
+export const PackageCard = ({ data,hideShowMore,setHideShowMore,setSelectedPackage ,selectedPackage}) => {
     const { width } = Dimensions.get("window")
     const [showmore, setShowMore] = useState(false)
+    const features = data?.features || [];
+    const visibleFeatures = showmore ? features : features.slice(0, 3);
+    useEffect(() => {
+        if (hideShowMore) {
+            setShowMore(false);
+        }
+    }, [hideShowMore]);
     return (
-        <View className="bg-third self-center rounded-lg" style={{ width: width - 50 }}>
+        <TouchableOpacity onPress={()=>setSelectedPackage(data?._id)} className={`bg-third self-center rounded-lg ${selectedPackage===data?._id&& "border border-primary"}`} style={{ width: width - 50 }}>
             <View className="self-center my-3">
-                <MaterialIcons name="favorite-border" size={27} color="#4225AE" />
+                {/* <MaterialIcons name="favorite-border" size={27} color="#4225AE" /> */}
+                <Image source={{ uri: `${process.env.EXPO_PUBLIC_BASEURL}${data?.pic}` }} resizeMode="cover" className="w-10 h-10" />
             </View>
-            <Text className="font-bold text-[17px] text-center">Care Lite</Text>
+            <Text className="font-bold text-[17px] text-center">{data?.name}</Text>
             <View className="text-center my-2 flex flex-row justify-center items-center gap-x-2">
                 <Text className="font-bold">
-                    ₹45,000
+                    ₹{data?.price}
                 </Text>
                 <Text className="line-through">
-                    ₹75,000
+                    ₹{data?.originalPrice}
                 </Text>
 
             </View>
             <Text className="text-center text-[12px]">per month</Text>
             <View className="self-center border border-primary p-2 rounded-xl my-3 px-7">
-                <Text className="text-primary text-center font-semibold">4 Hours Daily</Text>
+                <Text className="text-primary text-center font-semibold">{data?.duration} Hours Daily</Text>
             </View>
-            <Text className="text-center px-10 text-[#252525]">Essential postpartum support for new
-                mothers and new borns with basic daily
-                assistence
+            <Text className="text-center px-10 text-[#252525]">{data?.description}
             </Text>
             <Text className="font-semibold px-6 my-2 text-[15px] mb-2">Available Time slots</Text>
-            <View className="flex flex-row justify-center items-center gap-x-5 my-3">
-                <Text className="text-[#252525]">7:00AM - 11:00AM</Text>
-                <Text className="text-[#252525]">7:00AM - 11:00AM</Text>
+            <View className="flex flex-row flex-wrap  justify-center items-start gap-x-5 my-3">
+                {
+                    data?.timeSlots.map((slot, index) => (
+
+                        <Text key={index} className="text-[#252525] mb-6">{slot}</Text>
+                    ))}
             </View>
             <Text className="font-semibold px-6 my-2 text-[15px] mb-2">Key features</Text>
             <View className="px-7">
-                <Text><Entypo name="dot-single" size={20} color="black" /> Item 1</Text>
-                <Text><Entypo name="dot-single" size={20} color="black" /> Item 1</Text>
-                <Text><Entypo name="dot-single" size={20} color="black" /> Item 1</Text>
-                {
-                    showmore &&
-                    <>
-
-                        <Text><Entypo name="dot-single" size={20} color="black" /> Item 1</Text>
-                        <Text><Entypo name="dot-single" size={20} color="black" /> Item 1</Text>
-                        <Text><Entypo name="dot-single" size={20} color="black" /> Item 1</Text>
-                    </>
-                }
-
+                {visibleFeatures.map((item, index) => (
+                    <Text key={index} className="text-[#252525] text-[14px] mb-1">
+                        <Entypo name="dot-single" size={20} color="black" /> {item}
+                    </Text>
+                ))}
             </View>
-            <TouchableOpacity className="self-center my-4 border-b pb-1 border-primary" onPress={() => {
-                setShowMore(!showmore)
-            }}>
-                <Text className="text-primary font-medium ">{!showmore ? "Show More" : "Show Less"}</Text>
-            </TouchableOpacity>
-        </View>
+            {features.length > 3 && (
+                <TouchableOpacity className="self-center my-4 border-b pb-1 border-primary" onPress={() => {
+                    if (hideShowMore) {
+                        setHideShowMore(false);
+                    }
+                    setShowMore(!showmore)
+                }}>
+                    <Text className="text-primary font-medium ">{!showmore ? "Show More" : "Show Less"}</Text>
+                </TouchableOpacity>
+            )}
+        </TouchableOpacity>
     )
 }

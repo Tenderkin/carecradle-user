@@ -1,36 +1,41 @@
 import { Ionicons } from "@expo/vector-icons";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Dimensions, Text, View } from "react-native";
 import Carousel from "react-native-reanimated-carousel";
 import { PackageCard } from "./packagecard";
 
-const imagesdata = [
-    {
-        id: 1,
-        title: "Spicy Chicken Pizza",
-        subtitle: "Your Order Is Preparing",
-    },
-    {
-        id: 2,
-        title: "Margherita Pizza",
-        subtitle: "Order Confirmed",
-    },
-    {
-        id: 3,
-        title: "Pepperoni Pizza",
-        subtitle: "Out for Delivery",
-    },
-];
 
-export default function AllPackagesCarosual({ hideCarosual }) {
+
+export default function AllPackagesCarosual({ hideCarosual, packages, setSelectedPackage, selectedPackage }) {
     const { width } = Dimensions.get("window");
     const isTablet = width >= 768; // Adjust based on your design breakpoints
     const [currentIndex, setCurrentIndex] = useState(0);
-    const [cardHeight, setCardHeight] = useState(0);
+    // const [cardHeight, setCardHeight] = useState(0);
+    const [cardHeight, setCardHeight] = useState(400); // Set initial height
+    const [cardHeights, setCardHeights] = useState({}); // Store heights for each card
+    const [hideShowMore, setHideShowMore] = useState(false);
+  
+    // Calculate max height when cardHeights change
+    useEffect(() => {
+        const heights = Object.values(cardHeights);
+        if (heights.length > 0) {
+            const maxHeight = Math.max(...heights);
+            setCardHeight(maxHeight); // Add some padding
+        }
+    }, [cardHeights]);
+
+    const handleCardLayout = (event, index) => {
+        const { height } = event.nativeEvent.layout;
+        setCardHeights(prev => ({
+            ...prev,
+            [index]: height
+        }));
+    };
+
     const renderPaginationDots = () => {
         return (
             <View className="flex-row justify-center items-center mt-3 space-x-1 gap-x-1">
-                {imagesdata.map((_, index) => (
+                {packages && packages.map((_, index) => (
                     <View
                         key={index}
                         className={`h-2 rounded-full ${index === currentIndex ? "bg-gray-500 w-4" : "bg-gray-300 w-2"
@@ -46,7 +51,7 @@ export default function AllPackagesCarosual({ hideCarosual }) {
             <Carousel
                 width={width}
                 height={cardHeight}
-                data={imagesdata}
+                data={packages}
                 scrollAnimationDuration={3000}
                 mode="parallax"
                 pagingEnabled={true}
@@ -55,10 +60,12 @@ export default function AllPackagesCarosual({ hideCarosual }) {
                     parallaxScrollingOffset: 40,
                     parallaxScrollingScale: 0.9,
                 }}
+                onScrollStart={() => setHideShowMore(true)}
                 onSnapToItem={(index) => setCurrentIndex(index)}
-                renderItem={({ item }) =>
-                    <View onLayout={(e) => setCardHeight(e.nativeEvent.layout.height)}>
-                        <PackageCard />
+                renderItem={({ item, index }) =>
+                    <View onLayout={(e) => handleCardLayout(e, index)}
+                        style={{ justifyContent: 'center' }}>
+                        <PackageCard data={item} hideShowMore={hideShowMore} setHideShowMore={setHideShowMore} setSelectedPackage={setSelectedPackage} selectedPackage={selectedPackage} />
                     </View>}
             />
 
