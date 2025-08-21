@@ -91,7 +91,7 @@ export default function Index() {
             </TouchableOpacity>
           </View>
           <View className="flex-1 h-40" style={{ height: width * 0.45 }}>
-            <TouchableOpacity>
+            <TouchableOpacity onPress={() => router.push("/usermasterdata")}>
               <Image
                 source={images.frame}
                 className="w-full h-full relative"
