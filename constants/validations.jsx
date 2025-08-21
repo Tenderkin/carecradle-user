@@ -62,3 +62,21 @@ export const KYCValidation = yup.object({
   address: yup.string().required("Address is required"),
   emailID: yup.string().required("Email ID is required"),
 });
+
+export const BabyDataValidation = yup.object({
+  name: yup.string().required("Name is required"),
+  dob: yup.string().required("Date of birth is required"),
+  age: yup.string().required("Age is required"),
+  aadharNumber: yup
+    .string()
+    .required("Aadhar number is required")
+    .matches(/^[0-9]{12}$/, "Aadhar number must be a 12-digit number"),
+  gender: yup.string().required("Gender is required"),
+  birthWeight: yup.string().required("Birth weight is required"),
+  height: yup.string().required("Height is required"),
+  healthCircumference: yup
+    .string()
+    .required("Health circumference is required"),
+  vaccine: yup.string().required("Vaccine is required"),
+  notes: yup.string().required("Notes are required"),
+});

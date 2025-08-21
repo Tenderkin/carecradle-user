@@ -19,7 +19,7 @@ export default function RootLayout() {
     async function Check() {
       const token = await AsyncStorage.getItem("token");
       if (token) {
-        router.replace("/editbabydata");
+        router.replace("/selectdependent");
       } else {
         router.replace("/(auth)");
       }
@@ -48,7 +48,8 @@ export default function RootLayout() {
               name="(masterdata)"
               options={{
                 headerShown: false,
-              }}/>
+              }}
+            />
             <Stack.Screen name="+not-found" />
           </Stack>
         </AuthProvider>

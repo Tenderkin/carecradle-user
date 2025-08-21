@@ -1,0 +1,32 @@
+import { Dimensions, Image, Text, View } from "react-native";
+import images from "../../constants/images";
+
+export default function Dependentcard() {
+  const { width } = Dimensions.get("window");
+
+  return (
+    <View
+      style={{
+        width: width * 0.8,
+        height: width * 0.34,
+        elevation: 1, // smaller shadow for Android
+        shadowColor: "#000",
+        // shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.1,
+        shadowRadius: 1,
+      }}
+      className="relative self-center bg-white rounded-md"
+    >
+      <Image source={images.selectdependent} className="w-full h-full" />
+      <View className="absolute top-4 left-5 gap-x-7 flex flex-row items-start justify-between">
+        <View>
+          <Text className="font-medium text-[17px]">Care Plus: 8 hrs</Text>
+          <Text className="my-3">Slot: 7:00 AM - 11:00 AM </Text>
+        </View>
+        <View className="bg-primary p-2 rounded-full px-3">
+          <Text className="text-center text-white">30 days left</Text>
+        </View>
+      </View>
+    </View>
+  );
+}

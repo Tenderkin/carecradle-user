@@ -6,16 +6,23 @@ export default function CustomTextInput({
   value,
   onChangeText,
   multiline = false,
-  imp=true
+  name,
+  imp = true,
+  err,
 }) {
   return (
     <View className="m-3">
-      {label && <Text className="font-medium text-[14px]">{label} {imp &&"*"}</Text>}
-      <View className="bg-white p-3 mt-2 rounded-lg">
+      {label && (
+        <Text className="font-medium text-[14px]">
+          {label} {imp && "*"}
+        </Text>
+      )}
+      <View className="bg-white p-2 mt-2 rounded-lg">
         <TextInput
           multiline={multiline}
           placeholder={placeholder}
           value={value}
+          name={name}
           onChangeText={onChangeText}
           style={{
             textAlignVertical: multiline ? "top" : "center",
@@ -23,6 +30,7 @@ export default function CustomTextInput({
           }}
         />
       </View>
+      {err && <Text className="text-red-500 text-[12px] p-1">{err}</Text>}
     </View>
   );
 }
