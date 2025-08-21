@@ -20,6 +20,7 @@ import SubscriptionIcon from "../../../assets/svgs/subIcon";
 import CustomHeader from "../../../components/customHeader";
 import CustomButton from "../../../components/custombutton";
 
+import { router } from "expo-router";
 import images from "../../../constants/images";
 import DashedLineIcon from "../../../helpers/dashedLine";
 
@@ -29,32 +30,32 @@ export default function Index() {
     {
       name: "Terms & Condition",
       icon: <Foundation name="info" size={26} color="black" />,
-      route: "",
+      route: () => router.push("/tandc"),
     },
     {
       name: "Privacy Policy",
       icon: <MaterialIcons name="privacy-tip" size={25} color="black" />,
-      route: "",
+      route: () => router.push("/privacy"),
     },
     {
       name: "About App",
       icon: <AboutApp />,
-      route: "",
+      route: () => router.push("/about"),
     },
     {
       name: "Help & Support",
       icon: <Entypo name="help-with-circle" size={24} color="black" />,
-      route: "",
+      route: () => router.push("/customersupport"),
     },
     {
       name: "Subscription Details",
       icon: <SubscriptionIcon color={"black"} size={18} />,
-      route: "",
+      route: () => router.push("/subscriptiondetails"),
     },
     {
       name: "Delete Account",
       icon: <MaterialIcons name="delete" size={26} color="black" />,
-      route: "",
+      route: () => router.push("/deleteaccount"),
     },
   ]);
   return (
@@ -117,6 +118,7 @@ export default function Index() {
             return (
               <View key={index}>
                 <TouchableOpacity
+                  onPress={item.route}
                   style={{
                     paddingVertical: 10,
                     justifyContent: "space-between",

@@ -1,16 +1,26 @@
 import { Stack } from "expo-router";
 
 export default function _layout() {
-  return <Stack >
-    <Stack.Screen name="freetrailsub" options={{
-      headerShown: true
-    }} />
-       <Stack.Screen name="choosesubscription" options={{
-      headerShown: true
-    }} />
-    <Stack.Screen name="index" options={{
-      headerShown: false
-    }} />
-
-  </Stack>;
+  return (
+    <Stack>
+      <Stack.Screen
+        name="index"
+        options={{
+          headerShown: false,
+        }}
+      />
+      <Stack.Screen
+        name="freetrailsub"
+        options={{
+          headerShown: true,
+        }}
+      />
+      <Stack.Screen
+        name="choosesubscription"
+        options={{
+          headerShown: true,
+        }}
+      />
+    </Stack>
+  );
 }

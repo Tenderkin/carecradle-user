@@ -20,6 +20,9 @@ export default function _layout() {
       <Stack.Screen name="videoconsultation" />
       <Stack.Screen name="deleteaccount" />
       <Stack.Screen name="customersupport" />
+      <Stack.Screen name="tandc" />
+      <Stack.Screen name="privacy" />
+      <Stack.Screen name="about" />
     </Stack>
   );
 }
