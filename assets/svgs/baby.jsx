@@ -1,11 +1,12 @@
-import * as React from "react";
 import Svg, { Path } from "react-native-svg";
-const BabyIcon = (props) => (
+
+const BabyIcon = ({ width = 24, height = 24, ...props }) => (
   <Svg
     xmlns="http://www.w3.org/2000/svg"
-    width={16}
-    height={16}
+    width={width}
+    height={height}
     fill="none"
+    viewBox="0 0 16 16" // keep original viewBox for scaling
     {...props}
   >
     <Path
@@ -72,4 +73,5 @@ const BabyIcon = (props) => (
     />
   </Svg>
 );
+
 export default BabyIcon;

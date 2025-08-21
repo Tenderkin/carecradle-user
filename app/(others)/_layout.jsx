@@ -16,6 +16,10 @@ export default function _layout() {
         }}
       />
       <Stack.Screen name="slotupdated" />
+      <Stack.Screen name="subscriptiondetails" />
+      <Stack.Screen name="videoconsultation" />
+      <Stack.Screen name="deleteaccount" />
+      <Stack.Screen name="customersupport" />
     </Stack>
   );
 }
