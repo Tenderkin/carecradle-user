@@ -1,7 +1,14 @@
 import { Dimensions, Image, Text, View } from "react-native";
 import images from "../../constants/images";
 
-export default function Dependentcard() {
+export default function Dependentcard({
+  title = "Dependent Name",
+  slot = "7:00 AM - 11:00 AM",
+  days = "30 days left",
+  image = images.selectdependent,
+  updateslot = false,
+  packagename = "Care Plus: 8 hrs",
+}) {
   const { width } = Dimensions.get("window");
 
   return (
@@ -17,16 +24,21 @@ export default function Dependentcard() {
       }}
       className="relative self-center bg-white rounded-md"
     >
-      <Image source={images.selectdependent} className="w-full h-full" />
-      <View className="absolute top-4 left-5 gap-x-7 flex flex-row items-start justify-between">
+      <Image source={image} className="w-full h-full" />
+      <View className="absolute top-4 left-5 gap-x-7 flex flex-row items-start justify-between ">
         <View>
-          <Text className="font-medium text-[17px]">Care Plus: 8 hrs</Text>
-          <Text className="my-3">Slot: 7:00 AM - 11:00 AM </Text>
+          <Text className="font-medium text-[17px]">{title}</Text>
+          {!updateslot && <Text className="my-3">Slot: {slot} </Text>}
+          {updateslot && <Text className="my-3">Slot: {packagename} </Text>}
         </View>
-        <View className="bg-primary p-2 rounded-full px-3">
-          <Text className="text-center text-white">30 days left</Text>
+        <View
+          className="bg-primary p-2 rounded-full px-3"
+          style={{ marginLeft: 20 }}
+        >
+          <Text className="text-center text-white text-xs">{days}</Text>
         </View>
       </View>
+      {updateslot && <Text className="absolute bottom-3 left-5">{slot}</Text>}
     </View>
   );
 }

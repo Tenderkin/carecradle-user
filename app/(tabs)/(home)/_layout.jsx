@@ -2,10 +2,9 @@ import { Stack } from "expo-router";
 
 export default function _layout() {
   return (
-    <Stack
-     
-    >
+    <Stack>
       <Stack.Screen name="index" />
+      <Stack.Screen name="updateslot" />
     </Stack>
   );
 }

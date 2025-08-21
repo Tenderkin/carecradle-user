@@ -5,10 +5,13 @@ import activesub from "../assets/images/main/activesub.png";
 import BodyData from "../assets/images/main/bd.png";
 import frame from "../assets/images/main/frame.png";
 import packageframe from "../assets/images/main/packageframe.png";
+import payffailed from "../assets/images/main/payffailed.png";
+import paysuccess from "../assets/images/main/paysuccess.png";
 import profileframe from "../assets/images/main/profileframe.png";
 import selectbabyframe from "../assets/images/main/selectbabyframe.png";
 import selectdependent from "../assets/images/main/selectdependent.png";
 import selectedpackageframe from "../assets/images/main/selectedpackageframe.png";
+import slotupdated from "../assets/images/main/slotupdated.png";
 import videocall from "../assets/images/main/videocall.png";
 
 export default {
@@ -24,4 +27,7 @@ export default {
   selectedpackageframe,
   selectdependent,
   selectbabyframe,
+  paysuccess,
+  payffailed,
+  slotupdated,
 };
