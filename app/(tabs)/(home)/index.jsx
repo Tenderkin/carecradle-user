@@ -1,5 +1,6 @@
 import { FontAwesome5, Ionicons } from "@expo/vector-icons";
-import { router, Stack } from "expo-router";
+import { router, Stack, useFocusEffect } from "expo-router";
+import { useCallback, useState } from "react";
 import {
   Dimensions,
   ScrollView,
@@ -7,6 +8,12 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
+import {
+  CopilotProvider,
+  CopilotStep,
+  useCopilot,
+  walkthroughable,
+} from "react-native-copilot";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import BodyBata1 from "../../../assets/svgs/bd1";
 import UpdateSlot1 from "../../../assets/svgs/Frame1";
@@ -16,14 +23,31 @@ import { KYCStatus } from "../../../components/home/KYCstatus";
 import { JoinYogaSession } from "../../../components/home/yogasession";
 import { YourTodayBokkings } from "../../../components/ui/youtTodayBooking";
 import { useModal } from "../../../context/modalcontext";
-
-export default function Index() {
+const CopilotText = walkthroughable(Text);
+function HomeScreen() {
   const insets = useSafeAreaInsets();
   const { ShowGlobalModal } = useModal();
   const { width } = Dimensions.get("window");
+  const { start, isLastStep } = useCopilot();
+  console.log("isLastStep", isLastStep);
+  // 👇 Auto start when component mounts
+  const [tourShown, setTourShown] = useState(false);
+  console.log("ttt", tourShown);
+  useFocusEffect(
+    useCallback(() => {
+      async function StartWalkThroght() {
+        setTimeout(async () => {
+          console.log("ufff start");
+          // await start();
+          setTourShown(true);
+        }, 300);
+      }
+      StartWalkThroght();
+    }, [tourShown])
+  );
   return (
     <ScrollView
-      className="bg-[#f8f8ff] flex-1 "
+      className="bg-[#f8f8ff] flex-1"
       contentContainerStyle={{ paddingBottom: 100 }}
     >
       <Stack.Screen
@@ -65,21 +89,74 @@ export default function Index() {
         }}
       />
       <View className="flex-1 mt-10">
-        <ActiveSubscriptionCard />
+        <CopilotStep text="Active Subscriptions" order={3} name="third">
+          <CopilotText
+            style={{ fontSize: 18, marginBottom: 20, alignSelf: "center" }}
+          >
+            <ActiveSubscriptionCard />
+          </CopilotText>
+        </CopilotStep>
         <FreeTrailCard />
         <KYCStatus />
-        <View className="flex flex-row items-center justify-between px-10 mb-6">
-          <TouchableOpacity className="flex-1 shadow-lg  self-center">
-            <BodyBata1 />
-          </TouchableOpacity>
-          <TouchableOpacity className="flex-1 shadow-lg">
-            <UpdateSlot1 />
-          </TouchableOpacity>
+        <View className="flex flex-row items-center justify-between px-10 mb-6 relative">
+          <CopilotStep text="Register your baby data" order={1} name="hello">
+            <CopilotText style={{ fontSize: 18, marginBottom: 20 }}>
+              <TouchableOpacity className="flex-1 shadow-lg  self-center">
+                <BodyBata1 />
+              </TouchableOpacity>
+            </CopilotText>
+          </CopilotStep>
+          <CopilotStep text="Book your slot from here." order={2} name="second">
+            <CopilotText style={{ fontSize: 18, marginBottom: 20 }}>
+              <TouchableOpacity className="flex-1 shadow-lg">
+                <UpdateSlot1 />
+              </TouchableOpacity>
+            </CopilotText>
+          </CopilotStep>
+          <CopilotStep text="Book your slot from here." order={4} name="last">
+            <CopilotText
+              style={{
+                fontSize: 18,
+                marginBottom: 20,
+                position: "absolute",
+                bottom: -120,
+                left: width / 2,
+              }}
+            >
+              <View></View>
+            </CopilotText>
+          </CopilotStep>
         </View>
+
         <JoinYogaSession />
         <YourTodayBokkings />
       </View>
       {/* <NurseReviewModal /> */}
     </ScrollView>
+  );
+}
+export default function App() {
+  return (
+    <CopilotProvider
+      overlay="svg" // ✅ Customize tooltip
+      tooltipStyle={{
+        // backgroundColor: "#5F47FF", // tooltip background
+        borderRadius: 12,
+        padding: 12,
+      }}
+      labels={{
+        finish: "Done 🎉", // finish button text
+        next: "Next", // next button text
+        previous: " Back", // previous button text
+        skip: "Skip", // skip button text
+      }}
+      stepNumberComponent={({ currentStepNumber, currentStep }) => (
+        <Text style={{ color: "white", fontWeight: "bold" }}>
+          {/* {currentStepNumber}/{currentStep?.order} */}
+        </Text>
+      )}
+    >
+      <HomeScreen />
+    </CopilotProvider>
   );
 }

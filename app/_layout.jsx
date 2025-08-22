@@ -20,9 +20,9 @@ export default function RootLayout() {
     async function Check() {
       const token = await AsyncStorage.getItem("token");
       if (token) {
-        router.replace("/notifications");
+        router.replace("/(home)");
       } else {
-        router.replace("/(auth)");
+        router.replace("/(home)");
       }
     }
     Check();
@@ -38,6 +38,7 @@ export default function RootLayout() {
         <ModalContextProvider>
           <AuthProvider>
             <Stack>
+              <Stack.Screen name="walkthrought" />
               <Stack.Screen
                 name="(auth)"
                 options={{
