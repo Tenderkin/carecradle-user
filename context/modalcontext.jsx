@@ -1,0 +1,49 @@
+import { createContext, useCallback, useContext, useState } from "react";
+import CustomModal from "../components/Modals/custommodal";
+
+const ModalContext = createContext();
+
+export const useModal = () => useContext(ModalContext);
+
+export const ModalContextProvider = ({ children }) => {
+  const [showModal, setShowModal] = useState(false);
+  const [title, setTitle] = useState("");
+  const [des, setDesc] = useState("");
+  const [event, setEvent] = useState(null);
+  const [buttonName, setButtonName] = useState("");
+  const [isTwoButtons, setIsTwoButtons] = useState(false);
+  const [secondbuttonaction, setSecondButtonAction] = useState(null);
+  const ShowGlobalModal = useCallback(
+    (showmodal, title, desc, event, buttonName, istwoButtons, secondbutton) => {
+      console.log(showmodal, title, desc, event, istwoButtons, secondbutton);
+      setShowModal(showmodal);
+      setTitle(title);
+      setDesc(desc);
+      setEvent(() => event);
+      setButtonName(buttonName);
+      setIsTwoButtons(istwoButtons);
+      setSecondButtonAction(() => secondbutton);
+    }
+  );
+  const HideGlobalModal = useCallback(() => {
+    setShowModal(false);
+    setTitle("");
+    setDesc("");
+    setEvent(null);
+  });
+  return (
+    <ModalContext.Provider value={{ ShowGlobalModal, HideGlobalModal }}>
+      {children}
+      <CustomModal
+        isModalVisible={showModal}
+        onclose={HideGlobalModal}
+        title={title}
+        description={des}
+        onpress={event}
+        buttonName={buttonName}
+        isTwoButtons={isTwoButtons}
+        secondbuttonaction={secondbuttonaction}
+      />
+    </ModalContext.Provider>
+  );
+};

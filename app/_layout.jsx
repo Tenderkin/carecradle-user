@@ -1,3 +1,4 @@
+import { ModalContextProvider } from "@/context/modalcontext";
 import { useColorScheme } from "@/hooks/useColorScheme";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -34,32 +35,34 @@ export default function RootLayout() {
   return (
     <QueryClientProvider client={queryClient}>
       <PaperProvider>
-        <AuthProvider>
-          <Stack>
-            <Stack.Screen
-              name="(auth)"
-              options={{
-                headerShown: false,
-              }}
-            />
-            <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-            <Stack.Screen name="(main)" options={{ headerShown: false }} />
-            <Stack.Screen
-              name="(masterdata)"
-              options={{
-                headerShown: false,
-              }}
-            />
-            <Stack.Screen
-              name="(others)"
-              options={{
-                headerShown: false,
-              }}
-            />
+        <ModalContextProvider>
+          <AuthProvider>
+            <Stack>
+              <Stack.Screen
+                name="(auth)"
+                options={{
+                  headerShown: false,
+                }}
+              />
+              <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+              <Stack.Screen name="(main)" options={{ headerShown: false }} />
+              <Stack.Screen
+                name="(masterdata)"
+                options={{
+                  headerShown: false,
+                }}
+              />
+              <Stack.Screen
+                name="(others)"
+                options={{
+                  headerShown: false,
+                }}
+              />
 
-            <Stack.Screen name="+not-found" />
-          </Stack>
-        </AuthProvider>
+              <Stack.Screen name="+not-found" />
+            </Stack>
+          </AuthProvider>
+        </ModalContextProvider>
       </PaperProvider>
       <StatusBar style="auto" />
     </QueryClientProvider>

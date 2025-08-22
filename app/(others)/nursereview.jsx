@@ -1,9 +1,86 @@
-import { Text, View } from "react-native";
-
+import { useState } from "react";
+import { Text, TextInput, TouchableOpacity, View } from "react-native";
+import { RadioButton } from "react-native-paper";
+import Custombutton from "../../components/custombutton";
+import CustomHeader from "../../components/customHeader";
 export default function Nursereview() {
+  const options = [
+    "User behavior was good.",
+    "Language beerier.",
+    "Not following instructions.",
+    "Bad behavior",
+    "Other (please specify)",
+  ];
+  const others = [
+    "Very caring",
+    "Seemed distracted",
+    "Highly professional",
+    "Friendly and kind",
+    "Gentle and patient",
+    "Didn’t follow instructions",
+  ];
+  const [reason, setReason] = useState("");
+  const [otherReason, setOtherReason] = useState("");
   return (
     <View className="flex-1 bg-background">
-      <Text>Nursereview</Text>
+      <CustomHeader title="Nurse Review" />
+      <View className="p-3 m-3  flex-1 relative">
+        {options.map((item, index) => {
+          return (
+            <TouchableOpacity
+              onPress={() => setReason(item)}
+              key={index}
+              className="flex flex-row items-center gap-x-4"
+            >
+              <RadioButton
+                value="first"
+                status={reason === item ? "checked" : "unchecked"}
+                onPress={() => setReason(item)}
+              />
+              <Text>{item}</Text>
+            </TouchableOpacity>
+          );
+        })}
+        {reason === "Other (please specify)" && (
+          <View className="flex flex-row flex-wrap justify-start items-center gap-x-3 mt-3">
+            {others.map((item, index) => {
+              return (
+                <TouchableOpacity
+                  key={index}
+                  className={`${otherReason === item ? "bg-primary border-primary" : "bg-[#ECEEFF]"} rounded-full p-3 mb-2`}
+                  onPress={() => setOtherReason(item)}
+                >
+                  <Text
+                    className={`${otherReason === item ? "text-white" : "text-black"}`}
+                  >
+                    {item}
+                  </Text>
+                </TouchableOpacity>
+              );
+            })}
+          </View>
+        )}
+        <View className="my-4">
+          <Text className="text-[15px] font-medium">
+            Please Specify Here {reason === "Other (please specify)" && "*"}
+          </Text>
+          <TextInput
+            className="bg-[#F6F6F6] rounded-lg p-3"
+            style={{ height: 130 }}
+            multiline
+            textAlignVertical="top"
+            placeholder="Type something..."
+          />
+        </View>
+        <View
+          className="absolute w-full self-center"
+          style={{
+            bottom: 20,
+          }}
+        >
+          <Custombutton label={"Continue"} />
+        </View>
+      </View>
     </View>
   );
 }
