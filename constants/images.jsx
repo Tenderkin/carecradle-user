@@ -4,6 +4,7 @@ import verify from "../assets/images/auth/verify.png";
 import activesub from "../assets/images/main/activesub.png";
 import BodyData from "../assets/images/main/bd.png";
 import frame from "../assets/images/main/frame.png";
+import nursereview from "../assets/images/main/nursereview.png";
 import packageframe from "../assets/images/main/packageframe.png";
 import payffailed from "../assets/images/main/payffailed.png";
 import paysuccess from "../assets/images/main/paysuccess.png";
@@ -13,7 +14,6 @@ import selectdependent from "../assets/images/main/selectdependent.png";
 import selectedpackageframe from "../assets/images/main/selectedpackageframe.png";
 import slotupdated from "../assets/images/main/slotupdated.png";
 import videocall from "../assets/images/main/videocall.png";
-
 export default {
   mombaby,
   google,
@@ -30,4 +30,5 @@ export default {
   paysuccess,
   payffailed,
   slotupdated,
+  nursereview,
 };

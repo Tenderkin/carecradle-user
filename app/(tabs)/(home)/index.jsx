@@ -79,6 +79,7 @@ export default function Index() {
         <JoinYogaSession />
         <YourTodayBokkings />
       </View>
+      {/* <NurseReviewModal /> */}
     </ScrollView>
   );
 }
