@@ -9,7 +9,7 @@ export default function Slotupdated() {
     <View className="flex-1 bg-background">
       <CustomHeader />
       <View className="flex-1 justify-center">
-        <Text className="text-2xl font-medium text-center mx-20">
+        <Text className="text-2xl font-interMedium text-center mx-20">
           "Thanks! We’ve received your request to update the slot time."
         </Text>
         <Image

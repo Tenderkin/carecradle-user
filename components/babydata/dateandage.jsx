@@ -45,7 +45,7 @@ export default CustomDateandAge = ({
   return (
     <View className="m-3 flex-1 flex-row gap-x-3 items-center">
       <View className="flex-1">
-        <Text className="font-medium text-[14px]">Date of Birth *</Text>
+        <Text className="font-interMedium text-[14px]">Date of Birth *</Text>
         <TouchableOpacity
           className="bg-white p-3 mt-2 rounded-lg flex flex-row items-center gap-x-2"
           onPress={openCalendar}
@@ -59,7 +59,7 @@ export default CustomDateandAge = ({
       </View>
 
       <View className="flex-1">
-        <Text className="font-medium text-[14px]">Age *</Text>
+        <Text className="font-interMedium text-[14px]">Age *</Text>
         <View className="bg-white p-1 mt-2 px-3 rounded-lg flex flex-row items-center gap-x-2">
           <FontAwesome name="id-card" size={20} color="black" />
           <TextInput

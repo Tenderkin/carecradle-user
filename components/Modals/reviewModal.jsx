@@ -57,7 +57,9 @@ export default function NurseReviewModal({ isModalVisible, onclose }) {
                 <View className="flex flex-row items-center gap-x-4 ">
                   <FontAwesome5 name="user-circle" size={24} color="black" />
                   <View>
-                    <Text className="text-[15px] font-medium">Nurse Name</Text>
+                    <Text className="text-[15px] font-interMedium">
+                      Nurse Name
+                    </Text>
                     <View className="flex flex-row items-center px-1 py-3 gap-x-2">
                       {Array.from({ length: 5 }).map((_, index) => (
                         <TouchableOpacity
@@ -121,7 +123,7 @@ export default function NurseReviewModal({ isModalVisible, onclose }) {
                   </View>
                 )}
                 <View className="my-4">
-                  <Text className="text-[15px] font-medium">
+                  <Text className="text-[15px] font-interMedium">
                     Please Specify Here{" "}
                     {reason === "Other (please specify)" && "*"}
                   </Text>

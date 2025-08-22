@@ -8,8 +8,11 @@ module.exports = {
       colors: {
         primary: "#5F47FF",
         secondary: "#252525",
-        third:"#ECEEFF",
-        background:"#f8f8ff"
+        third: "#ECEEFF",
+        background: "#f8f8ff",
+      },
+      fontFamily: {
+        interMedium: ["interMedium"],
       },
     },
   },

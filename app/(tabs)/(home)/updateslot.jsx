@@ -20,7 +20,7 @@ export default function Updateslot() {
         </Text>{" "}
       </View>
       <Dependentcard title="Active Subscription" updateslot={true} />
-      <Text className="m-2 px-6 text-sm font-medium">
+      <Text className="m-2 px-6 text-sm font-interMedium">
         *Heads up! You’re allowed to update your slots up to 2 times only.
       </Text>
       <AllTimeSlots title="Update Time Slots" desc="kjhjjgj" />

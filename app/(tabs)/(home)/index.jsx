@@ -62,7 +62,9 @@ function HomeScreen() {
                   <View className="bg-primary p-2 rounded-full">
                     <FontAwesome5 name="user-alt" size={20} color="white" />
                   </View>
-                  <Text className="font-medium text-[16px]">User Name</Text>
+                  <Text className="font-interMedium text-[16px]">
+                    User Name
+                  </Text>
                 </View>
                 <TouchableOpacity
                   onPress={() => {

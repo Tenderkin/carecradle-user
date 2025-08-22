@@ -34,7 +34,7 @@ export default function GenderAndWeight({
     <View>
       <View className="m-3 flex-1 flex-row gap-x-3 items-center">
         <View className="flex-1">
-          <Text className="font-medium text-[14px]">Gender *</Text>
+          <Text className="font-interMedium text-[14px]">Gender *</Text>
           <View className="bg-white p-2 mt-2 rounded-lg flex flex-row items-center gap-x-2">
             <GenderIcon />
             <TextInput
@@ -49,7 +49,7 @@ export default function GenderAndWeight({
         </View>
 
         <View className="flex-1">
-          <Text className="font-medium text-[14px]">Birth Weight *</Text>
+          <Text className="font-interMedium text-[14px]">Birth Weight *</Text>
           <View className="bg-white p-2 mt-2 rounded-lg flex flex-row items-center gap-x-2">
             <TextInput
               className="flex-1"
@@ -69,7 +69,7 @@ export default function GenderAndWeight({
                 className={`px-3 py-1 rounded-full ${weightUnit === "lb" ? "bg-blue-500 rounded-full" : "bg-transparent"}`}
               >
                 <Text
-                  className={`text-xs font-medium ${weightUnit === "lb" ? "text-white" : "text-gray-600"}`}
+                  className={`text-xs font-interMedium ${weightUnit === "lb" ? "text-white" : "text-gray-600"}`}
                 >
                   lb
                 </Text>
@@ -78,7 +78,7 @@ export default function GenderAndWeight({
                 className={`px-3 py-1 rounded-full ${weightUnit === "kg" ? "bg-blue-500 rounded-full" : "bg-transparent"}`}
               >
                 <Text
-                  className={`text-xs font-medium ${weightUnit === "kg" ? "text-white" : "text-gray-600"}`}
+                  className={`text-xs font-interMedium ${weightUnit === "kg" ? "text-white" : "text-gray-600"}`}
                 >
                   kg
                 </Text>
@@ -89,7 +89,7 @@ export default function GenderAndWeight({
       </View>
       <View className="m-3 flex-1 flex-row gap-x-3 items-center">
         <View className="flex-1">
-          <Text className="font-medium text-[14px]">Height/Length *</Text>
+          <Text className="font-interMedium text-[14px]">Height/Length *</Text>
           <View className="bg-white p-2 mt-2 rounded-lg flex flex-row items-center gap-x-2">
             <TextInput
               className="flex-1"
@@ -108,7 +108,7 @@ export default function GenderAndWeight({
                 className={`px-3 py-1 rounded-full ${heightUnit === "ft" ? "bg-blue-500" : "bg-transparent"}`}
               >
                 <Text
-                  className={`text-xs font-medium ${heightUnit === "ft" ? "text-white" : "text-gray-600"}`}
+                  className={`text-xs font-interMedium ${heightUnit === "ft" ? "text-white" : "text-gray-600"}`}
                 >
                   ft
                 </Text>
@@ -117,7 +117,7 @@ export default function GenderAndWeight({
                 className={`px-3 py-1 rounded-full ${heightUnit === "cm" ? "bg-blue-500" : "bg-transparent"}`}
               >
                 <Text
-                  className={`text-xs font-medium ${heightUnit === "cm" ? "text-white" : "text-gray-600"}`}
+                  className={`text-xs font-interMedium ${heightUnit === "cm" ? "text-white" : "text-gray-600"}`}
                 >
                   cm
                 </Text>
@@ -130,7 +130,9 @@ export default function GenderAndWeight({
         </View>
 
         <View className="flex-1">
-          <Text className="font-medium text-[14px]">Head Circumference *</Text>
+          <Text className="font-interMedium text-[14px]">
+            Head Circumference *
+          </Text>
           <View className="bg-white p-2 mt-2 rounded-lg flex flex-row items-center gap-x-2">
             <TextInput
               className="flex-1"

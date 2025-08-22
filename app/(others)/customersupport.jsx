@@ -33,7 +33,7 @@ export default function Customersupport() {
           <AntDesign name="message1" size={25} color="white" />
         </View>
       </View>
-      <Text className="font-medium text-[16px] text-center my-2">
+      <Text className="font-interMedium text-[16px] text-center my-2">
         Need Help?
       </Text>
 
@@ -48,7 +48,9 @@ export default function Customersupport() {
           info.map((item, index) => {
             return (
               <View className="bg-white p-3 mb-4 rounded-lg" key={index}>
-                <Text className="text-[16px] font-medium">{item.name}</Text>
+                <Text className="text-[16px] font-interMedium">
+                  {item.name}
+                </Text>
                 <Text className="my-1 text-primary">{item.value}</Text>
                 <Text className="text-[#5D5D5D]">{item.available}</Text>
               </View>

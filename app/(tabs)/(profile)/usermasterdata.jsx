@@ -8,7 +8,7 @@ export default function Usermasterdata() {
     <View className="flex-1 bg-background">
       <CustomHeader title="Master Data" />
 
-      <Text className="font-medium text-xl p-3 m-2 text-[#252525]">
+      <Text className="font-interMedium text-xl p-3 m-2 text-[#252525]">
         Your Dependent
       </Text>
       <Babydatainfocard />

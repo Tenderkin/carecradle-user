@@ -1,7 +1,7 @@
+import Ionicons from "@expo/vector-icons/Ionicons";
 import { useState } from "react";
-import { StyleSheet, Text, TouchableOpacity, View } from "react-native";
+import { Text, TouchableOpacity, View } from "react-native";
 import { Calendar } from "react-native-calendars";
-import Ionicons from '@expo/vector-icons/Ionicons';
 
 const CustomCalender = ({ count = 30 }) => {
   const [startDate, setStartDate] = useState(null);
@@ -13,7 +13,7 @@ const CustomCalender = ({ count = 30 }) => {
     const selectedDate = new Date(day.dateString);
     const calculatedEndDate = new Date(selectedDate);
     calculatedEndDate.setDate(selectedDate.getDate() + count - 1); // -1 because we include the start date
-    
+
     setStartDate(day.dateString);
     setEndDate(calculatedEndDate.toISOString().split("T")[0]);
   };
@@ -49,9 +49,9 @@ const CustomCalender = ({ count = 30 }) => {
     while (current < end) {
       const dateStr = current.toISOString().split("T")[0];
       if (dateStr !== startDate) {
-        markedDates[dateStr] = { 
-          color: "#E8E3FF", 
-          textColor: "#5F47FF" 
+        markedDates[dateStr] = {
+          color: "#E8E3FF",
+          textColor: "#5F47FF",
         };
       }
       current.setDate(current.getDate() + 1);
@@ -62,9 +62,7 @@ const CustomCalender = ({ count = 30 }) => {
     <View className="flex-1 px-4 self-center mt-5 rounded-lg w-full">
       <View className="flex-row justify-between items-center mb-4 gap-x-4">
         <View>
-          <Text className="text-lg font-bold text-start mb-2">
-            Start Date
-          </Text>
+          <Text className="text-lg font-bold text-start mb-2">Start Date</Text>
           <View className="flex-row gap-x-3 items-start shadow-sm mb-4 bg-white p-3 rounded-lg px-3">
             <Ionicons name="calendar-clear" size={24} color="black" />
             <Text className="text-lg">
@@ -73,18 +71,13 @@ const CustomCalender = ({ count = 30 }) => {
           </View>
         </View>
         <View>
-          <Text className="text-lg font-bold text-start mb-2">
-            End Date
-          </Text>
+          <Text className="text-lg font-bold text-start mb-2">End Date</Text>
           <View className="flex-row gap-x-3 items-start shadow-sm mb-4 bg-white p-3 rounded-lg px-5">
             <Ionicons name="calendar-clear" size={24} color="black" />
-            <Text className="text-lg">
-              {endDate ? endDate : "End Date"}
-            </Text>
+            <Text className="text-lg">{endDate ? endDate : "End Date"}</Text>
           </View>
         </View>
       </View>
-      
 
       <Calendar
         onDayPress={onDayPress}
@@ -110,14 +103,11 @@ const CustomCalender = ({ count = 30 }) => {
           textDayHeaderFontSize: 13,
         }}
       />
-      
+
       {/* Clear button */}
       {startDate && (
-        <TouchableOpacity className="mt-4 mb-7"  onPress={clearDates}>
-          <Text 
-           
-            className="text-center text-red-500 font-medium p-3 bg-red-50 rounded-lg"
-          >
+        <TouchableOpacity className="mt-4 mb-7" onPress={clearDates}>
+          <Text className="text-center text-red-500 font-interMedium p-3 bg-red-50 rounded-lg">
             Clear Selection
           </Text>
         </TouchableOpacity>

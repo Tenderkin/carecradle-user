@@ -61,7 +61,7 @@ export default function Nursereview() {
           </View>
         )}
         <View className="my-4">
-          <Text className="text-[15px] font-medium">
+          <Text className="text-[15px] font-interMedium">
             Please Specify Here {reason === "Other (please specify)" && "*"}
           </Text>
           <TextInput

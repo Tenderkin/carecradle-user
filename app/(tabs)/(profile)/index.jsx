@@ -69,7 +69,7 @@ export default function Index() {
           className="bg-white shadow-md rounded-lg"
           style={{ padding: 15, elevation: 6 }}
         >
-          <Text className="text-[16px] font-medium mb-2">UserName</Text>
+          <Text className="text-[16px] font-interMedium mb-2">UserName</Text>
           <Text className="text-[14px] text-[#5D5D5D]">+9163455656</Text>
         </View>
 
@@ -82,8 +82,10 @@ export default function Index() {
                 resizeMode="cover"
               />
               <View className="absolute " style={{ top: 18, left: 18 }}>
-                <Text className="font-medium text-[14px]">My</Text>
-                <Text className="font-medium text-[14px]">Profile Details</Text>
+                <Text className="font-interMedium text-[14px]">My</Text>
+                <Text className="font-interMedium text-[14px]">
+                  Profile Details
+                </Text>
               </View>
               <View className="absolute " style={{ bottom: 60, left: 20 }}>
                 <FontAwesome5 name="user-alt" size={17} color="#5F47FF" />
@@ -98,8 +100,10 @@ export default function Index() {
                 resizeMode="cover"
               />
               <View className="absolute " style={{ top: 18, left: 18 }}>
-                <Text className="font-medium text-[14px]">User</Text>
-                <Text className="font-medium text-[14px]">Master Data</Text>
+                <Text className="font-interMedium text-[14px]">User</Text>
+                <Text className="font-interMedium text-[14px]">
+                  Master Data
+                </Text>
               </View>
               <View className="absolute " style={{ bottom: 60, left: 20 }}>
                 <View className="flex flex-row items-center">
@@ -127,7 +131,9 @@ export default function Index() {
                 >
                   <View className="flex flex-row items-center gap-x-3">
                     <View className="">{item.icon}</View>
-                    <Text className="text-[16px] font-medium">{item.name}</Text>
+                    <Text className="text-[16px] font-interMedium">
+                      {item.name}
+                    </Text>
                   </View>
                   <Entypo name="chevron-right" size={24} color="black" />
                 </TouchableOpacity>

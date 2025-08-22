@@ -60,7 +60,7 @@ export default function Kycverification() {
           paddingVertical: 20,
         }}
       >
-        <Text className="font-medium text-[15px]">Selected Time Slot</Text>
+        <Text className="font-interMedium text-[15px]">Selected Time Slot</Text>
         <View
           style={{
             marginTop: 10,

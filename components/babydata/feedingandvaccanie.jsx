@@ -35,7 +35,7 @@ export default function FeedingandVaccine({
     <>
       <View className="m-3 flex-1 flex-row gap-x-3 items-center">
         <View className="flex-1">
-          <Text className="font-medium text-[14px]">Feeding *</Text>
+          <Text className="font-interMedium text-[14px]">Feeding *</Text>
           <TouchableOpacity
             onPress={openModal}
             className="bg-white p-3 mt-2 rounded-lg flex flex-row items-center gap-x-2"
@@ -51,7 +51,7 @@ export default function FeedingandVaccine({
         </View>
 
         <View className="flex-1">
-          <Text className="font-medium text-[14px]">Last Vaccine *</Text>
+          <Text className="font-interMedium text-[14px]">Last Vaccine *</Text>
           <View className="bg-white p-1 mt-2 rounded-lg flex flex-row items-center gap-x-2">
             <TextInput
               className="flex-1"
@@ -96,7 +96,7 @@ export default function FeedingandVaccine({
                 }`}
               >
                 <Text
-                  className={`text-center font-medium ${
+                  className={`text-center font-interMedium ${
                     selectedFeeding === feeding
                       ? "text-blue-600"
                       : "text-gray-700"
@@ -111,7 +111,7 @@ export default function FeedingandVaccine({
               onPress={closeModal}
               className="mt-4 p-3 bg-gray-200 rounded-lg"
             >
-              <Text className="text-center font-medium text-gray-700">
+              <Text className="text-center font-interMedium text-gray-700">
                 Cancel
               </Text>
             </TouchableOpacity>

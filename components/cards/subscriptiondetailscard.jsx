@@ -38,9 +38,11 @@ export default function Subscriptiondetailscard({ previous = false }) {
             paddingVertical: 20,
           }}
         >
-          <Text className="font-medium text-[14px]">28 days</Text>
+          <Text className="font-interMedium text-[14px]">28 days</Text>
           <Text>Until next renewal</Text>
-          <Text className="text-[14px] font-medium mt-7">Remaining Days</Text>
+          <Text className="text-[14px] font-interMedium mt-7">
+            Remaining Days
+          </Text>
           <Text className="text-[11px]"></Text>
         </View>
         <View
@@ -49,9 +51,9 @@ export default function Subscriptiondetailscard({ previous = false }) {
             paddingVertical: 20,
           }}
         >
-          <Text className="font-medium text-[14px]">0 left</Text>
+          <Text className="font-interMedium text-[14px]">0 left</Text>
           <Text>Until next renewal</Text>
-          <Text className="text-[14px] font-medium mt-7">Pause Days:</Text>
+          <Text className="text-[14px] font-interMedium mt-7">Pause Days:</Text>
           <Text className="text-[11px]">16th - 18th</Text>
         </View>
       </View>

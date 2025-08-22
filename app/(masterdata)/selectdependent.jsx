@@ -22,7 +22,7 @@ export default function Selectdependent() {
       <Dependentcard />
       {/**select dependent */}
       <View className="mx-10 p-4 bg-white shadow-md rounded-md mt-10 ">
-        <Text className="font-medium text-[14px]">Select Dependent</Text>
+        <Text className="font-interMedium text-[14px]">Select Dependent</Text>
         <Text className="my-1 text-[11px]">
           Lorem ipsum dolor sit amet consectetur.
         </Text>

@@ -78,7 +78,7 @@ export default function Index() {
         />
       </View>
       <View className="mt-10 px-5">
-        <Text className="font-medium text-black text-[28px]">Login</Text>
+        <Text className="font-interMedium text-black text-[28px]">Login</Text>
         <Text className="text-[#252525] text-[17px] mt-3">Mobile number</Text>
         <View className="mt-2  flex-row items-center p-3 bg-[#FFFFFF]">
           <View>
@@ -116,7 +116,7 @@ export default function Index() {
             }}
           />
           <Text
-            className={`font-medium ${err ? "text-red-500" : "text-[#252525]"} text-[13px]`}
+            className={`font-interMedium ${err ? "text-red-500" : "text-[#252525]"} text-[13px]`}
           >
             Accept Terms & Condition
           </Text>
@@ -135,7 +135,7 @@ export default function Index() {
               resizeMode="cover"
             />
           </View>
-          <Text className="font-medium text-[#252525]">
+          <Text className="font-interMedium text-[#252525]">
             Continue With Google
           </Text>
         </TouchableOpacity>

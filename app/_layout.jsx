@@ -15,6 +15,8 @@ export default function RootLayout() {
   const queryClient = new QueryClient();
   const [loaded] = useFonts({
     SpaceMono: require("../assets/fonts/SpaceMono-Regular.ttf"),
+    inter: require("../assets/fonts/Inter_18pt-Regular.ttf"),
+    interMedium: require("../assets/fonts/Inter_18pt-Medium.ttf"),
   });
   useEffect(() => {
     async function Check() {
@@ -31,6 +33,12 @@ export default function RootLayout() {
     // Async font loading only occurs in development.
     return null;
   }
+  // override default Text render
+  const defaultProps = {
+    style: { fontFamily: "inter" },
+  };
+  Text.defaultProps = Text.defaultProps || {};
+  Text.defaultProps = { ...Text.defaultProps, ...defaultProps };
 
   return (
     <QueryClientProvider client={queryClient}>

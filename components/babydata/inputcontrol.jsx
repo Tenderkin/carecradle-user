@@ -13,7 +13,7 @@ export default function CustomTextInput({
   return (
     <View className="m-3">
       {label && (
-        <Text className="font-medium text-[14px]">
+        <Text className="font-interMedium text-[14px]">
           {label} {imp && "*"}
         </Text>
       )}

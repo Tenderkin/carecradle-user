@@ -25,7 +25,7 @@ export default function Babydatainfocard({ selected }) {
           <BabyIcon />
           <View>
             <Text
-              className={`${!selected ? "text-[#252525]" : "text-white"} font-medium text-[15px]`}
+              className={`${!selected ? "text-[#252525]" : "text-white"} font-interMedium text-[15px]`}
             >
               Baby Name
             </Text>
@@ -105,7 +105,7 @@ export default function Babydatainfocard({ selected }) {
 
       <View className="absolute bottom-4 left-5 right-5">
         <Text
-          className={`${!selected ? "text-[#252525]" : "text-white"} font-medium`}
+          className={`${!selected ? "text-[#252525]" : "text-white"} font-interMedium`}
         >
           Note:
         </Text>

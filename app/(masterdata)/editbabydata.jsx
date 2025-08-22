@@ -111,7 +111,7 @@ export default function EditBabyData() {
           vaccineerr={errors.vaccine}
         />
         {/*heath status*/}
-        <Text className="font-medium px-4 my-3">Health Status *</Text>
+        <Text className="font-interMedium px-4 my-3">Health Status *</Text>
         <View className="flex flex-row flex-wrap gap-3 px-4">
           {healthOptions.map((option, index) => (
             <TouchableOpacity

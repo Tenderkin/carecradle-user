@@ -36,7 +36,7 @@ export default function Deleteaccount() {
 
         {reason === "Other (please specify)" && (
           <View className="my-4">
-            <Text className="text-[15px] font-medium">
+            <Text className="text-[15px] font-interMedium">
               Please Specify Here *
             </Text>
             <TextInput

@@ -35,7 +35,7 @@ export default function Videoconsultation() {
     <ScrollView className="flex-1 bg-background p-3">
       <CustomHeader title={"Scheduled Video Consultantion"} />
       <View className="p-3 m-3">
-        <Text className="font-medium text-[18px]">Select Date</Text>
+        <Text className="font-interMedium text-[18px]">Select Date</Text>
         <TouchableOpacity
           onPress={openCalendar}
           className="flex flex-row justify-between p-3 border-gray-700 border-[1px] my-3 rounded-lg"
@@ -46,7 +46,7 @@ export default function Videoconsultation() {
         <Text className="text-[#454545] text-sm">
           * Video Consultation will be for 45 min.
         </Text>
-        <Text className="font-medium text-[18px] mt-7">Select Time</Text>
+        <Text className="font-interMedium text-[18px] mt-7">Select Time</Text>
         <TouchableOpacity
           className={`${selectedTime ? "bg-[#DDE0FF] border-[1px] border-primary" : "bg-white"} rounded-lg px-7 py-3`}
           onPress={() => setSelectedTime("ghgh")}

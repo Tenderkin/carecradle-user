@@ -7,12 +7,12 @@ export default function UploadDocs() {
 
   return (
     <View className="m-3">
-      <Text className="font-medium">Significant Medical History *</Text>
+      <Text className="font-interMedium">Significant Medical History *</Text>
       <View
         className={`flex-row w-44 ${
           Platform.OS === "ios" ? "bg-[#DDECFF]" : "bg-gray-300"
         } my-3 rounded-full p-1`}
-          style={{ width: 140 }} 
+        style={{ width: 140 }}
       >
         {/* Yes Button */}
         <TouchableOpacity
@@ -22,7 +22,7 @@ export default function UploadDocs() {
           }`}
         >
           <Text
-            className={`font-medium ${
+            className={`font-interMedium ${
               selected === "yes" ? "text-white" : "text-gray-600"
             }`}
           >
@@ -38,26 +38,25 @@ export default function UploadDocs() {
           }`}
         >
           <Text
-            className={`font-medium ${
+            className={`font-interMedium ${
               selected === "no" ? "text-white" : "text-gray-600"
             }`}
           >
             No
           </Text>
         </TouchableOpacity>
-     
       </View>
-         {
-            selected === "yes" && (
-                <TouchableOpacity className="bg-white p-3 mt-2 rounded-lg py-10 pt-5 border-gray-200 border-dashed border-[1px]" >
-                   <View className="flex-row items-center gap-x-2 self-center">
-                    <MaterialIcons name="file-upload" size={24} color="#5D5D5D" />
-                    <Text className="text-[#5D5D5D]">Upload Document up-to 1mb</Text>
-                   </View>
-                   <Text className="text-[#5D5D5D] text-sm text-center my-2">Format: PNG & JPG</Text>
-                </TouchableOpacity>
-            )
-        }
+      {selected === "yes" && (
+        <TouchableOpacity className="bg-white p-3 mt-2 rounded-lg py-10 pt-5 border-gray-200 border-dashed border-[1px]">
+          <View className="flex-row items-center gap-x-2 self-center">
+            <MaterialIcons name="file-upload" size={24} color="#5D5D5D" />
+            <Text className="text-[#5D5D5D]">Upload Document up-to 1mb</Text>
+          </View>
+          <Text className="text-[#5D5D5D] text-sm text-center my-2">
+            Format: PNG & JPG
+          </Text>
+        </TouchableOpacity>
+      )}
     </View>
   );
 }

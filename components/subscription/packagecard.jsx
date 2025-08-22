@@ -1,67 +1,86 @@
-import { Entypo, MaterialIcons } from "@expo/vector-icons"
-import { useEffect, useState } from "react"
-import { Dimensions, Image, Text, TouchableOpacity, View } from "react-native"
+import { Entypo } from "@expo/vector-icons";
+import { useEffect, useState } from "react";
+import { Dimensions, Image, Text, TouchableOpacity, View } from "react-native";
 
-
-
-export const PackageCard = ({ data,hideShowMore,setHideShowMore,setSelectedPackage ,selectedPackage}) => {
-    const { width } = Dimensions.get("window")
-    const [showmore, setShowMore] = useState(false)
-    const features = data?.features || [];
-    const visibleFeatures = showmore ? features : features.slice(0, 3);
-    useEffect(() => {
-        if (hideShowMore) {
-            setShowMore(false);
-        }
-    }, [hideShowMore]);
-    return (
-        <TouchableOpacity onPress={()=>setSelectedPackage(data?._id)} className={`bg-third self-center rounded-lg ${selectedPackage===data?._id&& "border border-primary"}`} style={{ width: width - 50 }}>
-            <View className="self-center my-3">
-                {/* <MaterialIcons name="favorite-border" size={27} color="#4225AE" /> */}
-                <Image source={{ uri: `${process.env.EXPO_PUBLIC_BASEURL}${data?.pic}` }} resizeMode="cover" className="w-10 h-10" />
-            </View>
-            <Text className="font-bold text-[17px] text-center">{data?.name}</Text>
-            <View className="text-center my-2 flex flex-row justify-center items-center gap-x-2">
-                <Text className="font-bold">
-                    ₹{data?.price}
-                </Text>
-                <Text className="line-through">
-                    ₹{data?.originalPrice}
-                </Text>
-
-            </View>
-            <Text className="text-center text-[12px]">per month</Text>
-            <View className="self-center border border-primary p-2 rounded-xl my-3 px-7">
-                <Text className="text-primary text-center font-semibold">{data?.duration} Hours Daily</Text>
-            </View>
-            <Text className="text-center px-10 text-[#252525]">{data?.description}
-            </Text>
-            <Text className="font-semibold px-6 my-2 text-[15px] mb-2">Available Time slots</Text>
-            <View className="flex flex-row flex-wrap  justify-center items-start gap-x-5 my-3">
-                {
-                    data?.timeSlots.map((slot, index) => (
-
-                        <Text key={index} className="text-[#252525] mb-6">{slot}</Text>
-                    ))}
-            </View>
-            <Text className="font-semibold px-6 my-2 text-[15px] mb-2">Key features</Text>
-            <View className="px-7">
-                {visibleFeatures.map((item, index) => (
-                    <Text key={index} className="text-[#252525] text-[14px] mb-1">
-                        <Entypo name="dot-single" size={20} color="black" /> {item}
-                    </Text>
-                ))}
-            </View>
-            {features.length > 3 && (
-                <TouchableOpacity className="self-center my-4 border-b pb-1 border-primary" onPress={() => {
-                    if (hideShowMore) {
-                        setHideShowMore(false);
-                    }
-                    setShowMore(!showmore)
-                }}>
-                    <Text className="text-primary font-medium ">{!showmore ? "Show More" : "Show Less"}</Text>
-                </TouchableOpacity>
-            )}
+export const PackageCard = ({
+  data,
+  hideShowMore,
+  setHideShowMore,
+  setSelectedPackage,
+  selectedPackage,
+}) => {
+  const { width } = Dimensions.get("window");
+  const [showmore, setShowMore] = useState(false);
+  const features = data?.features || [];
+  const visibleFeatures = showmore ? features : features.slice(0, 3);
+  useEffect(() => {
+    if (hideShowMore) {
+      setShowMore(false);
+    }
+  }, [hideShowMore]);
+  return (
+    <TouchableOpacity
+      onPress={() => setSelectedPackage(data?._id)}
+      className={`bg-third self-center rounded-lg ${selectedPackage === data?._id && "border border-primary"}`}
+      style={{ width: width - 50 }}
+    >
+      <View className="self-center my-3">
+        {/* <MaterialIcons name="favorite-border" size={27} color="#4225AE" /> */}
+        <Image
+          source={{ uri: `${process.env.EXPO_PUBLIC_BASEURL}${data?.pic}` }}
+          resizeMode="cover"
+          className="w-10 h-10"
+        />
+      </View>
+      <Text className="font-bold text-[17px] text-center">{data?.name}</Text>
+      <View className="text-center my-2 flex flex-row justify-center items-center gap-x-2">
+        <Text className="font-bold">₹{data?.price}</Text>
+        <Text className="line-through">₹{data?.originalPrice}</Text>
+      </View>
+      <Text className="text-center text-[12px]">per month</Text>
+      <View className="self-center border border-primary p-2 rounded-xl my-3 px-7">
+        <Text className="text-primary text-center font-semibold">
+          {data?.duration} Hours Daily
+        </Text>
+      </View>
+      <Text className="text-center px-10 text-[#252525]">
+        {data?.description}
+      </Text>
+      <Text className="font-semibold px-6 my-2 text-[15px] mb-2">
+        Available Time slots
+      </Text>
+      <View className="flex flex-row flex-wrap  justify-center items-start gap-x-5 my-3">
+        {data?.timeSlots.map((slot, index) => (
+          <Text key={index} className="text-[#252525] mb-6">
+            {slot}
+          </Text>
+        ))}
+      </View>
+      <Text className="font-semibold px-6 my-2 text-[15px] mb-2">
+        Key features
+      </Text>
+      <View className="px-7">
+        {visibleFeatures.map((item, index) => (
+          <Text key={index} className="text-[#252525] text-[14px] mb-1">
+            <Entypo name="dot-single" size={20} color="black" /> {item}
+          </Text>
+        ))}
+      </View>
+      {features.length > 3 && (
+        <TouchableOpacity
+          className="self-center my-4 border-b pb-1 border-primary"
+          onPress={() => {
+            if (hideShowMore) {
+              setHideShowMore(false);
+            }
+            setShowMore(!showmore);
+          }}
+        >
+          <Text className="text-primary font-interMedium ">
+            {!showmore ? "Show More" : "Show Less"}
+          </Text>
         </TouchableOpacity>
-    )
-}
+      )}
+    </TouchableOpacity>
+  );
+};
