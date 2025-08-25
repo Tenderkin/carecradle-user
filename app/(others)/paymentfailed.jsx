@@ -1,14 +1,17 @@
-import { router } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import { Dimensions, Image, Text, View } from "react-native";
 import CustomButton from "../../components/custombutton";
 import images from "../../constants/images";
 
 export default function PayFail() {
+  const { comingFrom } = useLocalSearchParams();
   const { width } = Dimensions.get("window");
   return (
     <View className="flex-1 justify-center  bg-background">
       <Text className="text-2xl font-bold mb-10 text-center">
-        Payment Failed!
+        {comingFrom === "logout"
+          ? "You are successfully logout!"
+          : "Payment Failed!"}
       </Text>
       <Image
         source={images.payffailed}
@@ -17,9 +20,13 @@ export default function PayFail() {
         className="self-center"
       />
       <CustomButton
-        label="Retry"
+        label={comingFrom === "logout" ? "Go to Login Screen" : "Retry"}
         onPress={() => {
-          router.push("/(home)");
+          if (comingFrom === "logout") {
+            router.replace("/(auth)");
+          } else {
+            router.push("/(home)");
+          }
         }}
         buttonstyles={"mx-10 mt-20"}
       />

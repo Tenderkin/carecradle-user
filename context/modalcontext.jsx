@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useState } from "react";
+import { View } from "react-native";
 import CustomModal from "../components/Modals/custommodal";
 
 const ModalContext = createContext();
@@ -34,16 +35,18 @@ export const ModalContextProvider = ({ children }) => {
   return (
     <ModalContext.Provider value={{ ShowGlobalModal, HideGlobalModal }}>
       {children}
-      <CustomModal
-        isModalVisible={showModal}
-        onclose={HideGlobalModal}
-        title={title}
-        description={des}
-        onpress={event}
-        buttonName={buttonName}
-        isTwoButtons={isTwoButtons}
-        secondbuttonaction={secondbuttonaction}
-      />
+      <View className="flex justify-center items-center">
+        <CustomModal
+          isModalVisible={showModal}
+          onclose={HideGlobalModal}
+          title={title}
+          description={des}
+          onpress={event}
+          buttonName={buttonName}
+          isTwoButtons={isTwoButtons}
+          secondbuttonaction={secondbuttonaction}
+        />
+      </View>
     </ModalContext.Provider>
   );
 };

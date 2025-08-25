@@ -1,4 +1,5 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { router } from "expo-router";
 import { useContext, useEffect, useState } from "react";
 
 const { createContext } = require("react");
@@ -32,6 +33,10 @@ export const AuthProvider = ({ children }) => {
     await AsyncStorage.removeItem("phoneNumber");
     setPhoneNumber("");
     setToken("");
+    router.replace({
+      pathname: "/paymentfailed",
+      params: { comingFrom: "logout" },
+    });
   };
   return (
     <authcontext.Provider

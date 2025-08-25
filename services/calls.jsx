@@ -39,3 +39,9 @@ export const AllPackagesApi = async () => {
   const res = await AxiosServices.request("/user/all-packages", "GET");
   return res;
 };
+
+//all banners in home screen
+export const AllBannersApi = async () => {
+  const res = await AxiosServices.request("/user/get-home-banners", "GET");
+  return res;
+};

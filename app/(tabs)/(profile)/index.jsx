@@ -17,15 +17,18 @@ import AboutApp from "../../../assets/svgs/aboutapp";
 import BabyIcon from "../../../assets/svgs/baby";
 import SubscriptionIcon from "../../../assets/svgs/subIcon";
 
+import { router } from "expo-router";
 import CustomHeader from "../../../components/customHeader";
 import CustomButton from "../../../components/custombutton";
-
-import { router } from "expo-router";
 import images from "../../../constants/images";
+import { useAuth } from "../../../context/authContext";
+import { useModal } from "../../../context/modalcontext";
 import DashedLineIcon from "../../../helpers/dashedLine";
 
 export default function Index() {
   const { width } = Dimensions.get("window");
+  const { ShowGlobalModal } = useModal();
+  const { HandleLogout } = useAuth();
   const [items] = useState([
     {
       name: "Terms & Condition",
@@ -75,7 +78,7 @@ export default function Index() {
 
         <View className="flex flex-row  gap-x-3">
           <View className="flex-1" style={{ height: width * 0.45 }}>
-            <TouchableOpacity>
+            <TouchableOpacity onPress={() => router.push("/personalinfo")}>
               <Image
                 source={images.frame}
                 className="w-full h-full relative "
@@ -142,7 +145,23 @@ export default function Index() {
             );
           })}
         </View>
-        <CustomButton label="Logout" buttonstyles={"mt-10"} />
+        <CustomButton
+          label="Logout"
+          buttonstyles={"mt-10"}
+          onPress={() => {
+            ShowGlobalModal(
+              true, // show modal
+              "“Are You Sure You Want to Logout?”", // title
+              "notified", // description
+              () => router.push("/paymentsuccess"), // event when pressing Yes,
+              "Continue", // inital button name
+              true, // for 2 buttons
+              () => {
+                HandleLogout();
+              }
+            );
+          }}
+        />
       </View>
     </ScrollView>
   );

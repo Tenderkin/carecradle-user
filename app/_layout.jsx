@@ -5,7 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useFonts } from "expo-font";
 import { router, Stack } from "expo-router";
 import { StatusBar } from "expo-status-bar";
-import { useEffect } from "react";
+import React, { useEffect } from "react";
 import { PaperProvider } from "react-native-paper";
 import "react-native-reanimated";
 import { AuthProvider } from "../context/authContext";
@@ -33,12 +33,13 @@ export default function RootLayout() {
     // Async font loading only occurs in development.
     return null;
   }
-  // override default Text render
-  const defaultProps = {
-    style: { fontFamily: "inter" },
-  };
-  Text.defaultProps = Text.defaultProps || {};
-  Text.defaultProps = { ...Text.defaultProps, ...defaultProps };
+  // const oldRender = Text.render;
+  // Text.render = function (...args) {
+  //   const origin = oldRender.call(this, ...args);
+  //   return React.cloneElement(origin, {
+  //     style: [{ fontFamily: "inter" }, origin.props.style],
+  //   });
+  // };
 
   return (
     <QueryClientProvider client={queryClient}>

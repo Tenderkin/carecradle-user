@@ -81,6 +81,7 @@ export default function Index() {
           }}
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={true}
+          className="bg-background"
         >
           <InputControl
             lableName="Full Name"

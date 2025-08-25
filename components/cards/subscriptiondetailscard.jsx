@@ -60,10 +60,12 @@ export default function Subscriptiondetailscard({ previous = false }) {
       {!previous && (
         <View className="flex flex-row items-center gap-x-3 justify-center mt-4">
           <TouchableOpacity className="border border-[#5F47FF] rounded-lg p-3 flex-1">
-            <Text className="text-[#5F47FF] text-center">Cancel</Text>
+            <Text className="text-[#5F47FF] text-center">
+              Pause Subscription
+            </Text>
           </TouchableOpacity>
           <Custombutton
-            label={"Submit"}
+            label={"Video Consultation"}
             // onPress={handleSubmit}
             buttonstyles={"flex-1"}
             textstyle={"font-bold text-white"}

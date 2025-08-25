@@ -1,10 +1,20 @@
 import { Entypo, MaterialIcons } from "@expo/vector-icons";
+import { router } from "expo-router";
 import { useState } from "react";
-import { Dimensions, Image, Text, TouchableOpacity, View } from "react-native";
+import {
+  Alert,
+  Dimensions,
+  Image,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
 import BabyIcon from "../../assets/svgs/baby";
 import images from "../../constants/images";
+import { useModal } from "../../context/modalcontext";
 
 export default function Babydatainfocard({ selected }) {
+  const { ShowGlobalModal } = useModal();
   const { width } = Dimensions.get("window");
   const [showDropdown, setDropdown] = useState(false);
 
@@ -96,6 +106,17 @@ export default function Babydatainfocard({ selected }) {
               shadowOpacity: 0.1,
               shadowRadius: 4,
               elevation: 3,
+            }}
+            onPress={() => {
+              ShowGlobalModal(
+                true, // show modal
+                "Are You Sure You Want to Delete?", // title
+                "Lorem ipsum dolor sit amet consectetur. Mi faucibus consectetur non condimentum feugiat malesuada", // description
+                () => router.push("/paymentsuccess"), // event when pressing Yes,
+                "Continue",
+                true,
+                () => Alert.alert("delted")
+              );
             }}
           >
             <Text className="text-black text-center text-sm">Delete</Text>

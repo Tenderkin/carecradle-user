@@ -18,6 +18,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import BodyBata1 from "../../../assets/svgs/bd1";
 import UpdateSlot1 from "../../../assets/svgs/Frame1";
 import { ActiveSubscriptionCard } from "../../../components/home/activesubscription";
+import HomeCarousel from "../../../components/home/banners";
 import { FreeTrailCard } from "../../../components/home/freetrailcard";
 import { KYCStatus } from "../../../components/home/KYCstatus";
 import { JoinYogaSession } from "../../../components/home/yogasession";
@@ -91,6 +92,7 @@ function HomeScreen() {
         }}
       />
       <View className="flex-1 mt-10">
+        <HomeCarousel />
         <CopilotStep text="Active Subscriptions" order={3} name="third">
           <CopilotText
             style={{ fontSize: 18, marginBottom: 20, alignSelf: "center" }}
