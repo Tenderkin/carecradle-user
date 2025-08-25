@@ -10,21 +10,25 @@ export const TodayBookingCard = () => {
       </View>
       <View>
         <Text className="text-[14px] font-interMedium">Nurse Name</Text>
-        <Text className="mt-3 text-gray-700">Service - Care Lite</Text>
+        <Text className="mt-3 text-gray-700 font-interRegular">
+          Service - Care Lite
+        </Text>
         <View className="flex flex-row items-center gap-x-3 mt-7">
           <MingNurseIcon />
-          <Text>Exp: +2</Text>
+          <Text className="font-interRegular">Exp: +2</Text>
         </View>
       </View>
       <View>
         <TouchableOpacity className="bg-primary p-2 px-3 rounded-full">
-          <Text className="text-white">10:00 AM - 6:00 PM</Text>
+          <Text className="text-white font-interRegular">
+            10:00 AM - 6:00 PM
+          </Text>
         </TouchableOpacity>
         <View className="flex flex-row items-center gap-x-3 mt-8">
           <View className="bg-primary px-[6px] py-[4px] rounded-full">
             <FontAwesome name="phone" size={17} color="white" />
           </View>
-          <Text className="text-primary">+91 8956451201</Text>
+          <Text className="text-primary font-interRegular">+91 8956451201</Text>
         </View>
       </View>
       <View className="flex flex-row items-center absolute -top-3 px-2 -left-4 bg-[#C2C6FF] rounded-full gap-x-2 p-2 transform -rotate-12">

@@ -1,4 +1,5 @@
 import { FontAwesome5, Ionicons } from "@expo/vector-icons";
+import { useQuery } from "@tanstack/react-query";
 import { router, Stack, useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
 import {
@@ -19,13 +20,16 @@ import BodyBata1 from "../../../assets/svgs/bd1";
 import UpdateSlot1 from "../../../assets/svgs/Frame1";
 import { ActiveSubscriptionCard } from "../../../components/home/activesubscription";
 import HomeCarousel from "../../../components/home/banners";
-import { FreeTrailCard } from "../../../components/home/freetrailcard";
 import { KYCStatus } from "../../../components/home/KYCstatus";
 import { JoinYogaSession } from "../../../components/home/yogasession";
 import { YourTodayBokkings } from "../../../components/ui/youtTodayBooking";
+import { useAuth } from "../../../context/authContext";
 import { useModal } from "../../../context/modalcontext";
+import { KYCStatusApi } from "../../../services/calls";
+
 const CopilotText = walkthroughable(Text);
 function HomeScreen() {
+  const { profileData } = useAuth();
   const insets = useSafeAreaInsets();
   const { ShowGlobalModal } = useModal();
   const { width } = Dimensions.get("window");
@@ -33,7 +37,6 @@ function HomeScreen() {
   console.log("isLastStep", isLastStep);
   // 👇 Auto start when component mounts
   const [tourShown, setTourShown] = useState(false);
-  console.log("ttt", tourShown);
   useFocusEffect(
     useCallback(() => {
       async function StartWalkThroght() {
@@ -46,6 +49,12 @@ function HomeScreen() {
       StartWalkThroght();
     }, [tourShown])
   );
+
+  const { data: KYCStatusdata } = useQuery({
+    queryKey: ["KYCstatus"],
+    queryFn: KYCStatusApi,
+  });
+
   return (
     <ScrollView
       className="bg-[#f8f8ff] flex-1"
@@ -64,7 +73,7 @@ function HomeScreen() {
                     <FontAwesome5 name="user-alt" size={20} color="white" />
                   </View>
                   <Text className="font-interMedium text-[16px]">
-                    User Name
+                    {profileData?.profile?.fullName || ""}
                   </Text>
                 </View>
                 <TouchableOpacity
@@ -100,8 +109,10 @@ function HomeScreen() {
             <ActiveSubscriptionCard />
           </CopilotText>
         </CopilotStep>
-        <FreeTrailCard />
-        <KYCStatus />
+        {/* <FreeTrailCard /> */}
+        {KYCStatusdata?.data?.message !== "Your KYC Is Verified" && (
+          <KYCStatus />
+        )}
         <View className="flex flex-row items-center justify-between px-10 mb-6 relative">
           <CopilotStep text="Register your baby data" order={1} name="hello">
             <CopilotText style={{ fontSize: 18, marginBottom: 20 }}>
@@ -112,7 +123,10 @@ function HomeScreen() {
           </CopilotStep>
           <CopilotStep text="Book your slot from here." order={2} name="second">
             <CopilotText style={{ fontSize: 18, marginBottom: 20 }}>
-              <TouchableOpacity className="flex-1 shadow-lg">
+              <TouchableOpacity
+                className="flex-1 shadow-lg"
+                onPress={() => router.push("/updateslot")}
+              >
                 <UpdateSlot1 />
               </TouchableOpacity>
             </CopilotText>

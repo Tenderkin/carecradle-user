@@ -13,6 +13,7 @@ module.exports = {
       },
       fontFamily: {
         interMedium: ["interMedium"],
+        interRegular: ["inter"],
       },
     },
   },

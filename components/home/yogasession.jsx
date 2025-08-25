@@ -1,5 +1,12 @@
 import { AntDesign, Feather } from "@expo/vector-icons";
-import { Dimensions, Image, Text, TouchableOpacity, View } from "react-native";
+import {
+  Dimensions,
+  Image,
+  Linking,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
 import VideoIcon from "../../assets/svgs/videoicon";
 import images from "../../constants/images";
 
@@ -28,15 +35,24 @@ export const JoinYogaSession = () => {
                 Yoga Instructor Name
               </Text>
               <View className="mt-4 flex flex-row items-center flex-wrap gap-x-4">
-                <Text className="text-[13px]">Date: 14th June, 2025</Text>
-                <Text className="text-[13px]">Time: 3:00PM</Text>
+                <Text className="text-[13px] font-interRegular">
+                  Date: 14th June, 2025
+                </Text>
+                <Text className="text-[13px] font-interRegular">
+                  Time: 3:00PM
+                </Text>
               </View>
             </View>
           </View>
         </View>
       </View>
       {/*button*/}
-      <TouchableOpacity className="absolute bottom-0 right-6 bg-primary p-3 rounded-full flex flex-row items-center gap-x-3">
+      <TouchableOpacity
+        onPress={() => {
+          Linking.openURL("https://meet.google.com/gek-fmjt-pjw");
+        }}
+        className="absolute bottom-0 right-6 bg-primary p-3 rounded-full flex flex-row items-center gap-x-3"
+      >
         <Text className="text-white font-interMedium">Join Now</Text>
         <View className="border-white border rounded-full p-1">
           <Feather name="arrow-right" size={17} color="white" />

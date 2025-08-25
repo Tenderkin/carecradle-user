@@ -60,3 +60,8 @@ export const NeedHelpsApi = async () => {
   const res = await AxiosServices.request("/user/get-needhelp", "GET");
   return res;
 };
+//get kyc status
+export const KYCStatusApi = async () => {
+  const res = await AxiosServices.request("/user/kyc-status", "GET");
+  return res;
+};

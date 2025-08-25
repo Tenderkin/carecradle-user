@@ -6,10 +6,11 @@ export default function Custombutton({
   onPress,
   textstyle,
   disable = false,
+  buttonColor = false,
 }) {
   return (
     <TouchableOpacity
-      className={`bg-primary py-3 rounded-md ${buttonstyles} `}
+      className={`${!buttonColor && "bg-primary"} py-3 rounded-md ${buttonstyles} `}
       onPress={onPress}
       disabled={disable}
     >

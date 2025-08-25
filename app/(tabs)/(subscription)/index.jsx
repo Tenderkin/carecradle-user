@@ -1,11 +1,12 @@
 import { useQuery } from "@tanstack/react-query";
+import { router } from "expo-router";
 import { useState } from "react";
 import { ScrollView, Text, TouchableOpacity } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Custombutton from "../../../components/custombutton";
 import AllPackagesCarosual from "../../../components/subscription/packagecarsual";
 import { AllPackagesApi } from "../../../services/calls";
-export default function index() {
+export default function Index() {
   const [selectedPackage, setSelectedPackage] = useState("");
   const insets = useSafeAreaInsets();
   const { data } = useQuery({
@@ -33,8 +34,13 @@ export default function index() {
         label="Select to continue"
         buttonstyles={`mx-10 mt-7 mb-4 ${selectedPackage ? "bg-primary" : "bg-gray-400"}`}
         disable={!selectedPackage}
+        buttonColor={true}
+        onPress={() => router.push("/choosesubscription")}
       />
-      <TouchableOpacity className="self-center my-3">
+      <TouchableOpacity
+        className="self-center my-3"
+        onPress={() => router.push("/freetrailsub")}
+      >
         <Text className="font-interMedium text-primary text-[15px]">
           {" "}
           Start one day free trail
