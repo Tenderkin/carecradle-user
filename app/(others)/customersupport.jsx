@@ -1,9 +1,16 @@
 import { AntDesign } from "@expo/vector-icons";
+import { useQuery } from "@tanstack/react-query";
+import { useEffect, useState } from "react";
 import { Text, View } from "react-native";
 import CustomHeader from "../../components/customHeader";
-
+import { NeedHelpsApi } from "../../services/calls";
 export default function Customersupport() {
-  const info = [
+  const { data } = useQuery({
+    queryKey: ["needhelp"],
+    queryFn: NeedHelpsApi,
+  });
+
+  const [info, setInfo] = useState([
     {
       name: "Contact support",
       value: "+91 2121212120",
@@ -19,7 +26,26 @@ export default function Customersupport() {
       value: "+91 2121212121",
       available: "For urgent medical assistance",
     },
-  ];
+  ]);
+  useEffect(() => {
+    setInfo([
+      {
+        name: "Contact support",
+        value: data?.data?.contactSupport,
+        available: "Available 24/7",
+      },
+      {
+        name: "Email support",
+        value: data?.data?.emailSupport,
+        available: "Response within 2 hours",
+      },
+      {
+        name: "Emergency Hotline",
+        value: data?.data?.emergencyHotline,
+        available: "For urgent medical assistance",
+      },
+    ]);
+  }, [data]);
   return (
     <View className="flex-1 bg-background">
       <CustomHeader title={"Customer Support"} />

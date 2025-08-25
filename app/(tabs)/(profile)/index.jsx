@@ -28,7 +28,7 @@ import DashedLineIcon from "../../../helpers/dashedLine";
 export default function Index() {
   const { width } = Dimensions.get("window");
   const { ShowGlobalModal } = useModal();
-  const { HandleLogout } = useAuth();
+  const { HandleLogout, profileData } = useAuth();
   const [items] = useState([
     {
       name: "Terms & Condition",
@@ -72,8 +72,12 @@ export default function Index() {
           className="bg-white shadow-md rounded-lg"
           style={{ padding: 15, elevation: 6 }}
         >
-          <Text className="text-[16px] font-interMedium mb-2">UserName</Text>
-          <Text className="text-[14px] text-[#5D5D5D]">+9163455656</Text>
+          <Text className="text-[16px] font-interMedium mb-2">
+            {profileData?.profile?.fullName}
+          </Text>
+          <Text className="text-[14px] text-[#5D5D5D]">
+            +91{profileData?.phoneNumber}
+          </Text>
         </View>
 
         <View className="flex flex-row  gap-x-3">

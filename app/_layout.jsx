@@ -21,10 +21,11 @@ export default function RootLayout() {
   useEffect(() => {
     async function Check() {
       const token = await AsyncStorage.getItem("token");
+      console.log("totktktjothj kgihtik ghktrhktj hjkhg", token);
       if (token) {
         router.replace("/(home)");
       } else {
-        router.replace("/(home)");
+        router.replace("/(auth)");
       }
     }
     Check();

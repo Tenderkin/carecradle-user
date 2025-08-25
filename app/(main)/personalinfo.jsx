@@ -23,7 +23,7 @@ import { AddProfielApi } from "../../services/calls";
 
 export default function Index() {
   const insets = useSafeAreaInsets();
-  const { phoneNumber } = useAuth();
+  const { phoneNumber, profileData } = useAuth();
   const [apiErr, setApiErr] = useState("");
 
   const AddProfile = useCustomMutation(AddProfielApi);
@@ -47,12 +47,14 @@ export default function Index() {
   });
   const { values, handleSubmit, setFieldValue, errors } = useFormik({
     initialValues: {
-      fullName: "",
-      emergencyContactNumber: "",
-      aadhaarCard: "",
-      address: "",
-      emailID: "",
+      fullName: profileData?.profile?.fullName || "",
+      emergencyContactNumber:
+        profileData?.profile?.emergencyContactNumber || "",
+      aadhaarCard: profileData?.profile?.aadharCardPanCard || "",
+      address: profileData?.profile?.address || "",
+      emailID: profileData?.profile?.email || "",
     },
+    enableReinitialize: true,
     validationSchema: KYCValidation,
     onSubmit: (values) => {
       console.log("errors", errors);
@@ -98,7 +100,7 @@ export default function Index() {
             keyboardType="phone-pad"
             important={true}
             disabled={true}
-            value={phoneNumber}
+            value={phoneNumber || profileData?.phoneNumber}
             maxLength={10}
           />
           <InputControl

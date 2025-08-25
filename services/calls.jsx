@@ -45,3 +45,18 @@ export const AllBannersApi = async () => {
   const res = await AxiosServices.request("/user/get-home-banners", "GET");
   return res;
 };
+//get progile data
+export const GetProfileApi = async () => {
+  const res = await AxiosServices.request("/user/get-profile", "GET");
+  return res;
+};
+//settings api
+export const SettingsApi = async () => {
+  const res = await AxiosServices.request("/user/get-settings", "GET");
+  return res;
+};
+//need help
+export const NeedHelpsApi = async () => {
+  const res = await AxiosServices.request("/user/get-needhelp", "GET");
+  return res;
+};

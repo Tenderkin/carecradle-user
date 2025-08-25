@@ -1,6 +1,8 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { router } from "expo-router";
 import { useContext, useEffect, useState } from "react";
+import { GetProfileApi, SettingsApi } from "../services/calls";
 
 const { createContext } = require("react");
 
@@ -9,6 +11,7 @@ const authcontext = createContext();
 export const useAuth = () => useContext(authcontext);
 
 export const AuthProvider = ({ children }) => {
+  const queryClient = useQueryClient();
   const [token, setToken] = useState("");
   const [phoneNumber, setPhoneNumber] = useState("");
 
@@ -20,12 +23,25 @@ export const AuthProvider = ({ children }) => {
     getToken();
   }, []);
 
+  const { data: profiledata } = useQuery({
+    queryKey: ["getProfile", token],
+    queryFn: GetProfileApi,
+    enabled: !!token,
+  });
+
+  const { data: settings } = useQuery({
+    queryKey: ["settings", token],
+    queryFn: SettingsApi,
+    enabled: !!token,
+  });
+
   const HandleLogin = async (phoneNumber) => {
     const token = await AsyncStorage.getItem("nonverifiedtoken");
     setPhoneNumber(phoneNumber);
     await AsyncStorage.setItem("phoneNumber", phoneNumber);
     await AsyncStorage.setItem("token", token);
     setToken(token);
+    queryClient.invalidateQueries(["getProfile"]);
     await AsyncStorage.removeItem("nonverifiedtoken");
   };
   const HandleLogout = async () => {
@@ -33,6 +49,7 @@ export const AuthProvider = ({ children }) => {
     await AsyncStorage.removeItem("phoneNumber");
     setPhoneNumber("");
     setToken("");
+    queryClient.removeQueries(["getProfile"]);
     router.replace({
       pathname: "/paymentfailed",
       params: { comingFrom: "logout" },
@@ -40,7 +57,14 @@ export const AuthProvider = ({ children }) => {
   };
   return (
     <authcontext.Provider
-      value={{ token, HandleLogin, HandleLogout, phoneNumber }}
+      value={{
+        token,
+        HandleLogin,
+        HandleLogout,
+        phoneNumber,
+        profileData: profiledata?.data,
+        settingsData: settings?.data,
+      }}
     >
       {children}
     </authcontext.Provider>

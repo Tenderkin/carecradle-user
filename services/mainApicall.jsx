@@ -32,6 +32,8 @@ export const AxiosServices = {
       const logintoken = await AsyncStorage.getItem("nonverifiedtoken");
       const isFormData = data instanceof FormData;
       const finaltoken = token || logintoken;
+      console.log("final token", finaltoken);
+
       const response = await api({
         url,
         method,
@@ -45,6 +47,7 @@ export const AxiosServices = {
 
       return response;
     } catch (error) {
+      console.log("url", url);
       console.error("Request Failed:", error?.response || error);
       throw error; // better to throw instead of returning error
     }
