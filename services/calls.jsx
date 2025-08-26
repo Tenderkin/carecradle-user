@@ -70,3 +70,43 @@ export const AddBabyDataApi = async (data) => {
   const res = await AxiosServices.request("/user/add-baby", "POST", data);
   return res;
 };
+//all babies
+export const AllBabiesApi = async () => {
+  const res = await AxiosServices.request("/user/user-babies", "GET");
+  return res;
+};
+//slots by id
+export const AllSlotsApi = async (id) => {
+  const res = await AxiosServices.request(
+    `/user/care-packages/${id}/slots`,
+    "GET"
+  );
+  return res;
+};
+//create order
+export const CrateOrderApi = async (data) => {
+  const res = await AxiosServices.request(
+    `/user/subscribe-to-package`,
+    "POST",
+    data
+  );
+  return res;
+};
+//subscription status
+export const SubscriptionStatusApi = async () => {
+  const res = await AxiosServices.request(
+    `/user/user-subscription-status`,
+    "GET"
+  );
+  return res;
+};
+//get yoga sessions
+export const GetYogaSessionsApi = async () => {
+  const res = await AxiosServices.request(`/user/yoga-access`, "GET");
+  return res;
+};
+//today booking
+export const GetTodayBookingsApi = async () => {
+  const res = await AxiosServices.request(`/user/your-today-bookings`, "GET");
+  return res;
+};

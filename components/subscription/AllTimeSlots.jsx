@@ -2,6 +2,7 @@ import { Text, TouchableOpacity, View } from "react-native";
 import ClockIcon from "../../assets/svgs/clock";
 
 export const AllTimeSlots = ({
+  slots,
   title = "All Time Slots",
   desc = "description",
   selectedTimeSlot,
@@ -12,19 +13,27 @@ export const AllTimeSlots = ({
       <Text className="font-interMedium text-[18px]">{title}</Text>
       <Text className="text-sm text-[#777777] mt-1">{desc}</Text>
       <View className="flex flex-row flex-wrap justify-between items-center gap-x-3 gap-y-2 mt-3">
-        <TouchableOpacity
-          onPress={() => {
-            setSelectedTimeSlot("10:00 AM - 11:00 AM");
-          }}
-          className={`flex flex-row items-center gap-x-2 mt-3 ${selectedTimeSlot ? "bg-[#DDE0FF] border border-primary" : "bg-[#F6F6F6]"} p-3 rounded-3xl`}
-        >
-          <ClockIcon color={selectedTimeSlot ? "#4225AE" : "#252525"} />
-          <Text
-            className={`text-[16px] ${selectedTimeSlot ? "text-primary" : ""}`}
-          >
-            10:00 AM - 11:00 AM
-          </Text>
-        </TouchableOpacity>
+        {slots?.length > 0 &&
+          slots.map((item, index) => {
+            return (
+              <TouchableOpacity
+                key={index}
+                onPress={() => {
+                  setSelectedTimeSlot(item);
+                }}
+                className={`flex flex-row items-center gap-x-2 mt-3 ${selectedTimeSlot === item ? "bg-[#DDE0FF] border border-primary" : "bg-[#F6F6F6]"} p-3 rounded-3xl`}
+              >
+                <ClockIcon
+                  color={selectedTimeSlot === item ? "#4225AE" : "#252525"}
+                />
+                <Text
+                  className={`text-[13px] ${selectedTimeSlot === item ? "text-primary" : ""}`}
+                >
+                  {item}
+                </Text>
+              </TouchableOpacity>
+            );
+          })}
       </View>
     </View>
   );

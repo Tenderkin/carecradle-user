@@ -1,4 +1,4 @@
-import { AntDesign, Feather } from "@expo/vector-icons";
+import { Feather } from "@expo/vector-icons";
 import {
   Dimensions,
   Image,
@@ -10,7 +10,7 @@ import {
 import VideoIcon from "../../assets/svgs/videoicon";
 import images from "../../constants/images";
 
-export const JoinYogaSession = () => {
+export const JoinYogaSession = ({ data }) => {
   const { width } = Dimensions.get("window");
   return (
     <View
@@ -29,17 +29,24 @@ export const JoinYogaSession = () => {
             Join Our Yoga Session
           </Text>
           <View className="flex flex-row items-start gap-x-4 mt-6">
-            <AntDesign name="user" size={24} color="black" />
+            <Image
+              source={{
+                uri: `${process.env.EXPO_PUBLIC_BASEURL}${data?.instructorImage}`,
+              }}
+              className="w-7 h-7 rounded-lg"
+              resizeMode="cover"
+            />
+
             <View>
               <Text className="text-[14px] font-interMedium">
-                Yoga Instructor Name
+                {data?.instructorName}
               </Text>
               <View className="mt-4 flex flex-row items-center flex-wrap gap-x-4">
                 <Text className="text-[13px] font-interRegular">
-                  Date: 14th June, 2025
+                  Date: {data?.date}
                 </Text>
                 <Text className="text-[13px] font-interRegular">
-                  Time: 3:00PM
+                  Time: {data?.startTime}
                 </Text>
               </View>
             </View>
@@ -49,7 +56,7 @@ export const JoinYogaSession = () => {
       {/*button*/}
       <TouchableOpacity
         onPress={() => {
-          Linking.openURL("https://meet.google.com/gek-fmjt-pjw");
+          Linking.openURL(data?.zoomLink);
         }}
         className="absolute bottom-0 right-6 bg-primary p-3 rounded-full flex flex-row items-center gap-x-3"
       >

@@ -25,7 +25,12 @@ import { JoinYogaSession } from "../../../components/home/yogasession";
 import { YourTodayBokkings } from "../../../components/ui/youtTodayBooking";
 import { useAuth } from "../../../context/authContext";
 import { useModal } from "../../../context/modalcontext";
-import { KYCStatusApi } from "../../../services/calls";
+import {
+  GetTodayBookingsApi,
+  GetYogaSessionsApi,
+  KYCStatusApi,
+  SubscriptionStatusApi,
+} from "../../../services/calls";
 
 const CopilotText = walkthroughable(Text);
 function HomeScreen() {
@@ -55,6 +60,20 @@ function HomeScreen() {
     queryFn: KYCStatusApi,
   });
 
+  const { data: subscriptionstatus } = useQuery({
+    queryKey: ["subscriptionstatus"],
+    queryFn: SubscriptionStatusApi,
+  });
+
+  const { data: yogasessions } = useQuery({
+    queryKey: ["yogasessions"],
+    queryFn: GetYogaSessionsApi,
+  });
+  const { data: todaybookings } = useQuery({
+    queryKey: ["todaybookings"],
+    queryFn: GetTodayBookingsApi,
+  });
+  console.log("subscription status", todaybookings);
   return (
     <ScrollView
       className="bg-[#f8f8ff] flex-1"
@@ -106,7 +125,12 @@ function HomeScreen() {
           <CopilotText
             style={{ fontSize: 18, marginBottom: 20, alignSelf: "center" }}
           >
-            <ActiveSubscriptionCard />
+            <View>
+              {subscriptionstatus?.data?.subscriptions.length > 0 &&
+                subscriptionstatus?.data?.subscriptions.map((item, index) => {
+                  return <ActiveSubscriptionCard key={index} data={item} />;
+                })}
+            </View>
           </CopilotText>
         </CopilotStep>
         {/* <FreeTrailCard /> */}
@@ -153,9 +177,14 @@ function HomeScreen() {
             </CopilotText>
           </CopilotStep>
         </View>
+        {yogasessions?.data?.sessions.length > 0 &&
+          yogasessions?.data?.sessions.map((item, index) => {
+            return <JoinYogaSession key={index} data={item} />;
+          })}
 
-        <JoinYogaSession />
-        <YourTodayBokkings />
+        {todaybookings?.data?.data?.length > 0 && (
+          <YourTodayBokkings data={todaybookings?.data?.data} />
+        )}
       </View>
       {/* <NurseReviewModal /> */}
     </ScrollView>

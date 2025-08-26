@@ -1,3 +1,5 @@
+import { useQuery } from "@tanstack/react-query";
+import { router } from "expo-router";
 import { useState } from "react";
 import { ScrollView, Text, TouchableOpacity, View } from "react-native";
 import { RadioButton } from "react-native-paper";
@@ -5,8 +7,17 @@ import Dependentcard from "../../components/cards/dependentcard";
 import Selectbabycard from "../../components/cards/selectbabycard";
 import CustomHeader from "../../components/customHeader";
 import Custombutton from "../../components/custombutton";
+import { useSubContext } from "../../context/subscriptioncontext";
+import { AllBabiesApi } from "../../services/calls";
 export default function Selectdependent() {
+  const { storePackageData } = useSubContext();
   const [checked, setChecked] = useState("first");
+  const [selectBaby, setSelectbaby] = useState("");
+  const { data } = useQuery({
+    queryKey: ["allbabies"],
+    queryFn: AllBabiesApi,
+  });
+  console.log("baby data", data);
   return (
     <ScrollView
       className="flex-1 bg-background"
@@ -39,14 +50,25 @@ export default function Selectdependent() {
             <RadioButton
               value="second"
               status={checked === "second" ? "checked" : "unchecked"}
-              onPress={() => setChecked("second")}
+              onPress={() => {
+                // setChecked("second");
+                router.push("/editbabydata");
+              }}
             />
             <Text className="text-[13px]">Add new dependents.</Text>
           </View>
         </View>
-        <Selectbabycard />
-        <Selectbabycard />
-        <Selectbabycard />
+        {data?.data?.babies.length > 0 &&
+          data?.data?.babies.map((baby, index) => {
+            return (
+              <Selectbabycard
+                key={index}
+                data={baby}
+                isselectBaby={selectBaby === baby._id}
+                setSelectbaby={setSelectbaby}
+              />
+            );
+          })}
       </View>
 
       <View className="flex flex-row items-center gap-x-3 justify-center mx-4 mt-7">
@@ -55,7 +77,7 @@ export default function Selectdependent() {
         </TouchableOpacity>
         <Custombutton
           label={"Submit"}
-          // onPress={handleSubmit}
+          onPress={() => router.push("/freetrailsub")}
           buttonstyles={"flex-1"}
           textstyle={"font-bold text-white"}
         />

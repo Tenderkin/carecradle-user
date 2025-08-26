@@ -39,9 +39,12 @@ export default function Index() {
       />
       <TouchableOpacity
         className="self-center my-3"
-        onPress={() => router.push("/freetrailsub")}
+        onPress={() => router.push("/selectdependent")}
+        disabled={!selectedPackage}
       >
-        <Text className="font-interMedium text-primary text-[15px]">
+        <Text
+          className={`font-interMedium ${selectedPackage ? "text-primary" : "text-gray-500"} text-[15px]`}
+        >
           {" "}
           Start one day free trail
         </Text>

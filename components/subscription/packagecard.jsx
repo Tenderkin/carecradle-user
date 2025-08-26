@@ -1,7 +1,7 @@
 import { Entypo } from "@expo/vector-icons";
 import { useEffect, useState } from "react";
 import { Dimensions, Image, Text, TouchableOpacity, View } from "react-native";
-
+import { useSubContext } from "../../context/subscriptioncontext";
 export const PackageCard = ({
   data,
   hideShowMore,
@@ -13,6 +13,7 @@ export const PackageCard = ({
   const [showmore, setShowMore] = useState(false);
   const features = data?.features || [];
   const visibleFeatures = showmore ? features : features.slice(0, 3);
+  const { storePackageData } = useSubContext();
   useEffect(() => {
     if (hideShowMore) {
       setShowMore(false);
@@ -20,7 +21,14 @@ export const PackageCard = ({
   }, [hideShowMore]);
   return (
     <TouchableOpacity
-      onPress={() => setSelectedPackage(data?._id)}
+      onPress={() => {
+        storePackageData({
+          id: data?._id,
+          name: data?.name,
+          amount: data?.price,
+        });
+        setSelectedPackage(data?._id);
+      }}
       className={`bg-third self-center rounded-lg ${selectedPackage === data?._id && "border border-primary"}`}
       style={{ width: width - 50 }}
     >

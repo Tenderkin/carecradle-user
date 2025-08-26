@@ -9,6 +9,7 @@ import React, { useEffect } from "react";
 import { PaperProvider } from "react-native-paper";
 import "react-native-reanimated";
 import { AuthProvider } from "../context/authContext";
+import { SubscriptionProvider } from "../context/subscriptioncontext";
 import "../global.css";
 export default function RootLayout() {
   const colorScheme = useColorScheme();
@@ -47,31 +48,33 @@ export default function RootLayout() {
       <PaperProvider>
         <ModalContextProvider>
           <AuthProvider>
-            <Stack>
-              <Stack.Screen name="walkthrought" />
-              <Stack.Screen
-                name="(auth)"
-                options={{
-                  headerShown: false,
-                }}
-              />
-              <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-              <Stack.Screen name="(main)" options={{ headerShown: false }} />
-              <Stack.Screen
-                name="(masterdata)"
-                options={{
-                  headerShown: false,
-                }}
-              />
-              <Stack.Screen
-                name="(others)"
-                options={{
-                  headerShown: false,
-                }}
-              />
+            <SubscriptionProvider>
+              <Stack>
+                <Stack.Screen name="walkthrought" />
+                <Stack.Screen
+                  name="(auth)"
+                  options={{
+                    headerShown: false,
+                  }}
+                />
+                <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+                <Stack.Screen name="(main)" options={{ headerShown: false }} />
+                <Stack.Screen
+                  name="(masterdata)"
+                  options={{
+                    headerShown: false,
+                  }}
+                />
+                <Stack.Screen
+                  name="(others)"
+                  options={{
+                    headerShown: false,
+                  }}
+                />
 
-              <Stack.Screen name="+not-found" />
-            </Stack>
+                <Stack.Screen name="+not-found" />
+              </Stack>
+            </SubscriptionProvider>
           </AuthProvider>
         </ModalContextProvider>
       </PaperProvider>

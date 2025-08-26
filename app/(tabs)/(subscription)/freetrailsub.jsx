@@ -1,13 +1,67 @@
 import { Ionicons } from "@expo/vector-icons";
+import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
 import { ScrollView, Text, View } from "react-native";
 import FreeTrailCalender from "../../../components/calenders/freetrailcalender";
 import CustomButton from "../../../components/custombutton";
 import CustomHeader from "../../../components/customHeader";
 import { AllTimeSlots } from "../../../components/subscription/AllTimeSlots";
+import { useSubContext } from "../../../context/subscriptioncontext";
+import { useMutationEffect } from "../../../hooks/ApiHook";
+import { useCustomMutation } from "../../../hooks/customMutation";
+import { AllSlotsApi, CrateOrderApi } from "../../../services/calls";
 export default function FreeTrailSub() {
+  const { storePackageData, subscriptionPackage } = useSubContext();
   const [freeTrailDate, setFreeTrailDate] = useState("");
   const [selectedTimeSlot, setSelectedTimeSlot] = useState("");
+  const [apierr, setApiErr] = useState("");
+
+  const { data } = useQuery({
+    queryKey: ["allslots", subscriptionPackage?.id],
+    queryFn: () => AllSlotsApi(subscriptionPackage?.id),
+    enabled: !!subscriptionPackage?.id,
+  });
+
+  const CreatOrderMutation = useCustomMutation(CrateOrderApi, "Login Success");
+  useMutationEffect({
+    isSuccess: CreatOrderMutation.isSuccess,
+    isError: CreatOrderMutation.isError,
+    onSuccess: async () => {
+      const successData = CreatOrderMutation;
+      console.log("success ", successData?.data?.data?.otp);
+      const statusCode = CreatOrderMutation.status;
+      if (successData?.status === "success" || statusCode === 200) {
+        console.log("sdfdfddf");
+      }
+    },
+    onError: () => {
+      const errorMsg =
+        CreatOrderMutation.error?.response?.data?.message ||
+        "Failed to add user!";
+      // console.log(errorMsg);
+      setApiErr(errorMsg);
+    },
+  });
+
+  const HandleSubscription = () => {
+    if (!freeTrailDate) {
+      setApiErr("Please select date");
+      return;
+    }
+    if (!selectedTimeSlot) {
+      setApiErr("Please select the time slot");
+      return;
+    }
+    const data = {
+      carePackageId: subscriptionPackage?.id,
+      selectedTimeSlot: selectedTimeSlot,
+      startDate: freeTrailDate,
+      babyId: subscriptionPackage?.babyId,
+      isTrial: true,
+    };
+    CreatOrderMutation.mutate(data);
+    console.log("980998096879068095860", data);
+  };
   return (
     <>
       <CustomHeader />
@@ -24,11 +78,16 @@ export default function FreeTrailSub() {
         </View>
         <FreeTrailCalender setFreeTrailDate={setFreeTrailDate} />
         <AllTimeSlots
+          slots={data?.data?.timeSlots}
           setSelectedTimeSlot={setSelectedTimeSlot}
           selectedTimeSlot={selectedTimeSlot}
         />
+        {apierr && (
+          <Text className="text-red-500 text-center mt-3 ">{apierr}</Text>
+        )}
         <CustomButton
           label="Continue"
+          onPress={HandleSubscription}
           buttonstyles={"mt-10 mb-20"}
           textstyle={"font-interMedium text-white"}
         />

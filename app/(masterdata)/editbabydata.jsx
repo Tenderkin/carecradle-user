@@ -86,7 +86,7 @@ export default function EditBabyData() {
         formdata.append("headCircumference", values.healthCircumference);
         formdata.append("feeding", feeding);
         formdata.append("vaccine", values.vaccine);
-        formdata.append("healthStatus", healthStatus[0]);
+        healthStatus.map((item, _) => formdata.append("healthStatus", item));
         formdata.append("hasMedicalHistory", hasMedicalHistory);
         formdata.append("note", values.notes);
         formdata.append("aadharNumber", values.aadharNumber);

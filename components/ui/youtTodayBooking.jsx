@@ -1,11 +1,14 @@
 import { Text, View } from "react-native";
 import { TodayBookingCard } from "../home/todaybooking";
 
-export const YourTodayBokkings = () => {
+export const YourTodayBokkings = ({ data }) => {
   return (
     <View className="bg-white p-4 mx-4 rounded-lg mb-6">
       <Text className="font-interMedium mb-5">Your Today’s Booking</Text>
-      <TodayBookingCard />
+      {data?.length > 0 &&
+        data?.map((item, index) => {
+          return <TodayBookingCard key={index} data={item} />;
+        })}
     </View>
   );
 };
