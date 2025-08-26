@@ -65,3 +65,8 @@ export const KYCStatusApi = async () => {
   const res = await AxiosServices.request("/user/kyc-status", "GET");
   return res;
 };
+//add baby data
+export const AddBabyDataApi = async (data) => {
+  const res = await AxiosServices.request("/user/add-baby", "POST", data);
+  return res;
+};

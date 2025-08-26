@@ -69,7 +69,7 @@ export const BabyDataValidation = yup.object({
   age: yup.string().required("Age is required"),
   aadharNumber: yup
     .string()
-    .required("Aadhar number is required")
+    .nullable()
     .matches(/^[0-9]{12}$/, "Aadhar number must be a 12-digit number"),
   gender: yup.string().required("Gender is required"),
   birthWeight: yup.string().required("Birth weight is required"),
@@ -78,5 +78,5 @@ export const BabyDataValidation = yup.object({
     .string()
     .required("Health circumference is required"),
   vaccine: yup.string().required("Vaccine is required"),
-  notes: yup.string().required("Notes are required"),
+  notes: yup.string().nullable(),
 });

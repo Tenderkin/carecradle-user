@@ -15,7 +15,7 @@ export default function FeedingandVaccine({
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [selectedFeeding, setSelectedFeeding] = useState("");
 
-  const feedingOptions = ["Mixed", "Breast Feeding", "Formula Feeding"];
+  const feedingOptions = ["Mixed", "Breast Feeding", "Formula"];
 
   const handleFeedingSelect = (feeding) => {
     setSelectedFeeding(feeding);

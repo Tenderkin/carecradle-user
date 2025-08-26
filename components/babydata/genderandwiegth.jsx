@@ -19,15 +19,37 @@ export default function GenderAndWeight({
   circumferencevalue,
   setCircumferencevalue,
   circumferenceerr,
+  setBirthWeightUnit,
+  setheightUnit,
 }) {
   const [weightUnit, setWeightUnit] = useState("kg"); // 'kg' or 'lb'
   const [heightUnit, setHeightUnit] = useState("ft"); // 'cm' or 'in'
+  const [weight, setWeight] = useState(weightvalue);
+  const [height, setHeight] = useState(heightvalue);
 
   const toggleWeightUnit = () => {
     setWeightUnit(weightUnit === "kg" ? "lb" : "kg");
+    setBirthWeightUnit(weightUnit === "kg" ? "lb" : "kg");
+    if (weightUnit === "kg") {
+      setWeight((prev) => (prev * 2.20462).toFixed(2)); // kg → lb
+      setWeightUnit("lb");
+      setBirthWeightUnit("lb");
+    } else {
+      setWeight((prev) => (prev / 2.20462).toFixed(2)); // lb → kg
+      setWeightUnit("kg");
+      setBirthWeightUnit("kg");
+    }
   };
   const toggleHeightUnit = () => {
     setHeightUnit(heightUnit === "ft" ? "cm" : "ft");
+    setheightUnit(heightUnit === "ft" ? "cm" : "ft");
+    if (heightUnit === "cm") {
+      setHeight((prev) => (prev / 30.48).toFixed(2)); // cm → ft
+      setHeightUnit("ft");
+    } else {
+      setHeight((prev) => (prev * 30.48).toFixed(2)); // ft → cm
+      setHeightUnit("cm");
+    }
   };
 
   return (
@@ -55,9 +77,12 @@ export default function GenderAndWeight({
               className="flex-1"
               placeholder={`Enter`}
               keyboardType="numeric"
-              value={weightvalue}
+              value={weight || weightvalue}
               name={nameforweight}
-              onChangeText={setWeightvalue}
+              onChangeText={(val) => {
+                setWeightvalue(val);
+                setWeight(val);
+              }}
             />
 
             {/* Weight Unit Switch */}
@@ -66,7 +91,10 @@ export default function GenderAndWeight({
               className="flex-row bg-gray-100 rounded-full p-1"
             >
               <View
-                className={`px-3 py-1 rounded-full ${weightUnit === "lb" ? "bg-blue-500 rounded-full" : "bg-transparent"}`}
+                style={{
+                  borderRadius: weightUnit === "lb" && 50,
+                }}
+                className={`px-3 py-1 rounded-full ${weightUnit === "lb" ? "bg-blue-500 " : "bg-transparent"}`}
               >
                 <Text
                   className={`text-xs font-interMedium ${weightUnit === "lb" ? "text-white" : "text-gray-600"}`}
@@ -75,6 +103,9 @@ export default function GenderAndWeight({
                 </Text>
               </View>
               <View
+                style={{
+                  borderRadius: weightUnit === "kg" && 50,
+                }}
                 className={`px-3 py-1 rounded-full ${weightUnit === "kg" ? "bg-blue-500 rounded-full" : "bg-transparent"}`}
               >
                 <Text
@@ -95,9 +126,12 @@ export default function GenderAndWeight({
               className="flex-1"
               placeholder={`Enter`}
               keyboardType="numeric"
-              value={heightvalue}
+              value={height || heightvalue}
               name={nameforheight}
-              onChangeText={setHeightvalue}
+              onChangeText={(val) => {
+                setHeightvalue(val);
+                setHeight(val);
+              }}
             />
 
             <TouchableOpacity
@@ -105,7 +139,10 @@ export default function GenderAndWeight({
               className="flex-row bg-gray-100 rounded-full p-1"
             >
               <View
-                className={`px-3 py-1 rounded-full ${heightUnit === "ft" ? "bg-blue-500" : "bg-transparent"}`}
+                style={{
+                  borderRadius: heightUnit === "ft" && 50,
+                }}
+                className={`px-3 py-1  ${heightUnit === "ft" ? "bg-blue-500" : "bg-transparent"}`}
               >
                 <Text
                   className={`text-xs font-interMedium ${heightUnit === "ft" ? "text-white" : "text-gray-600"}`}
@@ -114,7 +151,10 @@ export default function GenderAndWeight({
                 </Text>
               </View>
               <View
-                className={`px-3 py-1 rounded-full ${heightUnit === "cm" ? "bg-blue-500" : "bg-transparent"}`}
+                style={{
+                  borderRadius: heightUnit === "cm" && 50,
+                }}
+                className={`px-3 py-1  ${heightUnit === "cm" ? "bg-blue-500" : "bg-transparent"}`}
               >
                 <Text
                   className={`text-xs font-interMedium ${heightUnit === "cm" ? "text-white" : "text-gray-600"}`}

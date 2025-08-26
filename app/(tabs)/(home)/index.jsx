@@ -116,7 +116,15 @@ function HomeScreen() {
         <View className="flex flex-row items-center justify-between px-10 mb-6 relative">
           <CopilotStep text="Register your baby data" order={1} name="hello">
             <CopilotText style={{ fontSize: 18, marginBottom: 20 }}>
-              <TouchableOpacity className="flex-1 shadow-lg  self-center">
+              <TouchableOpacity
+                className="flex-1 shadow-lg  self-center"
+                onPress={() =>
+                  router.push({
+                    pathname: "/usermasterdata",
+                    params: { coimgFrom: "Home" },
+                  })
+                }
+              >
                 <BodyBata1 />
               </TouchableOpacity>
             </CopilotText>

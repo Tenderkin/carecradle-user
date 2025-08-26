@@ -14,7 +14,6 @@ export default function HomeCarousel() {
     queryKey: ["AllBanners"],
     queryFn: AllBannersApi,
   });
-  console.log("all bannes data", banners);
   const renderPaginationDots = () => {
     return (
       <View className="flex-row justify-center mb-4 items-center mt-3 space-x-1 gap-x-1">

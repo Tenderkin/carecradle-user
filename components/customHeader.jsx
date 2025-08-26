@@ -4,7 +4,7 @@ import { router, Stack } from "expo-router";
 import { Text, TouchableOpacity, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-export default function CustomHeader({ title, notification }) {
+export default function CustomHeader({ title, notification, handlingroute }) {
   const insets = useSafeAreaInsets();
   return (
     <Stack.Screen
@@ -15,7 +15,7 @@ export default function CustomHeader({ title, notification }) {
               style={{
                 paddingTop: insets.top + 15,
                 justifyContent: "space-between",
-                backgroundColor:"#f8f8ff"
+                backgroundColor: "#f8f8ff",
               }}
               className="px-5 flex flex-row items-center justify-between gap-x-3"
             >
@@ -23,16 +23,22 @@ export default function CustomHeader({ title, notification }) {
                 <TouchableOpacity
                   className="bg-[#ECEEFF] p-2 rounded-full"
                   onPress={() => {
-                    if (router.canGoBack()) {
-                      router.back();
+                    if (handlingroute) {
+                      handlingroute();
                     } else {
-                      router.replace("/(home)");
+                      if (router.canGoBack()) {
+                        router.back();
+                      } else {
+                        router.replace("/(home)");
+                      }
                     }
                   }}
                 >
                   <Feather name="chevron-left" size={24} color="black" />
                 </TouchableOpacity>
-               {title && <Text className="font-bold text-[16px]">{title}</Text>}
+                {title && (
+                  <Text className="font-interMedium text-[16px]">{title}</Text>
+                )}
               </View>
               {notification && (
                 <TouchableOpacity>

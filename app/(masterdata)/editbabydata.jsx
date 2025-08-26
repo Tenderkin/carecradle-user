@@ -1,6 +1,12 @@
 import { useFormik } from "formik";
 import { useState } from "react";
-import { ScrollView, Text, TouchableOpacity, View } from "react-native";
+import {
+  ActivityIndicator,
+  ScrollView,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
 import CustomDateandAge from "../../components/babydata/dateandage";
 import FeedingandVaccine from "../../components/babydata/feedingandvaccanie";
 import GenderAndWeight from "../../components/babydata/genderandwiegth";
@@ -9,11 +15,37 @@ import UploadDocs from "../../components/babydata/uploaddocs";
 import Custombutton from "../../components/custombutton";
 import CustomHeader from "../../components/customHeader";
 import { BabyDataValidation } from "../../constants/validations";
+import { useMutationEffect } from "../../hooks/ApiHook";
+import { useCustomMutation } from "../../hooks/customMutation";
+import { AddBabyDataApi } from "../../services/calls";
 
 export default function EditBabyData() {
-  const [healthStatus, setHealthStatus] = useState("");
+  const [healthStatus, setHealthStatus] = useState([]);
   const [feeding, setFeeding] = useState("");
-
+  const [hasMedicalHistory, setHasMedicalHistory] = useState(false);
+  const [medicalHistoryFiles, setMedicalHistoryFiles] = useState([]);
+  const [allDocs, setAllDocs] = useState([]);
+  const [birthWeightUnit, setBirthWeightUnit] = useState("kg");
+  const [heightUnit, setheightUnit] = useState("ft");
+  const [apiErr, setApierr] = useState("");
+  const AddBaby = useCustomMutation(AddBabyDataApi);
+  useMutationEffect({
+    isSuccess: AddBaby.isSuccess,
+    isError: AddBaby.isError,
+    onSuccess: async () => {
+      const successData = AddBaby;
+      console.log("success ", successData?.data?.data?.otp);
+      const statusCode = AddBaby.status;
+      if (successData?.status === "success" || statusCode === 200) {
+        console.log("baby data addded");
+      }
+    },
+    onError: () => {
+      const errorMsg =
+        AddBaby.error?.response?.data?.message || "Failed to add user!";
+      setApierr(errorMsg);
+    },
+  });
   const healthOptions = [
     "Full-term healthy baby",
     "Preterm healthy baby",
@@ -39,12 +71,38 @@ export default function EditBabyData() {
       validationSchema: BabyDataValidation,
 
       onSubmit: (values) => {
-        console.log("presweed");
-        console.log(errors);
-        console.log(values);
+        if (healthStatus.length === 0) {
+          setApierr("Health Status is required");
+          return;
+        }
+        setApierr("");
+        const formdata = new FormData();
+        formdata.append("name", values.name);
+        formdata.append("dob", values.dob);
+        formdata.append("age", values.age);
+        formdata.append("gender", values.gender);
+        formdata.append("birthWeight", values.birthWeight);
+        formdata.append("height", values.height);
+        formdata.append("headCircumference", values.healthCircumference);
+        formdata.append("feeding", feeding);
+        formdata.append("vaccine", values.vaccine);
+        formdata.append("healthStatus", healthStatus[0]);
+        formdata.append("hasMedicalHistory", hasMedicalHistory);
+        formdata.append("note", values.notes);
+        formdata.append("aadharNumber", values.aadharNumber);
+        formdata.append("medicalHistoryFiles", medicalHistoryFiles);
+        formdata.append("birthWeightUnit", birthWeightUnit);
+        formdata.append("heightUnit", heightUnit);
+        formdata.append("headCircumferenceUnit", "cm");
+        console.log(
+          "baby data sendin g to backend",
+          healthStatus,
+          typeof healthStatus
+        );
+        AddBaby.mutate(formdata);
       },
     });
-  console.log("formik errros", errors);
+  // console.log("formik errros", errors);
   return (
     <ScrollView
       contentContainerStyle={{ paddingBottom: 100 }}
@@ -99,6 +157,8 @@ export default function EditBabyData() {
             setFieldValue("healthCircumference", circumference)
           }
           circumferenceerr={errors.healthCircumference}
+          setBirthWeightUnit={setBirthWeightUnit}
+          setheightUnit={setheightUnit}
         />
         <FeedingandVaccine
           name="feeding"
@@ -116,11 +176,19 @@ export default function EditBabyData() {
           {healthOptions.map((option, index) => (
             <TouchableOpacity
               key={index}
-              onPress={() => setHealthStatus(option)}
-              className={`p-3 rounded-full mb-2 ${healthStatus === option ? "bg-primary" : "bg-[#ECEEFF]"}`}
+              onPress={() => {
+                setApierr("");
+                setHealthStatus(
+                  (prev) =>
+                    prev.includes(option)
+                      ? prev.filter((item) => item !== option) // deselect
+                      : [...prev, option] // select
+                );
+              }}
+              className={`p-3 rounded-full mb-2 ${healthStatus.includes(option) ? "bg-primary" : "bg-[#ECEEFF]"}`}
             >
               <Text
-                className={`text-center  ${healthStatus === option ? "text-white" : "text-[#252525]"}`}
+                className={`text-center  ${healthStatus.includes(option) ? "text-white" : "text-[#252525]"}`}
               >
                 {option}
               </Text>
@@ -133,7 +201,13 @@ export default function EditBabyData() {
             multiline={true}
           />
         )}
-        <UploadDocs />
+        <UploadDocs
+          setHasMedicalHistory={setHasMedicalHistory}
+          medicalHistoryFiles={medicalHistoryFiles}
+          setMedicalHistoryFiles={setMedicalHistoryFiles}
+          allDocs={allDocs}
+          setAllDocs={setAllDocs}
+        />
         <CustomTextInput
           label={"Notes"}
           imp={false}
@@ -143,12 +217,19 @@ export default function EditBabyData() {
           name="notes"
           onChangeText={(txt) => setFieldValue("notes", txt)}
         />
+        {apiErr && <Text className="text-center text-red-500 ">{apiErr}</Text>}
         <View className="flex flex-row items-center gap-x-3 justify-center mx-4 mt-7">
           <TouchableOpacity className="border border-[#5F47FF] rounded-lg p-3 flex-1">
             <Text className="text-[#5F47FF] text-center">Cancel</Text>
           </TouchableOpacity>
           <Custombutton
-            label={"Submit"}
+            label={
+              AddBaby.isPending ? (
+                <ActivityIndicator color={"#ffff"} />
+              ) : (
+                "Submit"
+              )
+            }
             onPress={handleSubmit}
             buttonstyles={"flex-1"}
             textstyle={"font-bold text-white"}

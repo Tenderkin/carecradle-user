@@ -1,15 +1,22 @@
-import { router } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import { Text, TouchableOpacity, View } from "react-native";
-import Custombutton from "../../../components/custombutton";
-import CustomHeader from "../../../components/customHeader";
-import Babydatainfocard from "../../../components/userMasterdata/babydatainfocard";
-import { useModal } from "../../../context/modalcontext";
+import Custombutton from "../../components/custombutton";
+import CustomHeader from "../../components/customHeader";
+import Babydatainfocard from "../../components/userMasterdata/babydatainfocard";
+import { useModal } from "../../context/modalcontext";
 
 export default function Usermasterdata() {
-    const { ShowGlobalModal } = useModal();
+  const { ShowGlobalModal } = useModal();
+  const { coimgFrom } = useLocalSearchParams();
   return (
     <View className="flex-1 bg-background">
-      <CustomHeader title="Master Data" />
+      <CustomHeader
+        title="Master Data"
+        handlingroute={() => {
+          router.replace("/(home)");
+          // router.dismissAll();
+        }}
+      />
 
       <Text className="font-interMedium text-xl p-3 m-2 text-[#252525]">
         Your Dependent
