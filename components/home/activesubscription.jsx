@@ -1,3 +1,4 @@
+import { router } from "expo-router";
 import { Dimensions, Image, Text, TouchableOpacity, View } from "react-native";
 import BabyIcon from "../../assets/svgs/baby";
 import images from "../../constants/images";
@@ -48,7 +49,10 @@ export const ActiveSubscriptionCard = ({ data }) => {
               Pause Subscription
             </Text>
           </TouchableOpacity>
-          <TouchableOpacity className="bg-primary p-3 rounded-md ">
+          <TouchableOpacity
+            className="bg-primary p-3 rounded-md "
+            onPress={() => router.push("/videoconsultation")}
+          >
             <Text className="font-interMedium text-white">
               Video Consultation
             </Text>

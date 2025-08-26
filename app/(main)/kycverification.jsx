@@ -42,7 +42,7 @@ export default function Kycverification() {
     },
   });
   return (
-    <View className="flex-1">
+    <View className="flex-1 bg-background">
       <CustomHeader title="KYC Verification Date" />
 
       <Next3DaysCalender
