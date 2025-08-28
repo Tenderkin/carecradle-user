@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Text, TouchableOpacity, View } from "react-native";
 import { Calendar } from "react-native-calendars";
 
-const CustomCalender = ({ count = 30 }) => {
+const CustomCalender = ({ count = 30, setPacakgeStartdate }) => {
   const [startDate, setStartDate] = useState(null);
   const [endDate, setEndDate] = useState(null);
   const today = new Date().toISOString().split("T")[0];
@@ -15,6 +15,7 @@ const CustomCalender = ({ count = 30 }) => {
     calculatedEndDate.setDate(selectedDate.getDate() + count - 1); // -1 because we include the start date
 
     setStartDate(day.dateString);
+    setPacakgeStartdate(day.dateString);
     setEndDate(calculatedEndDate.toISOString().split("T")[0]);
   };
 

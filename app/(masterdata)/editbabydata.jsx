@@ -1,7 +1,10 @@
+import { useQuery } from "@tanstack/react-query";
+import { useLocalSearchParams } from "expo-router";
 import { useFormik } from "formik";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ActivityIndicator,
+  Alert,
   ScrollView,
   Text,
   TouchableOpacity,
@@ -15,11 +18,18 @@ import UploadDocs from "../../components/babydata/uploaddocs";
 import Custombutton from "../../components/custombutton";
 import CustomHeader from "../../components/customHeader";
 import { BabyDataValidation } from "../../constants/validations";
+import { formatDate } from "../../helpers/dateformate";
 import { useMutationEffect } from "../../hooks/ApiHook";
 import { useCustomMutation } from "../../hooks/customMutation";
-import { AddBabyDataApi } from "../../services/calls";
+import {
+  AddBabyDataApi,
+  GetBabysApi,
+  UpdateBabysApi,
+} from "../../services/calls";
 
 export default function EditBabyData() {
+  const { babyId } = useLocalSearchParams();
+  console.log("babyId 👼", babyId);
   const [healthStatus, setHealthStatus] = useState([]);
   const [feeding, setFeeding] = useState("");
   const [hasMedicalHistory, setHasMedicalHistory] = useState(false);
@@ -28,6 +38,52 @@ export default function EditBabyData() {
   const [birthWeightUnit, setBirthWeightUnit] = useState("kg");
   const [heightUnit, setheightUnit] = useState("ft");
   const [apiErr, setApierr] = useState("");
+  const [otherStatusTag, setOtherStatusTag] = useState("");
+
+  // get baby api
+  const { data: babyData } = useQuery({
+    queryKey: ["getBaby", babyId],
+    queryFn: () => GetBabysApi(babyId),
+    enabled: !!babyId,
+  });
+  console.log("baby data", healthStatus);
+  useEffect(() => {
+    if (babyData?.data?.baby) {
+      setHasMedicalHistory(babyData.data.baby.hasMedicalHistory);
+      setFeeding(babyData.data.baby.feeding);
+      setheightUnit(babyData?.data?.baby?.heightUnit);
+      setBirthWeightUnit(babyData?.data?.baby?.birthWeightUnit);
+      if (babyData?.data?.baby?.healthStatus?.length > 0) {
+        const raw = babyData.data.baby.healthStatus;
+
+        let parsed;
+
+        if (raw.length === 1 && raw[0].includes(",")) {
+          // case: backend sent one string with commas
+          parsed = raw[0].split(",").map((s) => s.trim());
+        } else {
+          // case: backend already sent array of strings
+          parsed = raw.map((s) => s.trim());
+        }
+
+        const unique = [...new Set(parsed)];
+
+        const known = unique.filter((item) => healthOptions.includes(item));
+        const others = unique.filter((item) => !healthOptions.includes(item));
+
+        setHealthStatus(known);
+        // if only one custom tag → store as string
+        setOtherStatusTag(others.length ? others[0] : "");
+      }
+      if (babyData.data.baby.medicalHistoryFiles?.length > 0) {
+        setMedicalHistoryFiles(babyData.data.baby.medicalHistoryFiles);
+        setAllDocs(babyData.data.baby.medicalHistoryFiles);
+      } else {
+        setMedicalHistoryFiles([]); // reset if none
+      }
+    }
+  }, [babyData?.data?.baby]);
+
   const AddBaby = useCustomMutation(AddBabyDataApi);
   useMutationEffect({
     isSuccess: AddBaby.isSuccess,
@@ -46,6 +102,25 @@ export default function EditBabyData() {
       setApierr(errorMsg);
     },
   });
+  const UpdateBaby = useCustomMutation(UpdateBabysApi, "allbabies");
+  useMutationEffect({
+    isSuccess: UpdateBaby.isSuccess,
+    isError: UpdateBaby.isError,
+    onSuccess: async () => {
+      const successData = UpdateBaby;
+      console.log("success ", successData?.data?.data?.otp);
+      const statusCode = UpdateBaby.status;
+      if (successData?.status === "success" || statusCode === 200) {
+        console.log("baby data addded");
+        Alert.alert("updated");
+      }
+    },
+    onError: () => {
+      const errorMsg =
+        UpdateBaby.error?.response?.data?.message || "Failed to add user!";
+      setApierr(errorMsg);
+    },
+  });
   const healthOptions = [
     "Full-term healthy baby",
     "Preterm healthy baby",
@@ -57,19 +132,20 @@ export default function EditBabyData() {
   const { values, handleChange, handleSubmit, setFieldValue, errors } =
     useFormik({
       initialValues: {
-        name: "",
-        dob: "",
-        age: "",
-        aadharNumber: "",
-        gender: "",
-        birthWeight: "",
-        height: "",
-        healthCircumference: "",
-        vaccine: "",
-        notes: "",
+        name: babyData?.data?.baby?.name || "",
+        dob: formatDate(babyData?.data?.baby?.dob) || "",
+        age: String(babyData?.data?.baby?.age) || "",
+        aadharNumber: babyData?.data?.baby?.aadharNumber || "",
+        gender: babyData?.data?.baby?.gender || "",
+        birthWeight: String(babyData?.data?.baby?.birthWeight) || "",
+        height: String(babyData?.data?.baby?.height) || "",
+        healthCircumference:
+          String(babyData?.data?.baby?.headCircumference) || "",
+        vaccine: babyData?.data?.baby?.vaccine || "",
+        notes: babyData?.data?.baby?.note || "",
       },
       validationSchema: BabyDataValidation,
-
+      enableReinitialize: true,
       onSubmit: (values) => {
         if (healthStatus.length === 0) {
           setApierr("Health Status is required");
@@ -86,7 +162,8 @@ export default function EditBabyData() {
         formdata.append("headCircumference", values.healthCircumference);
         formdata.append("feeding", feeding);
         formdata.append("vaccine", values.vaccine);
-        healthStatus.map((item, _) => formdata.append("healthStatus", item));
+        // healthStatus.map((item, _) => formdata.append("healthStatus", item));
+        formdata.append("healthStatus", healthStatus);
         formdata.append("hasMedicalHistory", hasMedicalHistory);
         formdata.append("note", values.notes);
         formdata.append("aadharNumber", values.aadharNumber);
@@ -99,7 +176,14 @@ export default function EditBabyData() {
           healthStatus,
           typeof healthStatus
         );
-        AddBaby.mutate(formdata);
+        if (babyId) {
+          UpdateBaby.mutate({
+            id: babyId,
+            data: formdata, // 👈 your update payload
+          });
+        } else {
+          AddBaby.mutate(formdata);
+        }
       },
     });
   // console.log("formik errros", errors);
@@ -108,7 +192,9 @@ export default function EditBabyData() {
       contentContainerStyle={{ paddingBottom: 100 }}
       className="flex-1 bg-background"
     >
-      <CustomHeader title={"Edit Baby Details"} />
+      <CustomHeader
+        title={babyId ? "Update Baby Details" : "Edit Baby Details"}
+      />
       <View className="mt-3">
         <CustomTextInput
           placeholder="Enter dependent name"
@@ -159,6 +245,8 @@ export default function EditBabyData() {
           circumferenceerr={errors.healthCircumference}
           setBirthWeightUnit={setBirthWeightUnit}
           setheightUnit={setheightUnit}
+          heightUnitValue={heightUnit}
+          weightUnitValue={birthWeightUnit}
         />
         <FeedingandVaccine
           name="feeding"
@@ -185,23 +273,42 @@ export default function EditBabyData() {
                       : [...prev, option] // select
                 );
               }}
-              className={`p-3 rounded-full mb-2 ${healthStatus.includes(option) ? "bg-primary" : "bg-[#ECEEFF]"}`}
+              className={`p-3 rounded-full mb-2 ${
+                healthStatus.includes(option) ? "bg-primary" : "bg-[#ECEEFF]"
+              }`}
             >
               <Text
-                className={`text-center  ${healthStatus.includes(option) ? "text-white" : "text-[#252525]"}`}
+                className={`text-center  ${
+                  healthStatus.includes(option)
+                    ? "text-white"
+                    : "text-[#252525]"
+                }`}
               >
                 {option}
               </Text>
             </TouchableOpacity>
           ))}
         </View>
-        {healthStatus === "Other+" && (
+        {healthStatus.includes("Other+") && (
           <CustomTextInput
             placeholder="Enter other health status"
             multiline={true}
+            value={otherStatusTag}
+            onChangeText={(text) => {
+              setOtherStatusTag(text);
+
+              setHealthStatus((prev) => {
+                // add text only if not empty and not already included
+                if (text && !prev.includes(text)) {
+                  return [...prev, text];
+                }
+                return prev;
+              });
+            }}
           />
         )}
         <UploadDocs
+          hasMedicalHistory={hasMedicalHistory}
           setHasMedicalHistory={setHasMedicalHistory}
           medicalHistoryFiles={medicalHistoryFiles}
           setMedicalHistoryFiles={setMedicalHistoryFiles}
@@ -224,8 +331,10 @@ export default function EditBabyData() {
           </TouchableOpacity>
           <Custombutton
             label={
-              AddBaby.isPending ? (
+              AddBaby.isPending || UpdateBaby.isPending ? (
                 <ActivityIndicator color={"#ffff"} />
+              ) : babyId ? (
+                "Update"
               ) : (
                 "Submit"
               )

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Text, TextInput, TouchableOpacity, View } from "react-native";
 import GenderIcon from "../../assets/svgs/gender";
 
@@ -21,11 +21,18 @@ export default function GenderAndWeight({
   circumferenceerr,
   setBirthWeightUnit,
   setheightUnit,
+  heightUnitValue,
+  weightUnitValue,
 }) {
   const [weightUnit, setWeightUnit] = useState("kg"); // 'kg' or 'lb'
   const [heightUnit, setHeightUnit] = useState("ft"); // 'cm' or 'in'
   const [weight, setWeight] = useState(weightvalue);
   const [height, setHeight] = useState(heightvalue);
+
+  useEffect(() => {
+    setHeightUnit(heightUnitValue);
+    setWeightUnit(weightUnitValue);
+  }, [heightUnitValue, weightUnitValue]);
 
   const toggleWeightUnit = () => {
     setWeightUnit(weightUnit === "kg" ? "lb" : "kg");

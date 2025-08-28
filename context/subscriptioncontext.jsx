@@ -10,6 +10,7 @@ export const SubscriptionProvider = ({ children }) => {
     name: "",
     amount: "",
     babyId: "",
+    days: "",
   });
 
   const storePackageData = (data) => {

@@ -110,3 +110,24 @@ export const GetTodayBookingsApi = async () => {
   const res = await AxiosServices.request(`/user/your-today-bookings`, "GET");
   return res;
 };
+//verify order
+export const VerifyOrderApi = async (data) => {
+  console.log("data for verify order payment ", data);
+  const res = await AxiosServices.request(`/user/verify-payment`, "POST", data);
+  return res;
+};
+//delete baby by id
+export const DeleteBaby = async (id) => {
+  const res = await AxiosServices.request(`/user/baby/delete/${id}`, "DELETE");
+  return res;
+};
+//get baby by id
+export const GetBabysApi = async (id) => {
+  const res = await AxiosServices.request(`/user/baby/${id}`, "GET");
+  return res;
+};
+//update baby data
+export const UpdateBabysApi = async ({ id, data }) => {
+  const res = await AxiosServices.request(`/user/baby/edit/${id}`, "PUT", data);
+  return res;
+};

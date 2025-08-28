@@ -32,7 +32,7 @@ export const AxiosServices = {
       const logintoken = await AsyncStorage.getItem("nonverifiedtoken");
       const isFormData = data instanceof FormData;
       const finaltoken = token || logintoken;
-      console.log("final token", finaltoken);
+      console.log("final token", finaltoken, data);
 
       const response = await api({
         url,

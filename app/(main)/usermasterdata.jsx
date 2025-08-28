@@ -1,13 +1,22 @@
+import { useQuery } from "@tanstack/react-query";
 import { router, useLocalSearchParams } from "expo-router";
+import { useState } from "react";
 import { Text, TouchableOpacity, View } from "react-native";
 import Custombutton from "../../components/custombutton";
 import CustomHeader from "../../components/customHeader";
 import Babydatainfocard from "../../components/userMasterdata/babydatainfocard";
 import { useModal } from "../../context/modalcontext";
+import { AllBabiesApi } from "../../services/calls";
 
 export default function Usermasterdata() {
+  const [selectedBaby, setSelectedbaby] = useState("");
   const { ShowGlobalModal } = useModal();
   const { coimgFrom } = useLocalSearchParams();
+  const { data: allbabies } = useQuery({
+    queryKey: ["allbabies"],
+    queryFn: AllBabiesApi,
+  });
+  // console.log("all babies", allbabies);
   return (
     <View className="flex-1 bg-background">
       <CustomHeader
@@ -21,7 +30,17 @@ export default function Usermasterdata() {
       <Text className="font-interMedium text-xl p-3 m-2 text-[#252525]">
         Your Dependent
       </Text>
-      <Babydatainfocard />
+      {allbabies?.data?.babies.length > 0 &&
+        allbabies?.data?.babies.map((baby, index) => {
+          return (
+            <Babydatainfocard
+              key={index}
+              data={baby}
+              selectedBaby={selectedBaby}
+              setSelectedbaby={setSelectedbaby}
+            />
+          );
+        })}
       <View
         className="flex flex-row items-center gap-x-3 justify-center mx-4 "
         style={{

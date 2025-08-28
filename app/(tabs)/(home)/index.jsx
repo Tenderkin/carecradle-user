@@ -73,7 +73,7 @@ function HomeScreen() {
     queryKey: ["todaybookings"],
     queryFn: GetTodayBookingsApi,
   });
-  console.log("subscription status", todaybookings);
+
   return (
     <ScrollView
       className="bg-[#f8f8ff] flex-1"

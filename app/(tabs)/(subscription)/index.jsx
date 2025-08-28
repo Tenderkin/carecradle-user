@@ -35,7 +35,12 @@ export default function Index() {
         buttonstyles={`mx-10 mt-7 mb-4 ${selectedPackage ? "bg-primary" : "bg-gray-400"}`}
         disable={!selectedPackage}
         buttonColor={true}
-        onPress={() => router.push("/choosesubscription")}
+        onPress={() =>
+          router.push({
+            pathname: "/selectdependent",
+            params: { sub: "true" },
+          })
+        }
       />
       <TouchableOpacity
         className="self-center my-3"

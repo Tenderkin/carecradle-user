@@ -1,5 +1,5 @@
 import { Entypo } from "@expo/vector-icons";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Modal, Text, TextInput, TouchableOpacity, View } from "react-native";
 
 export default function FeedingandVaccine({
@@ -14,6 +14,10 @@ export default function FeedingandVaccine({
 }) {
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [selectedFeeding, setSelectedFeeding] = useState("");
+
+  useEffect(() => {
+    setSelectedFeeding(value === "Breastfeeding" ? "Breast Feeding" : value);
+  }, [value]);
 
   const feedingOptions = ["Mixed", "Breast Feeding", "Formula"];
 

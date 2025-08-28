@@ -1,15 +1,22 @@
 import { Entypo, MaterialIcons } from "@expo/vector-icons";
 import * as DocumentPicker from "expo-document-picker";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Platform, Text, TouchableOpacity, View } from "react-native";
 export default function UploadDocs({
+  hasMedicalHistory,
   setHasMedicalHistory,
   setMedicalHistoryFiles,
   medicalHistoryFiles,
   setAllDocs,
   allDocs,
 }) {
-  const [selected, setSelected] = useState("yes"); // "yes" or "no"
+  const [selected, setSelected] = useState("no"); // default
+
+  useEffect(() => {
+    if (hasMedicalHistory !== undefined) {
+      setSelected(hasMedicalHistory ? "yes" : "no");
+    }
+  }, [hasMedicalHistory]);
 
   const pickDocument = async () => {
     let documents = await DocumentPicker.getDocumentAsync({
@@ -18,12 +25,13 @@ export default function UploadDocs({
     });
 
     if (!documents.canceled) {
-      console.log("uploaded docs", documents.assets);
-      setMedicalHistoryFiles(
-        "document",
-        documents.assets.map((file) => file.uri)
+      const newFiles = documents.assets.map((file) => file.uri);
+      const newNames = documents.assets.map((file) =>
+        file.uri.split("/").pop()
       );
-      setAllDocs(documents.assets.map((file) => file.uri.split("/").pop()));
+
+      setMedicalHistoryFiles((prev) => [...prev, ...newFiles]);
+      setAllDocs((prev) => [...prev, ...newNames]);
     }
   };
   console.log(medicalHistoryFiles);
@@ -89,20 +97,33 @@ export default function UploadDocs({
         </TouchableOpacity>
       )}
       {allDocs.length > 0 && (
-        <View className="p-3 bg-white rounded-lg mt-3">
+        <View className=" mt-3">
           {allDocs.map((Item, index) => {
             return (
               <View
                 key={index}
-                className="flex flex-row justify-between items-center"
+                className="flex flex-row justify-between items-center bg-white p-3  rounded-lg"
+                style={{
+                  marginBottom: 5,
+                }}
               >
                 <Text>{Item}</Text>
                 <TouchableOpacity
                   onPress={() => {
-                    const res = allDocs.filter((item, _) => item !== Item);
-                    console.log("filter result", res);
-                    setAllDocs(res);
-                    setHasMedicalHistory(res);
+                    // remove by index (safer than comparing names only)
+                    const updatedAllDocs = allDocs.filter(
+                      (_, i) => i !== index
+                    );
+                    const updatedMedicalHistoryFiles =
+                      medicalHistoryFiles.filter((_, i) => i !== index);
+
+                    setAllDocs(updatedAllDocs);
+                    setMedicalHistoryFiles(updatedMedicalHistoryFiles);
+
+                    // If no docs remain, toggle hasMedicalHistory off
+                    if (updatedAllDocs.length === 0) {
+                      setHasMedicalHistory(false);
+                    }
                   }}
                 >
                   <Entypo name="circle-with-cross" size={24} color="black" />

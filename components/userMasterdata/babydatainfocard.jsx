@@ -1,29 +1,51 @@
 import { Entypo, MaterialIcons } from "@expo/vector-icons";
 import { router } from "expo-router";
 import { useState } from "react";
-import {
-  Alert,
-  Dimensions,
-  Image,
-  Text,
-  TouchableOpacity,
-  View,
-} from "react-native";
+import { Dimensions, Image, Text, TouchableOpacity, View } from "react-native";
 import BabyIcon from "../../assets/svgs/baby";
 import images from "../../constants/images";
 import { useModal } from "../../context/modalcontext";
+import { formatDate } from "../../helpers/dateformate";
+import { useMutationEffect } from "../../hooks/ApiHook";
+import { useCustomMutation } from "../../hooks/customMutation";
+import { DeleteBaby } from "../../services/calls";
 
-export default function Babydatainfocard({ selected }) {
+export default function Babydatainfocard({
+  selected,
+  data,
+  selectedBaby,
+  setSelectedbaby,
+}) {
   const { ShowGlobalModal } = useModal();
   const { width } = Dimensions.get("window");
   const [showDropdown, setDropdown] = useState(false);
-
+  const DeleteBabyMutation = useCustomMutation(DeleteBaby, "allbabies");
+  useMutationEffect({
+    isSuccess: DeleteBabyMutation.isSuccess,
+    isError: DeleteBabyMutation.isError,
+    onSuccess: async () => {
+      const successData = DeleteBabyMutation;
+      console.log("success baby deleted", successData);
+      const statusCode = DeleteBabyMutation.status;
+      if (successData?.status === "success" || statusCode === 200) {
+        console.log("sdfdfddf");
+      }
+    },
+    onError: () => {
+      const errorMsg =
+        DeleteBabyMutation.error?.response?.data?.message ||
+        "Failed to add user!";
+      // console.log(errorMsg);
+      //   setApiErr(errorMsg);
+    },
+  });
   return (
     <TouchableOpacity
-      className="w-full bg-[#ECEEFF] rounded-lg relative"
+      onPress={() => setSelectedbaby(data?._id)}
+      className="w-full bg-[#ECEEFF] rounded-lg relative mb-10"
       style={{ width: width * 0.9, alignSelf: "center", height: width * 0.45 }}
     >
-      {selected && (
+      {selectedBaby === data?._id && (
         <Image
           source={images.selectbabyframe}
           className="w-full h-full rounded-lg"
@@ -35,25 +57,25 @@ export default function Babydatainfocard({ selected }) {
           <BabyIcon />
           <View>
             <Text
-              className={`${!selected ? "text-[#252525]" : "text-white"} font-interMedium text-[15px]`}
+              className={`${selectedBaby !== data?._id ? "text-[#252525]" : "text-white"} font-interMedium text-[15px]`}
             >
-              Baby Name
+              {data?.name}
             </Text>
             <View className="pt-2">
               <Text
-                className={`${!selected ? "text-[#4F4F4F]" : "text-white"}`}
+                className={`${selectedBaby !== data?._id ? "text-[#4F4F4F]" : "text-white"}`}
               >
-                Date Of Birth - 12th Jan, 2025
+                Date Of Birth - {formatDate(data?.dob)}
               </Text>
               <Text
-                className={`${!selected ? "text-[#4F4F4F]" : "text-white"} my-1`}
+                className={`${selectedBaby !== data?._id ? "text-[#4F4F4F]" : "text-white"} my-1`}
               >
-                Gestational Age - 2 Months Old
+                Gestational Age - {data?.age} Months Old
               </Text>
               <Text
-                className={`${!selected ? "text-[#4F4F4F]" : "text-white"} `}
+                className={`${selectedBaby !== data?._id ? "text-[#4F4F4F]" : "text-white"} `}
               >
-                Gender - Boy
+                Gender - {data?.gender}
               </Text>
             </View>
           </View>
@@ -68,7 +90,7 @@ export default function Babydatainfocard({ selected }) {
         <Entypo
           name="dots-three-horizontal"
           size={24}
-          color={!selected ? "#4F4F4F" : "white"}
+          color={selectedBaby !== data?._id ? "#4F4F4F" : "white"}
         />
       </TouchableOpacity>
 
@@ -93,6 +115,12 @@ export default function Babydatainfocard({ selected }) {
               shadowRadius: 4,
               elevation: 3,
             }}
+            onPress={() => {
+              router.push({
+                pathname: "/editbabydata",
+                params: { babyId: data?._id },
+              });
+            }}
           >
             <Text className="text-black text-center text-sm">Edit</Text>
           </TouchableOpacity>
@@ -115,7 +143,9 @@ export default function Babydatainfocard({ selected }) {
                 () => router.push("/paymentsuccess"), // event when pressing Yes,
                 "Continue",
                 true,
-                () => Alert.alert("delted")
+                () => {
+                  DeleteBabyMutation.mutate(data?._id);
+                }
               );
             }}
           >
@@ -126,16 +156,16 @@ export default function Babydatainfocard({ selected }) {
 
       <View className="absolute bottom-4 left-5 right-5">
         <Text
-          className={`${!selected ? "text-[#252525]" : "text-white"} font-interMedium`}
+          className={`${selectedBaby !== data?._id ? "text-[#252525]" : "text-white"} font-interMedium`}
         >
           Note:
         </Text>
         <Text
-          className={`${!selected ? "text-[#4F4F4F]" : "text-white"} flex-wrap`}
+          className={`${selectedBaby !== data?._id ? "text-[#4F4F4F]" : "text-white"} flex-wrap`}
           numberOfLines={2}
           ellipsizeMode="tail"
         >
-          Lorem ipsum dolor sit amet consectetur
+          {data?.note}
         </Text>
       </View>
 

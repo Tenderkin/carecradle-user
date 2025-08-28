@@ -4,7 +4,12 @@ import { router, Stack } from "expo-router";
 import { Text, TouchableOpacity, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
-export default function CustomHeader({ title, notification, handlingroute }) {
+export default function CustomHeader({
+  title,
+  notification,
+  handlingroute,
+  route,
+}) {
   const insets = useSafeAreaInsets();
   return (
     <Stack.Screen
@@ -23,7 +28,9 @@ export default function CustomHeader({ title, notification, handlingroute }) {
                 <TouchableOpacity
                   className="bg-[#ECEEFF] p-2 rounded-full"
                   onPress={() => {
-                    if (handlingroute) {
+                    if (route) {
+                      route();
+                    } else if (handlingroute) {
                       handlingroute();
                     } else {
                       if (router.canGoBack()) {

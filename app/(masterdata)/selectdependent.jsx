@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { router } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { ScrollView, Text, TouchableOpacity, View } from "react-native";
 import { RadioButton } from "react-native-paper";
@@ -10,6 +10,7 @@ import Custombutton from "../../components/custombutton";
 import { useSubContext } from "../../context/subscriptioncontext";
 import { AllBabiesApi } from "../../services/calls";
 export default function Selectdependent() {
+  const { sub } = useLocalSearchParams();
   const { storePackageData } = useSubContext();
   const [checked, setChecked] = useState("first");
   const [selectBaby, setSelectbaby] = useState("");
@@ -23,7 +24,10 @@ export default function Selectdependent() {
       className="flex-1 bg-background"
       contentContainerStyle={{ paddingBottom: 100 }}
     >
-      <CustomHeader title="Select Dependent" />
+      <CustomHeader
+        title="Select Dependent"
+        route={() => router.replace("/(subscription)")}
+      />
       <View className="p-3 m-3">
         <Text>
           Lorem ipsum dolor sit amet consectetur. Pharetra netus mattis faucibus
@@ -77,7 +81,13 @@ export default function Selectdependent() {
         </TouchableOpacity>
         <Custombutton
           label={"Submit"}
-          onPress={() => router.push("/freetrailsub")}
+          onPress={() => {
+            if (sub === "true") {
+              router.push("choosesubscription");
+            } else {
+              router.push("/freetrailsub");
+            }
+          }}
           buttonstyles={"flex-1"}
           textstyle={"font-bold text-white"}
         />
