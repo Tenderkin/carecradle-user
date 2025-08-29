@@ -3,7 +3,6 @@ import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { ScrollView, Text, TouchableOpacity, View } from "react-native";
 import { RadioButton } from "react-native-paper";
-import Dependentcard from "../../components/cards/dependentcard";
 import Selectbabycard from "../../components/cards/selectbabycard";
 import CustomHeader from "../../components/customHeader";
 import Custombutton from "../../components/custombutton";
@@ -14,6 +13,7 @@ export default function Selectdependent() {
   const { storePackageData } = useSubContext();
   const [checked, setChecked] = useState("first");
   const [selectBaby, setSelectbaby] = useState("");
+  const [err, setErr] = useState("");
   const { data } = useQuery({
     queryKey: ["allbabies"],
     queryFn: AllBabiesApi,
@@ -34,7 +34,7 @@ export default function Selectdependent() {
           tellus dui in.
         </Text>
       </View>
-      <Dependentcard />
+      {/* <Dependentcard /> */}
       {/**select dependent */}
       <View className="mx-10 p-4 bg-white shadow-md rounded-md mt-10 ">
         <Text className="font-interMedium text-[14px]">Select Dependent</Text>
@@ -69,12 +69,15 @@ export default function Selectdependent() {
                 key={index}
                 data={baby}
                 isselectBaby={selectBaby === baby._id}
-                setSelectbaby={setSelectbaby}
+                setSelectbaby={(item) => {
+                  setErr("");
+                  setSelectbaby(item);
+                }}
               />
             );
           })}
       </View>
-
+      {err && <Text className="text-red-500 text-center my-3">{err}</Text>}
       <View className="flex flex-row items-center gap-x-3 justify-center mx-4 mt-7">
         <TouchableOpacity className="border border-[#5F47FF] rounded-lg p-3 flex-1">
           <Text className="text-[#5F47FF] text-center">Cancel</Text>
@@ -82,6 +85,10 @@ export default function Selectdependent() {
         <Custombutton
           label={"Submit"}
           onPress={() => {
+            if (!selectBaby) {
+              setErr("Please select baby");
+              return;
+            }
             if (sub === "true") {
               router.push("choosesubscription");
             } else {

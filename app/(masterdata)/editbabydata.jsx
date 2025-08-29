@@ -94,6 +94,7 @@ export default function EditBabyData() {
       const statusCode = AddBaby.status;
       if (successData?.status === "success" || statusCode === 200) {
         console.log("baby data addded");
+        router.back();
       }
     },
     onError: () => {
@@ -113,6 +114,7 @@ export default function EditBabyData() {
       if (successData?.status === "success" || statusCode === 200) {
         console.log("baby data addded");
         Alert.alert("updated");
+        router.back();
       }
     },
     onError: () => {
@@ -184,7 +186,7 @@ export default function EditBabyData() {
         } else {
           AddBaby.mutate(formdata);
         }
-        router.back();
+        // router.back();
       },
     });
   // console.log("formik errros", errors);

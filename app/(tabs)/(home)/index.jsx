@@ -20,6 +20,7 @@ import BodyBata1 from "../../../assets/svgs/bd1";
 import UpdateSlot1 from "../../../assets/svgs/Frame1";
 import { ActiveSubscriptionCard } from "../../../components/home/activesubscription";
 import HomeCarousel from "../../../components/home/banners";
+import { FreeTrailCard } from "../../../components/home/freetrailcard";
 import { KYCStatus } from "../../../components/home/KYCstatus";
 import { JoinYogaSession } from "../../../components/home/yogasession";
 import { YourTodayBokkings } from "../../../components/ui/youtTodayBooking";
@@ -64,7 +65,6 @@ function HomeScreen() {
     queryKey: ["subscriptionstatus"],
     queryFn: SubscriptionStatusApi,
   });
-  console.log("subscriptionstatus", subscriptionstatus);
   const { data: yogasessions } = useQuery({
     queryKey: ["yogasessions"],
     queryFn: GetYogaSessionsApi,
@@ -73,6 +73,7 @@ function HomeScreen() {
     queryKey: ["todaybookings"],
     queryFn: GetTodayBookingsApi,
   });
+  console.log("subscriptionstatus", todaybookings);
 
   return (
     <ScrollView
@@ -128,7 +129,11 @@ function HomeScreen() {
             <View>
               {subscriptionstatus?.data?.subscriptions.length > 0 &&
                 subscriptionstatus?.data?.subscriptions.map((item, index) => {
-                  return <ActiveSubscriptionCard key={index} data={item} />;
+                  return !item?.isTrial ? (
+                    <ActiveSubscriptionCard key={index} data={item} />
+                  ) : (
+                    <FreeTrailCard key={index} data={item} />
+                  );
                 })}
             </View>
           </CopilotText>
@@ -157,7 +162,7 @@ function HomeScreen() {
             <CopilotText style={{ fontSize: 18, marginBottom: 20 }}>
               <TouchableOpacity
                 className="flex-1 shadow-lg"
-                onPress={() => router.push("/updateslot")}
+                onPress={() => router.push("/usermasterdata")}
               >
                 <UpdateSlot1 />
               </TouchableOpacity>

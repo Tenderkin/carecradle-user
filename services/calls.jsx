@@ -132,11 +132,26 @@ export const UpdateBabysApi = async ({ id, data }) => {
   return res;
 };
 //pause subscription
-export const PauseSubscriptionApi = async (data) => {
+export const PauseSubscriptionApi = async ({ id, data }) => {
+  const res = await AxiosServices.request(
+    `/user/pause-subscription/${id}`,
+    "POST",
+    data
+  );
+  return res;
+};
+//gwt paused dates
+export const GetPausedDatesApi = async () => {
+  const res = await AxiosServices.request(`/user/paused-dates`, "GET");
+  return res;
+};
+//cancel subscription
+export const CancelSubscriptionApi = async (payload) => {
+  console.log("cancel data", payload); // should now show { subscriptionId: "xyz" }
   const res = await AxiosServices.request(
     `/user/cancel-subscription`,
     "POST",
-    data
+    payload
   );
   return res;
 };

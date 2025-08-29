@@ -16,7 +16,7 @@ export default function Usermasterdata() {
     queryKey: ["allbabies"],
     queryFn: AllBabiesApi,
   });
-  // console.log("all babies", allbabies);
+  console.log("all babies", allbabies);
   return (
     <View className="flex-1 bg-background">
       <CustomHeader

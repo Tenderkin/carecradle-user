@@ -9,6 +9,7 @@ export default function _layout() {
         name="usermasterdata"
         // options={{ title: "User Master Data" }}
       />
+      <Stack.Screen name="updateslot" />
     </Stack>
   );
 }

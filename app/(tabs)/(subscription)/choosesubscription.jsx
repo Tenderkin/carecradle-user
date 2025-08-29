@@ -56,7 +56,10 @@ export default function ChooseSubscription() {
       //   setApiErr(errorMsg);
     },
   });
-  const VerifyOrderMutation = useCustomMutation(VerifyOrderApi);
+  const VerifyOrderMutation = useCustomMutation(
+    VerifyOrderApi,
+    "subscriptionstatus"
+  );
   useMutationEffect({
     isSuccess: VerifyOrderMutation.isSuccess,
     isError: VerifyOrderMutation.isError,
@@ -122,16 +125,19 @@ export default function ChooseSubscription() {
         console.log("payment data 🤣🤫😍👌🏠🏠🏠🏠🏠🏠🏠", data);
         const formdata = new FormData();
         const Verifydata = {
-          subscriptionId: subscriptionPackage?.id,
-          orderId: data?.razorpay_order_id,
+          carePackageId: subscriptionPackage?.id,
+          razorpay_order_id: orderId,
           razorpay_payment_id: data?.razorpay_payment_id,
           razorpay_signature: data?.razorpay_signature,
         };
-        formdata.append("subscriptionId", subscriptionPackage?.id);
-        formdata.append("orderId", data?.razorpay_order_id);
+        formdata.append("carePackageId", subscriptionPackage?.id);
+        formdata.append("razorpay_order_id", orderId);
         formdata.append("razorpay_payment_id", data?.razorpay_payment_id);
         formdata.append("razorpay_signature", data?.razorpay_signature);
-
+        console.log(
+          "VerifydataVerifydataVerifydataVerifydataVerifydata",
+          Verifydata
+        );
         VerifyOrderMutation.mutate(Verifydata);
       })
       .catch((error) => {

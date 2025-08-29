@@ -1,8 +1,8 @@
 import { ScrollView, Text, TouchableOpacity, View } from "react-native";
-import Dependentcard from "../../../components/cards/dependentcard";
-import Custombutton from "../../../components/custombutton";
-import CustomHeader from "../../../components/customHeader";
-import { AllTimeSlots } from "../../../components/subscription/AllTimeSlots";
+import Dependentcard from "../../components/cards/dependentcard";
+import Custombutton from "../../components/custombutton";
+import CustomHeader from "../../components/customHeader";
+import { AllTimeSlots } from "../../components/subscription/AllTimeSlots";
 
 export default function Updateslot() {
   return (

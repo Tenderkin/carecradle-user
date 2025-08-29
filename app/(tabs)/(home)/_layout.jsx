@@ -4,7 +4,6 @@ export default function _layout() {
   return (
     <Stack>
       <Stack.Screen name="index" />
-      <Stack.Screen name="updateslot" />
     </Stack>
   );
 }

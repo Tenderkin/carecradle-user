@@ -46,7 +46,10 @@ export default function Pausesubscription() {
     });
   };
 
-  const PauseSubcriptionMutation = useCustomMutation(PauseSubscriptionApi);
+  const PauseSubcriptionMutation = useCustomMutation(
+    PauseSubscriptionApi,
+    "subscriptionstatus"
+  );
   useMutationEffect({
     isSuccess: PauseSubcriptionMutation.isSuccess,
     isError: PauseSubcriptionMutation.isError,
@@ -155,7 +158,7 @@ export default function Pausesubscription() {
               pauseDates: alldates,
               reason: reason,
             };
-            PauseSubcriptionMutation.mutate(data);
+            PauseSubcriptionMutation.mutate({ id: id, data: data });
           }}
         />
       </View>

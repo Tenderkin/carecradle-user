@@ -1,9 +1,69 @@
+import { useQuery } from "@tanstack/react-query";
 import { router } from "expo-router";
-import { Dimensions, Image, Text, TouchableOpacity, View } from "react-native";
+import { useState } from "react";
+import {
+  Alert,
+  Dimensions,
+  Image,
+  Modal,
+  Pressable,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
 import BabyIcon from "../../assets/svgs/baby";
 import images from "../../constants/images";
+import { useModal } from "../../context/modalcontext";
+import { useMutationEffect } from "../../hooks/ApiHook";
+import { useCustomMutation } from "../../hooks/customMutation";
+import { CancelSubscriptionApi, GetPausedDatesApi } from "../../services/calls";
+
+function isFutureDate(dateString) {
+  const inputDate = new Date(dateString);
+  const today = new Date();
+
+  // remove time part from today for accurate comparison
+  today.setHours(0, 0, 0, 0);
+
+  return inputDate > today;
+}
+
 export const ActiveSubscriptionCard = ({ data }) => {
+  const { ShowGlobalModal } = useModal();
   const { width } = Dimensions.get("window");
+  const [shoModal, setShoModal] = useState(false);
+  console.log("iddddddddddddddddddd", data?.subscriptionId);
+  const { data: pauseddays } = useQuery({
+    queryKey: ["pauseddays"],
+    queryFn: GetPausedDatesApi,
+  });
+
+  const CancelSubMutation = useCustomMutation(
+    CancelSubscriptionApi,
+    "subscriptionstatus"
+  );
+  useMutationEffect({
+    isSuccess: CancelSubMutation.isSuccess,
+    isError: CancelSubMutation.isError,
+    onSuccess: async () => {
+      const successData = CancelSubMutation;
+      const statusCode = CancelSubMutation.status;
+      if (successData?.status === "success" || statusCode === 200) {
+        console.log("sdfdfddf");
+        router.replace({
+          pathname: "/paumentfailed",
+          params: { cancelled: "true" },
+        });
+      }
+    },
+    onError: () => {
+      const errorMsg =
+        CancelSubMutation.error?.response?.data?.message ||
+        "Failed to add user!";
+      // console.log(errorMsg);
+      //   setApiErr(errorMsg);
+    },
+  });
   return (
     <View className="self-center my-3 mb-4 relative">
       <View
@@ -27,7 +87,11 @@ export const ActiveSubscriptionCard = ({ data }) => {
           </Text>
         </View>
         <View className="absolute top-2 right-3 flex flex-col items-end">
-          {/* <Text className="text-[14px] underline">Days Paused</Text> */}
+          {!isFutureDate(data?.startDate) && (
+            <TouchableOpacity onPress={() => setShoModal(true)}>
+              <Text className="text-[14px] underline">Days Paused</Text>
+            </TouchableOpacity>
+          )}
           <View className="mt-4 flex flex-row gap-x-2">
             <View className="items-start">
               <Text className="text-[#4225AE] font-bold">
@@ -43,29 +107,68 @@ export const ActiveSubscriptionCard = ({ data }) => {
             </View>
           </View>
         </View>
-        <View className="absolute bottom-4 flex-1 flex-row items-center justify-center self-center px-3 gap-x-2">
-          <TouchableOpacity
-            className="border-[1px] border-primary p-3 rounded-md "
-            onPress={() => {
-              router.push({
-                pathname: "/pausesubscription",
-                params: { id: data?.subscriptionId },
-              });
-            }}
-          >
-            <Text className="text-primary text-center font-interMedium">
-              Pause Subscription
-            </Text>
-          </TouchableOpacity>
-          <TouchableOpacity
-            className="bg-primary p-3 rounded-md "
-            onPress={() => router.push("/videoconsultation")}
-          >
-            <Text className="font-interMedium text-white">
-              Video Consultation
-            </Text>
-          </TouchableOpacity>
-        </View>
+
+        {isFutureDate(data?.startDate) ? (
+          <View className="absolute bottom-4 flex-1 flex-row items-center justify-center self-center px-3 gap-x-2">
+            <TouchableOpacity
+              className={`border-[1px] border-red-500 p-3 rounded-md `}
+              onPress={() => {
+                ShowGlobalModal(
+                  true, // show modal
+                  "Are You Sure Want To Cancel Your Subscription?", // title
+                  "notified", // description
+                  () => router.push("/paymentsuccess"), // event when pressing Yes,
+                  "Continue",
+                  true,
+                  () => {
+                    const payload = {
+                      subscriptionId: data?.subscriptionId, // <-- outer data
+                    };
+                    console.log(payload);
+                    CancelSubMutation.mutate(payload);
+                  }
+                );
+              }}
+            >
+              <Text className="text-red-500 text-center font-interMedium">
+                Cancel Subscription
+              </Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              className="bg-primary p-3 rounded-md flex-1"
+              // onPress={() => router.push("/videoconsultation")}
+            >
+              <Text className="font-interMedium text-white text-center">
+                Upgrade
+              </Text>
+            </TouchableOpacity>
+          </View>
+        ) : (
+          <View className="absolute bottom-4 flex-1 flex-row items-center justify-center self-center px-3 gap-x-2">
+            <TouchableOpacity
+              className={`border-[1px] border-primary p-3 rounded-md ${data?.daysPaused >= 3 && "opacity-40"} `}
+              disabled={data?.daysPaused >= 3}
+              onPress={() => {
+                router.push({
+                  pathname: "/pausesubscription",
+                  params: { id: data?.subscriptionId },
+                });
+              }}
+            >
+              <Text className="text-primary text-center font-interMedium">
+                Pause Subscription
+              </Text>
+            </TouchableOpacity>
+            <TouchableOpacity
+              className="bg-primary p-3 rounded-md "
+              onPress={() => router.push("/videoconsultation")}
+            >
+              <Text className="font-interMedium text-white">
+                Video Consultation
+              </Text>
+            </TouchableOpacity>
+          </View>
+        )}
       </View>
       <View
         className="flex flex-row items-center gap-x-2 bg-[#C2DCFF] absolute -top-3 px-2 py-1"
@@ -77,6 +180,55 @@ export const ActiveSubscriptionCard = ({ data }) => {
         <BabyIcon />
         <Text>{data?.babyName}</Text>
       </View>
+
+      <Modal
+        visible={shoModal}
+        transparent={true}
+        animationType="fade"
+        onRequestClose={() => setShoModal(false)}
+      >
+        <View
+          className="flex-1 justify-center items-center"
+          style={{ backgroundColor: "rgba(0,0,0,0.4)" }}
+        >
+          <Pressable
+            style={{
+              flex: 1,
+              width: "100%",
+              justifyContent: "center",
+              alignItems: "center",
+            }}
+            onPress={() => setShoModal(false)}
+          >
+            <View
+              className="bg-white mx-4 p-6 rounded-md "
+              style={{
+                width: "95%",
+              }}
+              onStartShouldSetResponder={() => true} // <-- prevent clicks inside from closing
+            >
+              <Text className="text-[16px] font-interMedium text-center mb-2">
+                Days Puased Details
+              </Text>
+              <Text className="text-[#5D5D5D] text-center">
+                {" "}
+                The Plan has been paused on{" "}
+                {pauseddays?.data?.pauseDetails?.length > 0 &&
+                  pauseddays?.data?.pauseDetails.map((item, index) => {
+                    const isLast =
+                      index === pauseddays?.data?.pauseDetails.length - 1;
+                    return (
+                      <Text key={index} className="text-primary">
+                        {item?.pausedOn}
+                        {!isLast && ", "}
+                      </Text>
+                    );
+                  })}
+              </Text>
+            </View>
+          </Pressable>
+        </View>
+      </Modal>
     </View>
   );
 };
