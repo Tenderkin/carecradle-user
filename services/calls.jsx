@@ -131,3 +131,12 @@ export const UpdateBabysApi = async ({ id, data }) => {
   const res = await AxiosServices.request(`/user/baby/edit/${id}`, "PUT", data);
   return res;
 };
+//pause subscription
+export const PauseSubscriptionApi = async (data) => {
+  const res = await AxiosServices.request(
+    `/user/cancel-subscription`,
+    "POST",
+    data
+  );
+  return res;
+};

@@ -1,5 +1,6 @@
 import { Ionicons } from "@expo/vector-icons";
 import { useQuery } from "@tanstack/react-query";
+import { router } from "expo-router";
 import { useState } from "react";
 import { ScrollView, Text, View } from "react-native";
 import FreeTrailCalender from "../../../components/calenders/freetrailcalender";
@@ -32,6 +33,7 @@ export default function FreeTrailSub() {
       const statusCode = CreatOrderMutation.status;
       if (successData?.status === "success" || statusCode === 200) {
         console.log("sdfdfddf");
+        router.replace("/(home)");
       }
     },
     onError: () => {

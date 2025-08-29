@@ -8,6 +8,7 @@ export default function _layout() {
         name="kycverification"
         options={{ title: "KYC Verification" }}
       />
+      <Stack.Screen name="pausesubscription" />
     </Stack>
   );
 }

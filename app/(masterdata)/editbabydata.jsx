@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { useLocalSearchParams } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import { useFormik } from "formik";
 import { useEffect, useState } from "react";
 import {
@@ -84,7 +84,7 @@ export default function EditBabyData() {
     }
   }, [babyData?.data?.baby]);
 
-  const AddBaby = useCustomMutation(AddBabyDataApi);
+  const AddBaby = useCustomMutation(AddBabyDataApi, "allbabies");
   useMutationEffect({
     isSuccess: AddBaby.isSuccess,
     isError: AddBaby.isError,
@@ -184,6 +184,7 @@ export default function EditBabyData() {
         } else {
           AddBaby.mutate(formdata);
         }
+        router.back();
       },
     });
   // console.log("formik errros", errors);

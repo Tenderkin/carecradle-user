@@ -1,0 +1,222 @@
+import { Entypo, FontAwesome5, Ionicons } from "@expo/vector-icons";
+import { useLocalSearchParams } from "expo-router";
+import { useState } from "react";
+import {
+  Alert,
+  Modal,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from "react-native";
+import { Calendar } from "react-native-calendars";
+import CustomHeader from "../../components/customHeader";
+import Custombutton from "../../components/custombutton";
+import { useMutationEffect } from "../../hooks/ApiHook";
+import { useCustomMutation } from "../../hooks/customMutation";
+import { PauseSubscriptionApi } from "../../services/calls";
+
+export default function Pausesubscription() {
+  const { id } = useLocalSearchParams();
+  console.log(id);
+  const [isCalendarVisible, setIsCalendarVisible] = useState(false);
+  const [selectedDate, setSelectedDate] = useState(null);
+  const [alldates, setAlldates] = useState([]);
+  const [reason, setreason] = useState("");
+  const today = new Date().toISOString().split("T")[0];
+  const onDateSelect = (day) => {
+    setSelectedDate(day.dateString);
+    setIsCalendarVisible(false);
+  };
+
+  const openCalendar = () => {
+    setIsCalendarVisible(true);
+  };
+
+  const closeCalendar = () => {
+    setIsCalendarVisible(false);
+  };
+  const formatDate = (dateString) => {
+    if (!dateString) return "Select Date";
+    const date = new Date(dateString);
+    return date.toLocaleDateString("en-GB", {
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+    });
+  };
+
+  const PauseSubcriptionMutation = useCustomMutation(PauseSubscriptionApi);
+  useMutationEffect({
+    isSuccess: PauseSubcriptionMutation.isSuccess,
+    isError: PauseSubcriptionMutation.isError,
+    onSuccess: async () => {
+      const successData = PauseSubcriptionMutation;
+      console.log(
+        "success ",
+        successData?.data?.data?.orderId,
+        successData?.data?.data?.key_id
+      );
+      const statusCode = PauseSubcriptionMutation.status;
+      if (successData?.status === "success" || statusCode === 200) {
+        console.log("sdfdfddf");
+        Alert.alert("paused");
+      }
+    },
+    onError: () => {
+      const errorMsg =
+        PauseSubcriptionMutation.error?.response?.data?.message ||
+        "Failed to add user!";
+      // console.log(errorMsg);
+      //   setApiErr(errorMsg);
+    },
+  });
+  return (
+    <View className="flex-1 bg-background">
+      <CustomHeader title="Pause Subscription" />
+      <View className="m-3 p-2">
+        <Text>
+          Lorem ipsum dolor, sit amet consectetur adipisicing elit. Facilis
+          reiciendis fuga voluptates officiis voluptas sint ut ducimus maiores
+          corporis quod dolorum eius, cumque repudiandae, ipsa minus! Ipsam,
+          consectetur incidunt. Id?
+        </Text>
+        <Text className="font-interMedium text-[15px] my-3">
+          Select upto 3 dates
+        </Text>
+        <View className="flex flex-row items-center justify-between gap-x-4">
+          <TouchableOpacity
+            onPress={openCalendar}
+            className="border-[1px]  border-[#5D5D5D] p-3 px-4 rounded-xl flex-1 flex-row items-center justify-between"
+          >
+            <Text>{formatDate(selectedDate) || "dd - mm - yyyy"} </Text>
+            <FontAwesome5 name="calendar-day" size={24} color="black" />
+          </TouchableOpacity>
+          <TouchableOpacity
+            className="bg-primary p-3 rounded-lg px-10"
+            onPress={() => {
+              if (!selectedDate) {
+                return;
+              }
+              if (alldates.length === 0) {
+                setAlldates([selectedDate]);
+              } else {
+                setAlldates((...prev) => [...prev, selectedDate]);
+                setSelectedDate("");
+              }
+            }}
+          >
+            <Text className="text-white font-interMedium">Add</Text>
+          </TouchableOpacity>
+        </View>
+        <View className="mt-5">
+          {alldates.length > 0 &&
+            alldates.map((item, index) => {
+              return (
+                <View
+                  key={index}
+                  className="bg-[#ECEEFF] p-3 px-10 flex flex-row justify-between items-center mb-1"
+                >
+                  <Text>{item}</Text>
+                  <TouchableOpacity
+                    onPress={() => {
+                      const res = alldates.filter((value) => item !== value);
+                      setAlldates(res);
+                    }}
+                  >
+                    <Entypo name="cross" size={24} color="black" />
+                  </TouchableOpacity>
+                </View>
+              );
+            })}
+        </View>
+        <Text className="font-interMedium text-[15px] my-3">
+          Reason for pause
+        </Text>
+        <View className="bg-white p-2 mt-2 rounded-lg">
+          <TextInput
+            multiline={true}
+            placeholder={"Please provide a reason for pausing the service..."}
+            value={reason}
+            // name={name}
+            onChangeText={(text) => setreason(text)}
+            style={{
+              textAlignVertical: "top",
+              minHeight: 120, // set height for multiline
+            }}
+          />
+        </View>
+        <Custombutton
+          label={"Submit"}
+          buttonstyles={"mt-20"}
+          onPress={() => {
+            const data = {
+              subscriptionId: id,
+              pauseDates: alldates,
+              reason: reason,
+            };
+            PauseSubcriptionMutation.mutate(data);
+          }}
+        />
+      </View>
+      <Modal
+        visible={isCalendarVisible}
+        transparent={true}
+        animationType="slide"
+        onRequestClose={closeCalendar}
+      >
+        <View className="flex-1 justify-center items-center bg-black/50">
+          <View className="bg-white m-5 rounded-lg p-4 w-11/12">
+            <View className="flex-row justify-between items-center mb-4">
+              <Text className="text-lg font-bold">Select Date of Birth</Text>
+              <TouchableOpacity onPress={closeCalendar}>
+                <Ionicons name="close" size={24} color="black" />
+              </TouchableOpacity>
+            </View>
+
+            <Calendar
+              onDayPress={onDateSelect}
+              markedDates={
+                selectedDate
+                  ? {
+                      [selectedDate]: {
+                        selected: true,
+                        selectedColor: "#5F47FF",
+                        selectedTextColor: "#ffffff",
+                      },
+                    }
+                  : {}
+              }
+              // Prevent future dates
+              theme={{
+                selectedDayBackgroundColor: "#5F47FF",
+                selectedDayTextColor: "#ffffff",
+                todayTextColor: "#5F47FF",
+                dayTextColor: "#2d4150",
+                textDisabledColor: "#d9e1e8",
+                arrowColor: "#5F47FF",
+                monthTextColor: "#2d4150",
+                indicatorColor: "#5F47FF",
+                textDayFontFamily: "System",
+                textMonthFontFamily: "System",
+                textDayHeaderFontFamily: "System",
+                textDayFontSize: 16,
+                textMonthFontSize: 18,
+                textDayHeaderFontSize: 13,
+              }}
+            />
+
+            <View className="flex-row justify-end mt-4 gap-x-3">
+              <TouchableOpacity
+                onPress={closeCalendar}
+                className="px-4 py-2 rounded-lg bg-gray-200"
+              >
+                <Text className="text-gray-700">Cancel</Text>
+              </TouchableOpacity>
+            </View>
+          </View>
+        </View>
+      </Modal>
+    </View>
+  );
+}

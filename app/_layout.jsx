@@ -4,7 +4,6 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useFonts } from "expo-font";
 import { router, Stack } from "expo-router";
-import { StatusBar } from "expo-status-bar";
 import React, { useEffect } from "react";
 import { PaperProvider } from "react-native-paper";
 import "react-native-reanimated";
@@ -78,7 +77,7 @@ export default function RootLayout() {
           </AuthProvider>
         </ModalContextProvider>
       </PaperProvider>
-      <StatusBar style="auto" />
+      {/* <StatusBar style="light" backgroundColor="green" /> */}
     </QueryClientProvider>
   );
 }

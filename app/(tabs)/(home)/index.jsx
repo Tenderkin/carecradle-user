@@ -64,7 +64,7 @@ function HomeScreen() {
     queryKey: ["subscriptionstatus"],
     queryFn: SubscriptionStatusApi,
   });
-
+  console.log("subscriptionstatus", subscriptionstatus);
   const { data: yogasessions } = useQuery({
     queryKey: ["yogasessions"],
     queryFn: GetYogaSessionsApi,

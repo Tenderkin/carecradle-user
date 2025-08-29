@@ -50,7 +50,7 @@ export default function Index() {
   const { values, setFieldValue, errors, touched, handleBlur, handleSubmit } =
     useFormik({
       initialValues: {
-        phoneNumber: "",
+        phoneNumber: "6303388146",
       },
       validationSchema: LoginInYup,
       onSubmit: () => {

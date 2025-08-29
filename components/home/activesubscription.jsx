@@ -44,7 +44,15 @@ export const ActiveSubscriptionCard = ({ data }) => {
           </View>
         </View>
         <View className="absolute bottom-4 flex-1 flex-row items-center justify-center self-center px-3 gap-x-2">
-          <TouchableOpacity className="border-[1px] border-primary p-3 rounded-md ">
+          <TouchableOpacity
+            className="border-[1px] border-primary p-3 rounded-md "
+            onPress={() => {
+              router.push({
+                pathname: "/pausesubscription",
+                params: { id: data?.subscriptionId },
+              });
+            }}
+          >
             <Text className="text-primary text-center font-interMedium">
               Pause Subscription
             </Text>

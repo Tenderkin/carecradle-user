@@ -34,9 +34,14 @@ export default function Verification() {
     onSuccess: async () => {
       const successData = OTPMutation;
       const statusCode = OTPMutation.status;
+      console.log("otp success data", successData);
       if (successData?.status === "success" || statusCode === 200) {
         await HandleLogin(phoneNumber);
-        router.push("/personalinfo");
+        if (successData?.data?.data?.isProfileSubmitted) {
+          router.replace("/(home)");
+        } else {
+          router.push("/personalinfo");
+        }
       }
     },
     onError: () => {
