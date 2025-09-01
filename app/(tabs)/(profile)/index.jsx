@@ -82,7 +82,14 @@ export default function Index() {
 
         <View className="flex flex-row  gap-x-3">
           <View className="flex-1" style={{ height: width * 0.45 }}>
-            <TouchableOpacity onPress={() => router.push("/personalinfo")}>
+            <TouchableOpacity
+              onPress={() =>
+                router.push({
+                  pathname: "/personalinfo",
+                  params: { type: "update" },
+                })
+              }
+            >
               <Image
                 source={images.frame}
                 className="w-full h-full relative "
@@ -115,7 +122,9 @@ export default function Index() {
               <View className="absolute " style={{ bottom: 60, left: 20 }}>
                 <View className="flex flex-row items-center">
                   <BabyIcon />
-                  <Text className="ml-2 font-bold text-[#5F47FF]">3</Text>
+                  <Text className="ml-2 font-bold text-[#5F47FF]">
+                    {profileData?.babiesCount}
+                  </Text>
                 </View>
               </View>
             </TouchableOpacity>

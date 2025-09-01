@@ -1,7 +1,9 @@
-import { FontAwesome5 } from "@expo/vector-icons";
+import { router } from "expo-router";
 import { useState } from "react";
 import {
+  Image,
   Modal,
+  Pressable,
   ScrollView,
   Text,
   TextInput,
@@ -10,9 +12,20 @@ import {
 } from "react-native";
 import { RadioButton } from "react-native-paper";
 import StarIcon from "../../assets/svgs/starIcon";
+import { useMutationEffect } from "../../hooks/ApiHook";
+import { useCustomMutation } from "../../hooks/customMutation";
+import { AddReviewApi } from "../../services/calls";
 import Custombutton from "../custombutton";
 
-export default function NurseReviewModal({ isModalVisible, onclose }) {
+export default function NurseReviewModal({
+  isModalVisible,
+  onclose,
+  image,
+  name,
+  otp,
+  dateId,
+}) {
+  console.log("image", image);
   const [rating, setRating] = useState(2);
   const options = [
     "User behavior was good.",
@@ -31,9 +44,31 @@ export default function NurseReviewModal({ isModalVisible, onclose }) {
   ];
   const [reason, setReason] = useState("");
   const [otherReason, setOtherReason] = useState("");
+
+  const AddReviewMutation = useCustomMutation(AddReviewApi, "todaybookings");
+  useMutationEffect({
+    isSuccess: AddReviewMutation.isSuccess,
+    isError: AddReviewMutation.isError,
+    onSuccess: async () => {
+      const successData = AddReviewMutation;
+      console.log("success ", successData?.data?.data?.otp);
+      const statusCode = AddReviewMutation.status;
+      if (successData?.status === "success" || statusCode === 200) {
+        router.replace({
+          pathname: "/paymentsuccess",
+          params: { comingFrom: "review" },
+        });
+      }
+    },
+    onError: () => {
+      const errorMsg =
+        AddReviewMutation.error?.message || "Failed to add user!";
+      // setApiErr(errorMsg);
+    },
+  });
   return (
     <Modal
-      visible={!isModalVisible}
+      visible={isModalVisible}
       transparent={true}
       animationType="fade"
       onRequestClose={onclose}
@@ -42,106 +77,130 @@ export default function NurseReviewModal({ isModalVisible, onclose }) {
         className="flex-1 justify-center items-center"
         style={{ backgroundColor: "rgba(0,0,0,0.4)" }}
       >
-        <View
-          className="bg-white mx-4 p-6 rounded-md "
-          style={{
-            width: "95%",
-          }}
-        >
-          <ScrollView
-            showsVerticalScrollIndicator={false}
-            contentContainerStyle={{ paddingBottom: 20 }}
+        <Pressable onPress={onclose} className="absolute w-full h-full" />
+
+        {/* Modal content */}
+        <Pressable onPress={() => {}} className="w-[95%]">
+          <View
+            className="bg-white mx-4 p-6 rounded-md "
+            style={{
+              width: "95%",
+            }}
           >
-            <View>
-              <View className="flex flex-row justify-between items-start">
-                <View className="flex flex-row items-center gap-x-4 ">
-                  <FontAwesome5 name="user-circle" size={24} color="black" />
-                  <View>
-                    <Text className="text-[15px] font-interMedium">
-                      Nurse Name
-                    </Text>
-                    <View className="flex flex-row items-center px-1 py-3 gap-x-2">
-                      {Array.from({ length: 5 }).map((_, index) => (
-                        <TouchableOpacity
-                          key={index}
-                          onPress={() => setRating(index)}
-                        >
-                          <StarIcon
-                            color={index <= rating ? "#5F47FF" : "#D1D1D1"}
-                          />
-                        </TouchableOpacity>
-                      ))}
+            <ScrollView
+              showsVerticalScrollIndicator={false}
+              contentContainerStyle={{ paddingBottom: 20 }}
+            >
+              <View>
+                <View className="flex flex-row justify-between items-start">
+                  <View className="flex flex-row items-center gap-x-4 ">
+                    <Image
+                      source={{
+                        uri: `${process.env.EXPO_PUBLIC_BASEURL}${image}`,
+                      }}
+                      className="w-10 h-10 rounded-full"
+                      resizeMode="cover"
+                    />
+                    <View>
+                      <Text className="text-[15px] font-interMedium">
+                        {name}
+                      </Text>
+                      <View className="flex flex-row items-center px-1 py-3 gap-x-2">
+                        {Array.from({ length: 5 }).map((_, index) => (
+                          <TouchableOpacity
+                            key={index}
+                            onPress={() => setRating(index)}
+                          >
+                            <StarIcon
+                              color={index <= rating ? "#5F47FF" : "#D1D1D1"}
+                            />
+                          </TouchableOpacity>
+                        ))}
+                      </View>
                     </View>
                   </View>
-                </View>
-                <View>
-                  <Text className="text-[#4F4F4F]">Check Out OTP :</Text>
-                  <Text
-                    className="text-[#4225AE] font-semibold "
-                    style={{
-                      fontSize: 30,
-                    }}
-                  >
-                    1 2 3 4
-                  </Text>
-                </View>
-              </View>
-              <View className="p-3 m-3 ">
-                {options.map((item, index) => {
-                  return (
-                    <TouchableOpacity
-                      onPress={() => setReason(item)}
-                      key={index}
-                      className="flex flex-row items-center gap-x-4"
+                  <View>
+                    <Text className="text-[#4F4F4F]">Check Out OTP :</Text>
+                    <Text
+                      className="text-[#4225AE] font-semibold "
+                      style={{
+                        fontSize: 30,
+                      }}
                     >
-                      <RadioButton
-                        value="first"
-                        status={reason === item ? "checked" : "unchecked"}
-                        onPress={() => setReason(item)}
-                      />
-                      <Text>{item}</Text>
-                    </TouchableOpacity>
-                  );
-                })}
-                {reason === "Other (please specify)" && (
-                  <View className="flex flex-row flex-wrap justify-start items-center gap-x-3 mt-3">
-                    {others.map((item, index) => {
-                      return (
-                        <TouchableOpacity
-                          key={index}
-                          className={`${otherReason === item ? "bg-primary border-primary" : "bg-[#ECEEFF]"} rounded-full p-3 mb-2`}
-                          onPress={() => setOtherReason(item)}
-                        >
-                          <Text
-                            className={`${otherReason === item ? "text-white" : "text-black"}`}
-                          >
-                            {item}
-                          </Text>
-                        </TouchableOpacity>
-                      );
-                    })}
+                      {otp || "0000"}
+                    </Text>
                   </View>
-                )}
-                <View className="my-4">
-                  <Text className="text-[15px] font-interMedium">
-                    Please Specify Here{" "}
-                    {reason === "Other (please specify)" && "*"}
-                  </Text>
-                  <TextInput
-                    className="bg-[#F6F6F6] rounded-lg p-3"
-                    style={{ height: 130 }}
-                    multiline
-                    textAlignVertical="top"
-                    placeholder="Type something..."
-                  />
                 </View>
-                <View className="mt-7 w-full self-center">
-                  <Custombutton label={"Submit"} />
+                <View className="p-3 m-3 ">
+                  {options.map((item, index) => {
+                    return (
+                      <TouchableOpacity
+                        onPress={() => setReason(item)}
+                        key={index}
+                        className="flex flex-row items-center gap-x-4"
+                      >
+                        <RadioButton
+                          value="first"
+                          status={reason === item ? "checked" : "unchecked"}
+                          onPress={() => setReason(item)}
+                        />
+                        <Text>{item}</Text>
+                      </TouchableOpacity>
+                    );
+                  })}
+                  {reason === "Other (please specify)" && (
+                    <View className="flex flex-row flex-wrap justify-start items-center gap-x-3 mt-3">
+                      {others.map((item, index) => {
+                        return (
+                          <TouchableOpacity
+                            key={index}
+                            className={`${otherReason === item ? "bg-primary border-primary" : "bg-[#ECEEFF]"} rounded-full p-3 mb-2`}
+                            onPress={() => setOtherReason(item)}
+                          >
+                            <Text
+                              className={`${otherReason === item ? "text-white" : "text-black"}`}
+                            >
+                              {item}
+                            </Text>
+                          </TouchableOpacity>
+                        );
+                      })}
+                    </View>
+                  )}
+                  <View className="my-4">
+                    <Text className="text-[15px] font-interMedium">
+                      Please Specify Here{" "}
+                      {reason === "Other (please specify)" && "*"}
+                    </Text>
+                    <TextInput
+                      className="bg-[#F6F6F6] rounded-lg p-3"
+                      style={{ height: 130 }}
+                      multiline
+                      textAlignVertical="top"
+                      placeholder="Type something..."
+                    />
+                  </View>
+                  <View className="mt-7 w-full self-center">
+                    <Custombutton
+                      label={"Submit"}
+                      onPress={() => {
+                        const data = {
+                          rating: rating + 1,
+                          reviewText:
+                            reason === "Other (please specify)"
+                              ? otherReason
+                              : reason,
+                        };
+
+                        AddReviewMutation.mutate({ id: dateId, data: data });
+                      }}
+                    />
+                  </View>
                 </View>
               </View>
-            </View>
-          </ScrollView>
-        </View>
+            </ScrollView>
+          </View>
+        </Pressable>
       </View>
     </Modal>
   );

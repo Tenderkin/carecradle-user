@@ -1,5 +1,5 @@
 import { Entypo, FontAwesome, MaterialIcons } from "@expo/vector-icons";
-import { router } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import { useFormik } from "formik";
 import { useState } from "react";
 import {
@@ -22,6 +22,7 @@ import { useCustomMutation } from "../../hooks/customMutation";
 import { AddProfielApi } from "../../services/calls";
 
 export default function Index() {
+  const { type } = useLocalSearchParams();
   const insets = useSafeAreaInsets();
   const { phoneNumber, profileData } = useAuth();
   const [apiErr, setApiErr] = useState("");
@@ -35,7 +36,12 @@ export default function Index() {
       const statusCode = AddProfile.status;
       console.log("Profile Added", successData);
       if (successData?.status === "success" || statusCode === 200) {
-        router.push("/kycverification");
+        if (type === "update") {
+          router.back();
+          return;
+        } else {
+          router.push("/kycverification");
+        }
       }
     },
     onError: () => {
@@ -159,6 +165,8 @@ export default function Index() {
               label={
                 AddProfile.isPending ? (
                   <ActivityIndicator color={"#ffff"} />
+                ) : type === "update" ? (
+                  "Update"
                 ) : (
                   "Submit"
                 )

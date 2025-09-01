@@ -35,7 +35,6 @@ export const ActiveSubscriptionCard = ({ data }) => {
   const { data: pauseddays } = useQuery({
     queryKey: ["pauseddays"],
     queryFn: GetPausedDatesApi,
-    enabled: !isFutureDate,
   });
 
   const CancelSubMutation = useCustomMutation(
@@ -87,7 +86,7 @@ export const ActiveSubscriptionCard = ({ data }) => {
           </Text>
         </View>
         <View className="absolute top-2 right-3 flex flex-col items-end">
-          {isFutureDate(data?.startDate) && (
+          {isFutureDate(data?.startDate) && data?.daysPaused > 0 && (
             <TouchableOpacity onPress={() => setShoModal(true)}>
               <Text className="text-[14px] underline">Days Paused</Text>
             </TouchableOpacity>
@@ -97,6 +96,7 @@ export const ActiveSubscriptionCard = ({ data }) => {
               <Text className="text-[#4225AE] font-bold">
                 {data?.daysPaused}
               </Text>
+              {}{" "}
               <TouchableOpacity>
                 <Text className="text-[12px]">days paused</Text>
               </TouchableOpacity>

@@ -43,6 +43,7 @@ function HomeScreen() {
   console.log("isLastStep", isLastStep);
   // 👇 Auto start when component mounts
   const [tourShown, setTourShown] = useState(false);
+  const [isRefersh, setIsRefresh] = useState(false);
   useFocusEffect(
     useCallback(() => {
       async function StartWalkThroght() {

@@ -1,8 +1,9 @@
+import { router } from "expo-router";
 import { Text, TouchableOpacity, View } from "react-native";
 import BabyIcon from "../../assets/svgs/baby";
 import Custombutton from "../custombutton";
 
-export default function Subscriptiondetailscard({ previous = false }) {
+export default function Subscriptiondetailscard({ previous = false, data }) {
   return (
     <View
       className="bg-white  p-4 rounded-lg relative mb-10"
@@ -16,8 +17,10 @@ export default function Subscriptiondetailscard({ previous = false }) {
           <Text className="text-black text-[16px] font-bold">
             Care Plus Subscription
           </Text>
-          <Text className="text-[14px] my-2">8 Hours daily care</Text>
-          <Text className="text-[14px] ">₹75,000/ Month</Text>
+          <Text className="text-[14px] my-2">
+            {data?.hours} Hours daily care
+          </Text>
+          <Text className="text-[14px] ">₹{data?.price}/ Month</Text>
         </View>
         <View
           className="bg-green-400 px-5 py-3 rounded-full"
@@ -38,7 +41,9 @@ export default function Subscriptiondetailscard({ previous = false }) {
             paddingVertical: 20,
           }}
         >
-          <Text className="font-interMedium text-[14px]">28 days</Text>
+          <Text className="font-interMedium text-[14px]">
+            {data?.daysLeft} days
+          </Text>
           <Text>Until next renewal</Text>
           <Text className="text-[14px] font-interMedium mt-7">
             Remaining Days
@@ -51,15 +56,37 @@ export default function Subscriptiondetailscard({ previous = false }) {
             paddingVertical: 20,
           }}
         >
-          <Text className="font-interMedium text-[14px]">0 left</Text>
+          <Text className="font-interMedium text-[14px]">
+            {data?.daysPaused === 0 ? 3 : data?.daysPaused === 1 ? 2 : 0} left
+          </Text>
           <Text>Until next renewal</Text>
-          <Text className="text-[14px] font-interMedium mt-7">Pause Days:</Text>
-          <Text className="text-[11px]">16th - 18th</Text>
+          {data?.pauseRanges?.length > 0 ? (
+            <View className="mt-7">
+              <Text className="text-[14px] font-interMedium ">Pause Days:</Text>
+              {data?.pauseRanges.map((item, index) => (
+                <Text key={index} className="text-[11px]">
+                  {item}
+                  {data?.pauseRanges.length - 1 !== index ? "," : ""}
+                </Text>
+              ))}
+            </View>
+          ) : (
+            <Text className="mt-12">No Pause dates</Text>
+          )}
         </View>
       </View>
       {!previous && (
         <View className="flex flex-row items-center gap-x-3 justify-center mt-4">
-          <TouchableOpacity className="border border-[#5F47FF] rounded-lg p-3 flex-1">
+          <TouchableOpacity
+            className={`border border-[#5F47FF] rounded-lg p-3 flex-1 ${data?.pauseButton ? "" : "opacity-50"}`}
+            disabled={!data?.pauseButton}
+            onPress={() => {
+              router.push({
+                pathname: "/pausesubscription",
+                params: { id: data?.subscriptionId },
+              });
+            }}
+          >
             <Text className="text-[#5F47FF] text-center">
               Pause Subscription
             </Text>
@@ -84,7 +111,7 @@ export default function Subscriptiondetailscard({ previous = false }) {
         }}
       >
         <BabyIcon />
-        <Text>Baby 1</Text>
+        <Text>{data?.babyName}</Text>
       </View>
     </View>
   );

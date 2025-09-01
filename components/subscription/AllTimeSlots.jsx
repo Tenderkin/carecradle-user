@@ -7,6 +7,7 @@ export const AllTimeSlots = ({
   desc = "description",
   selectedTimeSlot,
   setSelectedTimeSlot,
+  disableSlots,
 }) => {
   return (
     <View className="bg-white p-3 mx-4 rounded-lg">
@@ -21,7 +22,8 @@ export const AllTimeSlots = ({
                 onPress={() => {
                   setSelectedTimeSlot(item);
                 }}
-                className={`flex flex-row items-center gap-x-2 mt-3 ${selectedTimeSlot === item ? "bg-[#DDE0FF] border border-primary" : "bg-[#F6F6F6]"} p-3 rounded-3xl`}
+                disabled={item === disableSlots}
+                className={`flex flex-row items-center ${item === disableSlots && "opacity-45"} gap-x-2 mt-3 ${selectedTimeSlot === item ? "bg-[#DDE0FF] border border-primary" : "bg-[#F6F6F6]"} p-3 rounded-3xl`}
               >
                 <ClockIcon
                   color={selectedTimeSlot === item ? "#4225AE" : "#252525"}

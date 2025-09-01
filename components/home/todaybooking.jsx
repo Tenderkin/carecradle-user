@@ -1,8 +1,13 @@
 import { AntDesign, FontAwesome } from "@expo/vector-icons";
+import { useState } from "react";
 import { Image, Text, TouchableOpacity, View } from "react-native";
 import MingNurseIcon from "../../assets/svgs/mingcute_nurse";
+import NurseReviewModal from "../Modals/reviewModal";
 
 export const TodayBookingCard = ({ data }) => {
+  console.log("otp ", data);
+  const [showModal, setShowModal] = useState(false);
+  const [image, setImage] = useState(data?.nurseImage);
   return (
     <View className="bg-[#ECEEFF] p-4  mb-10 rounded-lg flex flex-row justify-between relative">
       <View className="mt-4">
@@ -28,6 +33,27 @@ export const TodayBookingCard = ({ data }) => {
         <TouchableOpacity className="bg-primary p-2 px-3 rounded-full">
           <Text className="text-white font-interRegular">{data?.timeSlot}</Text>
         </TouchableOpacity>
+        {!data?.isCheckInCompleted && (
+          <TouchableOpacity className=" p-2 px-3 rounded-full">
+            <Text className=" font-interRegular text-center underline text-black">
+              CheckIn-{data?.checkInOtp}
+            </Text>
+          </TouchableOpacity>
+        )}
+        {!data?.isCheckoutCompleted && data?.isCheckInCompleted && (
+          <TouchableOpacity
+            className=" p-2 px-3 rounded-full"
+            onPress={() => {
+              setShowModal(true);
+              setImage(data?.nurseImage);
+            }}
+            // disabled={data?.checkOutOtp === undefined}
+          >
+            <Text className=" font-interRegular text-center underline text-black">
+              Checkout
+            </Text>
+          </TouchableOpacity>
+        )}
         <View className="flex flex-row items-center gap-x-3 mt-8">
           <View className="bg-primary px-[6px] py-[4px] rounded-full">
             <FontAwesome name="phone" size={17} color="white" />
@@ -39,8 +65,16 @@ export const TodayBookingCard = ({ data }) => {
       </View>
       <View className="flex flex-row items-center absolute -top-3 px-2 -left-4 bg-[#C2C6FF] rounded-full gap-x-2 p-2 transform -rotate-12">
         <AntDesign name="star" size={15} color="black" />
-        <Text>{data?.rating || 5}</Text>
+        <Text>{data?.averageRating || 5}</Text>
       </View>
+      <NurseReviewModal
+        isModalVisible={showModal}
+        onclose={() => setShowModal(false)}
+        image={data?.nurseImage}
+        name={data?.nurseName}
+        otp={data?.checkOutOtp}
+        dateId={data?.dateId}
+      />
     </View>
   );
 };

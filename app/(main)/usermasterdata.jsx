@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
-import { Text, TouchableOpacity, View } from "react-native";
+import { ScrollView, Text, TouchableOpacity, View } from "react-native";
 import Custombutton from "../../components/custombutton";
 import CustomHeader from "../../components/customHeader";
 import Babydatainfocard from "../../components/userMasterdata/babydatainfocard";
@@ -10,6 +10,8 @@ import { AllBabiesApi } from "../../services/calls";
 
 export default function Usermasterdata() {
   const [selectedBaby, setSelectedbaby] = useState("");
+  const [babySubscriptionId, setBabySubscriptionId] = useState("");
+  const [packageid, setPackageid] = useState("");
   const [err, setErr] = useState("");
   const { ShowGlobalModal } = useModal();
   const { coimgFrom } = useLocalSearchParams();
@@ -21,50 +23,69 @@ export default function Usermasterdata() {
   return (
     <View className="flex-1 bg-background">
       <CustomHeader title="Master Data" />
+      <ScrollView contentContainerStyle={{ paddingBottom: 10 }}>
+        <Text className="font-interMedium text-xl p-3 m-2 text-[#252525]">
+          Your Dependent
+        </Text>
+        {allbabies?.data?.babies.length > 0 ? (
+          allbabies?.data?.babies.map((baby, index) => {
+            return (
+              <Babydatainfocard
+                key={index}
+                data={baby}
+                selectedBaby={selectedBaby}
+                setSelectedbaby={(id) => {
+                  setErr("");
+                  setSelectedbaby(id);
+                }}
+                setBabySubscriptionId={setBabySubscriptionId}
+                setPackageid={setPackageid}
+              />
+            );
+          })
+        ) : (
+          <View className="flex-1 justify-center items-center">
+            <Text>No baby found</Text>
+          </View>
+        )}
 
-      <Text className="font-interMedium text-xl p-3 m-2 text-[#252525]">
-        Your Dependent
-      </Text>
-      {allbabies?.data?.babies.length > 0 ? (
-        allbabies?.data?.babies.map((baby, index) => {
-          return (
-            <Babydatainfocard
-              key={index}
-              data={baby}
-              selectedBaby={selectedBaby}
-              setSelectedbaby={setSelectedbaby}
-            />
-          );
-        })
-      ) : (
-        <View className="flex-1 justify-center items-center">
-          <Text>No baby found</Text>
-        </View>
-      )}
-      <View
-        className="flex flex-row items-center gap-x-3 justify-center mx-4 "
-        style={{
-          marginVertical: 70,
-        }}
-      >
-        <TouchableOpacity
-          className="border border-[#5F47FF] rounded-lg p-3 flex-1"
-          onPress={() => router.push("/editbabydata")}
-        >
-          <Text className="text-[#5F47FF] text-center">Add New Member</Text>
-        </TouchableOpacity>
-        <Custombutton
-          label={"Update Slot"}
-          onPress={() => {
-            if (!selectedBaby) {
-              return;
-            }
-            router.push("/updateslot");
+        {err !== "" && (
+          <Text className="text-red-500 text-center mb-2">{err}</Text>
+        )}
+        <View
+          className="flex flex-row items-center gap-x-3 justify-center mx-4 "
+          style={{
+            marginVertical: 70,
           }}
-          buttonstyles={"flex-1"}
-          textstyle={"font-bold text-white"}
-        />
-      </View>
+        >
+          <TouchableOpacity
+            className="border border-[#5F47FF] rounded-lg p-3 flex-1"
+            onPress={() => router.push("/editbabydata")}
+          >
+            <Text className="text-[#5F47FF] text-center">Add New Member</Text>
+          </TouchableOpacity>
+          <Custombutton
+            label={"Update Slot"}
+            onPress={() => {
+              if (!selectedBaby) {
+                setErr("Please select a member to update slot");
+                return;
+              }
+              console.log("selected baby", selectedBaby, babySubscriptionId);
+              router.push({
+                pathname: "/updateslot",
+                params: {
+                  id: selectedBaby,
+                  subid: babySubscriptionId,
+                  packageid: packageid,
+                },
+              });
+            }}
+            buttonstyles={"flex-1"}
+            textstyle={"font-bold text-white"}
+          />
+        </View>
+      </ScrollView>
     </View>
   );
 }

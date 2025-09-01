@@ -15,10 +15,13 @@ export default function Babydatainfocard({
   data,
   selectedBaby,
   setSelectedbaby,
+  setBabySubscriptionId,
+  setPackageid,
 }) {
   const { ShowGlobalModal } = useModal();
   const { width } = Dimensions.get("window");
   const [showDropdown, setDropdown] = useState(false);
+  console.log("iddddddddddddddddddd", data);
   const DeleteBabyMutation = useCustomMutation(DeleteBaby, "allbabies");
   useMutationEffect({
     isSuccess: DeleteBabyMutation.isSuccess,
@@ -41,7 +44,12 @@ export default function Babydatainfocard({
   });
   return (
     <TouchableOpacity
-      onPress={() => setSelectedbaby(data?._id)}
+      onPress={() => {
+        console.log("selected baby id", data?._id, data?.subscriptionId);
+        setSelectedbaby(data?._id);
+        setBabySubscriptionId(data?.subscriptionId);
+        setPackageid(data?.packageId);
+      }}
       className="w-full bg-[#ECEEFF] rounded-lg relative mb-10"
       style={{ width: width * 0.9, alignSelf: "center", height: width * 0.45 }}
     >

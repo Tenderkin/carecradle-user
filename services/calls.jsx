@@ -172,3 +172,26 @@ export const EnrollVideoApi = async (data) => {
   );
   return res;
 };
+//update slot
+export const UpdateSlotApi = async (data) => {
+  const res = await AxiosServices.request(
+    `/user/slotchange-request`,
+    "POST",
+    data
+  );
+  return res;
+};
+// add review
+export const AddReviewApi = async ({ id, data }) => {
+  const res = await AxiosServices.request(
+    `/user/add-review/${id}`,
+    "POST",
+    data
+  );
+  return res;
+};
+//subscription details
+export const SubscriptionDetailsApi = async () => {
+  const res = await AxiosServices.request(`/user/user-current-plan`, "GET");
+  return res;
+};
