@@ -46,10 +46,10 @@ export default function Pausesubscription() {
     });
   };
 
-  const PauseSubcriptionMutation = useCustomMutation(
-    PauseSubscriptionApi,
-    "subscriptionstatus"
-  );
+  const PauseSubcriptionMutation = useCustomMutation(PauseSubscriptionApi, [
+    "subscriptionstatus",
+    "pauseddays",
+  ]);
   useMutationEffect({
     isSuccess: PauseSubcriptionMutation.isSuccess,
     isError: PauseSubcriptionMutation.isError,

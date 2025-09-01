@@ -155,3 +155,20 @@ export const CancelSubscriptionApi = async (payload) => {
   );
   return res;
 };
+//get all slots for video call
+export const VideoCallSlotsApi = async () => {
+  const res = await AxiosServices.request(
+    `/user/video-consultation-slots`,
+    "GET"
+  );
+  return res;
+};
+//enroll videp
+export const EnrollVideoApi = async (data) => {
+  const res = await AxiosServices.request(
+    `/user/enroll-videoconsultation`,
+    "POST",
+    data
+  );
+  return res;
+};

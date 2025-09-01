@@ -1,14 +1,79 @@
 import { FontAwesome5, Ionicons } from "@expo/vector-icons";
-import { useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { router, useLocalSearchParams } from "expo-router";
+import { useEffect, useState } from "react";
 import { Modal, ScrollView, Text, TouchableOpacity, View } from "react-native";
 import { Calendar } from "react-native-calendars";
 import CustomHeader from "../../components/customHeader";
 import CustomButton from "../../components/custombutton";
+import { useModal } from "../../context/modalcontext";
+import { useMutationEffect } from "../../hooks/ApiHook";
+import { useCustomMutation } from "../../hooks/customMutation";
+import { EnrollVideoApi, VideoCallSlotsApi } from "../../services/calls";
+
+const formatTime = (time) => {
+  if (!time) return "";
+  const [hours, minutes] = time.split(":").map(Number);
+  const h = hours % 12 || 12; // convert to 12-hour
+  const ampm = hours >= 12 ? "PM" : "AM";
+  return `${h}:${minutes.toString().padStart(2, "0")} ${ampm}`;
+};
+
 export default function Videoconsultation() {
+  const { babyId, subscriptionId } = useLocalSearchParams();
+  console.log(subscriptionId, babyId);
+  const { ShowGlobalModal } = useModal();
   const [isCalendarVisible, setIsCalendarVisible] = useState(false);
   const [selectedDate, setSelectedDate] = useState(null);
   const [selectedTime, setSelectedTime] = useState("");
+  const [slotsForDate, setSlotsForDate] = useState([]);
   const today = new Date().toISOString().split("T")[0];
+
+  const { data: allslots } = useQuery({
+    queryKey: ["videoslots"],
+    queryFn: VideoCallSlotsApi,
+  });
+  console.log(" all slots ", allslots?.data);
+
+  const EnrollMutation = useCustomMutation(EnrollVideoApi, "Login Success");
+  useMutationEffect({
+    isSuccess: EnrollMutation.isSuccess,
+    isError: EnrollMutation.isError,
+    onSuccess: async () => {
+      const successData = EnrollMutation;
+      console.log("success ", successData?.data?.data?.otp);
+      const statusCode = EnrollMutation.status;
+      if (successData?.status === "success" || statusCode === 200) {
+        ShowGlobalModal(
+          true, // show modal
+          "notify", // title
+          "notified", // description
+          () => router.back(), // event when pressing Yes,
+          "Ok",
+          false,
+          () => router.push("/paymentfailed")
+        );
+      }
+    },
+    onError: () => {
+      const errorMsg = EnrollMutation.error?.message || "Failed to add user!";
+      // setApiErr(errorMsg);
+    },
+  });
+
+  useEffect(() => {
+    if (selectedDate && allslots?.data?.length > 0) {
+      const slots = allslots?.data?.find((item) => {
+        const itemDate = new Date(item.date).toISOString().split("T")[0]; // "2025-08-29"
+        return itemDate === selectedDate;
+      });
+
+      console.log("picked slots", slots);
+      setSlotsForDate(slots ? slots.timeSlots : []);
+    } else {
+      setSlotsForDate([]);
+    }
+  }, [selectedDate, allslots]);
 
   const onDateSelect = (day) => {
     setSelectedDate(day.dateString);
@@ -47,16 +112,56 @@ export default function Videoconsultation() {
           * Video Consultation will be for 45 min.
         </Text>
         <Text className="font-interMedium text-[18px] mt-7">Select Time</Text>
-        <TouchableOpacity
-          className={`${selectedTime ? "bg-[#DDE0FF] border-[1px] border-primary" : "bg-white"} rounded-lg px-7 py-3`}
-          onPress={() => setSelectedTime("ghgh")}
-        >
-          <Text className={`${selectedTime ? "text-primary" : "text-black"}`}>
-            11.00 AM
-          </Text>
-        </TouchableOpacity>
+        <View className="flex-1 flex-row flex-wrap justify-start items-center gap-x-2 p-3 ">
+          {slotsForDate.length > 0 ? (
+            slotsForDate.map((item, index) => {
+              return (
+                <TouchableOpacity
+                  key={index}
+                  className={`${selectedTime === item?.startTime ? "bg-[#DDE0FF] border-[1px] border-primary" : "bg-white"} rounded-lg px-6 mb-2 py-3`}
+                  onPress={() => setSelectedTime(item?.startTime)}
+                >
+                  <Text
+                    className={`${selectedTime === item?.startTime ? "text-primary" : "text-black"}`}
+                  >
+                    {formatTime(item?.startTime)}
+                  </Text>
+                </TouchableOpacity>
+              );
+            })
+          ) : (
+            <View className="bg-white rounded-lg p-3  w-full">
+              <Text className="text-center text-[15px]">
+                {!selectedDate
+                  ? "Select date to get slots"
+                  : "No Slots available on this date"}
+              </Text>
+            </View>
+          )}
+        </View>
       </View>
-      <CustomButton label={"Request Consultation"} buttonstyles={"mx-5"} />
+      <CustomButton
+        label={"Request Consultation"}
+        buttonstyles={"mx-5"}
+        onPress={() => {
+          if (!selectedDate) {
+            console.log("first");
+            return;
+          } else if (!selectedTime) {
+            console.log("second");
+            return;
+          } else {
+            const data = {
+              subscriptionId: subscriptionId,
+              babyId: babyId,
+              date: selectedDate,
+              time: selectedTime,
+            };
+            EnrollMutation.mutate(data);
+            console.log(data);
+          }
+        }}
+      />
       <Modal
         visible={isCalendarVisible}
         transparent={true}
@@ -85,7 +190,7 @@ export default function Videoconsultation() {
                     }
                   : {}
               }
-              maxDate={today} // Prevent future dates
+              // maxDate={today} // Prevent future dates
               theme={{
                 selectedDayBackgroundColor: "#5F47FF",
                 selectedDayTextColor: "#ffffff",

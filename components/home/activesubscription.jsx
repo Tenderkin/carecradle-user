@@ -2,7 +2,6 @@ import { useQuery } from "@tanstack/react-query";
 import { router } from "expo-router";
 import { useState } from "react";
 import {
-  Alert,
   Dimensions,
   Image,
   Modal,
@@ -32,10 +31,11 @@ export const ActiveSubscriptionCard = ({ data }) => {
   const { ShowGlobalModal } = useModal();
   const { width } = Dimensions.get("window");
   const [shoModal, setShoModal] = useState(false);
-  console.log("iddddddddddddddddddd", data?.subscriptionId);
+  console.log("iddddddddddddddddddd", data);
   const { data: pauseddays } = useQuery({
     queryKey: ["pauseddays"],
     queryFn: GetPausedDatesApi,
+    enabled: !isFutureDate,
   });
 
   const CancelSubMutation = useCustomMutation(
@@ -87,7 +87,7 @@ export const ActiveSubscriptionCard = ({ data }) => {
           </Text>
         </View>
         <View className="absolute top-2 right-3 flex flex-col items-end">
-          {!isFutureDate(data?.startDate) && (
+          {isFutureDate(data?.startDate) && (
             <TouchableOpacity onPress={() => setShoModal(true)}>
               <Text className="text-[14px] underline">Days Paused</Text>
             </TouchableOpacity>
@@ -108,7 +108,7 @@ export const ActiveSubscriptionCard = ({ data }) => {
           </View>
         </View>
 
-        {isFutureDate(data?.startDate) ? (
+        {!isFutureDate(data?.startDate) ? (
           <View className="absolute bottom-4 flex-1 flex-row items-center justify-center self-center px-3 gap-x-2">
             <TouchableOpacity
               className={`border-[1px] border-red-500 p-3 rounded-md `}
@@ -161,7 +161,15 @@ export const ActiveSubscriptionCard = ({ data }) => {
             </TouchableOpacity>
             <TouchableOpacity
               className="bg-primary p-3 rounded-md "
-              onPress={() => router.push("/videoconsultation")}
+              onPress={() =>
+                router.push({
+                  pathname: "/videoconsultation",
+                  params: {
+                    subscriptionId: data?.subscriptionId,
+                    babyId: data?.babyId,
+                  },
+                })
+              }
             >
               <Text className="font-interMedium text-white">
                 Video Consultation
