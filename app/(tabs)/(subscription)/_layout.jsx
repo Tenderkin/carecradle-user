@@ -15,12 +15,6 @@ export default function _layout() {
           headerShown: true,
         }}
       />
-      <Stack.Screen
-        name="choosesubscription"
-        options={{
-          headerShown: true,
-        }}
-      />
     </Stack>
   );
 }

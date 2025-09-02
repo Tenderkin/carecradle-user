@@ -54,6 +54,7 @@ export function useDashboardData() {
       showError("Internal Server Error");
     }
     if (statuses.includes(502)) {
+      console.log("badddddddddddddddddddddddddddddddddddd");
       showError("Bad Gateway");
     }
   }, [

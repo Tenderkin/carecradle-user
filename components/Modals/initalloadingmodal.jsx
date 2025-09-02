@@ -1,4 +1,5 @@
 import { Image } from "expo-image";
+import { useEffect, useState } from "react";
 import {
   Dimensions,
   Modal,
@@ -9,8 +10,18 @@ import {
 import { CircleSnail } from "react-native-progress";
 import images from "../../constants/images";
 
-const LoadingModal = ({ loadingModalVisible }) => {
+const LoadingModal = ({ setShowReminderModal }) => {
   const { width } = Dimensions.get("window");
+  const [loadingModalVisible, setIsLoadingModalVisible] = useState(true);
+
+  useEffect(() => {
+    let timer;
+
+    timer = setTimeout(() => {
+      setIsLoadingModalVisible(false);
+      setShowReminderModal(true);
+    }, 2000);
+  }, []);
   return (
     <Modal transparent animationType="fade" visible={loadingModalVisible}>
       {/* Backdrop that closes the modal */}

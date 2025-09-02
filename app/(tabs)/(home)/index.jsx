@@ -40,20 +40,7 @@ function HomeScreen() {
   // 👇 Auto start when component mounts
   const [tourShown, setTourShown] = useState(false);
   const [isRefersh, setIsRefresh] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
-
-  useEffect(() => {
-    let timer;
-
-    if (isLoading) {
-      // auto-hide after 15 seconds
-      timer = setTimeout(() => {
-        setIsLoading(false);
-      }, 50000);
-    }
-
-    return () => clearTimeout(timer);
-  }, [isLoading]);
+  const [showReminderModal, setShowReminderModal] = useState(false);
 
   useFocusEffect(
     useCallback(() => {
@@ -78,7 +65,11 @@ function HomeScreen() {
   } = useDashboardData();
 
   useEffect(() => {
-    if (remainderdays?.data?.subscription && !isLoading) {
+    if (remainderdays?.data?.subscription?.statusMessage) {
+      console.log(
+        "remainderdays -0-0-0-0-0-0-0-",
+        remainderdays?.data?.subscription
+      );
       ShowGlobalModal(
         true,
         "Subscription Reminder",
@@ -95,7 +86,7 @@ function HomeScreen() {
       className="bg-[#f8f8ff] flex-1"
       contentContainerStyle={{ paddingBottom: 100 }}
     >
-      {isLoading && <LoadingModal loadingModalVisible={isLoading} />}
+      <LoadingModal setShowReminderModal={setShowReminderModal} />
       <Stack.Screen
         options={{
           header: () => {

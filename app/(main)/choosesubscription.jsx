@@ -3,21 +3,23 @@ import { router } from "expo-router";
 import { useState } from "react";
 import { ScrollView, View } from "react-native";
 import RazorpayCheckout from "react-native-razorpay";
-import CustomCalender from "../../../components/calenders/customCalender";
-import Custombutton from "../../../components/custombutton";
-import CustomHeader from "../../../components/customHeader";
-import { AllTimeSlots } from "../../../components/subscription/AllTimeSlots";
-import { SelectSubPackageCard } from "../../../components/subscription/selectsubpackagecard";
-import { useSubContext } from "../../../context/subscriptioncontext";
-import { useMutationEffect } from "../../../hooks/ApiHook";
-import { useCustomMutation } from "../../../hooks/customMutation";
+import CustomCalender from "../../components/calenders/customCalender";
+import Custombutton from "../../components/custombutton";
+import CustomHeader from "../../components/customHeader";
+import { AllTimeSlots } from "../../components/subscription/AllTimeSlots";
+import { SelectSubPackageCard } from "../../components/subscription/selectsubpackagecard";
+import { useErrModal } from "../../context/errormodalcontext";
+import { useSubContext } from "../../context/subscriptioncontext";
+import { useMutationEffect } from "../../hooks/ApiHook";
+import { useCustomMutation } from "../../hooks/customMutation";
 import {
   AllSlotsApi,
   CrateOrderApi,
   VerifyOrderApi,
-} from "../../../services/calls";
+} from "../../services/calls";
 
 export default function ChooseSubscription() {
+  const { showError } = useErrModal();
   const { subscriptionPackage } = useSubContext();
   const [packageStartdate, setPacakgeStartdate] = useState("");
   const [selectedPackage, setSelectedPackage] = useState(0);
@@ -52,8 +54,7 @@ export default function ChooseSubscription() {
       const errorMsg =
         CreatOrderMutation.error?.response?.data?.message ||
         "Failed to add user!";
-      // console.log(errorMsg);
-      //   setApiErr(errorMsg);
+      showError(errorMsg);
     },
   });
   const VerifyOrderMutation = useCustomMutation(

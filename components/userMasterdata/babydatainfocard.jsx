@@ -52,7 +52,11 @@ export default function Babydatainfocard({
         setDropdown(false);
       }}
       className="w-full bg-[#ECEEFF] rounded-lg relative mb-10"
-      style={{ width: width * 0.9, alignSelf: "center", height: width * 0.45 }}
+      style={{
+        width: width * 0.9,
+        alignSelf: "center",
+        height: data?.note ? width * 0.45 : width * 0.35,
+      }}
     >
       {selectedBaby === data?._id && (
         <Image
@@ -163,32 +167,38 @@ export default function Babydatainfocard({
         </View>
       )}
 
-      <View className="absolute bottom-4 left-5 right-5">
-        <Text
-          className={`${selectedBaby !== data?._id ? "text-[#252525]" : "text-white"} font-interMedium`}
-        >
-          Note:
-        </Text>
-        <Text
-          className={`${selectedBaby !== data?._id ? "text-[#4F4F4F]" : "text-white"} flex-wrap`}
-          numberOfLines={2}
-          ellipsizeMode="tail"
-        >
-          {data?.note}
-        </Text>
-      </View>
+      {data?.note && (
+        <View className="absolute bottom-4 left-5 right-5">
+          <Text
+            className={`${selectedBaby !== data?._id ? "text-[#252525]" : "text-white"} font-interMedium`}
+          >
+            Note:
+          </Text>
+          <Text
+            className={`${selectedBaby !== data?._id ? "text-[#4F4F4F]" : "text-white"} flex-wrap`}
+            numberOfLines={2}
+            ellipsizeMode="tail"
+          >
+            {data?.note}
+          </Text>
+        </View>
+      )}
 
-      <View
-        className="bg-white shadow-xl absolute -bottom-2 right-0 p-2 px-3 rounded-full flex flex-row items-center gap-x-3"
-        style={{
-          bottom: -25,
-          elevation: 10,
-          right: -6,
-        }}
-      >
-        <MaterialIcons name="favorite-border" size={24} color="#253BAE" />
-        <Text className="text-primary">Care Lite Package</Text>
-      </View>
+      {data?.subscribedPackageName && (
+        <View
+          className="bg-white shadow-xl absolute -bottom-2 right-0 p-2 px-3 rounded-full flex flex-row items-center gap-x-3"
+          style={{
+            bottom: -25,
+            elevation: 10,
+            right: -6,
+          }}
+        >
+          <MaterialIcons name="favorite-border" size={24} color="#253BAE" />
+          <Text className="text-primary">
+            {data?.subscribedPackageName} package
+          </Text>
+        </View>
+      )}
     </TouchableOpacity>
   );
 }
