@@ -22,6 +22,7 @@ import HomeCarousel from "../../../components/home/banners";
 import { FreeTrailCard } from "../../../components/home/freetrailcard";
 import { KYCStatus } from "../../../components/home/KYCstatus";
 import { JoinYogaSession } from "../../../components/home/yogasession";
+import LoadingModal from "../../../components/Modals/initalloadingmodal";
 import { YourTodayBokkings } from "../../../components/ui/youtTodayBooking";
 import { useAuth } from "../../../context/authContext";
 import { useErrModal } from "../../../context/errormodalcontext";
@@ -39,6 +40,21 @@ function HomeScreen() {
   // 👇 Auto start when component mounts
   const [tourShown, setTourShown] = useState(false);
   const [isRefersh, setIsRefresh] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+
+  useEffect(() => {
+    let timer;
+
+    if (isLoading) {
+      // auto-hide after 15 seconds
+      timer = setTimeout(() => {
+        setIsLoading(false);
+      }, 50000);
+    }
+
+    return () => clearTimeout(timer);
+  }, [isLoading]);
+
   useFocusEffect(
     useCallback(() => {
       async function StartWalkThroght() {
@@ -58,10 +74,11 @@ function HomeScreen() {
     yogasessions,
     todaybookings,
     remainderdays,
+    showLoading,
   } = useDashboardData();
 
   useEffect(() => {
-    if (remainderdays?.data?.subscription) {
+    if (remainderdays?.data?.subscription && !isLoading) {
       ShowGlobalModal(
         true,
         "Subscription Reminder",
@@ -72,11 +89,13 @@ function HomeScreen() {
       );
     }
   }, []);
+
   return (
     <ScrollView
       className="bg-[#f8f8ff] flex-1"
       contentContainerStyle={{ paddingBottom: 100 }}
     >
+      {isLoading && <LoadingModal loadingModalVisible={isLoading} />}
       <Stack.Screen
         options={{
           header: () => {

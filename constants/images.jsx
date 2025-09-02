@@ -1,10 +1,12 @@
 import google from "../assets/images/auth/google.png";
+import loading1 from "../assets/images/auth/loading1.png";
 import mombaby from "../assets/images/auth/mombaby.png";
 import verify from "../assets/images/auth/verify.png";
 import activesub from "../assets/images/main/activesub.png";
 import BodyData from "../assets/images/main/bd.png";
 import frame from "../assets/images/main/frame.png";
 import nursereview from "../assets/images/main/nursereview.png";
+import onboard from "../assets/images/main/onboarding.png";
 import packageframe from "../assets/images/main/packageframe.png";
 import payffailed from "../assets/images/main/payffailed.png";
 import paysuccess from "../assets/images/main/paysuccess.png";
@@ -31,4 +33,6 @@ export default {
   payffailed,
   slotupdated,
   nursereview,
+  onboard,
+  loading1,
 };

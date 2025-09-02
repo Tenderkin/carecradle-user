@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useErrModal } from "../context/errormodalcontext";
 import {
   GetTodayBookingsApi,
@@ -11,22 +11,23 @@ import {
 
 export function useDashboardData() {
   const { showError } = useErrModal();
+  const [showLoading, setShowLoading] = useState(false);
   const { data: KYCStatusdata } = useQuery({
     queryKey: ["KYCstatus"],
     queryFn: KYCStatusApi,
   });
 
-  const { data: subscriptionstatus } = useQuery({
+  const { data: subscriptionstatus, isLoading: load1 } = useQuery({
     queryKey: ["subscriptionstatus"],
     queryFn: SubscriptionStatusApi,
   });
 
-  const { data: yogasessions } = useQuery({
+  const { data: yogasessions, isLoading: load2 } = useQuery({
     queryKey: ["yogasessions"],
     queryFn: GetYogaSessionsApi,
   });
 
-  const { data: todaybookings } = useQuery({
+  const { data: todaybookings, isLoading: load3 } = useQuery({
     queryKey: ["todaybookings"],
     queryFn: GetTodayBookingsApi,
   });
@@ -44,6 +45,10 @@ export function useDashboardData() {
       todaybookings?.status,
       yogasessions?.status,
     ];
+    const loadingStates =
+      subscriptionstatus?.isPending ||
+      todaybookings?.isPending ||
+      yogasessions?.isPending;
 
     if (statuses.includes(500)) {
       showError("Internal Server Error");
@@ -58,6 +63,8 @@ export function useDashboardData() {
     showError,
   ]);
 
+  // Handle loading modal for 5 seconds
+
   return {
     KYCStatusdata,
     subscriptionstatus,
@@ -65,5 +72,6 @@ export function useDashboardData() {
     todaybookings,
     remainderdays,
     refetchRemainderDays,
+    showLoading,
   };
 }

@@ -22,11 +22,18 @@ export default function RootLayout() {
   useEffect(() => {
     async function Check() {
       const token = await AsyncStorage.getItem("token");
+      const isOnboarded = await AsyncStorage.getItem("onboarded");
+      console.log("isOnboarded", isOnboarded);
       console.log("totktktjothj kgihtik ghktrhktj hjkhg", token);
-      if (token) {
-        router.replace("/(home)");
+      if (isOnboarded) {
+        if (token) {
+          router.replace("/(home)");
+        } else {
+          router.replace("/(auth)");
+        }
+        return;
       } else {
-        router.replace("/(auth)");
+        router.replace("/onboarding");
       }
     }
     Check();
@@ -35,13 +42,6 @@ export default function RootLayout() {
     // Async font loading only occurs in development.
     return null;
   }
-  // const oldRender = Text.render;
-  // Text.render = function (...args) {
-  //   const origin = oldRender.call(this, ...args);
-  //   return React.cloneElement(origin, {
-  //     style: [{ fontFamily: "inter" }, origin.props.style],
-  //   });
-  // };
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -51,7 +51,12 @@ export default function RootLayout() {
             <AuthProvider>
               <SubscriptionProvider>
                 <Stack>
-                  <Stack.Screen name="walkthrought" />
+                  <Stack.Screen
+                    name="onboarding"
+                    options={{
+                      headerShown: false,
+                    }}
+                  />
                   <Stack.Screen
                     name="(auth)"
                     options={{
