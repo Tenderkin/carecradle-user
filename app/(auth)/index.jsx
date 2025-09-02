@@ -6,6 +6,7 @@ import { useState } from "react";
 import {
   Dimensions,
   Image,
+  ScrollView,
   Text,
   TextInput,
   TouchableOpacity,
@@ -67,79 +68,86 @@ export default function Index() {
     });
   return (
     <View className="flex-1 justify-center ">
-      <View
-        style={{ width: width * 0.76, height: width * 0.56 }}
-        className="self-center"
-      >
-        <Image
-          source={images.mombaby}
-          resizeMode="cover"
-          className="w-full h-full"
-        />
-      </View>
-      <View className="mt-10 px-5">
-        <Text className="font-interMedium text-black text-[28px]">Login</Text>
-        <Text className="text-[#252525] text-[17px] mt-3">Mobile number</Text>
-        <View className="mt-2  flex-row items-center p-3 bg-[#FFFFFF]">
-          <View>
-            <Text className="text-[16px] text-[#252525]">+91</Text>
-          </View>
-          <View className="w-[1px] ml-2 h-full bg-[#888888]" />
-          <View className="pl-3 flex-1">
-            <TextInput
-              className=" text-black"
-              placeholder="Enter your number"
-              placeholderTextColor="#888888"
-              name="phoneNumber"
-              keyboardType="number-pad"
-              value={values.phoneNumber}
-              onChangeText={(e) => {
-                setFieldValue("phoneNumber", e);
-              }}
-              onBlur={handleBlur("phoneNumber")}
-              maxLength={10}
-            />
-          </View>
-        </View>
-        {errors.phoneNumber && touched.phoneNumber && (
-          <Text className="text-red-500 ">{errors.phoneNumber}</Text>
-        )}
-        <View className="flex flex-row mt-2 items-center gap-x-3">
-          <Checkbox
-            value={isChecked}
-            onValueChange={() => {
-              setChecked(!isChecked);
-              setErr(false);
-            }}
-            style={{
-              borderColor: err ? "red" : "",
-            }}
+      <ScrollView contentContainerStyle={{ flex: 1, justifyContent: "center" }}>
+        <View
+          style={{ width: width * 0.76, height: width * 0.56 }}
+          className="self-center"
+        >
+          <Image
+            source={images.mombaby}
+            resizeMode="cover"
+            className="w-full h-full"
           />
-          <Text
-            className={`font-interMedium ${err ? "text-red-500" : "text-[#252525]"} text-[13px]`}
-          >
-            Accept Terms & Condition
-          </Text>
         </View>
-        {ApiErr && <Text className="text-red-500 text-center">{ApiErr}</Text>}
-        <Custombutton
-          label="Send OTP"
-          buttonstyles="my-8"
-          onPress={handleSubmit}
-        />
-        <TouchableOpacity className="flex flex-row items-center justify-center gap-x-3 border-[0.7px] p-3 rounded-md bg-white border-black">
-          <View className="w-7 h-7">
-            <Image
-              source={images.google}
-              className="h-full w-full"
-              resizeMode="cover"
-            />
+        {/* <KeyboardAvoidingView
+        style={{ flex: 1 }}
+        behavior={Platform.OS === "ios" ? "padding" : undefined}
+      > */}
+        <View className="mt-10 px-5">
+          <Text className="font-interMedium text-black text-[28px]">Login</Text>
+          <Text className="text-[#252525] text-[17px] mt-3">Mobile number</Text>
+          <View className="mt-2  flex-row items-center p-3 bg-[#FFFFFF]">
+            <View>
+              <Text className="text-[16px] text-[#252525]">+91</Text>
+            </View>
+            <View className="w-[1px] ml-2 h-full bg-[#888888]" />
+            <View className="pl-3 flex-1">
+              <TextInput
+                className=" text-black"
+                placeholder="Enter your number"
+                placeholderTextColor="#888888"
+                name="phoneNumber"
+                keyboardType="number-pad"
+                value={values.phoneNumber}
+                onChangeText={(e) => {
+                  setFieldValue("phoneNumber", e);
+                }}
+                onBlur={handleBlur("phoneNumber")}
+                maxLength={10}
+              />
+            </View>
           </View>
-          <Text className="font-interMedium text-[#252525]">
-            Continue With Google
-          </Text>
-        </TouchableOpacity>
-      </View>
+          {errors.phoneNumber && touched.phoneNumber && (
+            <Text className="text-red-500 ">{errors.phoneNumber}</Text>
+          )}
+          <View className="flex flex-row mt-2 items-center gap-x-3">
+            <Checkbox
+              value={isChecked}
+              onValueChange={() => {
+                setChecked(!isChecked);
+                setErr(false);
+              }}
+              style={{
+                borderColor: err ? "red" : "",
+              }}
+            />
+            <Text
+              className={`font-interMedium ${err ? "text-red-500" : "text-[#252525]"} text-[13px]`}
+            >
+              Accept Terms & Condition
+            </Text>
+          </View>
+          {ApiErr && <Text className="text-red-500 text-center">{ApiErr}</Text>}
+          <Custombutton
+            label="Send OTP"
+            buttonstyles="my-8"
+            onPress={handleSubmit}
+          />
+          <TouchableOpacity className="flex flex-row items-center justify-center gap-x-3 border-[0.7px] p-3 rounded-md bg-white border-black">
+            <View className="w-7 h-7">
+              <Image
+                source={images.google}
+                className="h-full w-full"
+                resizeMode="cover"
+              />
+            </View>
+            <Text className="font-interMedium text-[#252525]">
+              Continue With Google
+            </Text>
+          </TouchableOpacity>
+        </View>
+      </ScrollView>
+      {/* </KeyboardAvoidingView> */}
     </View>
   );
 }

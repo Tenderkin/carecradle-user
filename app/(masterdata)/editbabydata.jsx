@@ -18,7 +18,6 @@ import UploadDocs from "../../components/babydata/uploaddocs";
 import Custombutton from "../../components/custombutton";
 import CustomHeader from "../../components/customHeader";
 import { BabyDataValidation } from "../../constants/validations";
-import { formatDate } from "../../helpers/dateformate";
 import { useMutationEffect } from "../../hooks/ApiHook";
 import { useCustomMutation } from "../../hooks/customMutation";
 import {
@@ -135,14 +134,25 @@ export default function EditBabyData() {
     useFormik({
       initialValues: {
         name: babyData?.data?.baby?.name || "",
-        dob: formatDate(babyData?.data?.baby?.dob) || "",
-        age: String(babyData?.data?.baby?.age) || "",
+        dob: babyData?.data?.baby?.dob || "",
+        age:
+          babyData?.data?.baby?.age === undefined
+            ? ""
+            : String(babyData?.data?.baby?.age) || "",
         aadharNumber: babyData?.data?.baby?.aadharNumber || "",
         gender: babyData?.data?.baby?.gender || "",
-        birthWeight: String(babyData?.data?.baby?.birthWeight) || "",
-        height: String(babyData?.data?.baby?.height) || "",
+        birthWeight:
+          babyData?.data?.baby?.birthWeight === undefined
+            ? ""
+            : String(babyData?.data?.baby?.birthWeight) || "",
+        height:
+          babyData?.data?.baby?.height === undefined
+            ? ""
+            : String(babyData?.data?.baby?.height) || "",
         healthCircumference:
-          String(babyData?.data?.baby?.headCircumference) || "",
+          babyData?.data?.baby?.headCircumference === undefined
+            ? ""
+            : String(babyData?.data?.baby?.headCircumference) || "",
         vaccine: babyData?.data?.baby?.vaccine || "",
         notes: babyData?.data?.baby?.note || "",
       },
@@ -226,6 +236,7 @@ export default function EditBabyData() {
           name="aadharNumber"
           onChangeText={(txt) => setFieldValue("aadharNumber", txt)}
           err={errors.aadharNumber}
+          imp={false}
         />
         <GenderAndWeight
           name="gender"
@@ -335,7 +346,14 @@ export default function EditBabyData() {
           <Custombutton
             label={
               AddBaby.isPending || UpdateBaby.isPending ? (
-                <ActivityIndicator color={"#ffff"} />
+                <View
+                  className="self-center"
+                  style={{
+                    alignSelf: "center",
+                  }}
+                >
+                  <ActivityIndicator color={"#ffff"} className="self-center" />
+                </View>
               ) : babyId ? (
                 "Update"
               ) : (

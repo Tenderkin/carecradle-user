@@ -1,7 +1,16 @@
 import { Entypo, FontAwesome5, Ionicons } from "@expo/vector-icons";
 import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
-import { Modal, Text, TextInput, TouchableOpacity, View } from "react-native";
+import {
+  KeyboardAvoidingView,
+  Modal,
+  Platform,
+  ScrollView,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from "react-native";
 import { Calendar } from "react-native-calendars";
 import CustomHeader from "../../components/customHeader";
 import Custombutton from "../../components/custombutton";
@@ -85,91 +94,105 @@ export default function Pausesubscription() {
   return (
     <View className="flex-1 bg-background">
       <CustomHeader title="Pause Subscription" />
-      <View className="m-3 p-2">
-        <Text>
-          Lorem ipsum dolor, sit amet consectetur adipisicing elit. Facilis
-          reiciendis fuga voluptates officiis voluptas sint ut ducimus maiores
-          corporis quod dolorum eius, cumque repudiandae, ipsa minus! Ipsam,
-          consectetur incidunt. Id?
-        </Text>
-        <Text className="font-interMedium text-[15px] my-3">
-          Select upto 3 dates
-        </Text>
-        <View className="flex flex-row items-center justify-between gap-x-4">
-          <TouchableOpacity
-            onPress={openCalendar}
-            className="border-[1px]  border-[#5D5D5D] p-3 px-4 rounded-xl flex-1 flex-row items-center justify-between"
-          >
-            <Text>{formatDate(selectedDate) || "dd - mm - yyyy"} </Text>
-            <FontAwesome5 name="calendar-day" size={24} color="black" />
-          </TouchableOpacity>
-          <TouchableOpacity
-            className="bg-primary p-3 rounded-lg px-10"
-            onPress={() => {
-              if (!selectedDate) {
-                return;
-              }
-              if (alldates.length === 0) {
-                setAlldates([selectedDate]);
-              } else {
-                setAlldates((...prev) => [...prev, selectedDate]);
-                setSelectedDate("");
-              }
-            }}
-          >
-            <Text className="text-white font-interMedium">Add</Text>
-          </TouchableOpacity>
-        </View>
-        <View className="mt-5">
-          {alldates.length > 0 &&
-            alldates.map((item, index) => {
-              return (
-                <View
-                  key={index}
-                  className="bg-[#ECEEFF] p-3 px-10 flex flex-row justify-between items-center mb-1"
-                >
-                  <Text>{item}</Text>
-                  <TouchableOpacity
-                    onPress={() => {
-                      const res = alldates.filter((value) => item !== value);
-                      setAlldates(res);
-                    }}
-                  >
-                    <Entypo name="cross" size={24} color="black" />
-                  </TouchableOpacity>
-                </View>
-              );
-            })}
-        </View>
-        <Text className="font-interMedium text-[15px] my-3">
-          Reason for pause
-        </Text>
-        <View className="bg-white p-2 mt-2 rounded-lg">
-          <TextInput
-            multiline={true}
-            placeholder={"Please provide a reason for pausing the service..."}
-            value={reason}
-            // name={name}
-            onChangeText={(text) => setreason(text)}
-            style={{
-              textAlignVertical: "top",
-              minHeight: 120, // set height for multiline
-            }}
-          />
-        </View>
-        <Custombutton
-          label={"Submit"}
-          buttonstyles={"mt-20"}
-          onPress={() => {
-            const data = {
-              subscriptionId: id,
-              pauseDates: alldates,
-              reason: reason,
-            };
-            PauseSubcriptionMutation.mutate({ id: id, data: data });
-          }}
-        />
-      </View>
+      <ScrollView
+        contentContainerStyle={{ flex: 1 }}
+        keyboardShouldPersistTaps="handled"
+      >
+        <KeyboardAvoidingView
+          behavior={Platform.OS === "ios" ? "padding" : undefined}
+        >
+          <View className="m-3 p-2">
+            <Text>
+              Lorem ipsum dolor, sit amet consectetur adipisicing elit. Facilis
+              reiciendis fuga voluptates officiis voluptas sint ut ducimus
+              maiores corporis quod dolorum eius, cumque repudiandae, ipsa
+              minus! Ipsam, consectetur incidunt. Id?
+            </Text>
+            <Text className="font-interMedium text-[15px] my-3">
+              Select upto 3 dates
+            </Text>
+            <View className="flex flex-row items-center justify-between gap-x-4">
+              <TouchableOpacity
+                onPress={openCalendar}
+                className="border-[1px]  border-[#5D5D5D] p-3 px-4 rounded-xl flex-1 flex-row items-center justify-between"
+              >
+                <Text>{formatDate(selectedDate) || "dd - mm - yyyy"} </Text>
+                <FontAwesome5 name="calendar-day" size={24} color="black" />
+              </TouchableOpacity>
+              <TouchableOpacity
+                className="bg-primary p-3 rounded-lg px-10"
+                onPress={() => {
+                  if (!selectedDate) {
+                    return;
+                  }
+                  if (alldates.length === 0) {
+                    setAlldates([selectedDate]);
+                  } else {
+                    setAlldates((...prev) => [...prev, selectedDate]);
+                    setSelectedDate("");
+                  }
+                }}
+              >
+                <Text className="text-white font-interMedium">Add</Text>
+              </TouchableOpacity>
+            </View>
+            <View className="mt-5">
+              {alldates.length > 0 &&
+                alldates.map((item, index) => {
+                  return (
+                    <View
+                      key={index}
+                      className="bg-[#ECEEFF] p-3 px-10 flex flex-row justify-between items-center mb-1"
+                    >
+                      <Text>{item}</Text>
+                      <TouchableOpacity
+                        onPress={() => {
+                          const res = alldates.filter(
+                            (value) => item !== value
+                          );
+                          setAlldates(res);
+                        }}
+                      >
+                        <Entypo name="cross" size={24} color="black" />
+                      </TouchableOpacity>
+                    </View>
+                  );
+                })}
+            </View>
+            <Text className="font-interMedium text-[15px] my-3">
+              Reason for pause
+            </Text>
+            <View className="bg-white p-2 mt-2 rounded-lg">
+              <TextInput
+                multiline={true}
+                placeholder={
+                  "Please provide a reason for pausing the service..."
+                }
+                value={reason}
+                // name={name}
+                onChangeText={(text) => setreason(text)}
+                style={{
+                  textAlignVertical: "top",
+                  minHeight: 120, // set height for multiline
+                }}
+              />
+            </View>
+            <Custombutton
+              label={"Submit"}
+              buttonstyles={"mt-20"}
+              onPress={() => {
+                const data = {
+                  subscriptionId: id,
+                  pauseDates: alldates,
+                  reason: reason,
+                };
+                PauseSubcriptionMutation.mutate({ id: id, data: data });
+              }}
+            />
+          </View>
+        </KeyboardAvoidingView>
+      </ScrollView>
+
       <Modal
         visible={isCalendarVisible}
         transparent={true}

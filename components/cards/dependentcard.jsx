@@ -1,4 +1,4 @@
-import { Dimensions, Image, Text, View } from "react-native";
+import { Dimensions, Image, Platform, Text, View } from "react-native";
 import images from "../../constants/images";
 
 export default function Dependentcard({
@@ -25,7 +25,9 @@ export default function Dependentcard({
       className="relative self-center bg-white rounded-md"
     >
       <Image source={image} className="w-full h-full" />
-      <View className="absolute top-4 left-5 gap-x-7 flex flex-row items-start justify-between ">
+      <View
+        className={`absolute top-4 left-5 ${Platform.OS === "ios" ? "gap-x-3" : "gap-x-7"} flex flex-row items-start justify-between `}
+      >
         <View>
           <Text className="font-interMedium text-[17px]">{title}</Text>
           {!updateslot && <Text className="my-3">Slot: {slot} </Text>}

@@ -23,7 +23,7 @@ export default function Usermasterdata() {
   return (
     <View className="flex-1 bg-background">
       <CustomHeader title="Master Data" />
-      <ScrollView contentContainerStyle={{ paddingBottom: 10, flex: 1 }}>
+      <ScrollView contentContainerStyle={{ paddingBottom: 10 }}>
         <Text className="font-interMedium text-xl p-3 m-2 text-[#252525]">
           Your Dependent
         </Text>
@@ -72,6 +72,10 @@ export default function Usermasterdata() {
             onPress={() => {
               if (!selectedBaby) {
                 setErr("Please select a member to update slot");
+                return;
+              }
+              if (!babySubscriptionId) {
+                setErr("This baby don't have active subscription");
                 return;
               }
               console.log("selected baby", selectedBaby, babySubscriptionId);

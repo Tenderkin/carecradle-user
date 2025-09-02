@@ -1,5 +1,11 @@
 import { useEffect, useState } from "react";
-import { Text, TextInput, TouchableOpacity, View } from "react-native";
+import {
+  Platform,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from "react-native";
 import GenderIcon from "../../assets/svgs/gender";
 
 export default function GenderAndWeight({
@@ -39,10 +45,12 @@ export default function GenderAndWeight({
     setBirthWeightUnit(weightUnit === "kg" ? "lb" : "kg");
     if (weightUnit === "kg") {
       setWeight((prev) => (prev * 2.20462).toFixed(2)); // kg → lb
+      setWeightvalue((prev) => (prev * 2.20462).toFixed(2));
       setWeightUnit("lb");
       setBirthWeightUnit("lb");
     } else {
       setWeight((prev) => (prev / 2.20462).toFixed(2)); // lb → kg
+      setWeightvalue((prev) => (prev / 2.20462).toFixed(2));
       setWeightUnit("kg");
       setBirthWeightUnit("kg");
     }
@@ -52,19 +60,26 @@ export default function GenderAndWeight({
     setheightUnit(heightUnit === "ft" ? "cm" : "ft");
     if (heightUnit === "cm") {
       setHeight((prev) => (prev / 30.48).toFixed(2)); // cm → ft
+      setHeightvalue((prev) => (prev / 30.48).toFixed(2));
       setHeightUnit("ft");
     } else {
       setHeight((prev) => (prev * 30.48).toFixed(2)); // ft → cm
+      setHeightvalue((prev) => (prev * 30.48).toFixed(2));
       setHeightUnit("cm");
     }
   };
 
   return (
-    <View>
-      <View className="m-3 flex-1 flex-row gap-x-3 items-center">
-        <View className="flex-1">
+    <View className="-mb-1">
+      <View className="m-3 flex-1 flex-row gap-x-3 items-start ">
+        <View className="flex-1 ">
           <Text className="font-interMedium text-[14px]">Gender *</Text>
-          <View className="bg-white p-2 mt-2 rounded-lg flex flex-row items-center gap-x-2">
+          <View
+            className="bg-white p-2 mt-2 rounded-lg flex flex-row items-center gap-x-2"
+            style={{
+              padding: Platform.OS === "ios" && 12,
+            }}
+          >
             <GenderIcon />
             <TextInput
               className="flex-1"
@@ -74,10 +89,14 @@ export default function GenderAndWeight({
               onChangeText={setValue}
             />
           </View>
-          {err && <Text className="text-red-500 text-xs mt-1">{err}</Text>}
+          {err ? (
+            <Text className="text-red-500 text-xs mt-1 pt-[1px]">{err}</Text>
+          ) : (
+            <Text className=""></Text>
+          )}
         </View>
 
-        <View className="flex-1">
+        <View className="flex-1 ">
           <Text className="font-interMedium text-[14px]">Birth Weight *</Text>
           <View className="bg-white p-2 mt-2 rounded-lg flex flex-row items-center gap-x-2">
             <TextInput
@@ -123,9 +142,14 @@ export default function GenderAndWeight({
               </View>
             </TouchableOpacity>
           </View>
+          {weighterr ? (
+            <Text className="text-red-500 text-xs mt-1">{weighterr}</Text>
+          ) : (
+            <Text className=""></Text>
+          )}
         </View>
       </View>
-      <View className="m-3 flex-1 flex-row gap-x-3 items-center">
+      <View className="m-3 flex-1 flex-row gap-x-3 items-start">
         <View className="flex-1">
           <Text className="font-interMedium text-[14px]">Height/Length *</Text>
           <View className="bg-white p-2 mt-2 rounded-lg flex flex-row items-center gap-x-2">
@@ -171,8 +195,10 @@ export default function GenderAndWeight({
               </View>
             </TouchableOpacity>
           </View>
-          {heighterr && (
+          {heighterr ? (
             <Text className="text-red-500 text-xs mt-1">{heighterr}</Text>
+          ) : (
+            <Text className=""></Text>
           )}
         </View>
 
@@ -180,7 +206,12 @@ export default function GenderAndWeight({
           <Text className="font-interMedium text-[14px]">
             Head Circumference *
           </Text>
-          <View className="bg-white p-2 mt-2 rounded-lg flex flex-row items-center gap-x-2">
+          <View
+            className="bg-white p-2 mt-2 rounded-lg flex flex-row items-center gap-x-2"
+            style={{
+              padding: Platform.OS === "ios" && 12,
+            }}
+          >
             <TextInput
               className="flex-1"
               placeholder="Enter"
@@ -191,10 +222,12 @@ export default function GenderAndWeight({
             />
             <Text className="text-gray-500">cm</Text>
           </View>
-          {circumferenceerr && (
+          {circumferenceerr ? (
             <Text className="text-red-500 text-xs mt-1">
               {circumferenceerr}
             </Text>
+          ) : (
+            <Text className="mt-1"></Text>
           )}
         </View>
       </View>

@@ -1,6 +1,13 @@
 import { Entypo } from "@expo/vector-icons";
 import { useEffect, useState } from "react";
-import { Modal, Text, TextInput, TouchableOpacity, View } from "react-native";
+import {
+  Modal,
+  Platform,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from "react-native";
 
 export default function FeedingandVaccine({
   name,
@@ -48,7 +55,7 @@ export default function FeedingandVaccine({
             <Text
               className={`${selectedFeeding ? "text-black" : "text-gray-500"}`}
             >
-              {selectedFeeding || "Select Feeding Type"}
+              {selectedFeeding || "Select Feeding "}
             </Text>
           </TouchableOpacity>
           {err && <Text className="text-red-500 text-xs mt-1">{err}</Text>}
@@ -56,7 +63,12 @@ export default function FeedingandVaccine({
 
         <View className="flex-1">
           <Text className="font-interMedium text-[14px]">Last Vaccine *</Text>
-          <View className="bg-white p-1 mt-2 rounded-lg flex flex-row items-center gap-x-2">
+          <View
+            className="bg-white p-1 mt-2 rounded-lg flex flex-row items-center gap-x-2"
+            style={{
+              padding: Platform.OS === "ios" && 12,
+            }}
+          >
             <TextInput
               className="flex-1"
               placeholder="Enter vaccine details"
@@ -65,8 +77,10 @@ export default function FeedingandVaccine({
               onChangeText={setVaccinevalue}
             />
           </View>
-          {vaccineerr && (
+          {vaccineerr ? (
             <Text className="text-red-500 text-xs mt-1">{vaccineerr}</Text>
+          ) : (
+            <Text className="mt-1"></Text>
           )}
         </View>
       </View>

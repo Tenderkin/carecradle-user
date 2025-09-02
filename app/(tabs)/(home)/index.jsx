@@ -97,7 +97,7 @@ function HomeScreen() {
             return (
               <View
                 style={{ paddingTop: insets.top + 15 }}
-                className="flex px-6 bg-[#f8f8ff] flex-row justify-between items-center"
+                className="flex px-6 bg-[#f8f8ff] flex-row justify-between items-center pb-3"
               >
                 <View className="flex flex-row items-center gap-x-2">
                   <View className="bg-primary p-2 rounded-full">
