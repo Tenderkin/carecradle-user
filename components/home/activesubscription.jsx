@@ -34,7 +34,7 @@ export const ActiveSubscriptionCard = ({ data }) => {
   console.log("iddddddddddddddddddd", data);
   const { data: pauseddays } = useQuery({
     queryKey: ["pauseddays"],
-    queryFn: GetPausedDatesApi,
+    queryFn: () => GetPausedDatesApi(data?.subscriptionId),
   });
 
   const CancelSubMutation = useCustomMutation(
@@ -86,7 +86,7 @@ export const ActiveSubscriptionCard = ({ data }) => {
           </Text>
         </View>
         <View className="absolute top-2 right-3 flex flex-col items-end">
-          {isFutureDate(data?.startDate) && data?.daysPaused > 0 && (
+          {data?.daysPaused > 0 && (
             <TouchableOpacity onPress={() => setShoModal(true)}>
               <Text className="text-[14px] underline">Days Paused</Text>
             </TouchableOpacity>
@@ -108,7 +108,7 @@ export const ActiveSubscriptionCard = ({ data }) => {
           </View>
         </View>
 
-        {!isFutureDate(data?.startDate) ? (
+        {isFutureDate(data?.startDate) ? (
           <View className="absolute bottom-4 flex-1 flex-row items-center justify-center self-center px-3 gap-x-2">
             <TouchableOpacity
               className={`border-[1px] border-red-500 p-3 rounded-md `}
@@ -149,10 +149,20 @@ export const ActiveSubscriptionCard = ({ data }) => {
               className={`border-[1px] border-primary p-3 rounded-md ${data?.daysPaused >= 3 && "opacity-40"} `}
               disabled={data?.daysPaused >= 3}
               onPress={() => {
-                router.push({
-                  pathname: "/pausesubscription",
-                  params: { id: data?.subscriptionId },
-                });
+                ShowGlobalModal(
+                  true, // show modal
+                  "Are You Sure Want To Pause Your Subscription?", // title
+                  "notified", // description
+                  () => router.push("/paymentsuccess"), // event when pressing Yes,
+                  "Continue",
+                  true,
+                  () => {
+                    router.push({
+                      pathname: "/pausesubscription",
+                      params: { id: data?.subscriptionId },
+                    });
+                  }
+                );
               }}
             >
               <Text className="text-primary text-center font-interMedium">

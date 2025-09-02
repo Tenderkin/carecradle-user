@@ -11,11 +11,12 @@ import {
 import Next3DaysCalender from "../../components/calenders/kycCalender";
 import CustomHeader from "../../components/customHeader";
 import Custombutton from "../../components/custombutton";
+import { useErrModal } from "../../context/errormodalcontext";
 import { useMutationEffect } from "../../hooks/ApiHook";
 import { useCustomMutation } from "../../hooks/customMutation";
 import { KYCSlot } from "../../services/calls";
-
 export default function Kycverification() {
+  const { showError } = useErrModal();
   const [selectedDate, setSelectedDate] = useState("");
   const [selectedTimeSlot, setSelectedTimeSlot] = useState("9:00AM - 11:00AM");
   const [err, setErr] = useState("");
@@ -39,6 +40,7 @@ export default function Kycverification() {
       const errorMsg =
         KYCSlotMutation.error?.response?.data.message || "Failed to add user!";
       // setApiErr(errorMsg);
+      showError(errorMsg);
     },
   });
   return (

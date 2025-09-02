@@ -17,17 +17,19 @@ import InputControl from "../../components/customTextInput";
 import Custombutton from "../../components/custombutton";
 import { KYCValidation } from "../../constants/validations";
 import { useAuth } from "../../context/authContext";
+import { useErrModal } from "../../context/errormodalcontext";
 import { useMutationEffect } from "../../hooks/ApiHook";
 import { useCustomMutation } from "../../hooks/customMutation";
 import { AddProfielApi } from "../../services/calls";
 
 export default function Index() {
+  const { showError } = useErrModal();
   const { type } = useLocalSearchParams();
   const insets = useSafeAreaInsets();
-  const { phoneNumber, profileData } = useAuth();
+  const { phoneNumber, profileData, token, refetch } = useAuth();
   const [apiErr, setApiErr] = useState("");
 
-  const AddProfile = useCustomMutation(AddProfielApi);
+  const AddProfile = useCustomMutation(AddProfielApi, ["getProfile", token]);
   useMutationEffect({
     isSuccess: AddProfile.isSuccess,
     isError: AddProfile.isError,
@@ -37,7 +39,8 @@ export default function Index() {
       console.log("Profile Added", successData);
       if (successData?.status === "success" || statusCode === 200) {
         if (type === "update") {
-          router.back();
+          // router.back();
+          await refetch();
           return;
         } else {
           router.push("/kycverification");

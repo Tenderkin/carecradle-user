@@ -6,6 +6,7 @@ import Dependentcard from "../../components/cards/dependentcard";
 import Custombutton from "../../components/custombutton";
 import CustomHeader from "../../components/customHeader";
 import { AllTimeSlots } from "../../components/subscription/AllTimeSlots";
+import { useErrModal } from "../../context/errormodalcontext";
 import { useMutationEffect } from "../../hooks/ApiHook";
 import { useCustomMutation } from "../../hooks/customMutation";
 import {
@@ -15,6 +16,7 @@ import {
 } from "../../services/calls";
 
 export default function Updateslot() {
+  const { showError } = useErrModal();
   const { id, subid, packageid } = useLocalSearchParams();
   const [subdetails, setSubdetails] = useState({});
   const [apierr, setApiErr] = useState("");
@@ -54,8 +56,10 @@ export default function Updateslot() {
       }
     },
     onError: () => {
-      const errorMsg = SlotUpdate.error?.message || "Failed to add user!";
+      const errorMsg =
+        SlotUpdate.error?.response?.data.message || "Failed to add user!";
       setApiErr(errorMsg);
+      showError(errorMsg);
     },
   });
   return (

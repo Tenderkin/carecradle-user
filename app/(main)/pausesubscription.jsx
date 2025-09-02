@@ -1,29 +1,26 @@
 import { Entypo, FontAwesome5, Ionicons } from "@expo/vector-icons";
-import { useLocalSearchParams } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
-import {
-  Alert,
-  Modal,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  View,
-} from "react-native";
+import { Modal, Text, TextInput, TouchableOpacity, View } from "react-native";
 import { Calendar } from "react-native-calendars";
 import CustomHeader from "../../components/customHeader";
 import Custombutton from "../../components/custombutton";
+import { useErrModal } from "../../context/errormodalcontext";
+import { useModal } from "../../context/modalcontext";
 import { useMutationEffect } from "../../hooks/ApiHook";
 import { useCustomMutation } from "../../hooks/customMutation";
 import { PauseSubscriptionApi } from "../../services/calls";
 
 export default function Pausesubscription() {
   const { id } = useLocalSearchParams();
+  const { showError } = useErrModal();
   console.log(id);
   const [isCalendarVisible, setIsCalendarVisible] = useState(false);
   const [selectedDate, setSelectedDate] = useState(null);
   const [alldates, setAlldates] = useState([]);
   const [reason, setreason] = useState("");
   const today = new Date().toISOString().split("T")[0];
+  const { ShowGlobalModal } = useModal();
   const onDateSelect = (day) => {
     setSelectedDate(day.dateString);
     setIsCalendarVisible(false);
@@ -63,13 +60,24 @@ export default function Pausesubscription() {
       const statusCode = PauseSubcriptionMutation.status;
       if (successData?.status === "success" || statusCode === 200) {
         console.log("sdfdfddf");
-        Alert.alert("paused");
+        ShowGlobalModal(
+          true, // show modal
+          "Pause Requested Is Submitted", // title
+          "notified", // description
+          () => router.push("/paymentsuccess"), // event when pressing Yes,
+          "OK",
+          false,
+          () => {
+            router.back();
+          }
+        );
       }
     },
     onError: () => {
       const errorMsg =
         PauseSubcriptionMutation.error?.response?.data?.message ||
         "Failed to add user!";
+      showError(errorMsg);
       // console.log(errorMsg);
       //   setApiErr(errorMsg);
     },

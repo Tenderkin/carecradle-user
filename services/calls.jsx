@@ -98,6 +98,7 @@ export const SubscriptionStatusApi = async () => {
     `/user/user-subscription-status`,
     "GET"
   );
+  // await UseHandleAPIError(res);
   return res;
 };
 //get yoga sessions
@@ -141,8 +142,8 @@ export const PauseSubscriptionApi = async ({ id, data }) => {
   return res;
 };
 //gwt paused dates
-export const GetPausedDatesApi = async () => {
-  const res = await AxiosServices.request(`/user/paused-dates`, "GET");
+export const GetPausedDatesApi = async (id) => {
+  const res = await AxiosServices.request(`/user/paused-dates/${id}`, "GET");
   return res;
 };
 //cancel subscription
@@ -193,5 +194,10 @@ export const AddReviewApi = async ({ id, data }) => {
 //subscription details
 export const SubscriptionDetailsApi = async () => {
   const res = await AxiosServices.request(`/user/user-current-plan`, "GET");
+  return res;
+};
+//remender days
+export const RemainderDaysApi = async () => {
+  const res = await AxiosServices.request(`/user/subscription-status`, "GET");
   return res;
 };

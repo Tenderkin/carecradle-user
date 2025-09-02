@@ -8,6 +8,7 @@ import React, { useEffect } from "react";
 import { PaperProvider } from "react-native-paper";
 import "react-native-reanimated";
 import { AuthProvider } from "../context/authContext";
+import { ErrModalProvider } from "../context/errormodalcontext";
 import { SubscriptionProvider } from "../context/subscriptioncontext";
 import "../global.css";
 export default function RootLayout() {
@@ -46,35 +47,43 @@ export default function RootLayout() {
     <QueryClientProvider client={queryClient}>
       <PaperProvider>
         <ModalContextProvider>
-          <AuthProvider>
-            <SubscriptionProvider>
-              <Stack>
-                <Stack.Screen name="walkthrought" />
-                <Stack.Screen
-                  name="(auth)"
-                  options={{
-                    headerShown: false,
-                  }}
-                />
-                <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-                <Stack.Screen name="(main)" options={{ headerShown: false }} />
-                <Stack.Screen
-                  name="(masterdata)"
-                  options={{
-                    headerShown: false,
-                  }}
-                />
-                <Stack.Screen
-                  name="(others)"
-                  options={{
-                    headerShown: false,
-                  }}
-                />
+          <ErrModalProvider>
+            <AuthProvider>
+              <SubscriptionProvider>
+                <Stack>
+                  <Stack.Screen name="walkthrought" />
+                  <Stack.Screen
+                    name="(auth)"
+                    options={{
+                      headerShown: false,
+                    }}
+                  />
+                  <Stack.Screen
+                    name="(tabs)"
+                    options={{ headerShown: false }}
+                  />
+                  <Stack.Screen
+                    name="(main)"
+                    options={{ headerShown: false }}
+                  />
+                  <Stack.Screen
+                    name="(masterdata)"
+                    options={{
+                      headerShown: false,
+                    }}
+                  />
+                  <Stack.Screen
+                    name="(others)"
+                    options={{
+                      headerShown: false,
+                    }}
+                  />
 
-                <Stack.Screen name="+not-found" />
-              </Stack>
-            </SubscriptionProvider>
-          </AuthProvider>
+                  <Stack.Screen name="+not-found" />
+                </Stack>
+              </SubscriptionProvider>
+            </AuthProvider>
+          </ErrModalProvider>
         </ModalContextProvider>
       </PaperProvider>
       {/* <StatusBar style="light" backgroundColor="green" /> */}

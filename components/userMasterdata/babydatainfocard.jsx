@@ -49,6 +49,7 @@ export default function Babydatainfocard({
         setSelectedbaby(data?._id);
         setBabySubscriptionId(data?.subscriptionId);
         setPackageid(data?.packageId);
+        setDropdown(false);
       }}
       className="w-full bg-[#ECEEFF] rounded-lg relative mb-10"
       style={{ width: width * 0.9, alignSelf: "center", height: width * 0.45 }}

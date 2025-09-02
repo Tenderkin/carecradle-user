@@ -29,7 +29,7 @@ export const AuthProvider = ({ children }) => {
     enabled: !!token,
   });
 
-  const { data: settings } = useQuery({
+  const { data: settings, refetch } = useQuery({
     queryKey: ["settings", token],
     queryFn: SettingsApi,
     enabled: !!token,
@@ -64,6 +64,7 @@ export const AuthProvider = ({ children }) => {
         phoneNumber,
         profileData: profiledata?.data,
         settingsData: settings?.data,
+        refetch,
       }}
     >
       {children}

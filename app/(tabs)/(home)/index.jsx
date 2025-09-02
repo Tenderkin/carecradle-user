@@ -1,7 +1,6 @@
 import { FontAwesome5, Ionicons } from "@expo/vector-icons";
-import { useQuery } from "@tanstack/react-query";
 import { router, Stack, useFocusEffect } from "expo-router";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import {
   Dimensions,
   ScrollView,
@@ -25,16 +24,12 @@ import { KYCStatus } from "../../../components/home/KYCstatus";
 import { JoinYogaSession } from "../../../components/home/yogasession";
 import { YourTodayBokkings } from "../../../components/ui/youtTodayBooking";
 import { useAuth } from "../../../context/authContext";
+import { useErrModal } from "../../../context/errormodalcontext";
 import { useModal } from "../../../context/modalcontext";
-import {
-  GetTodayBookingsApi,
-  GetYogaSessionsApi,
-  KYCStatusApi,
-  SubscriptionStatusApi,
-} from "../../../services/calls";
-
+import { useDashboardData } from "../../../hooks/Dashboardapi";
 const CopilotText = walkthroughable(Text);
 function HomeScreen() {
+  const { showError } = useErrModal();
   const { profileData } = useAuth();
   const insets = useSafeAreaInsets();
   const { ShowGlobalModal } = useModal();
@@ -57,25 +52,26 @@ function HomeScreen() {
     }, [tourShown])
   );
 
-  const { data: KYCStatusdata } = useQuery({
-    queryKey: ["KYCstatus"],
-    queryFn: KYCStatusApi,
-  });
+  const {
+    KYCStatusdata,
+    subscriptionstatus,
+    yogasessions,
+    todaybookings,
+    remainderdays,
+  } = useDashboardData();
 
-  const { data: subscriptionstatus } = useQuery({
-    queryKey: ["subscriptionstatus"],
-    queryFn: SubscriptionStatusApi,
-  });
-  const { data: yogasessions } = useQuery({
-    queryKey: ["yogasessions"],
-    queryFn: GetYogaSessionsApi,
-  });
-  const { data: todaybookings } = useQuery({
-    queryKey: ["todaybookings"],
-    queryFn: GetTodayBookingsApi,
-  });
-  console.log("subscriptionstatus", todaybookings);
-
+  useEffect(() => {
+    if (remainderdays?.data?.subscription) {
+      ShowGlobalModal(
+        true,
+        "Subscription Reminder",
+        `${remainderdays?.data?.subscription?.statusMessage}`,
+        () => {},
+        "Subscribe",
+        false
+      );
+    }
+  }, []);
   return (
     <ScrollView
       className="bg-[#f8f8ff] flex-1"

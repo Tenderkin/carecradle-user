@@ -23,7 +23,7 @@ export default function Usermasterdata() {
   return (
     <View className="flex-1 bg-background">
       <CustomHeader title="Master Data" />
-      <ScrollView contentContainerStyle={{ paddingBottom: 10 }}>
+      <ScrollView contentContainerStyle={{ paddingBottom: 10, flex: 1 }}>
         <Text className="font-interMedium text-xl p-3 m-2 text-[#252525]">
           Your Dependent
         </Text>
@@ -45,7 +45,9 @@ export default function Usermasterdata() {
           })
         ) : (
           <View className="flex-1 justify-center items-center">
-            <Text>No baby found</Text>
+            <Text className="text-gray-500 text-lg">
+              Get started by adding your baby's profile
+            </Text>
           </View>
         )}
 
@@ -66,6 +68,7 @@ export default function Usermasterdata() {
           </TouchableOpacity>
           <Custombutton
             label={"Update Slot"}
+            disable={allbabies?.data?.babies.length === 0}
             onPress={() => {
               if (!selectedBaby) {
                 setErr("Please select a member to update slot");
@@ -81,7 +84,7 @@ export default function Usermasterdata() {
                 },
               });
             }}
-            buttonstyles={"flex-1"}
+            buttonstyles={`flex-1 ${allbabies?.data?.babies.length === 0 && "opacity-45"}`}
             textstyle={"font-bold text-white"}
           />
         </View>
