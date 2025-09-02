@@ -10,7 +10,7 @@ import {
 import VideoIcon from "../../assets/svgs/videoicon";
 import images from "../../constants/images";
 
-export const JoinYogaSession = ({ data }) => {
+export const JoinYogaSession = ({ data, videocall = false }) => {
   const { width } = Dimensions.get("window");
   return (
     <View
@@ -18,7 +18,7 @@ export const JoinYogaSession = ({ data }) => {
       style={{ width: width - 30, height: width * 0.45 }}
     >
       <Image
-        source={images.videocall}
+        source={videocall ? images.video : images.videocall}
         className="w-full h-full rounded-lg"
         resizeMode="cover"
       />
@@ -26,12 +26,16 @@ export const JoinYogaSession = ({ data }) => {
         <VideoIcon />
         <View>
           <Text className="text-[14px] font-interMedium">
-            Join Our Yoga Session
+            {videocall
+              ? "Your Video Consultation Is Scheduled"
+              : "Join Our Yoga Session"}
           </Text>
           <View className="flex flex-row items-start gap-x-4 mt-6">
             <Image
               source={{
-                uri: `${process.env.EXPO_PUBLIC_BASEURL}${data?.instructorImage}`,
+                uri: videocall
+                  ? `${process.env.EXPO_PUBLIC_BASEURL}${data?.doctorImage}`
+                  : `${process.env.EXPO_PUBLIC_BASEURL}${data?.instructorImage}`,
               }}
               className="w-7 h-7 rounded-lg"
               resizeMode="cover"
@@ -39,14 +43,14 @@ export const JoinYogaSession = ({ data }) => {
 
             <View>
               <Text className="text-[14px] font-interMedium">
-                {data?.instructorName}
+                {videocall ? data?.doctorName : data?.instructorName}
               </Text>
               <View className="mt-4 flex flex-row items-center flex-wrap gap-x-4">
                 <Text className="text-[13px] font-interRegular">
                   Date: {data?.date}
                 </Text>
                 <Text className="text-[13px] font-interRegular">
-                  Time: {data?.startTime}
+                  Time: {videocall ? data?.time : data?.startTime}
                 </Text>
               </View>
             </View>

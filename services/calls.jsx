@@ -106,6 +106,14 @@ export const GetYogaSessionsApi = async () => {
   const res = await AxiosServices.request(`/user/yoga-access`, "GET");
   return res;
 };
+
+export const GetVideoSessionsApi = async () => {
+  const res = await AxiosServices.request(
+    `/user/video-consultation-requests`,
+    "GET"
+  );
+  return res;
+};
 //today booking
 export const GetTodayBookingsApi = async () => {
   const res = await AxiosServices.request(`/user/your-today-bookings`, "GET");

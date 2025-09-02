@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { useErrModal } from "../context/errormodalcontext";
 import {
   GetTodayBookingsApi,
+  GetVideoSessionsApi,
   GetYogaSessionsApi,
   KYCStatusApi,
   RemainderDaysApi,
@@ -25,6 +26,10 @@ export function useDashboardData() {
   const { data: yogasessions, isLoading: load2 } = useQuery({
     queryKey: ["yogasessions"],
     queryFn: GetYogaSessionsApi,
+  });
+  const { data: videosessions, isLoading: load4 } = useQuery({
+    queryKey: ["videosessions"],
+    queryFn: GetVideoSessionsApi,
   });
 
   const { data: todaybookings, isLoading: load3 } = useQuery({
@@ -70,6 +75,7 @@ export function useDashboardData() {
     KYCStatusdata,
     subscriptionstatus,
     yogasessions,
+    videosessions,
     todaybookings,
     remainderdays,
     refetchRemainderDays,

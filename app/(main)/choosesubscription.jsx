@@ -171,7 +171,15 @@ export default function ChooseSubscription() {
       </View>
       <CustomCalender
         count={selectedPackage}
-        setPacakgeStartdate={setPacakgeStartdate}
+        noselect={!selectedPackage}
+        setPacakgeStartdate={(date) => {
+          if (!selectedPackage) {
+            showError("Please Select Pacakge");
+            return;
+          } else {
+            setPacakgeStartdate(date);
+          }
+        }}
       />
       <View className="mt-6">
         <AllTimeSlots

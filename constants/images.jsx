@@ -15,6 +15,7 @@ import selectbabyframe from "../assets/images/main/selectbabyframe.png";
 import selectdependent from "../assets/images/main/selectdependent.png";
 import selectedpackageframe from "../assets/images/main/selectedpackageframe.png";
 import slotupdated from "../assets/images/main/slotupdated.png";
+import video from "../assets/images/main/video.png";
 import videocall from "../assets/images/main/videocall.png";
 export default {
   mombaby,
@@ -35,4 +36,5 @@ export default {
   nursereview,
   onboard,
   loading1,
+  video,
 };

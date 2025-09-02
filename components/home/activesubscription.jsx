@@ -21,8 +21,8 @@ function isFutureDate(dateString) {
   const inputDate = new Date(dateString);
   const today = new Date();
 
-  // remove time part from today for accurate comparison
-  today.setHours(0, 0, 0, 0);
+  inputDate.setHours(0, 0, 0, 0); // normalize input date
+  today.setHours(0, 0, 0, 0); // normalize today
 
   return inputDate > today;
 }

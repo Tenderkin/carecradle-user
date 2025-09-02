@@ -59,11 +59,15 @@ function HomeScreen() {
     KYCStatusdata,
     subscriptionstatus,
     yogasessions,
+    videosessions,
     todaybookings,
     remainderdays,
     showLoading,
   } = useDashboardData();
-
+  console.log(
+    "098-9809809",
+    subscriptionstatus?.data?.subscriptions[0]?.subscriptionId
+  );
   useEffect(() => {
     if (remainderdays?.data?.subscription?.statusMessage) {
       console.log(
@@ -105,15 +109,7 @@ function HomeScreen() {
                 </View>
                 <TouchableOpacity
                   onPress={() => {
-                    ShowGlobalModal(
-                      true, // show modal
-                      "notify", // title
-                      "notified", // description
-                      () => router.push("/paymentsuccess"), // event when pressing Yes,
-                      "Continue",
-                      true,
-                      () => router.push("/paymentfailed")
-                    );
+                    router.push("/notifications");
                   }}
                 >
                   <Ionicons
@@ -192,6 +188,10 @@ function HomeScreen() {
         {yogasessions?.data?.sessions.length > 0 &&
           yogasessions?.data?.sessions.map((item, index) => {
             return <JoinYogaSession key={index} data={item} />;
+          })}
+        {videosessions?.data?.consultations.length > 0 &&
+          videosessions?.data?.consultations.map((item, index) => {
+            return <JoinYogaSession key={index} data={item} videocall={true} />;
           })}
 
         {todaybookings?.data?.data?.length > 0 && (
