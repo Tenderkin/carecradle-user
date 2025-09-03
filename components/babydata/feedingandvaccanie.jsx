@@ -44,7 +44,7 @@ export default function FeedingandVaccine({
 
   return (
     <>
-      <View className="m-3 flex-1 flex-row gap-x-3 items-center">
+      <View className="m-3 flex-1 flex-row gap-x-3 items-start">
         <View className="flex-1">
           <Text className="font-interMedium text-[14px]">Feeding *</Text>
           <TouchableOpacity
@@ -80,7 +80,7 @@ export default function FeedingandVaccine({
           {vaccineerr ? (
             <Text className="text-red-500 text-xs mt-1">{vaccineerr}</Text>
           ) : (
-            <Text className="mt-1"></Text>
+            <Text className=""></Text>
           )}
         </View>
       </View>

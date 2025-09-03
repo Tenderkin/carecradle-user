@@ -23,10 +23,15 @@ export default function Subscriptiondetailscard({ previous = false, data }) {
           <Text className="text-[14px] ">₹{data?.price}/ Month</Text>
         </View>
         <View
-          className="bg-green-400 px-5 py-3 rounded-full"
-          style={{ backgroundColor: "#189849", borderRadius: 50 }}
+          className={`${previous ? "bg-gray-500" : "bg-green-400"} px-5 py-3 rounded-full`}
+          style={{
+            backgroundColor: previous ? "#6b7280" : "#189849",
+            borderRadius: 50,
+          }}
         >
-          <Text className="text-center text-white">Active</Text>
+          <Text className="text-center text-white">
+            {previous ? "Completed" : "Active"}
+          </Text>
         </View>
       </View>
       <View
@@ -57,18 +62,20 @@ export default function Subscriptiondetailscard({ previous = false, data }) {
           }}
         >
           <Text className="font-interMedium text-[14px]">
-            {data?.daysPaused === 0 ? 3 : data?.daysPaused === 1 ? 2 : 0} left
+            {data?.daysPaused === 0
+              ? 3
+              : data?.daysPaused === 1
+                ? 2
+                : data?.daysPaused === 2
+                  ? 1
+                  : 0}{" "}
+            left
           </Text>
           <Text>Until next renewal</Text>
           {data?.pauseRanges?.length > 0 ? (
             <View className="mt-7">
-              <Text className="text-[14px] font-interMedium ">Pause Days:</Text>
-              {data?.pauseRanges.map((item, index) => (
-                <Text key={index} className="text-[11px]">
-                  {item}
-                  {data?.pauseRanges.length - 1 !== index ? "," : ""}
-                </Text>
-              ))}
+              <Text className="text-[14px] font-interMedium">Pause Days:</Text>
+              <Text className="text-[11px]">{data.pauseRanges.join(",")}</Text>
             </View>
           ) : (
             <Text className="mt-12">No Pause dates</Text>
@@ -94,6 +101,15 @@ export default function Subscriptiondetailscard({ previous = false, data }) {
           <Custombutton
             label={"Video Consultation"}
             // onPress={handleSubmit}
+            onPress={() =>
+              router.push({
+                pathname: "/videoconsultation",
+                params: {
+                  subscriptionId: data?.subscriptionId,
+                  babyId: data?.babyId,
+                },
+              })
+            }
             buttonstyles={"flex-1"}
             textstyle={"font-bold text-white"}
           />

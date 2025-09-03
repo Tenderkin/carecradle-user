@@ -11,9 +11,11 @@ export default function PayFail() {
       <Text className="text-2xl font-bold mb-10 text-center">
         {comingFrom === "logout"
           ? "You are successfully logout!"
-          : cancelled === "true"
-            ? "Your Subscription Cancelled"
-            : "Payment Failed!"}
+          : comingFrom === "delete"
+            ? "Your Account is Successfully Deleted"
+            : cancelled === "true"
+              ? "Your Subscription Cancelled"
+              : "Payment Failed!"}
       </Text>
       <Image
         source={images.payffailed}
@@ -23,12 +25,14 @@ export default function PayFail() {
       />
       <CustomButton
         label={
-          comingFrom === "logout" || cancelled === "true"
+          comingFrom === "logout" ||
+          cancelled === "true" ||
+          comingFrom === "delete"
             ? "Go to Login Screen"
             : "Retry"
         }
         onPress={() => {
-          if (comingFrom === "logout") {
+          if (comingFrom === "logout" || comingFrom === "delete") {
             router.replace("/(auth)");
           } else {
             router.push("/(home)");

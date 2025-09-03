@@ -21,7 +21,6 @@ export default function Babydatainfocard({
   const { ShowGlobalModal } = useModal();
   const { width } = Dimensions.get("window");
   const [showDropdown, setDropdown] = useState(false);
-  console.log("iddddddddddddddddddd", data);
   const DeleteBabyMutation = useCustomMutation(DeleteBaby, "allbabies");
   useMutationEffect({
     isSuccess: DeleteBabyMutation.isSuccess,

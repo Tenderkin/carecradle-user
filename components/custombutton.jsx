@@ -1,4 +1,4 @@
-import { Text, TouchableOpacity } from "react-native";
+import { ActivityIndicator, Text, TouchableOpacity } from "react-native";
 
 export default function Custombutton({
   label,
@@ -7,6 +7,7 @@ export default function Custombutton({
   textstyle,
   disable = false,
   buttonColor = false,
+  loading,
 }) {
   return (
     <TouchableOpacity
@@ -14,7 +15,13 @@ export default function Custombutton({
       onPress={onPress}
       disabled={disable}
     >
-      <Text className={`text-center text-[#FEF2F2] ${textstyle}`}>{label}</Text>
+      {loading ? (
+        <ActivityIndicator color={"#ffff"} className="self-center" />
+      ) : (
+        <Text className={`text-center text-[#FEF2F2] ${textstyle}`}>
+          {label}
+        </Text>
+      )}
     </TouchableOpacity>
   );
 }

@@ -18,21 +18,37 @@ export function useDashboardData() {
     queryFn: KYCStatusApi,
   });
 
-  const { data: subscriptionstatus, isLoading: load1 } = useQuery({
+  const {
+    data: subscriptionstatus,
+    isLoading: load1,
+    refetch: SubRefetch,
+  } = useQuery({
     queryKey: ["subscriptionstatus"],
     queryFn: SubscriptionStatusApi,
   });
 
-  const { data: yogasessions, isLoading: load2 } = useQuery({
+  const {
+    data: yogasessions,
+    isLoading: load2,
+    refetch: YogaRefetch,
+  } = useQuery({
     queryKey: ["yogasessions"],
     queryFn: GetYogaSessionsApi,
   });
-  const { data: videosessions, isLoading: load4 } = useQuery({
+  const {
+    data: videosessions,
+    isLoading: load4,
+    refetch: VideoRefetch,
+  } = useQuery({
     queryKey: ["videosessions"],
     queryFn: GetVideoSessionsApi,
   });
 
-  const { data: todaybookings, isLoading: load3 } = useQuery({
+  const {
+    data: todaybookings,
+    isLoading: load3,
+    refetch: TodayRefetch,
+  } = useQuery({
     queryKey: ["todaybookings"],
     queryFn: GetTodayBookingsApi,
   });
@@ -71,6 +87,12 @@ export function useDashboardData() {
 
   // Handle loading modal for 5 seconds
 
+  async function RefetchHome() {
+    await SubRefetch();
+    await YogaRefetch();
+    await TodayRefetch();
+    await VideoRefetch();
+  }
   return {
     KYCStatusdata,
     subscriptionstatus,
@@ -80,5 +102,6 @@ export function useDashboardData() {
     remainderdays,
     refetchRemainderDays,
     showLoading,
+    RefetchHome,
   };
 }

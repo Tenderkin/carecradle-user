@@ -9,7 +9,6 @@ import {
   ScrollView,
   Text,
   TextInput,
-  TouchableOpacity,
   View,
 } from "react-native";
 import Custombutton from "../../components/custombutton";
@@ -131,9 +130,11 @@ export default function Index() {
           <Custombutton
             label="Send OTP"
             buttonstyles="my-8"
-            onPress={handleSubmit}
+            onPress={async () => {
+              handleSubmit();
+            }}
           />
-          <TouchableOpacity className="flex flex-row items-center justify-center gap-x-3 border-[0.7px] p-3 rounded-md bg-white border-black">
+          {/* <TouchableOpacity className="flex flex-row items-center justify-center gap-x-3 border-[0.7px] p-3 rounded-md bg-white border-black">
             <View className="w-7 h-7">
               <Image
                 source={images.google}
@@ -144,7 +145,7 @@ export default function Index() {
             <Text className="font-interMedium text-[#252525]">
               Continue With Google
             </Text>
-          </TouchableOpacity>
+          </TouchableOpacity> */}
         </View>
       </ScrollView>
       {/* </KeyboardAvoidingView> */}

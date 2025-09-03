@@ -43,11 +43,14 @@ export default function Verification() {
       const statusCode = OTPMutation.status;
       console.log("otp success data", successData);
       if (successData?.status === "success" || statusCode === 200) {
-        await HandleLogin(phoneNumber);
         if (successData?.data?.data?.isProfileSubmitted) {
+          await HandleLogin(phoneNumber);
           router.replace("/(home)");
         } else {
-          router.push("/personalinfo");
+          router.push({
+            pathname: "/personalinfo",
+            params: { phoneNum: phoneNumber },
+          });
         }
       }
     },

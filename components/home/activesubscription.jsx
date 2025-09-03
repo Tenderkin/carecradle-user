@@ -31,12 +31,10 @@ export const ActiveSubscriptionCard = ({ data }) => {
   const { ShowGlobalModal } = useModal();
   const { width } = Dimensions.get("window");
   const [shoModal, setShoModal] = useState(false);
-  console.log("iddddddddddddddddddd", data);
   const { data: pauseddays } = useQuery({
     queryKey: ["pauseddays"],
     queryFn: () => GetPausedDatesApi(data?.subscriptionId),
   });
-
   const CancelSubMutation = useCustomMutation(
     CancelSubscriptionApi,
     "subscriptionstatus"
@@ -50,7 +48,7 @@ export const ActiveSubscriptionCard = ({ data }) => {
       if (successData?.status === "success" || statusCode === 200) {
         console.log("sdfdfddf");
         router.replace({
-          pathname: "/paumentfailed",
+          pathname: "/paymentfailed",
           params: { cancelled: "true" },
         });
       }
@@ -136,7 +134,23 @@ export const ActiveSubscriptionCard = ({ data }) => {
             </TouchableOpacity>
             <TouchableOpacity
               className="bg-primary p-3 rounded-md flex-1"
-              // onPress={() => router.push("/videoconsultation")}
+              onPress={() => {
+                ShowGlobalModal(
+                  true, // show modal
+                  "Are You Sure Want To Upgrade Your Subscription?", // title
+                  "If you select yes , then you subscription will delete", // description
+                  () => router.push("/paymentsuccess"), // event when pressing Yes,
+                  "Continue",
+                  true,
+                  () => {
+                    const payload = {
+                      subscriptionId: data?.subscriptionId, // <-- outer data
+                    };
+                    console.log(payload);
+                    CancelSubMutation.mutate(payload);
+                  }
+                );
+              }}
             >
               <Text className="font-interMedium text-white text-center">
                 Upgrade

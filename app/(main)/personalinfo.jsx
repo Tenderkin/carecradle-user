@@ -3,7 +3,6 @@ import { router, useLocalSearchParams } from "expo-router";
 import { useFormik } from "formik";
 import { useState } from "react";
 import {
-  ActivityIndicator,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
@@ -24,12 +23,13 @@ import { AddProfielApi } from "../../services/calls";
 
 export default function Index() {
   const { showError } = useErrModal();
-  const { type } = useLocalSearchParams();
+  const { type, phoneNum } = useLocalSearchParams();
   const insets = useSafeAreaInsets();
-  const { phoneNumber, profileData, token, refetch } = useAuth();
+  const { phoneNumber, profileData, token, refetch, HandleLogin } = useAuth();
+
   const [apiErr, setApiErr] = useState("");
 
-  const AddProfile = useCustomMutation(AddProfielApi, ["getProfile", token]);
+  const AddProfile = useCustomMutation(AddProfielApi, ["getProfile"]);
   useMutationEffect({
     isSuccess: AddProfile.isSuccess,
     isError: AddProfile.isError,
@@ -39,10 +39,11 @@ export default function Index() {
       console.log("Profile Added", successData);
       if (successData?.status === "success" || statusCode === 200) {
         if (type === "update") {
-          // router.back();
           await refetch();
+          router.back();
           return;
         } else {
+          await HandleLogin(phoneNum);
           router.push("/kycverification");
         }
       }
@@ -165,15 +166,8 @@ export default function Index() {
               <Text className="text-[#5F47FF] text-center">Cancel</Text>
             </TouchableOpacity>
             <Custombutton
-              label={
-                AddProfile.isPending ? (
-                  <ActivityIndicator color={"#ffff"} />
-                ) : type === "update" ? (
-                  "Update"
-                ) : (
-                  "Submit"
-                )
-              }
+              label={"Submit"}
+              loading={AddProfile.isPending}
               onPress={handleSubmit}
               buttonstyles={"flex-1"}
               textstyle={"font-bold text-white"}

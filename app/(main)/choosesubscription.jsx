@@ -97,8 +97,8 @@ export default function ChooseSubscription() {
       isTrial: false,
       duration: selectedPackage,
     };
-    CreatOrderMutation.mutate(data);
     console.log("980998096879068095860", data);
+    CreatOrderMutation.mutate(data);
   };
 
   const handlePayment = (orderId, key) => {

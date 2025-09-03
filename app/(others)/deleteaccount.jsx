@@ -1,9 +1,17 @@
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useState } from "react";
 import { Text, TextInput, TouchableOpacity, View } from "react-native";
 import { RadioButton } from "react-native-paper";
 import CustomHeader from "../../components/customHeader";
 import CustomButton from "../../components/custombutton";
+import { useAuth } from "../../context/authContext";
+import { useErrModal } from "../../context/errormodalcontext";
+import { useMutationEffect } from "../../hooks/ApiHook";
+import { useCustomMutation } from "../../hooks/customMutation";
+import { DeleteAccountApi } from "../../services/calls";
 export default function Deleteaccount() {
+  const { showError } = useErrModal();
+  const { HandleLogout, profileData } = useAuth();
   const options = [
     "Booking process was complicated",
     "App is difficult to use",
@@ -13,6 +21,27 @@ export default function Deleteaccount() {
     "Other (please specify)",
   ];
   const [reason, setReason] = useState("");
+  const DeleteAccount = useCustomMutation(DeleteAccountApi, "Login Success");
+  useMutationEffect({
+    isSuccess: DeleteAccount.isSuccess,
+    isError: DeleteAccount.isError,
+    onSuccess: async () => {
+      const successData = DeleteAccount;
+      console.log("success ", successData?.data?.data?.otp);
+      const statusCode = DeleteAccount.status;
+      if (successData?.status === "success" || statusCode === 200) {
+        await AsyncStorage.removeItem("nonverifiedtoken");
+        await AsyncStorage.removeItem("token");
+        await HandleLogout(true);
+      }
+    },
+    onError: () => {
+      const errorMsg =
+        DeleteAccount.error?.response?.data?.message || "Failed to delete!";
+      // setApiErr(errorMsg);
+      showError(errorMsg);
+    },
+  });
   return (
     <View className="flex-1 bg-background">
       <CustomHeader title={"Delete Account"} />
@@ -54,7 +83,19 @@ export default function Deleteaccount() {
             bottom: 20,
           }}
         >
-          <CustomButton label={"Delete "} />
+          <CustomButton
+            label={"Delete "}
+            onPress={() => {
+              if (!reason) {
+                showError("Please select reason");
+                return;
+              }
+              const data = {
+                reason: reason,
+              };
+              DeleteAccount.mutate(data);
+            }}
+          />
         </View>
       </View>
     </View>

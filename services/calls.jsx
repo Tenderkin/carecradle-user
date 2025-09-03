@@ -209,3 +209,8 @@ export const RemainderDaysApi = async () => {
   const res = await AxiosServices.request(`/user/subscription-status`, "GET");
   return res;
 };
+//delete account
+export const DeleteAccountApi = async (data) => {
+  const res = await AxiosServices.request(`/user/delete-account`, "POST", data);
+  return res;
+};

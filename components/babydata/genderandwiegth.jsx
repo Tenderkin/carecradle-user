@@ -98,7 +98,7 @@ export default function GenderAndWeight({
 
         <View className="flex-1 ">
           <Text className="font-interMedium text-[14px]">Birth Weight *</Text>
-          <View className="bg-white p-2 mt-2 rounded-lg flex flex-row items-center gap-x-2">
+          <View className="bg-white px-2  mt-2 rounded-lg flex flex-row items-center gap-x-2">
             <TextInput
               className="flex-1"
               placeholder={`Enter`}
@@ -152,7 +152,7 @@ export default function GenderAndWeight({
       <View className="m-3 flex-1 flex-row gap-x-3 items-start">
         <View className="flex-1">
           <Text className="font-interMedium text-[14px]">Height/Length *</Text>
-          <View className="bg-white p-2 mt-2 rounded-lg flex flex-row items-center gap-x-2">
+          <View className="bg-white px-2 mt-2 rounded-lg flex flex-row items-center gap-x-2">
             <TextInput
               className="flex-1"
               placeholder={`Enter`}

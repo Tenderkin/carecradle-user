@@ -23,7 +23,12 @@ export default function Usermasterdata() {
   return (
     <View className="flex-1 bg-background">
       <CustomHeader title="Master Data" />
-      <ScrollView contentContainerStyle={{ paddingBottom: 10 }}>
+      <ScrollView
+        contentContainerStyle={{
+          paddingBottom: 10,
+          flex: allbabies?.data?.babies.length === 0 && 1,
+        }}
+      >
         <Text className="font-interMedium text-xl p-3 m-2 text-[#252525]">
           Your Dependent
         </Text>

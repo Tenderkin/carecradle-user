@@ -6,6 +6,7 @@ import { Modal, ScrollView, Text, TouchableOpacity, View } from "react-native";
 import { Calendar } from "react-native-calendars";
 import CustomHeader from "../../components/customHeader";
 import CustomButton from "../../components/custombutton";
+import { useErrModal } from "../../context/errormodalcontext";
 import { useModal } from "../../context/modalcontext";
 import { useMutationEffect } from "../../hooks/ApiHook";
 import { useCustomMutation } from "../../hooks/customMutation";
@@ -20,6 +21,7 @@ const formatTime = (time) => {
 };
 
 export default function Videoconsultation() {
+  const { showError } = useErrModal();
   const { babyId, subscriptionId } = useLocalSearchParams();
   console.log(subscriptionId, babyId);
   const { ShowGlobalModal } = useModal();
@@ -35,7 +37,7 @@ export default function Videoconsultation() {
   });
   console.log(" all slots ", allslots?.data);
 
-  const EnrollMutation = useCustomMutation(EnrollVideoApi, "Login Success");
+  const EnrollMutation = useCustomMutation(EnrollVideoApi, "videosessions");
   useMutationEffect({
     isSuccess: EnrollMutation.isSuccess,
     isError: EnrollMutation.isError,
@@ -46,7 +48,7 @@ export default function Videoconsultation() {
       if (successData?.status === "success" || statusCode === 200) {
         ShowGlobalModal(
           true, // show modal
-          "notify", // title
+          "Video Consultation Requested Submitted", // title
           "notified", // description
           () => router.back(), // event when pressing Yes,
           "Ok",
@@ -56,8 +58,10 @@ export default function Videoconsultation() {
       }
     },
     onError: () => {
-      const errorMsg = EnrollMutation.error?.message || "Failed to add user!";
+      const errorMsg =
+        EnrollMutation.error?.response?.data?.message || "Failed to add user!";
       // setApiErr(errorMsg);
+      showError(errorMsg);
     },
   });
 

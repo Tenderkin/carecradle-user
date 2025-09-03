@@ -1,8 +1,10 @@
 import { FontAwesome5, Ionicons } from "@expo/vector-icons";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { router, Stack, useFocusEffect } from "expo-router";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   Dimensions,
+  RefreshControl,
   ScrollView,
   Text,
   TouchableOpacity,
@@ -34,27 +36,14 @@ function HomeScreen() {
   const { profileData } = useAuth();
   const insets = useSafeAreaInsets();
   const { ShowGlobalModal } = useModal();
-  const { width } = Dimensions.get("window");
+  const { width, height } = Dimensions.get("window");
   const { start, isLastStep } = useCopilot();
   console.log("isLastStep", isLastStep);
   // 👇 Auto start when component mounts
   const [tourShown, setTourShown] = useState(false);
   const [isRefersh, setIsRefresh] = useState(false);
   const [showReminderModal, setShowReminderModal] = useState(false);
-
-  useFocusEffect(
-    useCallback(() => {
-      async function StartWalkThroght() {
-        setTimeout(async () => {
-          console.log("ufff start");
-          // await start();
-          setTourShown(true);
-        }, 300);
-      }
-      StartWalkThroght();
-    }, [tourShown])
-  );
-
+  const hasShownModal = useRef(false);
   const {
     KYCStatusdata,
     subscriptionstatus,
@@ -63,17 +52,51 @@ function HomeScreen() {
     todaybookings,
     remainderdays,
     showLoading,
+    RefetchHome,
   } = useDashboardData();
-  console.log(
-    "098-9809809",
-    subscriptionstatus?.data?.subscriptions[0]?.subscriptionId
-  );
+
   useEffect(() => {
-    if (remainderdays?.data?.subscription?.statusMessage) {
-      console.log(
-        "remainderdays -0-0-0-0-0-0-0-",
-        remainderdays?.data?.subscription
-      );
+    async function fun() {
+      if (isLastStep) {
+        await AsyncStorage.setItem("homeonboard", "true");
+      }
+    }
+    fun();
+  }, [isLastStep]);
+
+  useFocusEffect(
+    useCallback(() => {
+      let isActive = true; // optional guard if component unmounts
+
+      async function runWalkthrough() {
+        const res = await AsyncStorage.getItem("homeonboard");
+        if (
+          res !== "true" &&
+          isActive &&
+          subscriptionstatus?.data?.subscriptions.length === 0
+        ) {
+          setTimeout(async () => {
+            console.log("ufff start");
+            await start();
+            setTourShown(true);
+          }, 300);
+        }
+      }
+
+      runWalkthrough();
+
+      // cleanup (optional)
+      return () => {
+        isActive = false;
+      };
+    }, [])
+  );
+
+  useEffect(() => {
+    if (
+      !hasShownModal.current &&
+      remainderdays?.data?.subscription?.statusMessage
+    ) {
       ShowGlobalModal(
         true,
         "Subscription Reminder",
@@ -82,13 +105,18 @@ function HomeScreen() {
         "Subscribe",
         false
       );
+
+      hasShownModal.current = true;
     }
-  }, []);
+  }, [remainderdays]);
 
   return (
     <ScrollView
       className="bg-[#f8f8ff] flex-1"
       contentContainerStyle={{ paddingBottom: 100 }}
+      refreshControl={
+        <RefreshControl refreshing={isRefersh} onRefresh={RefetchHome} />
+      }
     >
       <LoadingModal setShowReminderModal={setShowReminderModal} />
       <Stack.Screen
@@ -125,22 +153,18 @@ function HomeScreen() {
       />
       <View className="flex-1 mt-10">
         <HomeCarousel />
-        <CopilotStep text="Active Subscriptions" order={3} name="third">
-          <CopilotText
-            style={{ fontSize: 18, marginBottom: 20, alignSelf: "center" }}
-          >
-            <View>
-              {subscriptionstatus?.data?.subscriptions.length > 0 &&
-                subscriptionstatus?.data?.subscriptions.map((item, index) => {
-                  return !item?.isTrial ? (
-                    <ActiveSubscriptionCard key={index} data={item} />
-                  ) : (
-                    <FreeTrailCard key={index} data={item} />
-                  );
-                })}
-            </View>
-          </CopilotText>
-        </CopilotStep>
+
+        <View>
+          {subscriptionstatus?.data?.subscriptions.length > 0 &&
+            subscriptionstatus?.data?.subscriptions.map((item, index) => {
+              return !item?.isTrial ? (
+                <ActiveSubscriptionCard key={index} data={item} />
+              ) : (
+                <FreeTrailCard key={index} data={item} />
+              );
+            })}
+        </View>
+
         {/* <FreeTrailCard /> */}
         {KYCStatusdata?.data?.message !== "Your KYC Is Verified" && (
           <KYCStatus />
@@ -171,13 +195,13 @@ function HomeScreen() {
               </TouchableOpacity>
             </CopilotText>
           </CopilotStep>
-          <CopilotStep text="Book your slot from here." order={4} name="last">
+          <CopilotStep text="Book your slot from here." order={3} name="last">
             <CopilotText
               style={{
                 fontSize: 18,
                 marginBottom: 20,
                 position: "absolute",
-                bottom: -120,
+                top: height - 500,
                 left: width / 2,
               }}
             >

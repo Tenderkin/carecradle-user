@@ -23,13 +23,13 @@ export const AuthProvider = ({ children }) => {
     getToken();
   }, []);
 
-  const { data: profiledata } = useQuery({
+  const { data: profiledata, refetch } = useQuery({
     queryKey: ["getProfile", token],
     queryFn: GetProfileApi,
     enabled: !!token,
   });
 
-  const { data: settings, refetch } = useQuery({
+  const { data: settings } = useQuery({
     queryKey: ["settings", token],
     queryFn: SettingsApi,
     enabled: !!token,
@@ -44,15 +44,16 @@ export const AuthProvider = ({ children }) => {
     queryClient.invalidateQueries(["getProfile"]);
     await AsyncStorage.removeItem("nonverifiedtoken");
   };
-  const HandleLogout = async () => {
+  const HandleLogout = async (deleted = false) => {
     await AsyncStorage.removeItem("token");
     await AsyncStorage.removeItem("phoneNumber");
+    await AsyncStorage.removeItem("nonverifiedtoken");
     setPhoneNumber("");
     setToken("");
     queryClient.removeQueries(["getProfile"]);
     router.replace({
       pathname: "/paymentfailed",
-      params: { comingFrom: "logout" },
+      params: { comingFrom: deleted ? "delete" : "logout" },
     });
   };
   return (
