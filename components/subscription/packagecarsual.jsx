@@ -1,6 +1,5 @@
-import { Ionicons } from "@expo/vector-icons";
 import { useEffect, useState } from "react";
-import { Dimensions, Text, View } from "react-native";
+import { Dimensions, View } from "react-native";
 import Carousel from "react-native-reanimated-carousel";
 import { PackageCard } from "./packagecard";
 
@@ -67,6 +66,9 @@ export default function AllPackagesCarosual({
         }}
         onScrollStart={() => setHideShowMore(true)}
         onSnapToItem={(index) => setCurrentIndex(index)}
+        onProgressChange={(offsetProgress, absoluteProgress) => {
+          setCurrentIndex(Math.round(absoluteProgress));
+        }}
         renderItem={({ item, index }) => (
           <View
             onLayout={(e) => handleCardLayout(e, index)}

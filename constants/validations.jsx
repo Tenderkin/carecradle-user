@@ -1,5 +1,5 @@
 import * as yup from "yup";
-
+const nameregex = /^[A-Z][a-zA-Z\s]*$/;
 //sign in yup
 
 export const LoginInYup = yup.object({
@@ -25,7 +25,12 @@ export const VerifyOtp = yup.object({
 });
 
 export const KYCValidation = yup.object({
-  fullName: yup.string().required("Full name is required"),
+  fullName: yup
+    .string()
+    .min(3, "Full name must be 3 to 25 characters long")
+    .max(25, "Full name must be 3 to 25 characters long")
+    .matches(nameregex, "Full name should contain only letters and spaces")
+    .required("Full name is required"),
   // phoneNumber: yup
   //   .string()
   //   .matches(/^[0-9]{10}$/, "Phone number must be a 10-digit number")
@@ -60,11 +65,40 @@ export const KYCValidation = yup.object({
     .required("Aadhaar card is required")
     .matches(/^[0-9]{12}$/, "Aadhaar card must be a 12-digit number"),
   address: yup.string().required("Address is required"),
-  emailID: yup.string().required("Email ID is required"),
+  emailID: yup
+    .string()
+    .max(75, "Email should not exceed 75 characters")
+    .matches(
+      /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.(com|org|net|edu|gov|mil|in|us|uk|au|ca|eu)$/,
+      "Invalid email format"
+    )
+    .test(
+      "must-contain-dot",
+      "Invalid email format.Missing '.' in domain.",
+      (value) => value && value.includes(".")
+    )
+    .test(
+      "no-invalid-start-end",
+      "Invalid email format",
+      (value) => value && !/^[^a-zA-Z0-9]|[^a-zA-Z0-9]$/.test(value)
+    )
+    .test(
+      "no-consecutive-dots",
+      "Email cannot contain consecutive dots.",
+      (value) => value && !/\.\./.test(value)
+    )
+
+    .email("Invalid email format")
+    .required("Email is required"),
 });
 
 export const BabyDataValidation = yup.object({
-  name: yup.string().required("Name is required"),
+  name: yup
+    .string()
+    .min(3, "Baby name must be 3 to 25 characters long")
+    .max(25, "Baby name must be 3 to 25 characters long")
+    .matches(nameregex, "Baby name should contain only letters and spaces")
+    .required("Baby name is required"),
   dob: yup.string().required("Date of birth is required"),
   age: yup.string().required("Age is required"),
   aadharNumber: yup

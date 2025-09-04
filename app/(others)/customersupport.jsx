@@ -1,7 +1,7 @@
 import { AntDesign } from "@expo/vector-icons";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
-import { Text, View } from "react-native";
+import { Linking, Text, TouchableOpacity, View } from "react-native";
 import CustomHeader from "../../components/customHeader";
 import { NeedHelpsApi } from "../../services/calls";
 export default function Customersupport() {
@@ -73,13 +73,25 @@ export default function Customersupport() {
         {info.length > 0 &&
           info.map((item, index) => {
             return (
-              <View className="bg-white p-3 mb-4 rounded-lg" key={index}>
+              <TouchableOpacity
+                className="bg-white p-3 mb-4 rounded-lg"
+                key={index}
+                onPress={() => {
+                  if (index === 0 || index === 2) {
+                    // Phone number
+                    Linking.openURL(`tel:${item.value}`);
+                  } else {
+                    // Email
+                    Linking.openURL(`mailto:${item.value}`);
+                  }
+                }}
+              >
                 <Text className="text-[16px] font-interMedium">
                   {item.name}
                 </Text>
                 <Text className="my-1 text-primary">{item.value}</Text>
                 <Text className="text-[#5D5D5D]">{item.available}</Text>
-              </View>
+              </TouchableOpacity>
             );
           })}
       </View>

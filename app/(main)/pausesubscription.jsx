@@ -73,7 +73,7 @@ export default function Pausesubscription() {
           true, // show modal
           "Pause Requested Is Submitted", // title
           "notified", // description
-          () => router.push("/paymentsuccess"), // event when pressing Yes,
+          () => router.back(), // event when pressing Yes,
           "OK",
           false,
           () => {

@@ -2,10 +2,11 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import Checkbox from "expo-checkbox";
 import { router } from "expo-router";
 import { useFormik } from "formik";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Dimensions,
   Image,
+  Platform,
   ScrollView,
   Text,
   TextInput,
@@ -17,12 +18,22 @@ import { LoginInYup } from "../../constants/validations";
 import { useMutationEffect } from "../../hooks/ApiHook";
 import { useCustomMutation } from "../../hooks/customMutation";
 import { loginRequest } from "../../services/calls";
-
+import { registerForPushNotificationsAsync } from "../../utlis/registrationsPushNotifications";
 export default function Index() {
   const { width } = Dimensions.get("window");
   const [isChecked, setChecked] = useState(false);
   const [err, setErr] = useState(false);
   const [ApiErr, setApiErr] = useState("");
+  const [fcm, SetFcm] = useState("");
+
+  async function FetchFcm() {
+    const res = await registerForPushNotificationsAsync();
+    console.log(res);
+    SetFcm(res);
+  }
+  useEffect(() => {
+    FetchFcm();
+  }, []);
   const Loginmutation = useCustomMutation(loginRequest, "Login Success");
   useMutationEffect({
     isSuccess: Loginmutation.isSuccess,
@@ -56,6 +67,8 @@ export default function Index() {
       onSubmit: () => {
         const formdata = new FormData();
         formdata.append("phoneNumber", values.phoneNumber);
+        formdata.append("fcmToken", fcm);
+        formdata.append("fcmTokenType", Platform.OS);
         if (!isChecked) {
           console.log("-0-0-0");
           setErr(true);

@@ -82,18 +82,18 @@ export default function Index() {
     <>
       <CustomHeader title="My Profile" />
       <KeyboardAvoidingView
-        style={{ flex: 1 }}
+        style={{ flex: 1, backgroundColor: "#f8f8ff" }}
+        className="bg-background"
         behavior={Platform.OS === "ios" ? "padding" : "height"}
         keyboardVerticalOffset={Platform.OS === "ios" ? 120 : 20}
       >
         <ScrollView
           contentContainerStyle={{
-            paddingBottom: Platform.OS === "ios" ? 100 : 100,
+            paddingBottom: Platform.OS === "ios" ? 10 : 10,
             paddingTop: 20,
           }}
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={true}
-          className="bg-background"
         >
           <InputControl
             lableName="Full Name"
@@ -133,7 +133,7 @@ export default function Index() {
             value={values.aadhaarCard}
             onChangeText={(text) => setFieldValue("aadhaarCard", text)}
             keyboardType="number-pad"
-            // maxLength={12}
+            maxLength={12}
             error={errors.aadhaarCard}
           />
           <InputControl
@@ -151,7 +151,10 @@ export default function Index() {
             icon={<FontAwesome name="envelope" size={20} color="black" />}
             important={true}
             value={values.emailID}
-            onChangeText={(text) => setFieldValue("emailID", text)}
+            onChangeText={(text) => {
+              const sanitizedEmail = text.replace(/\s/g, "").toLowerCase();
+              setFieldValue("emailID", sanitizedEmail);
+            }}
             error={errors.emailID}
           />
           {apiErr && (

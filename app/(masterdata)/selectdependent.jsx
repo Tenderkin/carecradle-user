@@ -62,7 +62,7 @@ export default function Selectdependent() {
             <Text className="text-[13px]">Add new dependents.</Text>
           </View>
         </View>
-        {data?.data?.babies.length > 0 &&
+        {data?.data?.babies.length > 0 ? (
           data?.data?.babies.map((baby, index) => {
             return (
               <Selectbabycard
@@ -75,15 +75,25 @@ export default function Selectdependent() {
                 }}
               />
             );
-          })}
+          })
+        ) : (
+          <Text className="text-center py-3 font-medium text-primary">
+            You don’t have any babies added yet. Please add a baby to take a
+            subscription.
+          </Text>
+        )}
       </View>
       {err && <Text className="text-red-500 text-center my-3">{err}</Text>}
       <View className="flex flex-row items-center gap-x-3 justify-center mx-4 mt-7">
-        <TouchableOpacity className="border border-[#5F47FF] rounded-lg p-3 flex-1">
+        <TouchableOpacity
+          className="border border-[#5F47FF] rounded-lg p-3 flex-1"
+          onPress={() => router.back()}
+        >
           <Text className="text-[#5F47FF] text-center">Cancel</Text>
         </TouchableOpacity>
         <Custombutton
-          label={"Submit"}
+          label={"continue"}
+          disable={data?.data?.babies.length === 0}
           onPress={() => {
             if (!selectBaby) {
               setErr("Please select baby");
@@ -95,7 +105,7 @@ export default function Selectdependent() {
               router.push("/freetrailsub");
             }
           }}
-          buttonstyles={"flex-1"}
+          buttonstyles={`flex-1 ${data?.data?.babies.length === 0 && "opacity-45"}`}
           textstyle={"font-bold text-white"}
         />
       </View>
