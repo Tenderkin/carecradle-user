@@ -214,3 +214,12 @@ export const DeleteAccountApi = async (data) => {
   const res = await AxiosServices.request(`/user/delete-account`, "POST", data);
   return res;
 };
+//update nurse visit
+export const UpdateNurseVisitApi = async (data) => {
+  const res = await AxiosServices.request(
+    `/user/update-nurse-visit`,
+    "POST",
+    data
+  );
+  return res;
+};

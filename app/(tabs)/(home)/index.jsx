@@ -19,6 +19,7 @@ import {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import BodyBata1 from "../../../assets/svgs/bd1";
 import UpdateSlot1 from "../../../assets/svgs/Frame1";
+import VerifiedIcon from "../../../assets/svgs/verified";
 import { ActiveSubscriptionCard } from "../../../components/home/activesubscription";
 import HomeCarousel from "../../../components/home/banners";
 import { FreeTrailCard } from "../../../components/home/freetrailcard";
@@ -97,14 +98,14 @@ function HomeScreen() {
       !hasShownModal.current &&
       remainderdays?.data?.subscription?.statusMessage
     ) {
-      ShowGlobalModal(
-        true,
-        "Subscription Reminder",
-        `${remainderdays?.data?.subscription?.statusMessage}`,
-        () => {},
-        "Subscribe",
-        false
-      );
+      // ShowGlobalModal(
+      //   true,
+      //   "Subscription Reminder",
+      //   `${remainderdays?.data?.subscription?.statusMessage}`,
+      //   () => {},
+      //   "Subscribe",
+      //   false
+      // );
 
       hasShownModal.current = true;
     }
@@ -131,9 +132,13 @@ function HomeScreen() {
                   <View className="bg-primary p-2 rounded-full">
                     <FontAwesome5 name="user-alt" size={20} color="white" />
                   </View>
-                  <Text className="font-interMedium text-[16px]">
-                    {profileData?.profile?.fullName || ""}
-                  </Text>
+                  <View className="flex flex-row items-center">
+                    <Text className="font-interMedium text-[16px]">
+                      {profileData?.profile?.fullName || ""}
+                    </Text>
+                    {KYCStatusdata?.data?.message ===
+                      "Your KYC Is Verified" && <VerifiedIcon />}
+                  </View>
                 </View>
                 <TouchableOpacity
                   onPress={() => {

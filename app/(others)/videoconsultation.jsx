@@ -194,6 +194,7 @@ export default function Videoconsultation() {
                     }
                   : {}
               }
+              minDate={today}
               // maxDate={today} // Prevent future dates
               theme={{
                 selectedDayBackgroundColor: "#5F47FF",

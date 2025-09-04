@@ -110,7 +110,7 @@ export default function Index() {
             keyboardType="phone-pad"
             important={true}
             disabled={true}
-            value={phoneNumber || profileData?.phoneNumber}
+            value={phoneNum || profileData?.phoneNumber}
             maxLength={10}
           />
           <InputControl

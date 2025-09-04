@@ -25,6 +25,7 @@ export default function _layout() {
       <Stack.Screen name="about" />
       <Stack.Screen name="nursereview" />
       <Stack.Screen name="notifications" />
+      <Stack.Screen name="nursevisit" />
     </Stack>
   );
 }

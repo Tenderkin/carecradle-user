@@ -74,8 +74,10 @@ export function useDashboardData() {
     if (statuses.includes(500)) {
       showError("Internal Server Error");
     }
+    if (statuses.includes(401)) {
+      showError("User not found");
+    }
     if (statuses.includes(502)) {
-      console.log("badddddddddddddddddddddddddddddddddddd");
       showError("Bad Gateway");
     }
   }, [

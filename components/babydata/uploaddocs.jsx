@@ -10,6 +10,7 @@ export default function UploadDocs({
   setAllDocs,
   allDocs,
 }) {
+  console.log("all docs", allDocs);
   const [selected, setSelected] = useState("no"); // default
 
   useEffect(() => {
@@ -102,7 +103,7 @@ export default function UploadDocs({
             return (
               <View
                 key={index}
-                className="flex flex-row justify-between items-center bg-white p-3  rounded-lg"
+                className="flex flex-row justify-around items-center bg-white p-3  rounded-lg"
                 style={{
                   marginBottom: 5,
                 }}
@@ -125,6 +126,7 @@ export default function UploadDocs({
                       setHasMedicalHistory(false);
                     }
                   }}
+                  className="-ml-5"
                 >
                   <Entypo name="circle-with-cross" size={24} color="black" />
                 </TouchableOpacity>

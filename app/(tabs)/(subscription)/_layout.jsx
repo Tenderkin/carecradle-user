@@ -9,12 +9,6 @@ export default function _layout() {
           headerShown: false,
         }}
       />
-      <Stack.Screen
-        name="freetrailsub"
-        options={{
-          headerShown: true,
-        }}
-      />
     </Stack>
   );
 }

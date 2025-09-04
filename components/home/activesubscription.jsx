@@ -65,7 +65,10 @@ export const ActiveSubscriptionCard = ({ data }) => {
     <View className="self-center my-3 mb-4 relative">
       <View
         className="self-center"
-        style={{ width: width - 50, height: width * 0.5 }}
+        style={{
+          width: width - 50,
+          height: isFutureDate(data?.startDate) ? width * 0.55 : width * 0.5,
+        }}
       >
         <Image
           source={images.activesub}
@@ -107,55 +110,89 @@ export const ActiveSubscriptionCard = ({ data }) => {
         </View>
 
         {isFutureDate(data?.startDate) ? (
-          <View className="absolute bottom-4 flex-1 flex-row items-center justify-center self-center px-3 gap-x-2">
-            <TouchableOpacity
-              className={`border-[1px] border-red-500 p-3 rounded-md `}
-              onPress={() => {
-                ShowGlobalModal(
-                  true, // show modal
-                  "Are You Sure Want To Cancel Your Subscription?", // title
-                  "notified", // description
-                  () => router.push("/paymentsuccess"), // event when pressing Yes,
-                  "Continue",
-                  true,
-                  () => {
-                    const payload = {
-                      subscriptionId: data?.subscriptionId, // <-- outer data
-                    };
-                    console.log(payload);
-                    CancelSubMutation.mutate(payload);
+          <View className="absolute bottom-4 w-full">
+            <View className="flex-1 flex-row items-center justify-center self-center px-3 gap-x-2">
+              <TouchableOpacity
+                className={`border-[1px] border-red-500 p-3 rounded-md `}
+                onPress={() => {
+                  ShowGlobalModal(
+                    true, // show modal
+                    "Are You Sure Want To Cancel Your Subscription?", // title
+                    "notified", // description
+                    () => router.push("/paymentsuccess"), // event when pressing Yes,
+                    "Continue",
+                    true,
+                    () => {
+                      const payload = {
+                        subscriptionId: data?.subscriptionId, // <-- outer data
+                      };
+                      console.log(payload);
+                      CancelSubMutation.mutate(payload);
+                    }
+                  );
+                }}
+              >
+                <Text className="text-red-500 text-center font-interMedium">
+                  Cancel Subscription
+                </Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                className="bg-primary p-3 rounded-md flex-1"
+                onPress={() => {
+                  ShowGlobalModal(
+                    true, // show modal
+                    "Are You Sure Want To Upgrade Your Subscription?", // title
+                    "If you select yes , then you subscription will delete", // description
+                    () => router.push("/paymentsuccess"), // event when pressing Yes,
+                    "Continue",
+                    true,
+                    () => {
+                      const payload = {
+                        subscriptionId: data?.subscriptionId, // <-- outer data
+                      };
+                      console.log(payload);
+                      CancelSubMutation.mutate(payload);
+                    }
+                  );
+                }}
+              >
+                <Text className="font-interMedium text-white text-center">
+                  Upgrade
+                </Text>
+              </TouchableOpacity>
+            </View>
+            {!data?.canUpdateNurseVisit && (
+              <TouchableOpacity
+                className="border border-[#EF8323] rounded-lg p-2 my-2 "
+                style={{
+                  marginHorizontal: 10,
+                }}
+                onPress={() => {
+                  if (data?.isNurseAssigned) {
+                    ShowGlobalModal(
+                      true, // show modal
+                      "Nurse Already Allocated", // title
+                      "You cannot change the nurse visit once a nurse has been assigned.", // description
+                      () => {}, // event when pressing Yes,
+                      "Ok",
+                      false
+                    );
+                    return;
                   }
-                );
-              }}
-            >
-              <Text className="text-red-500 text-center font-interMedium">
-                Cancel Subscription
-              </Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              className="bg-primary p-3 rounded-md flex-1"
-              onPress={() => {
-                ShowGlobalModal(
-                  true, // show modal
-                  "Are You Sure Want To Upgrade Your Subscription?", // title
-                  "If you select yes , then you subscription will delete", // description
-                  () => router.push("/paymentsuccess"), // event when pressing Yes,
-                  "Continue",
-                  true,
-                  () => {
-                    const payload = {
-                      subscriptionId: data?.subscriptionId, // <-- outer data
-                    };
-                    console.log(payload);
-                    CancelSubMutation.mutate(payload);
-                  }
-                );
-              }}
-            >
-              <Text className="font-interMedium text-white text-center">
-                Upgrade
-              </Text>
-            </TouchableOpacity>
+                  router.push({
+                    pathname: "/nursevisit",
+                    params: {
+                      id: data?.subscriptionId,
+                      packageId: data?.carePackageId,
+                    },
+                  });
+                }}
+              >
+                <Text className="text-[#EF8323] text-center font-interMedium">
+                  Nurse Visit
+                </Text>
+              </TouchableOpacity>
+            )}
           </View>
         ) : (
           <View className="absolute bottom-4 flex-1 flex-row items-center justify-center self-center px-3 gap-x-2">
