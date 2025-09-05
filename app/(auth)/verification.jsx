@@ -47,7 +47,7 @@ export default function Verification() {
           await HandleLogin(phoneNumber);
           router.replace("/(home)");
         } else {
-          router.push({
+          router.navigate({
             pathname: "/personalinfo",
             params: { phoneNum: phoneNumber },
           });

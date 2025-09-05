@@ -67,7 +67,7 @@ export default function Usermasterdata() {
         >
           <TouchableOpacity
             className="border border-[#5F47FF] rounded-lg p-3 flex-1"
-            onPress={() => router.push("/editbabydata")}
+            onPress={() => router.navigate("/editbabydata")}
           >
             <Text className="text-[#5F47FF] text-center">Add New Member</Text>
           </TouchableOpacity>
@@ -84,7 +84,7 @@ export default function Usermasterdata() {
                 return;
               }
               console.log("selected baby", selectedBaby, babySubscriptionId);
-              router.push({
+              router.navigate({
                 pathname: "/updateslot",
                 params: {
                   id: selectedBaby,

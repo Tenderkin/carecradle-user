@@ -53,7 +53,7 @@ export default function Videoconsultation() {
           () => router.back(), // event when pressing Yes,
           "Ok",
           false,
-          () => router.push("/paymentfailed")
+          () => router.navigate("/paymentfailed")
         );
       }
     },

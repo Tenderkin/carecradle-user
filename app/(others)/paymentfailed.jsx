@@ -35,7 +35,7 @@ export default function PayFail() {
           if (comingFrom === "logout" || comingFrom === "delete") {
             router.replace("/(auth)");
           } else {
-            router.push("/(home)");
+            router.navigate("/(home)");
           }
         }}
         buttonstyles={"mx-10 mt-20"}

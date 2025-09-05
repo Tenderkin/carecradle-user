@@ -119,7 +119,7 @@ export const ActiveSubscriptionCard = ({ data }) => {
                     true, // show modal
                     "Are You Sure Want To Cancel Your Subscription?", // title
                     "notified", // description
-                    () => router.push("/paymentsuccess"), // event when pressing Yes,
+                    () => router.navigate("/paymentsuccess"), // event when pressing Yes,
                     "Continue",
                     true,
                     () => {
@@ -143,7 +143,7 @@ export const ActiveSubscriptionCard = ({ data }) => {
                     true, // show modal
                     "Are You Sure Want To Upgrade Your Subscription?", // title
                     "If you select yes , then you subscription will delete", // description
-                    () => router.push("/paymentsuccess"), // event when pressing Yes,
+                    () => router.navigate("/paymentsuccess"), // event when pressing Yes,
                     "Continue",
                     true,
                     () => {
@@ -179,7 +179,7 @@ export const ActiveSubscriptionCard = ({ data }) => {
                     );
                     return;
                   }
-                  router.push({
+                  router.navigate({
                     pathname: "/nursevisit",
                     params: {
                       id: data?.subscriptionId,
@@ -204,11 +204,11 @@ export const ActiveSubscriptionCard = ({ data }) => {
                   true, // show modal
                   "Are You Sure Want To Pause Your Subscription?", // title
                   "notified", // description
-                  () => router.push("/paymentsuccess"), // event when pressing Yes,
+                  () => router.navigate("/paymentsuccess"), // event when pressing Yes,
                   "Continue",
                   true,
                   () => {
-                    router.push({
+                    router.navigate({
                       pathname: "/pausesubscription",
                       params: { id: data?.subscriptionId },
                     });
@@ -223,7 +223,7 @@ export const ActiveSubscriptionCard = ({ data }) => {
             <TouchableOpacity
               className="bg-primary p-3 rounded-md "
               onPress={() =>
-                router.push({
+                router.navigate({
                   pathname: "/videoconsultation",
                   params: {
                     subscriptionId: data?.subscriptionId,

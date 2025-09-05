@@ -44,7 +44,7 @@ export default function FeedingandVaccine({
 
   return (
     <>
-      <View className="m-3 flex-1 flex-row gap-x-3 items-start">
+      <View className="m-3 flex-1 flex-row gap-x-3 items-start  -mt-1">
         <View className="flex-1">
           <Text className="font-interMedium text-[14px]">Feeding *</Text>
           <TouchableOpacity
@@ -64,9 +64,9 @@ export default function FeedingandVaccine({
         <View className="flex-1">
           <Text className="font-interMedium text-[14px]">Last Vaccine *</Text>
           <View
-            className="bg-white p-1 mt-2 rounded-lg flex flex-row items-center gap-x-2"
+            className="bg-white  mt-2 rounded-lg flex flex-row items-center gap-x-2"
             style={{
-              padding: Platform.OS === "ios" && 12,
+              padding: Platform.OS === "ios" ? 13 : 3,
             }}
           >
             <TextInput

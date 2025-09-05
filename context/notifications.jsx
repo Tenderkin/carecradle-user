@@ -52,13 +52,7 @@ export const NotificationProvider = ({ children }) => {
         if (Platform.OS === "android") {
           console.log("notification handling for android", response);
           const data = response?.notification?.request?.content?.data;
-          if (data?.navigateTo) {
-            console.log("Navigating to screen:", data.action);
-            router.push({
-              pathname: `/${data?.navigateTo}`,
-              params: { id: data?.orderId },
-            });
-          }
+          router.push("/notifications");
         } else {
           const responseData =
             response?.notification?.request?.trigger?.payload;
@@ -66,7 +60,7 @@ export const NotificationProvider = ({ children }) => {
           const bookingId = responseData?.bookingId;
           if (action) {
             console.log("Navigating to screen:", action);
-            router.push({
+            router.navigate({
               pathname: `/${action}`,
               params: { id: bookingId, message: "notify" },
             });

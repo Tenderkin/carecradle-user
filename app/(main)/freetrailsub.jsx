@@ -7,12 +7,14 @@ import FreeTrailCalender from "../../components/calenders/freetrailcalender";
 import CustomButton from "../../components/custombutton";
 import CustomHeader from "../../components/customHeader";
 import { AllTimeSlots } from "../../components/subscription/AllTimeSlots";
+import { useErrModal } from "../../context/errormodalcontext";
 import { useSubContext } from "../../context/subscriptioncontext";
 import { useMutationEffect } from "../../hooks/ApiHook";
 import { useCustomMutation } from "../../hooks/customMutation";
 import { AllSlotsApi, CrateOrderApi } from "../../services/calls";
 export default function FreeTrailSub() {
   const { storePackageData, subscriptionPackage } = useSubContext();
+  const { showError } = useErrModal();
   const [freeTrailDate, setFreeTrailDate] = useState("");
   const [selectedTimeSlot, setSelectedTimeSlot] = useState("");
   const [apierr, setApiErr] = useState("");
@@ -41,17 +43,18 @@ export default function FreeTrailSub() {
         CreatOrderMutation.error?.response?.data?.message ||
         "Failed to add user!";
       // console.log(errorMsg);
-      setApiErr(errorMsg);
+      // setApiErr(errorMsg);
+      showError(errorMsg);
     },
   });
 
   const HandleSubscription = () => {
     if (!freeTrailDate) {
-      setApiErr("Please select date");
+      showError("Please select date");
       return;
     }
     if (!selectedTimeSlot) {
-      setApiErr("Please select the time slot");
+      showError("Please select the time slot");
       return;
     }
     const data = {

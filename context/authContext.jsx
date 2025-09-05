@@ -2,7 +2,11 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { router } from "expo-router";
 import { useContext, useEffect, useState } from "react";
-import { GetProfileApi, SettingsApi } from "../services/calls";
+import {
+  AllNotificationsApi,
+  GetProfileApi,
+  SettingsApi,
+} from "../services/calls";
 
 const { createContext } = require("react");
 
@@ -32,6 +36,12 @@ export const AuthProvider = ({ children }) => {
   const { data: settings } = useQuery({
     queryKey: ["settings", token],
     queryFn: SettingsApi,
+    enabled: !!token,
+  });
+
+  const { data: notifications } = useQuery({
+    queryKey: ["notifications", token],
+    queryFn: AllNotificationsApi,
     enabled: !!token,
   });
 
@@ -66,6 +76,8 @@ export const AuthProvider = ({ children }) => {
         profileData: profiledata?.data,
         settingsData: settings?.data,
         refetch,
+        notificationData: notifications?.data?.notifications,
+        notficationCount: notifications?.data?.count,
       }}
     >
       {children}

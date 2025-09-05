@@ -56,7 +56,7 @@ export default function Selectdependent() {
               status={checked === "second" ? "checked" : "unchecked"}
               onPress={() => {
                 // setChecked("second");
-                router.push("/editbabydata");
+                router.navigate("/editbabydata");
               }}
             />
             <Text className="text-[13px]">Add new dependents.</Text>
@@ -100,9 +100,9 @@ export default function Selectdependent() {
               return;
             }
             if (sub === "true") {
-              router.push("choosesubscription");
+              router.navigate("choosesubscription");
             } else {
-              router.push("/freetrailsub");
+              router.navigate("/freetrailsub");
             }
           }}
           buttonstyles={`flex-1 ${data?.data?.babies.length === 0 && "opacity-45"}`}

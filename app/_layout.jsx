@@ -3,15 +3,19 @@ import { useColorScheme } from "@/hooks/useColorScheme";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useFonts } from "expo-font";
+import { LinearGradient } from "expo-linear-gradient";
 import { router, Stack } from "expo-router";
 import React, { useEffect } from "react";
+import { ActivityIndicator, Dimensions, Image } from "react-native";
 import { PaperProvider } from "react-native-paper";
 import "react-native-reanimated";
+import images from "../constants/images";
 import { AuthProvider } from "../context/authContext";
 import { ErrModalProvider } from "../context/errormodalcontext";
 import { SubscriptionProvider } from "../context/subscriptioncontext";
 import "../global.css";
 export default function RootLayout() {
+  const { width } = Dimensions.get("window");
   const colorScheme = useColorScheme();
   const queryClient = new QueryClient();
   const [loaded] = useFonts({
@@ -40,7 +44,26 @@ export default function RootLayout() {
   }, []);
   if (!loaded) {
     // Async font loading only occurs in development.
-    return null;
+    return (
+      <LinearGradient
+        colors={["#6388FF", "#5F47FF"]}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 1, y: 1 }}
+        style={{
+          flex: 1,
+          justifyContent: "center",
+          alignItems: "center",
+          paddingHorizontal: 24,
+        }}
+      >
+        <Image
+          source={images.logo}
+          resizeMode="cover"
+          style={{ width: width * 0.38, height: width * 0.4 }}
+        />
+        <ActivityIndicator color={"white"} />
+      </LinearGradient>
+    );
   }
 
   return (

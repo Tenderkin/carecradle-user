@@ -44,7 +44,7 @@ export default function Index() {
           return;
         } else {
           await HandleLogin(phoneNum);
-          router.push("/kycverification");
+          router.navigate("/kycverification");
         }
       }
     },

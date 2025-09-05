@@ -128,7 +128,7 @@ export default function Babydatainfocard({
               elevation: 3,
             }}
             onPress={() => {
-              router.push({
+              router.navigate({
                 pathname: "/editbabydata",
                 params: { babyId: data?._id },
               });
@@ -152,7 +152,7 @@ export default function Babydatainfocard({
                 true, // show modal
                 "Are You Sure You Want to Delete?", // title
                 "Lorem ipsum dolor sit amet consectetur. Mi faucibus consectetur non condimentum feugiat malesuada", // description
-                () => router.push("/paymentsuccess"), // event when pressing Yes,
+                () => router.navigate("/paymentsuccess"), // event when pressing Yes,
                 "Continue",
                 true,
                 () => {

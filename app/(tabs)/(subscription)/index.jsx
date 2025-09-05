@@ -36,7 +36,7 @@ export default function Index() {
         disable={!selectedPackage}
         buttonColor={true}
         onPress={() =>
-          router.push({
+          router.navigate({
             pathname: "/selectdependent",
             params: { sub: "true" },
           })
@@ -44,7 +44,7 @@ export default function Index() {
       />
       <TouchableOpacity
         className="self-center my-3"
-        onPress={() => router.push("/selectdependent")}
+        onPress={() => router.navigate("/selectdependent")}
         disabled={!selectedPackage}
       >
         <Text

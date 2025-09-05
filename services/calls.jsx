@@ -223,3 +223,8 @@ export const UpdateNurseVisitApi = async (data) => {
   );
   return res;
 };
+//get all notifications
+export const AllNotificationsApi = async () => {
+  const res = await AxiosServices.request(`/user/user-notifications`, "GET");
+  return res;
+};

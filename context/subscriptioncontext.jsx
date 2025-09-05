@@ -5,6 +5,7 @@ const subContext = createContext();
 export const useSubContext = () => useContext(subContext);
 
 export const SubscriptionProvider = ({ children }) => {
+  const [appLoaded, setApploaded] = useState(false);
   const [subscriptionPackage, setSubscriptionPackage] = useState({
     id: "",
     name: "",
@@ -27,9 +28,19 @@ export const SubscriptionProvider = ({ children }) => {
       babyId: "",
     });
   };
+
+  const StoreAppLoaded = () => {
+    setApploaded(true);
+  };
   return (
     <subContext.Provider
-      value={{ storePackageData, subscriptionPackage, RemovePackageData }}
+      value={{
+        storePackageData,
+        subscriptionPackage,
+        RemovePackageData,
+        appLoaded,
+        StoreAppLoaded,
+      }}
     >
       {children}
     </subContext.Provider>

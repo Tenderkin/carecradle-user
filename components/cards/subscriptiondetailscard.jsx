@@ -88,7 +88,7 @@ export default function Subscriptiondetailscard({ previous = false, data }) {
             className={`border border-[#5F47FF] rounded-lg p-3 flex-1 ${data?.pauseButton ? "" : "opacity-50"}`}
             disabled={!data?.pauseButton}
             onPress={() => {
-              router.push({
+              router.navigate({
                 pathname: "/pausesubscription",
                 params: { id: data?.subscriptionId },
               });
@@ -102,7 +102,7 @@ export default function Subscriptiondetailscard({ previous = false, data }) {
             label={"Video Consultation"}
             // onPress={handleSubmit}
             onPress={() =>
-              router.push({
+              router.navigate({
                 pathname: "/videoconsultation",
                 params: {
                   subscriptionId: data?.subscriptionId,

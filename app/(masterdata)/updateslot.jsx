@@ -49,7 +49,7 @@ export default function Updateslot() {
       console.log("success ", successData?.data?.data?.otp);
       const statusCode = SlotUpdate.status;
       if (successData?.status === "success" || statusCode === 200) {
-        router.push({
+        router.navigate({
           pathname: "/paymentsuccess",
           params: { comingFrom: "slotupdate" },
         });

@@ -1,8 +1,8 @@
 import Svg, { ClipPath, Defs, G, Path, Rect } from "react-native-svg";
 
 const CalenderIcon = ({
-  width = 28,
-  height = 28,
+  width = 34,
+  height = 34,
   color = "#5F47FF",
   bgColor = "#ECEEFF",
   ...props

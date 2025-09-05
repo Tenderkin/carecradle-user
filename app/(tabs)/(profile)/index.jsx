@@ -33,32 +33,32 @@ export default function Index() {
     {
       name: "Terms & Condition",
       icon: <Foundation name="info" size={26} color="black" />,
-      route: () => router.push("/tandc"),
+      route: () => router.navigate("/tandc"),
     },
     {
       name: "Privacy Policy",
       icon: <MaterialIcons name="privacy-tip" size={25} color="black" />,
-      route: () => router.push("/privacy"),
+      route: () => router.navigate("/privacy"),
     },
     {
       name: "About App",
       icon: <AboutApp />,
-      route: () => router.push("/about"),
+      route: () => router.navigate("/about"),
     },
     {
       name: "Help & Support",
       icon: <Entypo name="help-with-circle" size={24} color="black" />,
-      route: () => router.push("/customersupport"),
+      route: () => router.navigate("/customersupport"),
     },
     {
       name: "Subscription Details",
       icon: <SubscriptionIcon color={"black"} size={18} />,
-      route: () => router.push("/subscriptiondetails"),
+      route: () => router.navigate("/subscriptiondetails"),
     },
     {
       name: "Delete Account",
       icon: <MaterialIcons name="delete" size={26} color="black" />,
-      route: () => router.push("/deleteaccount"),
+      route: () => router.navigate("/deleteaccount"),
     },
   ]);
   return (
@@ -84,7 +84,7 @@ export default function Index() {
           <View className="flex-1" style={{ height: width * 0.45 }}>
             <TouchableOpacity
               onPress={() =>
-                router.push({
+                router.navigate({
                   pathname: "/personalinfo",
                   params: { type: "update" },
                 })
@@ -107,7 +107,9 @@ export default function Index() {
             </TouchableOpacity>
           </View>
           <View className="flex-1 h-40" style={{ height: width * 0.45 }}>
-            <TouchableOpacity onPress={() => router.push("/usermasterdata")}>
+            <TouchableOpacity
+              onPress={() => router.navigate("/usermasterdata")}
+            >
               <Image
                 source={images.frame}
                 className="w-full h-full relative"
@@ -166,7 +168,7 @@ export default function Index() {
               true, // show modal
               "“Are You Sure You Want to Logout?”", // title
               "notified", // description
-              () => router.push("/paymentsuccess"), // event when pressing Yes,
+              () => router.navigate("/paymentsuccess"), // event when pressing Yes,
               "Continue", // inital button name
               true, // for 2 buttons
               () => {

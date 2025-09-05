@@ -9,19 +9,28 @@ import {
 } from "react-native";
 import { CircleSnail } from "react-native-progress";
 import images from "../../constants/images";
+import { useSubContext } from "../../context/subscriptioncontext";
 
 const LoadingModal = ({ setShowReminderModal }) => {
   const { width } = Dimensions.get("window");
   const [loadingModalVisible, setIsLoadingModalVisible] = useState(true);
+  const { appLoaded, StoreAppLoaded } = useSubContext();
 
   useEffect(() => {
-    let timer;
+    if (appLoaded) {
+      setIsLoadingModalVisible(false);
+      return;
+    }
 
-    timer = setTimeout(() => {
+    const timer = setTimeout(async () => {
       setIsLoadingModalVisible(false);
       setShowReminderModal(true);
+      await StoreAppLoaded();
     }, 2000);
-  }, []);
+
+    return () => clearTimeout(timer);
+  }, [appLoaded]);
+
   return (
     <Modal transparent animationType="fade" visible={loadingModalVisible}>
       {/* Backdrop that closes the modal */}

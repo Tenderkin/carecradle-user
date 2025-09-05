@@ -30,6 +30,7 @@ import { YourTodayBokkings } from "../../../components/ui/youtTodayBooking";
 import { useAuth } from "../../../context/authContext";
 import { useErrModal } from "../../../context/errormodalcontext";
 import { useModal } from "../../../context/modalcontext";
+import { useSubContext } from "../../../context/subscriptioncontext";
 import { useDashboardData } from "../../../hooks/Dashboardapi";
 const CopilotText = walkthroughable(Text);
 function HomeScreen() {
@@ -37,9 +38,9 @@ function HomeScreen() {
   const { profileData } = useAuth();
   const insets = useSafeAreaInsets();
   const { ShowGlobalModal } = useModal();
+
   const { width, height } = Dimensions.get("window");
   const { start, isLastStep } = useCopilot();
-  console.log("isLastStep", isLastStep);
   // 👇 Auto start when component mounts
   const [tourShown, setTourShown] = useState(false);
   const [isRefersh, setIsRefresh] = useState(false);
@@ -142,7 +143,7 @@ function HomeScreen() {
                 </View>
                 <TouchableOpacity
                   onPress={() => {
-                    router.push("/notifications");
+                    router.navigate("/notifications");
                   }}
                 >
                   <Ionicons
@@ -180,7 +181,7 @@ function HomeScreen() {
               <TouchableOpacity
                 className="flex-1 shadow-lg  self-center"
                 onPress={() =>
-                  router.push({
+                  router.navigate({
                     pathname: "/usermasterdata",
                     params: { coimgFrom: "Home" },
                   })
@@ -194,7 +195,7 @@ function HomeScreen() {
             <CopilotText style={{ fontSize: 18, marginBottom: 20 }}>
               <TouchableOpacity
                 className="flex-1 shadow-lg"
-                onPress={() => router.push("/usermasterdata")}
+                onPress={() => router.navigate("/usermasterdata")}
               >
                 <UpdateSlot1 />
               </TouchableOpacity>

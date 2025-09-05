@@ -47,7 +47,7 @@ export default function Index() {
           "nonverifiedtoken",
           successData?.data?.data?.token
         );
-        router.push({
+        router.navigate({
           pathname: "/verification",
           params: { phoneNumber: values.phoneNumber },
         });
@@ -68,7 +68,10 @@ export default function Index() {
         const formdata = new FormData();
         formdata.append("phoneNumber", values.phoneNumber);
         formdata.append("fcmToken", fcm);
-        formdata.append("fcmTokenType", Platform.OS);
+        formdata.append(
+          "fcmTokenType",
+          Platform.OS === "ios" ? "ios" : "android"
+        );
         if (!isChecked) {
           console.log("-0-0-0");
           setErr(true);
