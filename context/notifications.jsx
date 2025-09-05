@@ -56,7 +56,14 @@ export const NotificationProvider = ({ children }) => {
         if (Platform.OS === "android") {
           console.log("notification handling for android", response);
           const data = response?.notification?.request?.content?.data;
-          router.replace("/notifications");
+          if (data?.type === "review") {
+            router.replace({
+              pathname: "/nursereview",
+              params: { dateId: data?.dateId },
+            });
+          } else {
+            router.replace("/notifications");
+          }
         } else {
           const responseData =
             response?.notification?.request?.trigger?.payload;

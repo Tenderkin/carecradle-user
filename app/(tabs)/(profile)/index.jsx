@@ -28,7 +28,7 @@ import DashedLineIcon from "../../../helpers/dashedLine";
 export default function Index() {
   const { width } = Dimensions.get("window");
   const { ShowGlobalModal } = useModal();
-  const { HandleLogout, profileData } = useAuth();
+  const { HandleLogout, profileData, notficationCount } = useAuth();
   const [items] = useState([
     {
       name: "Terms & Condition",
@@ -66,7 +66,11 @@ export default function Index() {
       className="flex-1 bg-[#f8f8ff]"
       contentContainerStyle={{ paddingBottom: 120 }}
     >
-      <CustomHeader title="Profile" notification={true} />
+      <CustomHeader
+        title="Profile"
+        notification={true}
+        notficationCount={notficationCount}
+      />
       <View className="flex-1 mt-4 mx-4">
         <View
           className="bg-white shadow-md rounded-lg"

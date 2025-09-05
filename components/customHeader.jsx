@@ -9,6 +9,7 @@ export default function CustomHeader({
   notification,
   handlingroute,
   route,
+  notficationCount,
 }) {
   const insets = useSafeAreaInsets();
   return (
@@ -49,9 +50,21 @@ export default function CustomHeader({
               </View>
               {notification && (
                 <TouchableOpacity
+                  className="relative"
                   onPress={() => router.navigate("/notifications")}
                 >
                   <Ionicons name="notifications" size={24} color="black" />
+                  {notficationCount > 0 && (
+                    <View
+                      className="bg-gray-400  rounded-full absolute -top-2 p-0 right-0"
+                      style={{
+                        paddingHorizontal: 4,
+                        top: 0,
+                      }}
+                    >
+                      <Text className="text-xs">{notficationCount}</Text>
+                    </View>
+                  )}
                 </TouchableOpacity>
               )}
             </View>

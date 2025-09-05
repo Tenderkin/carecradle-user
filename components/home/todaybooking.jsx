@@ -16,7 +16,7 @@ export const TodayBookingCard = ({ data }) => {
   const [showModal, setShowModal] = useState(false);
   const [image, setImage] = useState(data?.nurseImage);
   return (
-    <View className="bg-[#ECEEFF] p-4  mb-10 rounded-lg flex flex-row justify-between relative">
+    <View className="bg-[#ECEEFF] p-4  mb-10 rounded-lg flex flex-row gap-x-2 justify-between relative">
       <View className="mt-4">
         <Image
           source={{
@@ -26,8 +26,8 @@ export const TodayBookingCard = ({ data }) => {
           resizeMode="cover"
         />
       </View>
-      <View>
-        <Text className="text-[14px] font-interMedium">{data?.nurseName}</Text>
+      <View className="flex-1 ">
+        <Text className="text-[14px] font-interMedium ">{data?.nurseName}</Text>
         <Text className="mt-3 text-gray-700 font-interRegular">
           Service - {data?.service}
         </Text>
@@ -65,7 +65,7 @@ export const TodayBookingCard = ({ data }) => {
             </Text>
           </TouchableOpacity>
         )}
-        <View className="flex flex-row items-center gap-x-1 mt-8">
+        <View className="flex flex-row items-center gap-x-1 absolute bottom-0">
           <View className="bg-primary px-[6px] py-[4px] rounded-full">
             <FontAwesome name="phone" size={17} color="white" />
           </View>
@@ -80,10 +80,13 @@ export const TodayBookingCard = ({ data }) => {
           </TouchableOpacity>
         </View>
       </View>
-      <View className="flex flex-row items-center absolute -top-3 px-2 -left-4 bg-[#C2C6FF] rounded-full gap-x-2 p-2 transform -rotate-12">
-        <AntDesign name="star" size={15} color="black" />
-        <Text>{data?.averageRating || 5}</Text>
-      </View>
+      {data?.averageRating !== 0 ||
+        (data?.averageRating !== "0" && (
+          <View className="flex flex-row items-center absolute -top-3 px-2 -left-4 bg-[#C2C6FF] rounded-full gap-x-2 p-2 transform -rotate-12">
+            <AntDesign name="star" size={15} color="black" />
+            <Text>{data?.averageRating || 5}</Text>
+          </View>
+        ))}
       <NurseReviewModal
         isModalVisible={showModal}
         onclose={() => setShowModal(false)}

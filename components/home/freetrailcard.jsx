@@ -1,9 +1,41 @@
 import { router } from "expo-router";
+import { useEffect, useState } from "react";
 import { Dimensions, Image, Text, TouchableOpacity, View } from "react-native";
 import BabyIcon from "../../assets/svgs/baby";
 import images from "../../constants/images";
 export const FreeTrailCard = ({ data }) => {
   const { width } = Dimensions.get("window");
+  console.log("is free", data?.isTrial, data?.startDate);
+  const [hrsLeft, setHrsLeft] = useState("");
+  const [show, setShow] = useState(false);
+
+  useEffect(() => {
+    function CheckHours() {
+      if (!data?.startDate) return;
+
+      const now = new Date();
+      const startDate = new Date(data.startDate); // keep original backend time
+
+      // Expiry = startDate + 24h
+      const expiry = new Date(startDate.getTime() + 24 * 60 * 60 * 1000);
+
+      const diffMs = expiry.getTime() - now.getTime();
+
+      if (diffMs > 0) {
+        setShow(true);
+        const diffHrs = Math.floor(diffMs / (1000 * 60 * 60));
+        const diffMins = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60));
+        setHrsLeft(`${diffHrs}h ${diffMins}m left`);
+      } else {
+        setHrsLeft("Expired");
+      }
+    }
+
+    CheckHours();
+    const timer = setInterval(CheckHours, 60 * 1000);
+    return () => clearInterval(timer);
+  }, [data?.startDate]);
+
   return (
     <View className="self-center my-3 mb-4 relative">
       <View
@@ -25,12 +57,14 @@ export const FreeTrailCard = ({ data }) => {
           </Text>
         </View>
         <View className="absolute top-2 right-3 flex flex-col items-end">
-          <View className="items-start">
-            <Text className="text-[#4225AE] font-bold">3</Text>
-            <TouchableOpacity>
-              <Text className="text-[12px]">hours left</Text>
-            </TouchableOpacity>
-          </View>
+          {show && (
+            <View className="items-start">
+              <Text className="text-[#4225AE] font-bold">{hrsLeft}</Text>
+              <TouchableOpacity>
+                <Text className="text-[12px]">hours left</Text>
+              </TouchableOpacity>
+            </View>
+          )}
         </View>
         <View className="absolute bottom-4 flex-1 flex-row items-center justify-center self-end px-3 gap-x-2">
           <TouchableOpacity

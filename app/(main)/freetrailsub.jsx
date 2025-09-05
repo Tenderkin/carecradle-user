@@ -8,6 +8,7 @@ import CustomButton from "../../components/custombutton";
 import CustomHeader from "../../components/customHeader";
 import { AllTimeSlots } from "../../components/subscription/AllTimeSlots";
 import { useErrModal } from "../../context/errormodalcontext";
+import { useModal } from "../../context/modalcontext";
 import { useSubContext } from "../../context/subscriptioncontext";
 import { useMutationEffect } from "../../hooks/ApiHook";
 import { useCustomMutation } from "../../hooks/customMutation";
@@ -18,6 +19,7 @@ export default function FreeTrailSub() {
   const [freeTrailDate, setFreeTrailDate] = useState("");
   const [selectedTimeSlot, setSelectedTimeSlot] = useState("");
   const [apierr, setApiErr] = useState("");
+  const { ShowGlobalModal } = useModal();
 
   const { data } = useQuery({
     queryKey: ["allslots", subscriptionPackage?.id],
@@ -34,8 +36,14 @@ export default function FreeTrailSub() {
       console.log("success ", successData?.data?.data?.otp);
       const statusCode = CreatOrderMutation.status;
       if (successData?.status === "success" || statusCode === 200) {
-        console.log("sdfdfddf");
-        router.replace("/(home)");
+        ShowGlobalModal(
+          true, // show modal
+          "You have started your free trial",
+          "Enjoy full access to premium features during your trial period.",
+          () => router.replace("/(home)"),
+          "Continue",
+          false
+        );
       }
     },
     onError: () => {
@@ -93,6 +101,7 @@ export default function FreeTrailSub() {
         <CustomButton
           label="Continue"
           onPress={HandleSubscription}
+          loading={CreatOrderMutation.isPending}
           buttonstyles={"mt-10 mb-20"}
           textstyle={"font-interMedium text-white"}
         />

@@ -1,9 +1,15 @@
+import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import { Text, TextInput, TouchableOpacity, View } from "react-native";
 import { RadioButton } from "react-native-paper";
 import Custombutton from "../../components/custombutton";
 import CustomHeader from "../../components/customHeader";
+import { useMutationEffect } from "../../hooks/ApiHook";
+import { useCustomMutation } from "../../hooks/customMutation";
+import { AddReviewApi } from "../../services/calls";
 export default function Nursereview() {
+  const { dateId } = useLocalSearchParams();
+
   const options = [
     "User behavior was good.",
     "Language beerier.",
@@ -21,6 +27,28 @@ export default function Nursereview() {
   ];
   const [reason, setReason] = useState("");
   const [otherReason, setOtherReason] = useState("");
+
+  const AddReviewMutation = useCustomMutation(AddReviewApi, "todaybookings");
+  useMutationEffect({
+    isSuccess: AddReviewMutation.isSuccess,
+    isError: AddReviewMutation.isError,
+    onSuccess: async () => {
+      const successData = AddReviewMutation;
+      console.log("success ", successData?.data?.data?.otp);
+      const statusCode = AddReviewMutation.status;
+      if (successData?.status === "success" || statusCode === 200) {
+        router.replace({
+          pathname: "/paymentsuccess",
+          params: { comingFrom: "review" },
+        });
+      }
+    },
+    onError: () => {
+      const errorMsg =
+        AddReviewMutation.error?.message || "Failed to add user!";
+      // setApiErr(errorMsg);
+    },
+  });
   return (
     <View className="flex-1 bg-background">
       <CustomHeader title="Nurse Review" />
@@ -78,7 +106,17 @@ export default function Nursereview() {
             bottom: 20,
           }}
         >
-          <Custombutton label={"Continue"} />
+          <Custombutton
+            label={"Continue"}
+            onPress={() => {
+              const data = {
+                reviewText:
+                  reason === "Other (please specify)" ? otherReason : reason,
+              };
+
+              AddReviewMutation.mutate({ id: dateId, data: data });
+            }}
+          />
         </View>
       </View>
     </View>

@@ -34,7 +34,7 @@ import { useDashboardData } from "../../../hooks/Dashboardapi";
 const CopilotText = walkthroughable(Text);
 function HomeScreen() {
   const { showError } = useErrModal();
-  const { profileData } = useAuth();
+  const { profileData, notficationCount } = useAuth();
   const insets = useSafeAreaInsets();
   const { ShowGlobalModal } = useModal();
 
@@ -144,12 +144,24 @@ function HomeScreen() {
                   onPress={() => {
                     router.navigate("/notifications");
                   }}
+                  className="relative"
                 >
                   <Ionicons
                     name="notifications-sharp"
                     size={24}
                     color="black"
                   />
+                  {notficationCount > 0 && (
+                    <View
+                      className="bg-gray-400  rounded-full absolute -top-2 p-0 right-0"
+                      style={{
+                        paddingHorizontal: 4,
+                        top: 0,
+                      }}
+                    >
+                      <Text className="text-xs">{notficationCount}</Text>
+                    </View>
+                  )}
                 </TouchableOpacity>
               </View>
             );

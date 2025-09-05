@@ -228,3 +228,11 @@ export const AllNotificationsApi = async () => {
   const res = await AxiosServices.request(`/user/user-notifications`, "GET");
   return res;
 };
+//delete notificstion
+export const DeleteNotificatipnApi = async (id) => {
+  const res = await AxiosServices.request(
+    `/user/delete-notifications/${id}`,
+    "DELETE"
+  );
+  return res;
+};

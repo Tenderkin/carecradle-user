@@ -101,7 +101,7 @@ export default function NurseReviewModal({
                       className="w-10 h-10 rounded-full"
                       resizeMode="cover"
                     />
-                    <View>
+                    <View className=" ">
                       <Text className="text-[15px] font-interMedium">
                         {name}
                       </Text>

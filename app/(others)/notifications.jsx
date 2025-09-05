@@ -1,105 +1,266 @@
-import { Text, TouchableOpacity, View } from "react-native";
+import { AntDesign } from "@expo/vector-icons";
+import { useRef, useState } from "react";
+import {
+  Alert,
+  Animated,
+  Dimensions,
+  PanResponder,
+  ScrollView,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
 import CalenderIcon from "../../assets/svgs/calenderIcon";
 import CustomHeader from "../../components/customHeader";
 import { useAuth } from "../../context/authContext";
-const OTPCard = () => {
+import { useErrModal } from "../../context/errormodalcontext";
+import { useModal } from "../../context/modalcontext";
+import { formatNotificationDateTime } from "../../helpers/notificationtime";
+import { useMutationEffect } from "../../hooks/ApiHook";
+import { useCustomMutation } from "../../hooks/customMutation";
+import { DeleteNotificatipnApi } from "../../services/calls";
+const { width: screenWidth } = Dimensions.get("window");
+
+const OTPCard = ({ data, onDelete }) => {
+  const translateX = useRef(new Animated.Value(0)).current;
+  const opacity = useRef(new Animated.Value(1)).current;
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  const panResponder = useRef(
+    PanResponder.create({
+      onMoveShouldSetPanResponder: (evt, gestureState) => {
+        // Only activate for horizontal swipes
+        return (
+          Math.abs(gestureState.dx) > Math.abs(gestureState.dy) &&
+          Math.abs(gestureState.dx) > 10
+        );
+      },
+      onPanResponderGrant: () => {
+        // Set initial value
+        translateX.setOffset(translateX._value);
+      },
+      onPanResponderMove: (evt, gestureState) => {
+        // Only allow right swipe (positive dx)
+        if (gestureState.dx > 0) {
+          translateX.setValue(gestureState.dx);
+        }
+      },
+      onPanResponderRelease: (evt, gestureState) => {
+        translateX.flattenOffset();
+
+        const { dx, vx } = gestureState;
+
+        // Threshold for deletion (swipe right more than 120px or fast velocity)
+        if (dx > 120 || vx > 0.5) {
+          handleDelete();
+        } else {
+          // Snap back to original position
+          Animated.spring(translateX, {
+            toValue: 0,
+            useNativeDriver: true,
+            tension: 120,
+            friction: 8,
+          }).start();
+        }
+      },
+    })
+  ).current;
+
+  const handleDelete = () => {
+    if (isDeleting) return;
+    setIsDeleting(true);
+
+    // Animate the card out
+    Animated.parallel([
+      Animated.timing(translateX, {
+        toValue: screenWidth, // Move completely off screen
+        duration: 100,
+        useNativeDriver: true,
+      }),
+      Animated.timing(opacity, {
+        toValue: 0,
+        duration: 100,
+        useNativeDriver: true,
+      }),
+    ]).start(() => {
+      // Call the delete API after animation completes
+      onDelete(data.id);
+    });
+  };
+
+  // Calculate delete background opacity based on swipe distance
+  const deleteOpacity = translateX.interpolate({
+    inputRange: [0, 120],
+    outputRange: [0, 1],
+    extrapolate: "clamp",
+  });
+
   return (
-    <TouchableOpacity className="bg-white mb-3 p-3 flex flex-row items-start gap-x-3">
-      <CalenderIcon />
-      <View className="flex-1">
-        <Text>Nurse Check In</Text>
-        <View
-          className="my-2 flex flex-row justify-between items-center flex-1"
-          style={{
-            justifyContent: "space-between",
-          }}
+    <View className="mb-4 relative overflow-hidden rounded-lg">
+      {/* Delete background */}
+      <Animated.View
+        className="absolute rounded-lg right-0 top-0 bottom-0 bg-red-500 justify-start items-end px-6 flex-row items-center self-start"
+        style={{
+          opacity: deleteOpacity,
+          width: "100%",
+        }}
+      >
+        <AntDesign name="delete" size={24} color="white" />
+      </Animated.View>
+
+      {/* Main card */}
+      <Animated.View
+        style={{
+          transform: [{ translateX }],
+          opacity,
+        }}
+        {...panResponder.panHandlers}
+      >
+        <TouchableOpacity className="bg-white mb-3 p-3 flex flex-row items-start gap-x-3">
+          <CalenderIcon />
+          <View className="flex-1">
+            <Text>Nurse Check Out</Text>
+            <View
+              className="my-2 flex flex-row justify-between items-center flex-1"
+              style={{
+                justifyContent: "space-between",
+              }}
+            >
+              <Text
+                className="text-primary font-semibold "
+                style={{
+                  fontSize: 25,
+                }}
+              >
+                {data?.body}
+              </Text>
+              <Text className="">
+                {formatNotificationDateTime(data?.createdAt)}
+              </Text>
+            </View>
+          </View>
+        </TouchableOpacity>
+      </Animated.View>
+    </View>
+  );
+};
+
+const NotifyCard = ({ data, onDelete }) => {
+  const translateX = useRef(new Animated.Value(0)).current;
+  const opacity = useRef(new Animated.Value(1)).current;
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  const panResponder = useRef(
+    PanResponder.create({
+      onMoveShouldSetPanResponder: (evt, gestureState) => {
+        // Only activate for horizontal swipes
+        return (
+          Math.abs(gestureState.dx) > Math.abs(gestureState.dy) &&
+          Math.abs(gestureState.dx) > 10
+        );
+      },
+      onPanResponderGrant: () => {
+        // Set initial value
+        translateX.setOffset(translateX._value);
+      },
+      onPanResponderMove: (evt, gestureState) => {
+        // Only allow right swipe (positive dx)
+        if (gestureState.dx > 0) {
+          translateX.setValue(gestureState.dx);
+        }
+      },
+      onPanResponderRelease: (evt, gestureState) => {
+        translateX.flattenOffset();
+
+        const { dx, vx } = gestureState;
+
+        // Threshold for deletion (swipe right more than 120px or fast velocity)
+        if (dx > 120 || vx > 0.5) {
+          handleDelete();
+        } else {
+          // Snap back to original position
+          Animated.spring(translateX, {
+            toValue: 0,
+            useNativeDriver: true,
+            tension: 120,
+            friction: 8,
+          }).start();
+        }
+      },
+    })
+  ).current;
+
+  const handleDelete = () => {
+    if (isDeleting) return;
+    setIsDeleting(true);
+
+    // Animate the card out
+    Animated.parallel([
+      Animated.timing(translateX, {
+        toValue: screenWidth, // Move completely off screen
+        duration: 100,
+        useNativeDriver: true,
+      }),
+      Animated.timing(opacity, {
+        toValue: 0,
+        duration: 0,
+        useNativeDriver: true,
+      }),
+    ]).start(() => {
+      // Call the delete API after animation completes
+      onDelete(data.id);
+    });
+  };
+
+  // Calculate delete background opacity based on swipe distance
+  const deleteOpacity = translateX.interpolate({
+    inputRange: [0, 120],
+    outputRange: [0, 1],
+    extrapolate: "clamp",
+  });
+
+  return (
+    <View className="mb-4 relative overflow-hidden rounded-lg">
+      {/* Delete background */}
+      <Animated.View
+        className="absolute  rounded-lg right-0 top-0 bottom-0 bg-red-500 justify-start items-end px-6 flex-row items-center self-start"
+        style={{
+          opacity: deleteOpacity,
+          width: "100%",
+        }}
+      >
+        <AntDesign name="delete" size={24} color="white" />
+      </Animated.View>
+
+      {/* Main card */}
+      <Animated.View
+        style={{
+          transform: [{ translateX }],
+          opacity,
+        }}
+        {...panResponder.panHandlers}
+      >
+        <TouchableOpacity
+          className="bg-white p-3 flex flex-row items-start gap-x-3"
+          disabled={isDeleting}
+          activeOpacity={0.7}
         >
-          <Text
-            className="text-primary font-semibold "
-            style={{
-              fontSize: 25,
-            }}
-          >
-            4 5 5 4
-          </Text>
-
-          <Text className="">10:54am</Text>
-        </View>
-      </View>
-    </TouchableOpacity>
+          <CalenderIcon />
+          <View className="flex-1">
+            <Text className="font-interMedium mb-1">{data?.title}</Text>
+            <Text className="font-interRegular text-[13px]">{data?.body}</Text>
+            <View className="flex flex-row items-center gap-x-1 my-1 mt-2">
+              <Text className="">
+                {formatNotificationDateTime(data?.createdAt)}
+              </Text>
+              <View className="bg-primary w-2 h-2 rounded-full" />
+            </View>
+          </View>
+        </TouchableOpacity>
+      </Animated.View>
+    </View>
   );
 };
-const NotifyCard = ({ data }) => {
-  return (
-    <TouchableOpacity className="bg-white p-3 flex flex-row items-start gap-x-3 mb-4">
-      <CalenderIcon />
-      <View className="flex-1">
-        <Text className="font-interMedium mb-1">{data?.title}</Text>
-        <Text className="font-interRegular text-[13px]">{data?.body}</Text>
-        <View className="flex flex-row items-center gap-x-1 my-1 mt-2">
-          <Text className="">
-            {formatNotificationDateTime(data?.createdAt)}
-          </Text>
-          <View className="bg-primary  w-2 h-2 rounded-full" />
-        </View>
-      </View>
-    </TouchableOpacity>
-  );
-};
-
-function formatNotificationDateTime(value) {
-  const now = new Date();
-  const receivedTime = new Date(value);
-  const timeDiff = now - receivedTime;
-
-  const minutes = Math.floor(timeDiff / (60 * 1000));
-  const hours = Math.floor(timeDiff / (60 * 60 * 1000));
-
-  const isToday = now.toDateString() === receivedTime.toDateString();
-
-  const yesterday = new Date(now);
-  yesterday.setDate(now.getDate() - 1);
-  const isYesterday = yesterday.toDateString() === receivedTime.toDateString();
-
-  const timeOnlyOptions = {
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: true,
-  };
-
-  const fullDateOptions = {
-    year: "numeric",
-    month: "short",
-    day: "2-digit",
-    hour: "2-digit",
-    minute: "2-digit",
-    hour12: true,
-  };
-
-  // 🔤 English texts only
-  const texts = {
-    justNow: "Just now",
-    minuteAgo: (m) => `${m} minute${m !== 1 ? "s" : ""} ago`,
-    hourAgo: (h) => `${h} hour${h !== 1 ? "s" : ""} ago`,
-    yesterdayAt: (time) => `Yesterday at ${time}`,
-  };
-
-  if (isToday) {
-    if (minutes < 1) {
-      return texts.justNow;
-    } else if (minutes < 60) {
-      return texts.minuteAgo(minutes);
-    } else {
-      return texts.hourAgo(hours);
-    }
-  } else if (isYesterday) {
-    return texts.yesterdayAt(
-      receivedTime.toLocaleTimeString(undefined, timeOnlyOptions)
-    );
-  } else {
-    return receivedTime.toLocaleString(undefined, fullDateOptions);
-  }
-}
 
 const EmptyNotifications = () => (
   <View className="flex-1 items-center justify-center p-6">
@@ -115,22 +276,86 @@ const EmptyNotifications = () => (
     </Text>
   </View>
 );
+
 export default function Notifications() {
-  const { notificationData } = useAuth();
-  console.log("notificationData", notificationData);
+  const { notificationData, token, notificationRefetch } = useAuth();
+  const { ShowGlobalModal } = useModal();
+  const { showError } = useErrModal();
+
+  const Deletenotification = useCustomMutation(DeleteNotificatipnApi, [
+    "notifications",
+    token,
+  ]);
+  useMutationEffect({
+    isSuccess: Deletenotification.isSuccess,
+    isError: Deletenotification.isError,
+    onSuccess: async () => {
+      const successData = Deletenotification;
+      console.log("success ", successData?.data?.data?.otp);
+      const statusCode = Deletenotification.status;
+      if (successData?.status === "success" || statusCode === 200) {
+        ShowGlobalModal(
+          true, // show modal
+          "Notification Deleted", // title
+          "", // description
+          () => {}, // event when pressing Yes,
+          "OK",
+          false
+        );
+        await notificationRefetch();
+      }
+    },
+    onError: async () => {
+      const errorMsg =
+        Deletenotification.error?.response?.data.message ||
+        "Failed to add user!";
+      showError(errorMsg);
+      await notificationRefetch();
+    },
+  });
+
+  // API call to delete notification
+  const deleteNotification = async (notificationId) => {
+    try {
+      // Replace with your actual API endpoint
+      Deletenotification.mutate(notificationId);
+    } catch (error) {
+      console.error("Delete notification error:", error);
+      Alert.alert("Error", "Failed to delete notification");
+    }
+  };
+
   return (
-    <View className="flex-1 bg-background ">
-      <CustomHeader title={"Notification"} />
-      <View className="m-3 rounded-lg flex-1">
-        {/* <OTPCard /> */}
-        {notificationData?.length > 0 ? (
-          notificationData.map((item, index) => {
-            return <NotifyCard key={index} data={item} />;
-          })
-        ) : (
-          <EmptyNotifications />
-        )}
-      </View>
+    <View className="flex-1 bg-background">
+      <ScrollView
+        contentContainerStyle={{
+          paddingBottom: 10,
+          flex: 1,
+        }}
+      >
+        <CustomHeader title={"Notification"} />
+        <View className="m-3 rounded-lg flex-1 ">
+          {notificationData?.length > 0 ? (
+            notificationData.map((item, index) => {
+              return item?.type === "checkoutOtp" ? (
+                <OTPCard
+                  key={item.id || index}
+                  data={item}
+                  onDelete={() => deleteNotification(item?.id)}
+                />
+              ) : (
+                <NotifyCard
+                  key={item.id || index}
+                  data={item}
+                  onDelete={() => deleteNotification(item?.id)}
+                />
+              );
+            })
+          ) : (
+            <EmptyNotifications />
+          )}
+        </View>
+      </ScrollView>
     </View>
   );
 }
