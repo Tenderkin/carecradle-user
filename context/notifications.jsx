@@ -3,6 +3,7 @@ import { createContext, useContext, useEffect, useRef, useState } from "react";
 
 import { router } from "expo-router";
 import { Platform } from "react-native";
+import { useAuth } from "./authContext";
 
 const NotificationContext = createContext(undefined);
 
@@ -17,6 +18,7 @@ export const useNotification = () => {
 };
 
 export const NotificationProvider = ({ children }) => {
+  const { notificationRefetch } = useAuth();
   const [notification, setNotification] = useState(0);
   const [index, setIndex] = useState("");
   const notificationListener = useRef();
@@ -49,10 +51,12 @@ export const NotificationProvider = ({ children }) => {
           return updatedCount;
         });
 
+        notificationRefetch();
+
         if (Platform.OS === "android") {
           console.log("notification handling for android", response);
           const data = response?.notification?.request?.content?.data;
-          router.push("/notifications");
+          router.replace("/notifications");
         } else {
           const responseData =
             response?.notification?.request?.trigger?.payload;

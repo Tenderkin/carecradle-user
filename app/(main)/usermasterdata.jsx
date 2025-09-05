@@ -26,7 +26,7 @@ export default function Usermasterdata() {
       <ScrollView
         contentContainerStyle={{
           paddingBottom: 10,
-          flex: allbabies?.data?.babies.length === 0 && 1,
+          flex: allbabies?.data?.babies.length === 0 ? 1 : undefined,
         }}
       >
         <Text className="font-interMedium text-xl p-3 m-2 text-[#252525]">

@@ -39,7 +39,7 @@ export const AuthProvider = ({ children }) => {
     enabled: !!token,
   });
 
-  const { data: notifications } = useQuery({
+  const { data: notifications, refetch: notificationRefetch } = useQuery({
     queryKey: ["notifications", token],
     queryFn: AllNotificationsApi,
     enabled: !!token,
@@ -78,6 +78,7 @@ export const AuthProvider = ({ children }) => {
         refetch,
         notificationData: notifications?.data?.notifications,
         notficationCount: notifications?.data?.count,
+        notificationRefetch: notificationRefetch,
       }}
     >
       {children}

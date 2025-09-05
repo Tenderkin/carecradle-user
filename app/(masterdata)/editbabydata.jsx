@@ -206,7 +206,7 @@ export default function EditBabyData() {
       className="flex-1 bg-background"
     >
       <CustomHeader
-        title={babyId ? "Update Baby Details" : "Edit Baby Details"}
+        title={babyId ? "Update Baby Details" : "Add Baby Details"}
       />
       <View className="mt-3">
         <CustomTextInput

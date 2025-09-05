@@ -12,6 +12,7 @@ import "react-native-reanimated";
 import images from "../constants/images";
 import { AuthProvider } from "../context/authContext";
 import { ErrModalProvider } from "../context/errormodalcontext";
+import { NotificationProvider } from "../context/notifications";
 import { SubscriptionProvider } from "../context/subscriptioncontext";
 import "../global.css";
 export default function RootLayout() {
@@ -69,50 +70,52 @@ export default function RootLayout() {
   return (
     <QueryClientProvider client={queryClient}>
       <PaperProvider>
-        <ModalContextProvider>
-          <ErrModalProvider>
-            <AuthProvider>
-              <SubscriptionProvider>
-                <Stack>
-                  <Stack.Screen
-                    name="onboarding"
-                    options={{
-                      headerShown: false,
-                    }}
-                  />
-                  <Stack.Screen
-                    name="(auth)"
-                    options={{
-                      headerShown: false,
-                    }}
-                  />
-                  <Stack.Screen
-                    name="(tabs)"
-                    options={{ headerShown: false }}
-                  />
-                  <Stack.Screen
-                    name="(main)"
-                    options={{ headerShown: false }}
-                  />
-                  <Stack.Screen
-                    name="(masterdata)"
-                    options={{
-                      headerShown: false,
-                    }}
-                  />
-                  <Stack.Screen
-                    name="(others)"
-                    options={{
-                      headerShown: false,
-                    }}
-                  />
+        <AuthProvider>
+          <NotificationProvider>
+            <ModalContextProvider>
+              <ErrModalProvider>
+                <SubscriptionProvider>
+                  <Stack>
+                    <Stack.Screen
+                      name="onboarding"
+                      options={{
+                        headerShown: false,
+                      }}
+                    />
+                    <Stack.Screen
+                      name="(auth)"
+                      options={{
+                        headerShown: false,
+                      }}
+                    />
+                    <Stack.Screen
+                      name="(tabs)"
+                      options={{ headerShown: false }}
+                    />
+                    <Stack.Screen
+                      name="(main)"
+                      options={{ headerShown: false }}
+                    />
+                    <Stack.Screen
+                      name="(masterdata)"
+                      options={{
+                        headerShown: false,
+                      }}
+                    />
+                    <Stack.Screen
+                      name="(others)"
+                      options={{
+                        headerShown: false,
+                      }}
+                    />
 
-                  <Stack.Screen name="+not-found" />
-                </Stack>
-              </SubscriptionProvider>
-            </AuthProvider>
-          </ErrModalProvider>
-        </ModalContextProvider>
+                    <Stack.Screen name="+not-found" />
+                  </Stack>
+                </SubscriptionProvider>
+              </ErrModalProvider>
+            </ModalContextProvider>
+          </NotificationProvider>
+        </AuthProvider>
       </PaperProvider>
       {/* <StatusBar style="light" backgroundColor="green" /> */}
     </QueryClientProvider>

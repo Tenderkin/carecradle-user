@@ -30,7 +30,6 @@ import { YourTodayBokkings } from "../../../components/ui/youtTodayBooking";
 import { useAuth } from "../../../context/authContext";
 import { useErrModal } from "../../../context/errormodalcontext";
 import { useModal } from "../../../context/modalcontext";
-import { useSubContext } from "../../../context/subscriptioncontext";
 import { useDashboardData } from "../../../hooks/Dashboardapi";
 const CopilotText = walkthroughable(Text);
 function HomeScreen() {
@@ -180,12 +179,16 @@ function HomeScreen() {
             <CopilotText style={{ fontSize: 18, marginBottom: 20 }}>
               <TouchableOpacity
                 className="flex-1 shadow-lg  self-center"
-                onPress={() =>
-                  router.navigate({
-                    pathname: "/usermasterdata",
-                    params: { coimgFrom: "Home" },
-                  })
-                }
+                onPress={() => {
+                  if (profileData?.babiesCount === 0) {
+                    router.navigate("/editbabydata");
+                  } else {
+                    router.navigate({
+                      pathname: "/usermasterdata",
+                      params: { coimgFrom: "Home" },
+                    });
+                  }
+                }}
               >
                 <BodyBata1 />
               </TouchableOpacity>

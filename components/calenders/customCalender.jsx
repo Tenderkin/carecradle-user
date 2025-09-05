@@ -6,7 +6,12 @@ import { Calendar } from "react-native-calendars";
 const CustomCalender = ({ count = 30, setPacakgeStartdate, noselect }) => {
   const [startDate, setStartDate] = useState(null);
   const [endDate, setEndDate] = useState(null);
-  const today = new Date().toISOString().split("T")[0];
+  // const today = new Date().toISOString().split("T")[0];
+  const today = new Date();
+  const tomorrow = new Date(today);
+  tomorrow.setDate(today.getDate() + 1);
+
+  const tomorrowStr = tomorrow.toISOString().split("T")[0];
 
   const onDayPress = (day) => {
     // Always set the selected day as start date and automatically calculate end date
@@ -84,11 +89,11 @@ const CustomCalender = ({ count = 30, setPacakgeStartdate, noselect }) => {
         onDayPress={onDayPress}
         markedDates={markedDates}
         markingType={"period"}
-        minDate={today}
+        minDate={tomorrowStr}
         theme={{
           selectedDayBackgroundColor: "#ECEEFF",
           selectedDayTextColor: "#ffffff",
-          todayTextColor: "black",
+          todayTextColor: "#d9e1e8",
           dayTextColor: "#2d4150",
           textDisabledColor: "#d9e1e8",
           dotColor: "#5F47FF",

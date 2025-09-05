@@ -48,7 +48,9 @@ export default function CustomHeader({
                 )}
               </View>
               {notification && (
-                <TouchableOpacity>
+                <TouchableOpacity
+                  onPress={() => router.navigate("/notifications")}
+                >
                   <Ionicons name="notifications" size={24} color="black" />
                 </TouchableOpacity>
               )}

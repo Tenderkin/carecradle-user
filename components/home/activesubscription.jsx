@@ -200,6 +200,17 @@ export const ActiveSubscriptionCard = ({ data }) => {
               className={`border-[1px] border-primary p-3 rounded-md ${data?.daysPaused >= 3 && "opacity-40"} `}
               disabled={data?.daysPaused >= 3}
               onPress={() => {
+                if (!data?.isNurseAssigned) {
+                  ShowGlobalModal(
+                    true,
+                    "Nurse Not Assigned", // title
+                    "No nurse has been assigned yet for this visit.", // description
+                    () => {},
+                    "Ok",
+                    false
+                  );
+                  return;
+                }
                 ShowGlobalModal(
                   true, // show modal
                   "Are You Sure Want To Pause Your Subscription?", // title
