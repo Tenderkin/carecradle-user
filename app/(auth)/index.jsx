@@ -15,12 +15,14 @@ import {
 import Custombutton from "../../components/custombutton";
 import images from "../../constants/images";
 import { LoginInYup } from "../../constants/validations";
+import useCustomToast from "../../helpers/customTost";
 import { useMutationEffect } from "../../hooks/ApiHook";
 import { useCustomMutation } from "../../hooks/customMutation";
 import { loginRequest } from "../../services/calls";
 import { registerForPushNotificationsAsync } from "../../utlis/registrationsPushNotifications";
 export default function Index() {
   const { width } = Dimensions.get("window");
+  const { showToast } = useCustomToast();
   const [isChecked, setChecked] = useState(false);
   const [err, setErr] = useState(false);
   const [ApiErr, setApiErr] = useState("");
@@ -40,9 +42,15 @@ export default function Index() {
     isError: Loginmutation.isError,
     onSuccess: async () => {
       const successData = Loginmutation;
-      console.log("success ", successData?.data?.data?.otp);
+      console.log("success ", successData?.data?.data);
       const statusCode = Loginmutation.status;
       if (successData?.status === "success" || statusCode === 200) {
+        showToast(successData?.data?.data?.message, {
+          type: "success",
+          colors: "green",
+          animationType: "zoom-in",
+          icons: null,
+        });
         await AsyncStorage.setItem(
           "nonverifiedtoken",
           successData?.data?.data?.token
@@ -54,7 +62,7 @@ export default function Index() {
       }
     },
     onError: () => {
-      const errorMsg = Loginmutation.error?.message || "Failed to add user!";
+      const errorMsg = Loginmutation.error?.message || "Internal server error";
       setApiErr(errorMsg);
     },
   });
@@ -145,6 +153,7 @@ export default function Index() {
           {ApiErr && <Text className="text-red-500 text-center">{ApiErr}</Text>}
           <Custombutton
             label="Send OTP"
+            loading={Loginmutation?.isPending}
             buttonstyles="my-8"
             onPress={async () => {
               handleSubmit();

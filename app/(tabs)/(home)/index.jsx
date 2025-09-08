@@ -1,6 +1,11 @@
 import { FontAwesome5, Ionicons } from "@expo/vector-icons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { router, Stack, useFocusEffect } from "expo-router";
+import {
+  router,
+  Stack,
+  useFocusEffect,
+  useLocalSearchParams,
+} from "expo-router";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   Dimensions,
@@ -33,6 +38,7 @@ import { useModal } from "../../../context/modalcontext";
 import { useDashboardData } from "../../../hooks/Dashboardapi";
 const CopilotText = walkthroughable(Text);
 function HomeScreen() {
+  const { message } = useLocalSearchParams();
   const { showError } = useErrModal();
   const { profileData, notficationCount } = useAuth();
   const insets = useSafeAreaInsets();
@@ -67,12 +73,34 @@ function HomeScreen() {
     fun();
   }, [isLastStep]);
 
+  useEffect(() => {
+    async function fun() {
+      if (message === "KYC") {
+        ShowGlobalModal(
+          true, // show modal
+          "Your KYC Under Verification ", // title
+          "Our Security Person Will be there to verify your kyc.", // description
+          () => {}, // event when pressing Yes,
+          "Ok",
+          false
+        );
+      }
+    }
+    fun();
+  }, []);
   useFocusEffect(
     useCallback(() => {
       let isActive = true; // optional guard if component unmounts
 
       async function runWalkthrough() {
         const res = await AsyncStorage.getItem("homeonboard");
+        console.log(
+          "rrrrrr",
+          res,
+          isActive,
+          subscriptionstatus?.data?.subscriptions.length,
+          subscriptionstatus?.data?.subscriptions.length === 0
+        );
         if (
           res !== "true" &&
           isActive &&

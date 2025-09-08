@@ -1,6 +1,13 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
+import RadioButtonGroup, { RadioButtonItem } from "expo-radio-button";
 import { useState } from "react";
-import { Text, TextInput, TouchableOpacity, View } from "react-native";
+import {
+  Platform,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from "react-native";
 import { RadioButton } from "react-native-paper";
 import CustomHeader from "../../components/customHeader";
 import CustomButton from "../../components/custombutton";
@@ -9,6 +16,7 @@ import { useErrModal } from "../../context/errormodalcontext";
 import { useMutationEffect } from "../../hooks/ApiHook";
 import { useCustomMutation } from "../../hooks/customMutation";
 import { DeleteAccountApi } from "../../services/calls";
+
 export default function Deleteaccount() {
   const { showError } = useErrModal();
   const { HandleLogout, profileData } = useAuth();
@@ -46,22 +54,59 @@ export default function Deleteaccount() {
     <View className="flex-1 bg-background">
       <CustomHeader title={"Delete Account"} />
       <View className="p-3 m-3  flex-1 relative">
-        {options.map((item, index) => {
-          return (
-            <TouchableOpacity
-              onPress={() => setReason(item)}
-              key={index}
-              className="flex flex-row items-center gap-x-4"
-            >
-              <RadioButton
-                value="first"
-                status={reason === item ? "checked" : "unchecked"}
+        {/* <RadioButton.Group onValueChange={setReason} value={reason}> */}
+
+        {Platform.OS === "android" ? (
+          options.map((item, index) => {
+            return (
+              <TouchableOpacity
                 onPress={() => setReason(item)}
+                key={index}
+                className="flex flex-row items-center gap-x-4"
+              >
+                <RadioButton
+                  value="first"
+                  status={reason === item ? "checked" : "unchecked"}
+                  onPress={() => setReason(item)}
+                />
+                <Text>{item}</Text>
+              </TouchableOpacity>
+            );
+          })
+        ) : (
+          <RadioButtonGroup
+            containerStyle={{
+              marginBottom: 10,
+              flexDirection: "col",
+              gap: 25,
+            }}
+            name="reason"
+            selected={reason}
+            onSelected={(value) => setReason(value)}
+            radioBackground="#5F47FF"
+          >
+            {options.map((item, index) => (
+              <RadioButtonItem
+                key={index}
+                value={item}
+                style={{ width: 16, height: 16, borderRadius: 50 }}
+                label={item} // simple
+                radioStyle={{
+                  width: 20,
+                  height: 20,
+                  borderRadius: 10, // outer circle
+                  borderWidth: 2,
+                  borderColor: "#5F47FF",
+                }}
+                radioInnerStyle={{
+                  borderRadius: 10, // inner dot
+                }}
+                // OR if you want custom label styling:
+                // label={<Text style={{ marginLeft: 10 }}>{item}</Text>}
               />
-              <Text>{item}</Text>
-            </TouchableOpacity>
-          );
-        })}
+            ))}
+          </RadioButtonGroup>
+        )}
 
         {reason === "Other (please specify)" && (
           <View className="my-4">

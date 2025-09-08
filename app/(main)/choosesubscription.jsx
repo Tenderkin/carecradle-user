@@ -20,7 +20,7 @@ import {
 
 export default function ChooseSubscription() {
   const { showError } = useErrModal();
-  const { subscriptionPackage } = useSubContext();
+  const { subscriptionPackage, RemovePackageData } = useSubContext();
   const [packageStartdate, setPacakgeStartdate] = useState("");
   const [selectedPackage, setSelectedPackage] = useState(0);
   const [selectedTimeSlot, setSelectedTimeSlot] = useState(null);
@@ -53,7 +53,7 @@ export default function ChooseSubscription() {
     onError: () => {
       const errorMsg =
         CreatOrderMutation.error?.response?.data?.message ||
-        "Failed to add user!";
+        "Internal server error";
       showError(errorMsg);
     },
   });
@@ -68,13 +68,14 @@ export default function ChooseSubscription() {
       const successData = VerifyOrderMutation;
       const statusCode = VerifyOrderMutation.status;
       if (successData?.status === "success" || statusCode === 200) {
+        await RemovePackageData();
         router.replace("/paymentsuccess");
       }
     },
     onError: () => {
       const errorMsg =
         VerifyOrderMutation.error?.response?.data?.message ||
-        "Failed to add user!";
+        "Internal server error";
       router.replace("/paymentfailed");
       console.log(errorMsg);
       //   setApiErr(errorMsg);
@@ -146,6 +147,8 @@ export default function ChooseSubscription() {
         // alert(`Error: ${error.code} | ${error.description}`);
       });
   };
+
+  console.log("subscriptionPackage", subscriptionPackage);
   return (
     <ScrollView
       showsVerticalScrollIndicator={false}

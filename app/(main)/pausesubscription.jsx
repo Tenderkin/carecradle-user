@@ -85,7 +85,7 @@ export default function Pausesubscription() {
     onError: () => {
       const errorMsg =
         PauseSubcriptionMutation.error?.response?.data?.message ||
-        "Failed to add user!";
+        "Internal server error";
       showError(errorMsg);
       // console.log(errorMsg);
       //   setApiErr(errorMsg);
@@ -180,6 +180,7 @@ export default function Pausesubscription() {
             <Custombutton
               label={"Submit"}
               buttonstyles={"mt-20"}
+              loading={PauseSubcriptionMutation?.isPending}
               onPress={() => {
                 const data = {
                   subscriptionId: id,

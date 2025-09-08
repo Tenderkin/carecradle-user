@@ -18,7 +18,10 @@ import { useModal } from "../../context/modalcontext";
 import { formatNotificationDateTime } from "../../helpers/notificationtime";
 import { useMutationEffect } from "../../hooks/ApiHook";
 import { useCustomMutation } from "../../hooks/customMutation";
-import { DeleteNotificatipnApi } from "../../services/calls";
+import {
+  DeleteNotificatipnApi,
+  ReadNotificationsApi,
+} from "../../services/calls";
 const { width: screenWidth } = Dimensions.get("window");
 
 const OTPCard = ({ data, onDelete }) => {
@@ -254,7 +257,9 @@ const NotifyCard = ({ data, onDelete }) => {
               <Text className="">
                 {formatNotificationDateTime(data?.createdAt)}
               </Text>
-              <View className="bg-primary w-2 h-2 rounded-full" />
+              {!data?.read && (
+                <View className="bg-primary w-2 h-2 rounded-full" />
+              )}
             </View>
           </View>
         </TouchableOpacity>
@@ -283,9 +288,33 @@ export default function Notifications() {
   const { ShowGlobalModal } = useModal();
   const { showError } = useErrModal();
 
+  const ReadNotification = useCustomMutation(ReadNotificationsApi, [
+    "notifications",
+    token,
+  ]);
+  useMutationEffect({
+    isSuccess: ReadNotification.isSuccess,
+    isError: ReadNotification.isError,
+    onSuccess: async () => {
+      const successData = ReadNotification;
+      console.log("success ", successData?.data?.data?.otp);
+      const statusCode = ReadNotification.status;
+      if (successData?.status === "success" || statusCode === 200) {
+        await notificationRefetch();
+      }
+    },
+    onError: async () => {
+      const errorMsg =
+        ReadNotification.error?.response?.data.message ||
+        "Internal server error";
+      showError(errorMsg);
+    },
+  });
+
   useEffect(() => {
     async function Refectch() {
       await notificationRefetch();
+      ReadNotification.mutate();
     }
     Refectch();
   }, [notificationData]);
@@ -316,7 +345,7 @@ export default function Notifications() {
     onError: async () => {
       const errorMsg =
         Deletenotification.error?.response?.data.message ||
-        "Failed to add user!";
+        "Internal server error";
       showError(errorMsg);
       await notificationRefetch();
     },

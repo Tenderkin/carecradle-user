@@ -32,13 +32,17 @@ export default function Kycverification() {
       const statusCode = KYCSlotMutation.status;
       console.log("Profile Added", successData);
       if (successData?.status === "success" || statusCode === 200) {
-        router.replace("/(home)");
+        router.replace({
+          pathname: "/(home)",
+          params: { message: "KYC" },
+        });
       }
     },
     onError: () => {
       console.log("-0-0-0-00-0-", KYCSlotMutation);
       const errorMsg =
-        KYCSlotMutation.error?.response?.data.message || "Failed to add user!";
+        KYCSlotMutation.error?.response?.data.message ||
+        "Internal server error";
       // setApiErr(errorMsg);
       showError(errorMsg);
     },

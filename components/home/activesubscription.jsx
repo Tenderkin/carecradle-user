@@ -13,6 +13,7 @@ import {
 import BabyIcon from "../../assets/svgs/baby";
 import images from "../../constants/images";
 import { useModal } from "../../context/modalcontext";
+import { useSubContext } from "../../context/subscriptioncontext";
 import { useMutationEffect } from "../../hooks/ApiHook";
 import { useCustomMutation } from "../../hooks/customMutation";
 import { CancelSubscriptionApi, GetPausedDatesApi } from "../../services/calls";
@@ -28,6 +29,7 @@ function isFutureDate(dateString) {
   return inputDate > today;
 }
 export const ActiveSubscriptionCard = ({ data }) => {
+  const { storePackageData } = useSubContext();
   console.log("isFutureDate", isFutureDate(data?.startDate));
   const { ShowGlobalModal } = useModal();
   const { width } = Dimensions.get("window");
@@ -57,7 +59,7 @@ export const ActiveSubscriptionCard = ({ data }) => {
     onError: () => {
       const errorMsg =
         CancelSubMutation.error?.response?.data?.message ||
-        "Failed to add user!";
+        "Internal server error";
       // console.log(errorMsg);
       //   setApiErr(errorMsg);
     },
@@ -148,11 +150,8 @@ export const ActiveSubscriptionCard = ({ data }) => {
                     "Continue",
                     true,
                     () => {
-                      const payload = {
-                        subscriptionId: data?.subscriptionId, // <-- outer data
-                      };
-                      console.log(payload);
-                      CancelSubMutation.mutate(payload);
+                      storePackageData({ babyId: data?.babyId });
+                      router.replace("/(subscription)");
                     }
                   );
                 }}

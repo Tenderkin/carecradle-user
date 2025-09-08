@@ -5,15 +5,17 @@ import { ScrollView, Text, TouchableOpacity } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Custombutton from "../../../components/custombutton";
 import AllPackagesCarosual from "../../../components/subscription/packagecarsual";
+import { useSubContext } from "../../../context/subscriptioncontext";
 import { AllPackagesApi } from "../../../services/calls";
 export default function Index() {
   const [selectedPackage, setSelectedPackage] = useState("");
+  const { subscriptionPackage } = useSubContext();
   const insets = useSafeAreaInsets();
   const { data } = useQuery({
     queryKey: ["allpackages"],
     queryFn: AllPackagesApi,
   });
-  console.log("all packages", data);
+  console.log("all packages", subscriptionPackage);
   return (
     <ScrollView
       className="flex-1 bg-background"
@@ -35,12 +37,16 @@ export default function Index() {
         buttonstyles={`mx-10 mt-7 mb-4 ${selectedPackage ? "bg-primary" : "bg-gray-400"}`}
         disable={!selectedPackage}
         buttonColor={true}
-        onPress={() =>
-          router.navigate({
-            pathname: "/selectdependent",
-            params: { sub: "true" },
-          })
-        }
+        onPress={() => {
+          if (subscriptionPackage?.babyId) {
+            router.navigate("/choosesubscription");
+          } else {
+            router.navigate({
+              pathname: "/selectdependent",
+              params: { sub: "true" },
+            });
+          }
+        }}
       />
       <TouchableOpacity
         className="self-center my-3"

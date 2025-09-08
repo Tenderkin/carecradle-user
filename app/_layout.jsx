@@ -9,11 +9,13 @@ import React, { useEffect } from "react";
 import { ActivityIndicator, Dimensions, Image } from "react-native";
 import { PaperProvider } from "react-native-paper";
 import "react-native-reanimated";
+import { ToastProvider } from "react-native-toast-notifications";
 import images from "../constants/images";
 import { AuthProvider } from "../context/authContext";
 import { ErrModalProvider } from "../context/errormodalcontext";
 import { NotificationProvider } from "../context/notifications";
 import { SubscriptionProvider } from "../context/subscriptioncontext";
+
 import "../global.css";
 export default function RootLayout() {
   const { width } = Dimensions.get("window");
@@ -71,52 +73,54 @@ export default function RootLayout() {
   return (
     <QueryClientProvider client={queryClient}>
       <PaperProvider>
-        <AuthProvider>
-          <NotificationProvider>
-            <ModalContextProvider>
-              <ErrModalProvider>
-                <SubscriptionProvider>
-                  <Stack>
-                    <Stack.Screen
-                      name="onboarding"
-                      options={{
-                        headerShown: false,
-                      }}
-                    />
-                    <Stack.Screen
-                      name="(auth)"
-                      options={{
-                        headerShown: false,
-                      }}
-                    />
-                    <Stack.Screen
-                      name="(tabs)"
-                      options={{ headerShown: false }}
-                    />
-                    <Stack.Screen
-                      name="(main)"
-                      options={{ headerShown: false }}
-                    />
-                    <Stack.Screen
-                      name="(masterdata)"
-                      options={{
-                        headerShown: false,
-                      }}
-                    />
-                    <Stack.Screen
-                      name="(others)"
-                      options={{
-                        headerShown: false,
-                      }}
-                    />
+        <ToastProvider>
+          <AuthProvider>
+            <NotificationProvider>
+              <ModalContextProvider>
+                <ErrModalProvider>
+                  <SubscriptionProvider>
+                    <Stack>
+                      <Stack.Screen
+                        name="onboarding"
+                        options={{
+                          headerShown: false,
+                        }}
+                      />
+                      <Stack.Screen
+                        name="(auth)"
+                        options={{
+                          headerShown: false,
+                        }}
+                      />
+                      <Stack.Screen
+                        name="(tabs)"
+                        options={{ headerShown: false }}
+                      />
+                      <Stack.Screen
+                        name="(main)"
+                        options={{ headerShown: false }}
+                      />
+                      <Stack.Screen
+                        name="(masterdata)"
+                        options={{
+                          headerShown: false,
+                        }}
+                      />
+                      <Stack.Screen
+                        name="(others)"
+                        options={{
+                          headerShown: false,
+                        }}
+                      />
 
-                    <Stack.Screen name="+not-found" />
-                  </Stack>
-                </SubscriptionProvider>
-              </ErrModalProvider>
-            </ModalContextProvider>
-          </NotificationProvider>
-        </AuthProvider>
+                      <Stack.Screen name="+not-found" />
+                    </Stack>
+                  </SubscriptionProvider>
+                </ErrModalProvider>
+              </ModalContextProvider>
+            </NotificationProvider>
+          </AuthProvider>
+        </ToastProvider>
       </PaperProvider>
       {/* <StatusBar style="light" backgroundColor="green" /> */}
     </QueryClientProvider>

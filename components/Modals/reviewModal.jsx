@@ -1,8 +1,10 @@
+import RadioButtonGroup, { RadioButtonItem } from "expo-radio-button";
 import { router } from "expo-router";
 import { useState } from "react";
 import {
   Image,
   Modal,
+  Platform,
   Pressable,
   ScrollView,
   Text,
@@ -62,7 +64,7 @@ export default function NurseReviewModal({
     },
     onError: () => {
       const errorMsg =
-        AddReviewMutation.error?.message || "Failed to add user!";
+        AddReviewMutation.error?.message || "Internal server error";
       // setApiErr(errorMsg);
     },
   });
@@ -132,22 +134,57 @@ export default function NurseReviewModal({
                   </View>
                 </View>
                 <View className="p-3 m-3 ">
-                  {options.map((item, index) => {
-                    return (
-                      <TouchableOpacity
-                        onPress={() => setReason(item)}
-                        key={index}
-                        className="flex flex-row items-center gap-x-4"
-                      >
-                        <RadioButton
-                          value="first"
-                          status={reason === item ? "checked" : "unchecked"}
+                  {Platform.OS === "android" ? (
+                    options.map((item, index) => {
+                      return (
+                        <TouchableOpacity
                           onPress={() => setReason(item)}
+                          key={index}
+                          className="flex flex-row items-center gap-x-4"
+                        >
+                          <RadioButton
+                            value="first"
+                            status={reason === item ? "checked" : "unchecked"}
+                            onPress={() => setReason(item)}
+                          />
+                          <Text>{item}</Text>
+                        </TouchableOpacity>
+                      );
+                    })
+                  ) : (
+                    <RadioButtonGroup
+                      containerStyle={{
+                        marginBottom: 10,
+                        flexDirection: "col",
+                        gap: 25,
+                      }}
+                      name="reason"
+                      selected={reason}
+                      onSelected={(value) => setReason(value)}
+                      radioBackground="#5F47FF"
+                    >
+                      {options.map((item, index) => (
+                        <RadioButtonItem
+                          key={index}
+                          value={item}
+                          style={{ width: 16, height: 16, borderRadius: 50 }}
+                          label={item} // simple
+                          radioStyle={{
+                            width: 20,
+                            height: 20,
+                            borderRadius: 10, // outer circle
+                            borderWidth: 2,
+                            borderColor: "#5F47FF",
+                          }}
+                          radioInnerStyle={{
+                            borderRadius: 10, // inner dot
+                          }}
+                          // OR if you want custom label styling:
+                          // label={<Text style={{ marginLeft: 10 }}>{item}</Text>}
                         />
-                        <Text>{item}</Text>
-                      </TouchableOpacity>
-                    );
-                  })}
+                      ))}
+                    </RadioButtonGroup>
+                  )}
                   {reason === "Other (please specify)" && (
                     <View className="flex flex-row flex-wrap justify-start items-center gap-x-3 mt-3">
                       {others.map((item, index) => {

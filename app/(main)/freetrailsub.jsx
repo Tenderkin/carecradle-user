@@ -49,7 +49,7 @@ export default function FreeTrailSub() {
     onError: () => {
       const errorMsg =
         CreatOrderMutation.error?.response?.data?.message ||
-        "Failed to add user!";
+        "Internal server error";
       // console.log(errorMsg);
       // setApiErr(errorMsg);
       showError(errorMsg);

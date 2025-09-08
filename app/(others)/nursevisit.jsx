@@ -58,7 +58,8 @@ export default function NurseVisit() {
     onError: () => {
       console.log("-0-0-0-00-0-", UpdateNursevisit);
       const errorMsg =
-        UpdateNursevisit.error?.response?.data.message || "Failed to add user!";
+        UpdateNursevisit.error?.response?.data.message ||
+        "Internal server error";
       // setApiErr(errorMsg);
       showError(errorMsg);
     },

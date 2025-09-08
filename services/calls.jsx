@@ -24,6 +24,20 @@ export const OTPVerificationApi = async (data) => {
   }
   return res;
 };
+
+//resend otp
+
+export const ResendOTPApi = async () => {
+  const res = await AxiosServices.request("/user/resend-otp", "POST");
+  console.log("reponse", res);
+  if (res.status !== 200) {
+    if (res.status === 500) {
+      throw new Error("Internal Server Error");
+    }
+    throw new Error(res.response.data.message || "Login failed");
+  }
+  return res;
+};
 // add profile
 export const AddProfielApi = async (data) => {
   const res = await AxiosServices.request("/user/create-profile", "POST", data);
@@ -234,5 +248,10 @@ export const DeleteNotificatipnApi = async (id) => {
     `/user/delete-notifications/${id}`,
     "DELETE"
   );
+  return res;
+};
+//read notifications
+export const ReadNotificationsApi = async () => {
+  const res = await AxiosServices.request(`/user/notifications`, "PATCH");
   return res;
 };

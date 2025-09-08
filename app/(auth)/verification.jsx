@@ -14,11 +14,13 @@ import OTPinput from "../../components/customOTP";
 import images from "../../constants/images";
 import { VerifyOtp } from "../../constants/validations";
 import { useAuth } from "../../context/authContext";
+import useCustomToast from "../../helpers/customTost";
 import { useMutationEffect } from "../../hooks/ApiHook";
 import { useCustomMutation } from "../../hooks/customMutation";
-import { OTPVerificationApi } from "../../services/calls";
+import { OTPVerificationApi, ResendOTPApi } from "../../services/calls";
 export default function Verification() {
   const { width } = Dimensions.get("window");
+  const { showToast } = useCustomToast();
   const { phoneNumber } = useLocalSearchParams();
   const [codes, setCodes] = useState(Array(4).fill(""));
   const { HandleLogin } = useAuth();
@@ -57,11 +59,34 @@ export default function Verification() {
     onError: () => {
       console.log("-0-0-0-00-0-", OTPMutation);
       const errorMsg =
-        OTPMutation.error?.response?.data.message || "Failed to add user!";
+        OTPMutation.error?.response?.data.message || "Internal server error";
       setApiErr(errorMsg);
     },
   });
-
+  const ResendMutation = useCustomMutation(ResendOTPApi, "Login Success");
+  useMutationEffect({
+    isSuccess: ResendMutation.isSuccess,
+    isError: ResendMutation.isError,
+    onSuccess: async () => {
+      const successData = ResendMutation;
+      const statusCode = ResendMutation.status;
+      console.log("otp success data", successData);
+      if (successData?.status === "success" || statusCode === 200) {
+        showToast(successData?.data?.data?.message, {
+          type: "success",
+          colors: "green",
+          animationType: "zoom-in",
+          icons: null,
+        });
+      }
+    },
+    onError: () => {
+      console.log("-0-0-0-00-0-", ResendMutation);
+      const errorMsg =
+        ResendMutation.error?.response?.data.message || "Internal server error";
+      setApiErr(errorMsg);
+    },
+  });
   useEffect(() => {
     if (timer > 0) {
       const interval = setInterval(() => {
@@ -155,7 +180,11 @@ export default function Verification() {
         )}
         {ApiErr && <Text className="text-red-500 text-center">{ApiErr}</Text>}
         <View className="mx-10 mt-20">
-          <Custombutton label={"Submit"} onPress={handleSubmit} />
+          <Custombutton
+            label={"Submit"}
+            onPress={handleSubmit}
+            loading={OTPMutation?.isPending}
+          />
         </View>
         {isDisabled ? (
           <View className="self-center my-3">
@@ -165,7 +194,7 @@ export default function Verification() {
           <View className="self-center my-3">
             <TouchableOpacity
               onPress={() => {
-                // ResendOTP.mutate();
+                ResendMutation.mutate();
               }}
             >
               <Text className="text-[#4F4F4F] text-[14px] text-center my-4">

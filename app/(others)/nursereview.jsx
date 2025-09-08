@@ -45,7 +45,7 @@ export default function Nursereview() {
     },
     onError: () => {
       const errorMsg =
-        AddReviewMutation.error?.message || "Failed to add user!";
+        AddReviewMutation.error?.message || "Internal server error";
       // setApiErr(errorMsg);
     },
   });

@@ -65,7 +65,7 @@ export const TodayBookingCard = ({ data }) => {
             </Text>
           </TouchableOpacity>
         )}
-        <View className="flex flex-row items-center gap-x-1 absolute bottom-0">
+        <View className="flex flex-row items-center gap-x-1 absolute bottom-0 right-3">
           <View className="bg-primary px-[6px] py-[4px] rounded-full">
             <FontAwesome name="phone" size={17} color="white" />
           </View>

@@ -38,32 +38,21 @@ export default function Subscriptiondetailscard({ previous = false, data }) {
         </View>
       </View>
       <View
-        className="flex flex-row justify-center items-center gap-x-3 my-5 mx-5"
-        style={{
-          margin: 20,
-        }}
+        className="flex-row items-stretch gap-x-3 my-5 mx-1"
+        style={{ flex: 1 }}
       >
-        <View
-          className="bg-[#ECEEFF] p-3 rounded-md px-7 self-start "
-          style={{
-            paddingVertical: 20,
-          }}
-        >
+        <View className="bg-[#ECEEFF] p-3 rounded-md px-7 flex-1">
           <Text className="font-interMedium text-[14px]">
             {data?.daysLeft} days
           </Text>
-          <Text>Until next renewal</Text>
+          <Text className="font-interMedium">Until next renewal</Text>
           <Text className="text-[14px] font-interMedium mt-7">
             Remaining Days
           </Text>
           <Text className="text-[11px]"></Text>
         </View>
-        <View
-          className="bg-[#ECEEFF] p-3 rounded-md px-7 self-start "
-          style={{
-            paddingVertical: 20,
-          }}
-        >
+
+        <View className="bg-[#ECEEFF] p-3 rounded-md px-7 flex-1">
           <Text className="font-interMedium text-[14px]">
             {data?.daysPaused === 0
               ? 3
@@ -74,17 +63,18 @@ export default function Subscriptiondetailscard({ previous = false, data }) {
                   : 0}{" "}
             left
           </Text>
-          <Text>Until next renewal</Text>
+          <Text className="font-interMedium">Until next renewal</Text>
           {data?.pauseRanges?.length > 0 ? (
             <View className="mt-7">
               <Text className="text-[14px] font-interMedium">Pause Days:</Text>
               <Text className="text-[11px]">{data.pauseRanges.join(",")}</Text>
             </View>
           ) : (
-            <Text className="mt-12">No Pause dates</Text>
+            <Text className="mt-12 font-interMedium">No Pause dates</Text>
           )}
         </View>
       </View>
+
       {!previous && data?.isTrial === false && (
         <View className="flex flex-row items-center gap-x-3 justify-center mt-4">
           <TouchableOpacity

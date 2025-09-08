@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "carecardle",
+    "name": "Cradlewell",
     "slug": "carecardle",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -13,7 +13,8 @@
       "bundleIdentifier": "com.aits.carecradle",
       "infoPlist": {
         "ITSAppUsesNonExemptEncryption": false
-      }
+      },
+      "googleServicesFile": "./GoogleService-Info.plist"
     },
     "android": {
       "adaptiveIcon": {

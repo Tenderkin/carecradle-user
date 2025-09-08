@@ -51,7 +51,7 @@ export default function Index() {
     onError: () => {
       console.log("-0-0-0-00-0-", AddProfile);
       const errorMsg =
-        AddProfile.error?.response?.data.message || "Failed to add user!";
+        AddProfile.error?.response?.data.message || "Internal server error";
       setApiErr(errorMsg);
     },
   });

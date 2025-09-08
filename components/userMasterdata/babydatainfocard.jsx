@@ -1,4 +1,4 @@
-import { Entypo, MaterialIcons } from "@expo/vector-icons";
+import { Entypo } from "@expo/vector-icons";
 import { router } from "expo-router";
 import { useState } from "react";
 import { Dimensions, Image, Text, TouchableOpacity, View } from "react-native";
@@ -36,7 +36,7 @@ export default function Babydatainfocard({
     onError: () => {
       const errorMsg =
         DeleteBabyMutation.error?.response?.data?.message ||
-        "Failed to add user!";
+        "Internal server error";
       // console.log(errorMsg);
       //   setApiErr(errorMsg);
     },
@@ -192,7 +192,13 @@ export default function Babydatainfocard({
             right: -6,
           }}
         >
-          <MaterialIcons name="favorite-border" size={24} color="#253BAE" />
+          {/* <MaterialIcons name="favorite-border" size={24} color="#253BAE" /> */}
+          <Image
+            source={{
+              uri: `${process.env.EXPO_PUBLIC_BASEURL}${data?.packagePic}`,
+            }}
+            className="w-6 h-6"
+          />
           <Text className="text-primary">
             {data?.subscribedPackageName} package
           </Text>

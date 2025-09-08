@@ -59,7 +59,8 @@ export default function Videoconsultation() {
     },
     onError: () => {
       const errorMsg =
-        EnrollMutation.error?.response?.data?.message || "Failed to add user!";
+        EnrollMutation.error?.response?.data?.message ||
+        "Internal server error";
       // setApiErr(errorMsg);
       showError(errorMsg);
     },
