@@ -29,7 +29,7 @@ export default function Onboarding() {
     <ImageBackground source={images.onboard} className="flex-1 relative">
       <View className=" p-3 mx-4" style={{ marginTop: "45%" }}>
         <Text
-          className="text-white font-interMedium text-[44px]"
+          className="text-white font-interSemiBold text-[44px]"
           style={{
             fontSize: 36,
           }}

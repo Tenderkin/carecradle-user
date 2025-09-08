@@ -23,6 +23,7 @@ export default function RootLayout() {
     SpaceMono: require("../assets/fonts/SpaceMono-Regular.ttf"),
     inter: require("../assets/fonts/Inter_18pt-Regular.ttf"),
     interMedium: require("../assets/fonts/Inter_18pt-Medium.ttf"),
+    interSemiBold: require("../assets/fonts/Inter_18pt-SemiBold.ttf"),
   });
   useEffect(() => {
     async function Check() {

@@ -13,7 +13,7 @@ import {
 export function useDashboardData() {
   const { showError } = useErrModal();
   const [showLoading, setShowLoading] = useState(false);
-  const { data: KYCStatusdata } = useQuery({
+  const { data: KYCStatusdata, refetch: KYCrefetch } = useQuery({
     queryKey: ["KYCstatus"],
     queryFn: KYCStatusApi,
   });
@@ -94,6 +94,7 @@ export function useDashboardData() {
     await YogaRefetch();
     await TodayRefetch();
     await VideoRefetch();
+    await KYCrefetch();
   }
   return {
     KYCStatusdata,

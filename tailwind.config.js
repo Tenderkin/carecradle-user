@@ -14,6 +14,7 @@ module.exports = {
       fontFamily: {
         interMedium: ["interMedium"],
         interRegular: ["inter"],
+        interSemiBold: ["interSemiBold"],
       },
     },
   },

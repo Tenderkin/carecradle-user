@@ -18,6 +18,7 @@ import { useCustomMutation } from "../../hooks/customMutation";
 import { CancelSubscriptionApi, GetPausedDatesApi } from "../../services/calls";
 
 function isFutureDate(dateString) {
+  console.log("date -0-0-0-", new Date(dateString).toISOString().split("T")[0]);
   const inputDate = new Date(dateString);
   const today = new Date();
 
@@ -26,8 +27,8 @@ function isFutureDate(dateString) {
 
   return inputDate > today;
 }
-
 export const ActiveSubscriptionCard = ({ data }) => {
+  console.log("isFutureDate", isFutureDate(data?.startDate));
   const { ShowGlobalModal } = useModal();
   const { width } = Dimensions.get("window");
   const [shoModal, setShoModal] = useState(false);

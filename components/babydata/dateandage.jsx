@@ -59,6 +59,7 @@ export default function CustomDateandAge({
     if (date) {
       console.log("date", date);
       setSelectedDate(date); // store raw YYYY-MM-DD
+      // setDate(date);
     }
   }, [date]);
 

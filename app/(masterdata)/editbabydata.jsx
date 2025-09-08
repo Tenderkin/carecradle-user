@@ -18,6 +18,7 @@ import UploadDocs from "../../components/babydata/uploaddocs";
 import Custombutton from "../../components/custombutton";
 import CustomHeader from "../../components/customHeader";
 import { BabyDataValidation } from "../../constants/validations";
+import { useAuth } from "../../context/authContext";
 import { useMutationEffect } from "../../hooks/ApiHook";
 import { useCustomMutation } from "../../hooks/customMutation";
 import {
@@ -28,6 +29,7 @@ import {
 
 export default function EditBabyData() {
   const { babyId } = useLocalSearchParams();
+  const { refetch } = useAuth();
   console.log("babyId 👼", babyId);
   const [healthStatus, setHealthStatus] = useState([]);
   const [feeding, setFeeding] = useState("");
@@ -93,6 +95,7 @@ export default function EditBabyData() {
       const statusCode = AddBaby.status;
       if (successData?.status === "success" || statusCode === 200) {
         console.log("baby data addded");
+        await refetch();
         router.back();
       }
     },
@@ -199,7 +202,7 @@ export default function EditBabyData() {
         // router.back();
       },
     });
-  // console.log("formik errros", errors);
+  console.log("formik errros", values?.dob, values?.age, errors);
   return (
     <ScrollView
       contentContainerStyle={{ paddingBottom: 100 }}

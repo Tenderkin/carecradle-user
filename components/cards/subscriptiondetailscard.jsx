@@ -4,6 +4,7 @@ import BabyIcon from "../../assets/svgs/baby";
 import Custombutton from "../custombutton";
 
 export default function Subscriptiondetailscard({ previous = false, data }) {
+  console.log("susbcription details", data);
   return (
     <View
       className="bg-white  p-4 rounded-lg relative mb-10"
@@ -20,7 +21,9 @@ export default function Subscriptiondetailscard({ previous = false, data }) {
           <Text className="text-[14px] my-2">
             {data?.hours} Hours daily care
           </Text>
-          <Text className="text-[14px] ">₹{data?.price}/ Month</Text>
+          <Text className="text-[14px] ">
+            {data?.isTrial ? "Free Trail" : `₹${data?.price}/ Month`}
+          </Text>
         </View>
         <View
           className={`${previous ? "bg-gray-500" : "bg-green-400"} px-5 py-3 rounded-full`}
@@ -82,7 +85,7 @@ export default function Subscriptiondetailscard({ previous = false, data }) {
           )}
         </View>
       </View>
-      {!previous && (
+      {!previous && data?.isTrial === false && (
         <View className="flex flex-row items-center gap-x-3 justify-center mt-4">
           <TouchableOpacity
             className={`border border-[#5F47FF] rounded-lg p-3 flex-1 ${data?.pauseButton ? "" : "opacity-50"}`}

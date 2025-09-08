@@ -29,8 +29,14 @@ export default function FeedingandVaccine({
   const feedingOptions = ["Mixed", "Breast Feeding", "Formula"];
 
   const handleFeedingSelect = (feeding) => {
+    let value = "";
+    if (feeding === "Breast Feeding") {
+      setValue("Breastfeeding");
+    } else {
+      setValue(feeding);
+    }
+
     setSelectedFeeding(feeding);
-    setValue(feeding);
     setIsModalVisible(false);
   };
 

@@ -56,6 +56,8 @@ function HomeScreen() {
     RefetchHome,
   } = useDashboardData();
 
+  console.log("subscriptionstatussubscriptionstatus", subscriptionstatus);
+
   useEffect(() => {
     async function fun() {
       if (isLastStep) {
@@ -173,13 +175,15 @@ function HomeScreen() {
 
         <View>
           {subscriptionstatus?.data?.subscriptions.length > 0 &&
-            subscriptionstatus?.data?.subscriptions.map((item, index) => {
-              return !item?.isTrial ? (
-                <ActiveSubscriptionCard key={index} data={item} />
-              ) : (
-                <FreeTrailCard key={index} data={item} />
-              );
-            })}
+            subscriptionstatus?.data?.subscriptions
+              ?.filter((item) => item?.status !== "Expired") // remove expired
+              .map((item, index) =>
+                !item?.isTrial ? (
+                  <ActiveSubscriptionCard key={index} data={item} />
+                ) : (
+                  <FreeTrailCard key={index} data={item} />
+                )
+              )}
         </View>
 
         {/* <FreeTrailCard /> */}

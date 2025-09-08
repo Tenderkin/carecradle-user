@@ -85,6 +85,7 @@ export default function Deleteaccount() {
         >
           <CustomButton
             label={"Delete "}
+            loading={DeleteAccount?.isPending}
             onPress={() => {
               if (!reason) {
                 showError("Please select reason");

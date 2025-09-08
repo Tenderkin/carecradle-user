@@ -1,5 +1,5 @@
 import { AntDesign } from "@expo/vector-icons";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Alert,
   Animated,
@@ -120,8 +120,9 @@ const OTPCard = ({ data, onDelete }) => {
           <CalenderIcon />
           <View className="flex-1">
             <Text>Nurse Check Out</Text>
+
             <View
-              className="my-2 flex flex-row justify-between items-center flex-1"
+              className="my-2 flex flex-row justify-between items-center "
               style={{
                 justifyContent: "space-between",
               }}
@@ -282,6 +283,13 @@ export default function Notifications() {
   const { ShowGlobalModal } = useModal();
   const { showError } = useErrModal();
 
+  useEffect(() => {
+    async function Refectch() {
+      await notificationRefetch();
+    }
+    Refectch();
+  }, [notificationData]);
+
   const Deletenotification = useCustomMutation(DeleteNotificatipnApi, [
     "notifications",
     token,
@@ -324,7 +332,7 @@ export default function Notifications() {
       Alert.alert("Error", "Failed to delete notification");
     }
   };
-
+  console.log("notificationData", notificationData);
   return (
     <View className="flex-1 bg-background">
       <ScrollView
