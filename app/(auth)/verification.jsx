@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import {
   Dimensions,
   Image,
+  KeyboardAvoidingView,
+  Platform,
   ScrollView,
   Text,
   TouchableOpacity,
@@ -144,66 +146,75 @@ export default function Verification() {
   };
   return (
     <View className="flex-1 justify-center">
-      <ScrollView contentContainerStyle={{ flex: 1, justifyContent: "center" }}>
-        <View
-          style={{ width: width * 0.76, height: width * 0.56 }}
-          className="self-center"
+      <KeyboardAvoidingView
+        style={{ flex: 1 }}
+        behavior={Platform.OS === "ios" ? "padding" : undefined}
+        keyboardVerticalOffset={40}
+      >
+        <ScrollView
+          contentContainerStyle={{ flexGrow: 1, justifyContent: "center" }}
+          keyboardShouldPersistTaps="handled"
         >
-          <Image
-            source={images.verify}
-            resizeMode="cover"
-            className="w-full h-full"
-          />
-        </View>
-        <View className="self-center mt-9">
-          <Text className="font-interMedium text-[28px] text-black">
-            OTP Verification
-          </Text>
-          <Text className="text-secondary text-[18px] font-interMedium mt-4">
-            Enter the OTP
-          </Text>
-          <Text className="text-[#888888] text-[14px] font-interMedium">
-            A 4 digit code is sent to your mobile number
-          </Text>
-        </View>
+          <View
+            style={{ width: width * 0.76, height: width * 0.56 }}
+            className="self-center"
+          >
+            <Image
+              source={images.verify}
+              resizeMode="cover"
+              className="w-full h-full"
+            />
+          </View>
+          <View className="self-center mt-9">
+            <Text className="font-interMedium text-[28px] text-black">
+              OTP Verification
+            </Text>
+            <Text className="text-secondary text-[18px] font-interMedium mt-4">
+              Enter the OTP
+            </Text>
+            <Text className="text-[#888888] text-[14px] font-interMedium">
+              A 4 digit code is sent to your mobile number
+            </Text>
+          </View>
 
-        <OTPinput
-          codes={codes}
-          refs={refs}
-          errorMessages={errorMessages}
-          onChangeCode={onChangeCode}
-        />
-        {errors.otp && touched.otp && (
-          <Text className={` text-center mt-4 text-red-500 text-sm`}>
-            {errors.otp}
-          </Text>
-        )}
-        {ApiErr && <Text className="text-red-500 text-center">{ApiErr}</Text>}
-        <View className="mx-10 mt-20">
-          <Custombutton
-            label={"Submit"}
-            onPress={handleSubmit}
-            loading={OTPMutation?.isPending}
+          <OTPinput
+            codes={codes}
+            refs={refs}
+            errorMessages={errorMessages}
+            onChangeCode={onChangeCode}
           />
-        </View>
-        {isDisabled ? (
-          <View className="self-center my-3">
-            <Text className="text-[13px] text-[#4F4F4F]">{timer} sec</Text>
+          {errors.otp && touched.otp && (
+            <Text className={` text-center mt-4 text-red-500 text-sm`}>
+              {errors.otp}
+            </Text>
+          )}
+          {ApiErr && <Text className="text-red-500 text-center">{ApiErr}</Text>}
+          <View className="mx-10 mt-20">
+            <Custombutton
+              label={"Submit"}
+              onPress={handleSubmit}
+              loading={OTPMutation?.isPending}
+            />
           </View>
-        ) : (
-          <View className="self-center my-3">
-            <TouchableOpacity
-              onPress={() => {
-                ResendMutation.mutate();
-              }}
-            >
-              <Text className="text-[#4F4F4F] text-[14px] text-center my-4">
-                Resend OTP
-              </Text>
-            </TouchableOpacity>
-          </View>
-        )}
-      </ScrollView>
+          {isDisabled ? (
+            <View className="self-center my-3">
+              <Text className="text-[13px] text-[#4F4F4F]">{timer} sec</Text>
+            </View>
+          ) : (
+            <View className="self-center my-3">
+              <TouchableOpacity
+                onPress={() => {
+                  ResendMutation.mutate();
+                }}
+              >
+                <Text className="text-[#4F4F4F] text-[14px] text-center my-4">
+                  Resend OTP
+                </Text>
+              </TouchableOpacity>
+            </View>
+          )}
+        </ScrollView>
+      </KeyboardAvoidingView>
     </View>
   );
 }

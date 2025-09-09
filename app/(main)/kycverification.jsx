@@ -4,6 +4,7 @@ import { useState } from "react";
 import {
   ActivityIndicator,
   Dimensions,
+  Platform,
   Text,
   TouchableOpacity,
   View,
@@ -103,7 +104,7 @@ export default function Kycverification() {
 
             <Text
               style={{
-                fontSize: 12,
+                fontSize: Platform.OS ? 10 : 12,
                 color: `${selectedTimeSlot === "9:00AM - 11:00AM" ? "#5F47FF" : "black"}`,
               }}
             >
@@ -138,7 +139,7 @@ export default function Kycverification() {
 
             <Text
               style={{
-                fontSize: 12,
+                fontSize: Platform.OS ? 10 : 12,
                 color: `${selectedTimeSlot === "11:00AM - 1:00PM" ? "#5F47FF" : "black"}`,
               }}
             >

@@ -1,7 +1,14 @@
 import { useQuery } from "@tanstack/react-query";
+import RadioButtonGroup, { RadioButtonItem } from "expo-radio-button";
 import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
-import { ScrollView, Text, TouchableOpacity, View } from "react-native";
+import {
+  Platform,
+  ScrollView,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
 import { RadioButton } from "react-native-paper";
 import Selectbabycard from "../../components/cards/selectbabycard";
 import CustomHeader from "../../components/customHeader";
@@ -11,7 +18,7 @@ import { AllBabiesApi } from "../../services/calls";
 export default function Selectdependent() {
   const { sub } = useLocalSearchParams();
   const { storePackageData } = useSubContext();
-  const [checked, setChecked] = useState("first");
+  const [checked, setChecked] = useState("Select from user master data.");
   const [selectBaby, setSelectbaby] = useState("");
   const [err, setErr] = useState("");
   const { data } = useQuery({
@@ -42,25 +49,99 @@ export default function Selectdependent() {
           Lorem ipsum dolor sit amet consectetur.
         </Text>
         <View>
-          <View className="flex flex-row items-center gap-x-3">
-            <RadioButton
-              value="first"
-              status={checked === "first" ? "checked" : "unchecked"}
-              onPress={() => setChecked("first")}
-            />
-            <Text className="text-[13px]">Select from user master data.</Text>
-          </View>
-          <View className="flex flex-row items-center gap-x-3">
-            <RadioButton
-              value="second"
-              status={checked === "second" ? "checked" : "unchecked"}
-              onPress={() => {
+          {Platform.OS === "android" ? (
+            <View className="flex flex-row items-center gap-x-3">
+              <RadioButton
+                value="first"
+                status={
+                  checked === "Select from user master data."
+                    ? "checked"
+                    : "unchecked"
+                }
+                onPress={() => setChecked("Select from user master data.")}
+              />
+              <Text className="text-[13px]">Select from user master data.</Text>
+            </View>
+          ) : (
+            <RadioButtonGroup
+              containerStyle={{
+                marginBottom: 10,
+                flexDirection: "col",
+                gap: 25,
+                marginTop: 4,
+              }}
+              name="selectbaby"
+              selected={checked}
+              onSelected={(value) => checked(value)}
+              radioBackground="#5F47FF"
+            >
+              <RadioButtonItem
+                value={"Select from user master data."}
+                style={{ width: 16, height: 16, borderRadius: 50 }}
+                label={"Select from user master data."} // simple
+                radioStyle={{
+                  width: 20,
+                  height: 20,
+                  borderRadius: 10, // outer circle
+                  borderWidth: 2,
+                  borderColor: "#5F47FF",
+                }}
+                radioInnerStyle={{
+                  borderRadius: 10, // inner dot
+                }}
+                // OR if you want custom label styling:
+                // label={<Text style={{ marginLeft: 10 }}>{item}</Text>}
+              />
+            </RadioButtonGroup>
+          )}
+          {Platform.OS === "android" ? (
+            <View className="flex flex-row items-center gap-x-3">
+              <RadioButton
+                value="second"
+                status={
+                  checked === "Add new dependents." ? "checked" : "unchecked"
+                }
+                onPress={() => {
+                  // setChecked("second");
+                  router.navigate("/editbabydata");
+                }}
+              />
+              <Text className="text-[13px]">Add new dependents.</Text>
+            </View>
+          ) : (
+            <RadioButtonGroup
+              containerStyle={{
+                marginBottom: 10,
+                flexDirection: "col",
+                gap: 25,
+              }}
+              name="selectbaby"
+              selected={checked}
+              onSelected={() => {
                 // setChecked("second");
                 router.navigate("/editbabydata");
               }}
-            />
-            <Text className="text-[13px]">Add new dependents.</Text>
-          </View>
+              radioBackground="#5F47FF"
+            >
+              <RadioButtonItem
+                value={"Add new dependents."}
+                style={{ width: 16, height: 16, borderRadius: 50 }}
+                label={"Add new dependents."} // simple
+                radioStyle={{
+                  width: 20,
+                  height: 20,
+                  borderRadius: 10, // outer circle
+                  borderWidth: 2,
+                  borderColor: "#5F47FF",
+                }}
+                radioInnerStyle={{
+                  borderRadius: 10, // inner dot
+                }}
+                // OR if you want custom label styling:
+                // label={<Text style={{ marginLeft: 10 }}>{item}</Text>}
+              />
+            </RadioButtonGroup>
+          )}
         </View>
         {data?.data?.babies.length > 0 ? (
           data?.data?.babies.map((baby, index) => {

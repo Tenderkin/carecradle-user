@@ -19,6 +19,8 @@ export default function Index() {
   return (
     <ScrollView
       className="flex-1 bg-background"
+      showsVerticalScrollIndicator={false}
+      nestedScrollEnabled={true}
       contentContainerStyle={{
         paddingBottom: 100,
         paddingTop: insets.top + 15,

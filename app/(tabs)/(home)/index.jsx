@@ -141,6 +141,7 @@ function HomeScreen() {
     }
   }, [remainderdays]);
 
+  console.log("notficationCount", notficationCount);
   return (
     <ScrollView
       className="bg-[#f8f8ff] flex-1"
@@ -181,7 +182,7 @@ function HomeScreen() {
                     size={24}
                     color="black"
                   />
-                  {notficationCount > 0 && (
+                  {notficationCount === 0 && (
                     <View
                       className="bg-gray-400  rounded-full absolute -top-2 p-0 right-0"
                       style={{

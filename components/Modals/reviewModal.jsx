@@ -2,6 +2,7 @@ import RadioButtonGroup, { RadioButtonItem } from "expo-radio-button";
 import { router } from "expo-router";
 import { useState } from "react";
 import {
+  Dimensions,
   Image,
   Modal,
   Platform,
@@ -27,7 +28,7 @@ export default function NurseReviewModal({
   otp,
   dateId,
 }) {
-  console.log("image", image);
+  const { height } = Dimensions.get("window");
   const [rating, setRating] = useState(2);
   const options = [
     "User behavior was good.",
@@ -87,6 +88,7 @@ export default function NurseReviewModal({
             className="bg-white mx-4 p-6 rounded-md "
             style={{
               width: "95%",
+              maxHeight: height * 0.8,
             }}
           >
             <ScrollView
@@ -94,7 +96,7 @@ export default function NurseReviewModal({
               contentContainerStyle={{ paddingBottom: 20 }}
             >
               <View>
-                <View className="flex flex-row justify-between items-start">
+                <View className="flex flex-row  justify-between items-start gap-x-2">
                   <View className="flex flex-row items-center gap-x-4 ">
                     <Image
                       source={{
@@ -103,9 +105,13 @@ export default function NurseReviewModal({
                       className="w-10 h-10 rounded-full"
                       resizeMode="cover"
                     />
-                    <View className=" ">
-                      <Text className="text-[15px] font-interMedium">
-                        {name}
+                    <View className="">
+                      <Text
+                        className="text-[15px] font-interMedium flex-wrap"
+                        numberOfLines={1} // 👈 limit to 1 line
+                        ellipsizeMode="tail"
+                      >
+                        {name?.length > 20 ? name.slice(0, 15) + "..." : name}
                       </Text>
                       <View className="flex flex-row items-center px-1 py-3 gap-x-2">
                         {Array.from({ length: 5 }).map((_, index) => (
@@ -122,7 +128,9 @@ export default function NurseReviewModal({
                     </View>
                   </View>
                   <View>
-                    <Text className="text-[#4F4F4F]">Check Out OTP :</Text>
+                    <Text className="text-[#4F4F4F] font-interMedium text-[14px]">
+                      Check Out OTP:
+                    </Text>
                     <Text
                       className="text-[#4225AE] font-semibold "
                       style={{

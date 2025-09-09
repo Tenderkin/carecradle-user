@@ -85,7 +85,6 @@ export default function Index() {
         style={{ flex: 1, backgroundColor: "#f8f8ff" }}
         className="bg-background"
         behavior={Platform.OS === "ios" ? "padding" : "height"}
-        keyboardVerticalOffset={Platform.OS === "ios" ? 120 : 20}
       >
         <ScrollView
           contentContainerStyle={{

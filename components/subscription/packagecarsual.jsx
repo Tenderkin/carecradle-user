@@ -64,6 +64,10 @@ export default function AllPackagesCarosual({
           parallaxScrollingOffset: 40,
           parallaxScrollingScale: 0.9,
         }}
+        enableSnap={true}
+        panGestureHandlerProps={{
+          activeOffsetX: [-10, 10], // 👈 ignore tiny vertical drags
+        }}
         onScrollStart={() => setHideShowMore(true)}
         onSnapToItem={(index) => setCurrentIndex(index)}
         onProgressChange={(offsetProgress, absoluteProgress) => {
