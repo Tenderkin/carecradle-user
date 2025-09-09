@@ -12,7 +12,11 @@
       "supportsTablet": true,
       "bundleIdentifier": "com.aits.carecradle",
       "infoPlist": {
-        "ITSAppUsesNonExemptEncryption": false
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSPhotoLibraryUsageDescription": "We need access to your photo library so you can upload and select images.",
+        "NSCameraUsageDescription": "We need access to your camera to allow you to take and upload photos.",
+        "NSDocumentsFolderUsageDescription": "We need access to your documents so you can upload files.",
+        "NSUserNotificationUsageDescription": "We use notifications to remind you about important updates and alerts."
       },
       "googleServicesFile": "./GoogleService-Info.plist"
     },
