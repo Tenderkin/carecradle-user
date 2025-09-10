@@ -21,7 +21,10 @@
         "NSDocumentsFolderUsageDescription": "We need access to your documents so you can upload files.",
         "NSUserNotificationUsageDescription": "We use notifications to remind you about important updates and alerts."
       },
-      "googleServicesFile": "./GoogleService-Info.plist"
+      "googleServicesFile": "./GoogleService-Info.plist",
+      "config": {
+        "googleMapsApiKey": "process.env.GOOGLE_MAPS_API_KEY_IOS"
+      }
     },
     "android": {
       "adaptiveIcon": {
@@ -30,7 +33,12 @@
       },
       "edgeToEdgeEnabled": true,
       "package": "com.aits.carecradle",
-      "googleServicesFile": "./google-services.json"
+      "googleServicesFile": "./google-services.json",
+      "config": {
+        "googleMaps": {
+          "apiKey": "process.env.GOOGLE_MAPS_API_KEY_ANDROID"
+        }
+      }
     },
     "web": {
       "bundler": "metro",
@@ -52,6 +60,12 @@
         "expo-document-picker",
         {
           "iCloudContainerEnvironment": "Production"
+        }
+      ],
+            [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "Allow $(PRODUCT_NAME) to use your location."
         }
       ]
     ],
