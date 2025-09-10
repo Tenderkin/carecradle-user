@@ -38,14 +38,14 @@ import { useModal } from "../../../context/modalcontext";
 import { useDashboardData } from "../../../hooks/Dashboardapi";
 const CopilotText = walkthroughable(Text);
 function HomeScreen() {
-  const { message,ShowReminderModal } = useLocalSearchParams();
+  const { message, ShowReminderModal } = useLocalSearchParams();
   const { showError } = useErrModal();
   const { profileData, notficationCount } = useAuth();
   const insets = useSafeAreaInsets();
   const { ShowGlobalModal } = useModal();
 
   const { width, height } = Dimensions.get("window");
-  const { start, isLastStep } = useCopilot();
+  const { start, isLastStep, copilotEvents } = useCopilot();
   // 👇 Auto start when component mounts
   const [tourShown, setTourShown] = useState(false);
   const [isRefersh, setIsRefresh] = useState(false);
@@ -63,16 +63,18 @@ function HomeScreen() {
   } = useDashboardData();
 
   console.log("subscriptionstatussubscriptionstatus", subscriptionstatus);
-
   useEffect(() => {
-    async function saveTourStatus() {
-      if (tourShown && isLastStep) {
-        await AsyncStorage.setItem("homeonboard", "true");
-        setTourShown(false);
-      }
-    }
-    saveTourStatus();
-  }, [isLastStep]);
+    const handleStop = async () => {
+      console.log("🎉 Tour finished/skipped");
+      await AsyncStorage.setItem("homeonboard", "true"); // never show again
+    };
+
+    copilotEvents.on("stop", handleStop);
+
+    return () => {
+      copilotEvents.off("stop", handleStop);
+    };
+  }, [copilotEvents]);
 
   useEffect(() => {
     async function fun() {
@@ -91,19 +93,19 @@ function HomeScreen() {
     }
     fun();
   }, []);
- 
 
-    useEffect(() => {
+
+  useEffect(() => {
     let isActive = true;
 
     async function runWalkthrough() {
       const res = await AsyncStorage.getItem("homeonboard");
-      console.log("res--------",res)
+      console.log("res--------", res)
 
-      if (isActive && res ===null) {
+      if (isActive && res === null && tourShown && message === "KYC") {
         setTimeout(() => {
           console.log("🚀 Copilot starting");
-          start();
+          // start();
         }, 500); // small delay so steps are mounted
       }
     }
@@ -117,13 +119,13 @@ function HomeScreen() {
   useEffect(() => {
     if (
       !hasShownModal.current &&
-      remainderdays?.data?.subscription?.statusMessage && ShowReminderModal==="true"
+      remainderdays?.data?.subscription?.statusMessage && ShowReminderModal === "true"
     ) {
       ShowGlobalModal(
         true,
         "Subscription Reminder",
         `${remainderdays?.data?.subscription?.statusMessage}`,
-        () => {},
+        () => { },
         "Subscribe",
         false
       );

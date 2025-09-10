@@ -6,6 +6,7 @@ import { useCallback, useEffect, useState } from "react";
 import {
   Dimensions,
   Image,
+  KeyboardAvoidingView,
   Platform,
   ScrollView,
   Text,
@@ -31,7 +32,7 @@ export default function Index() {
   async function FetchFcm() {
     console.log("-0-0-0-0-0-00-0-9999")
     const res = await registerForPushNotificationsAsync();
-    console.log("fcm token",res);
+    console.log("fcm token", res);
     SetFcm(res);
   }
 
@@ -94,75 +95,80 @@ export default function Index() {
     });
   return (
     <View className="flex-1 justify-center ">
-      <ScrollView contentContainerStyle={{ flex: 1, justifyContent: "center" }}>
-        <View
-          style={{ width: width * 0.76, height: width * 0.56 }}
-          className="self-center"
-        >
-          <Image
-            source={images.mombaby}
-            resizeMode="cover"
-            className="w-full h-full"
-          />
-        </View>
-        {/* <KeyboardAvoidingView
+      <KeyboardAvoidingView
+        style={{ flex: 1 }}
+        behavior={Platform.OS === "ios" ? "padding" : "padding"}
+        keyboardVerticalOffset={Platform.OS === "ios" ? 40 : 0}
+      >
+        <ScrollView contentContainerStyle={{ flex: 1, justifyContent: "center" }} keyboardShouldPersistTaps="handled">
+          <View
+            style={{ width: width * 0.76, height: width * 0.56 }}
+            className="self-center"
+          >
+            <Image
+              source={images.mombaby}
+              resizeMode="cover"
+              className="w-full h-full"
+            />
+          </View>
+          {/* <KeyboardAvoidingView
         style={{ flex: 1 }}
         behavior={Platform.OS === "ios" ? "padding" : undefined}
       > */}
-        <View className="mt-10 px-5">
-          <Text className="font-interMedium text-black text-[28px]">Login</Text>
-          <Text className="text-[#252525] text-[17px] mt-3">Mobile number</Text>
-          <View className="mt-2  flex-row items-center p-3 bg-[#FFFFFF]">
-            <View>
-              <Text className="text-[16px] text-[#252525]">+91</Text>
+          <View className="mt-10 px-5">
+            <Text className="font-interMedium text-black text-[28px]">Login</Text>
+            <Text className="text-[#252525] text-[17px] mt-3">Mobile number</Text>
+            <View className="mt-2  flex-row items-center p-3 bg-[#FFFFFF]">
+              <View>
+                <Text className="text-[16px] text-[#252525]">+91</Text>
+              </View>
+              <View className="w-[1px] ml-2 h-full bg-[#888888]" />
+              <View className="pl-3 flex-1">
+                <TextInput
+                  className=" text-black"
+                  placeholder="Enter your number"
+                  placeholderTextColor="#888888"
+                  name="phoneNumber"
+                  keyboardType="number-pad"
+                  value={values.phoneNumber}
+                  onChangeText={(e) => {
+                    setFieldValue("phoneNumber", e);
+                  }}
+                  onBlur={handleBlur("phoneNumber")}
+                  maxLength={10}
+                />
+              </View>
             </View>
-            <View className="w-[1px] ml-2 h-full bg-[#888888]" />
-            <View className="pl-3 flex-1">
-              <TextInput
-                className=" text-black"
-                placeholder="Enter your number"
-                placeholderTextColor="#888888"
-                name="phoneNumber"
-                keyboardType="number-pad"
-                value={values.phoneNumber}
-                onChangeText={(e) => {
-                  setFieldValue("phoneNumber", e);
+            {errors.phoneNumber && touched.phoneNumber && (
+              <Text className="text-red-500 ">{errors.phoneNumber}</Text>
+            )}
+            <View className="flex flex-row mt-2 items-center gap-x-3">
+              <Checkbox
+                value={isChecked}
+                onValueChange={() => {
+                  setChecked(!isChecked);
+                  setErr(false);
                 }}
-                onBlur={handleBlur("phoneNumber")}
-                maxLength={10}
+                style={{
+                  borderColor: err ? "red" : "",
+                }}
               />
+              <Text
+                className={`font-interMedium ${err ? "text-red-500" : "text-[#252525]"} text-[13px]`}
+              >
+                Accept Terms & Condition
+              </Text>
             </View>
-          </View>
-          {errors.phoneNumber && touched.phoneNumber && (
-            <Text className="text-red-500 ">{errors.phoneNumber}</Text>
-          )}
-          <View className="flex flex-row mt-2 items-center gap-x-3">
-            <Checkbox
-              value={isChecked}
-              onValueChange={() => {
-                setChecked(!isChecked);
-                setErr(false);
-              }}
-              style={{
-                borderColor: err ? "red" : "",
+            {ApiErr && <Text className="text-red-500 text-center">{ApiErr}</Text>}
+            <Custombutton
+              label="Send OTP"
+              loading={Loginmutation?.isPending}
+              buttonstyles="my-8"
+              onPress={async () => {
+                handleSubmit();
               }}
             />
-            <Text
-              className={`font-interMedium ${err ? "text-red-500" : "text-[#252525]"} text-[13px]`}
-            >
-              Accept Terms & Condition
-            </Text>
-          </View>
-          {ApiErr && <Text className="text-red-500 text-center">{ApiErr}</Text>}
-          <Custombutton
-            label="Send OTP"
-            loading={Loginmutation?.isPending}
-            buttonstyles="my-8"
-            onPress={async () => {
-              handleSubmit();
-            }}
-          />
-          {/* <TouchableOpacity className="flex flex-row items-center justify-center gap-x-3 border-[0.7px] p-3 rounded-md bg-white border-black">
+            {/* <TouchableOpacity className="flex flex-row items-center justify-center gap-x-3 border-[0.7px] p-3 rounded-md bg-white border-black">
             <View className="w-7 h-7">
               <Image
                 source={images.google}
@@ -174,8 +180,9 @@ export default function Index() {
               Continue With Google
             </Text>
           </TouchableOpacity> */}
-        </View>
-      </ScrollView>
+          </View>
+        </ScrollView>
+      </KeyboardAvoidingView>
       {/* </KeyboardAvoidingView> */}
     </View>
   );

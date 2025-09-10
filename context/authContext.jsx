@@ -53,13 +53,11 @@ export const AuthProvider = ({ children }) => {
     setToken(token);
     queryClient.invalidateQueries(["getProfile"]);
     await AsyncStorage.removeItem("nonverifiedtoken");
-        await AsyncStorage.removeItem("homeonboard");
   };
   const HandleLogout = async (deleted = false) => {
     await AsyncStorage.removeItem("token");
     await AsyncStorage.removeItem("phoneNumber");
     await AsyncStorage.removeItem("nonverifiedtoken");
-    await AsyncStorage.removeItem("homeonboard");
     setPhoneNumber("");
     setToken("");
     queryClient.removeQueries(["getProfile"]);

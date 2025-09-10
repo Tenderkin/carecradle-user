@@ -148,7 +148,7 @@ export default function Verification() {
     <View className="flex-1 justify-center">
       <KeyboardAvoidingView
         style={{ flex: 1 }}
-        behavior={Platform.OS === "ios" ? "padding" : undefined}
+        behavior={Platform.OS === "ios" ? "padding" : "padding"}
         keyboardVerticalOffset={40}
       >
         <ScrollView
