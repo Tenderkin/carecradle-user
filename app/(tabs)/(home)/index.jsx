@@ -38,7 +38,7 @@ import { useModal } from "../../../context/modalcontext";
 import { useDashboardData } from "../../../hooks/Dashboardapi";
 const CopilotText = walkthroughable(Text);
 function HomeScreen() {
-  const { message } = useLocalSearchParams();
+  const { message,ShowReminderModal } = useLocalSearchParams();
   const { showError } = useErrModal();
   const { profileData, notficationCount } = useAuth();
   const insets = useSafeAreaInsets();
@@ -65,12 +65,13 @@ function HomeScreen() {
   console.log("subscriptionstatussubscriptionstatus", subscriptionstatus);
 
   useEffect(() => {
-    async function fun() {
-      if (isLastStep) {
+    async function saveTourStatus() {
+      if (tourShown && isLastStep) {
         await AsyncStorage.setItem("homeonboard", "true");
+        setTourShown(false);
       }
     }
-    fun();
+    saveTourStatus();
   }, [isLastStep]);
 
   useEffect(() => {
@@ -80,7 +81,9 @@ function HomeScreen() {
           true, // show modal
           "Your KYC Under Verification ", // title
           "Our Security Person Will be there to verify your kyc.", // description
-          () => {}, // event when pressing Yes,
+          () => {
+            setTourShown(true)
+          }, // event when pressing Yes,
           "Ok",
           false
         );
@@ -88,54 +91,42 @@ function HomeScreen() {
     }
     fun();
   }, []);
-  useFocusEffect(
-    useCallback(() => {
-      let isActive = true; // optional guard if component unmounts
+ 
 
-      async function runWalkthrough() {
-        const res = await AsyncStorage.getItem("homeonboard");
-        console.log(
-          "rrrrrr",
-          res,
-          isActive,
-          subscriptionstatus?.data?.subscriptions.length,
-          subscriptionstatus?.data?.subscriptions.length === 0
-        );
-        if (
-          res !== "true" &&
-          isActive &&
-          subscriptionstatus?.data?.subscriptions.length === 0
-        ) {
-          setTimeout(async () => {
-            console.log("ufff start");
-            await start();
-            setTourShown(true);
-          }, 300);
-        }
+    useEffect(() => {
+    let isActive = true;
+
+    async function runWalkthrough() {
+      const res = await AsyncStorage.getItem("homeonboard");
+      console.log("res--------",res)
+
+      if (isActive && res ===null) {
+        setTimeout(() => {
+          console.log("🚀 Copilot starting");
+          start();
+        }, 500); // small delay so steps are mounted
       }
+    }
 
-      runWalkthrough();
+    runWalkthrough();
 
-      // cleanup (optional)
-      return () => {
-        isActive = false;
-      };
-    }, [])
-  );
-
+    return () => {
+      isActive = false;
+    };
+  }, [tourShown]);
   useEffect(() => {
     if (
       !hasShownModal.current &&
-      remainderdays?.data?.subscription?.statusMessage
+      remainderdays?.data?.subscription?.statusMessage && ShowReminderModal==="true"
     ) {
-      // ShowGlobalModal(
-      //   true,
-      //   "Subscription Reminder",
-      //   `${remainderdays?.data?.subscription?.statusMessage}`,
-      //   () => {},
-      //   "Subscribe",
-      //   false
-      // );
+      ShowGlobalModal(
+        true,
+        "Subscription Reminder",
+        `${remainderdays?.data?.subscription?.statusMessage}`,
+        () => {},
+        "Subscribe",
+        false
+      );
 
       hasShownModal.current = true;
     }
@@ -182,7 +173,7 @@ function HomeScreen() {
                     size={24}
                     color="black"
                   />
-                  {notficationCount === 0 && (
+                  {notficationCount > 0 && (
                     <View
                       className="bg-gray-400  rounded-full absolute -top-2 p-0 right-0"
                       style={{

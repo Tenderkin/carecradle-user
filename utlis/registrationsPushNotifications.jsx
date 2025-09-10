@@ -12,6 +12,7 @@ Notifications.setNotificationHandler({
 });
 
 export async function registerForPushNotificationsAsync() {
+  console.log("-0-0-0-0-0--0-0-00-0-0-0-0")
   if (Platform.OS === "android") {
     await Notifications.setNotificationChannelAsync("default", {
       name: "default",
@@ -37,20 +38,24 @@ export async function registerForPushNotificationsAsync() {
     const projectId =
       Constants?.expoConfig?.extra?.eas?.projectId ??
       Constants?.easConfig?.projectId;
+      console.log("Pid",projectId)
     if (!projectId) {
       throw new Error("Project ID not found");
     }
     try {
+      console.log("000000111111")
       const pushTokenString = (
         await Notifications.getExpoPushTokenAsync({
           projectId,
         })
       ).data;
+      console.log("uffffff",pushTokenString)
       const token = (await Notifications.getDevicePushTokenAsync()).data;
       console.log("token", pushTokenString);
       console.log("fcm token", token);
       return token;
     } catch (e) {
+      console.log("push error",e)
       throw new Error(`${e}`);
     }
   } else {

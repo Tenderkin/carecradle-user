@@ -35,7 +35,10 @@ export default function RootLayout() {
       console.log("totktktjothj kgihtik ghktrhktj hjkhg", token);
       if (isOnboarded) {
         if (token) {
-          router.replace("/(home)");
+          router.replace({
+            pathname:"/(home)",
+            params:{ShowReminderModal:"true"}
+          });
         } else {
           router.replace("/(auth)");
         }

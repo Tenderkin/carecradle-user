@@ -1,8 +1,8 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import Checkbox from "expo-checkbox";
-import { router } from "expo-router";
+import { router, useFocusEffect } from "expo-router";
 import { useFormik } from "formik";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import {
   Dimensions,
   Image,
@@ -29,13 +29,16 @@ export default function Index() {
   const [fcm, SetFcm] = useState("");
 
   async function FetchFcm() {
+    console.log("-0-0-0-0-0-00-0-9999")
     const res = await registerForPushNotificationsAsync();
-    console.log(res);
+    console.log("fcm token",res);
     SetFcm(res);
   }
-  useEffect(() => {
+
+
+  useFocusEffect(useCallback(() => {
     FetchFcm();
-  }, []);
+  }, []))
   const Loginmutation = useCustomMutation(loginRequest, "Login Success");
   useMutationEffect({
     isSuccess: Loginmutation.isSuccess,

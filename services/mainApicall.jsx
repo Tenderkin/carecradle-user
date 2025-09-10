@@ -1,5 +1,6 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import axios from "axios";
+import { router } from "expo-router";
 
 const api = axios.create({
   baseURL: process.env.EXPO_PUBLIC_BASEURL,
@@ -49,6 +50,11 @@ export const AxiosServices = {
     } catch (error) {
       console.log("url", url);
       console.error("Request Failed:", error?.response || error);
+      if(error?.response?.data?.message==="User not found")
+      {
+        await AsyncStorage.removeItem("token")
+        router.replace("/(auth)")
+      }
       throw error; // better to throw instead of returning error
     }
   },
