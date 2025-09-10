@@ -25,8 +25,17 @@ export default function Index() {
   const { showError } = useErrModal();
   const { type, phoneNum } = useLocalSearchParams();
   const insets = useSafeAreaInsets();
-  const { phoneNumber, profileData, token, refetch, HandleLogin } = useAuth();
+  const {
+    phoneNumber,
+    profileData,
+    token,
+    refetch,
+    HandleLogin,
+    coards,
+    SaveAddress,
+  } = useAuth();
 
+  console.log("coards in profile ", coards);
   const [apiErr, setApiErr] = useState("");
 
   const AddProfile = useCustomMutation(AddProfielApi, ["getProfile"]);
@@ -61,7 +70,7 @@ export default function Index() {
       emergencyContactNumber:
         profileData?.profile?.emergencyContactNumber || "",
       aadhaarCard: profileData?.profile?.aadharCardPanCard || "",
-      address: profileData?.profile?.address || "",
+      address: coards?.address || profileData?.profile?.address || "",
       emailID: profileData?.profile?.email || "",
     },
     enableReinitialize: true,
@@ -74,6 +83,8 @@ export default function Index() {
       formdata.append("aadharCardPanCard", values.aadhaarCard);
       formdata.append("address", values.address);
       formdata.append("email", values.emailID);
+      formdata.append("latitude", coards?.lat || profileData?.latitude);
+      formdata.append("longitude", coards?.long || profileData?.longitude);
       AddProfile.mutate(formdata);
       console.log(values);
     },
@@ -138,11 +149,19 @@ export default function Index() {
           <InputControl
             lableName="Address"
             placeholder="Enter Address"
-            icon={<Entypo name="location-pin" size={24} color="black" />}
+            icon={
+              <TouchableOpacity
+                onPress={() => router.push("/selectaddressinmap")}
+              >
+                <Entypo name="location-pin" size={24} color="black" />
+              </TouchableOpacity>
+            }
             important={true}
             value={values.address}
             onChangeText={(text) => setFieldValue("address", text)}
             error={errors.address}
+            multiline={true}
+            numberofline={4}
           />
           <InputControl
             lableName="Email ID"

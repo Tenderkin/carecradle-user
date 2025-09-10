@@ -26,7 +26,13 @@ export default function _layout() {
       <Stack.Screen name="nursereview" />
       <Stack.Screen name="notifications" />
       <Stack.Screen name="nursevisit" />
-      <Stack.Screen name="selectaddressinmap"/>
+      <Stack.Screen
+        name="selectaddressinmap"
+        // options={{
+        //   title: "Select Address",
+        //   headerShown: true,
+        // }}
+      />
     </Stack>
   );
 }

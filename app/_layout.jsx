@@ -36,11 +36,11 @@ export default function RootLayout() {
       if (isOnboarded) {
         if (token) {
           router.replace({
-            pathname:"/selectaddressinmap",
-            params:{ShowReminderModal:"true"}
+            pathname: "/(home)",
+            params: { ShowReminderModal: "true" },
           });
         } else {
-          router.replace("/selectaddressinmap");
+          router.replace("/(auth)");
         }
         return;
       } else {

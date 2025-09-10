@@ -12,8 +12,9 @@ export default function InputControl({
   important = false,
   maxLength,
   disabled = false,
-
   icon = <FontAwesome5 name="user-alt" size={15} color="black" />,
+  multiline = false,
+  numberofline = 1,
 }) {
   return (
     <View style={{ marginVertical: 8 }} className="px-4">
@@ -33,6 +34,8 @@ export default function InputControl({
         disabled={disabled}
         maxLength={maxLength}
         keyboardType={keyboardType}
+        multiline={multiline}
+        numberOfLines={numberofline}
         left={<TextInput.Icon size={18} icon={() => icon} />}
       />
       {error && <Text style={{ color: "red" }}>{error}</Text>}

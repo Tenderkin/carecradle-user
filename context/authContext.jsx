@@ -18,6 +18,11 @@ export const AuthProvider = ({ children }) => {
   const queryClient = useQueryClient();
   const [token, setToken] = useState("");
   const [phoneNumber, setPhoneNumber] = useState("");
+  const [coards, setCoards] = useState({
+    lat: "",
+    long: "",
+    address: "",
+  });
 
   useEffect(() => {
     async function getToken() {
@@ -66,6 +71,14 @@ export const AuthProvider = ({ children }) => {
       params: { comingFrom: deleted ? "delete" : "logout" },
     });
   };
+
+  const SaveAddress = (lat, long, address) => {
+    setCoards({ lat, long, address });
+  };
+  const RemoveAddress = () => {
+    setCoards({});
+  };
+
   return (
     <authcontext.Provider
       value={{
@@ -79,6 +92,8 @@ export const AuthProvider = ({ children }) => {
         notificationData: notifications?.data?.notifications,
         notficationCount: notifications?.data?.count,
         notificationRefetch: notificationRefetch,
+        SaveAddress,
+        coards,
       }}
     >
       {children}
