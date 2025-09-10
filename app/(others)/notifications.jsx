@@ -364,16 +364,16 @@ export default function Notifications() {
   console.log("notificationData", notificationData);
   return (
     <View className="flex-1 bg-background">
-      <ScrollView
-        contentContainerStyle={{
-          paddingBottom: 10,
-          flex: 1,
-        }}
-      >
-        <CustomHeader title={"Notification"} />
-        <View className="m-3 rounded-lg flex-1 ">
-          {notificationData?.length > 0 ? (
-            notificationData.map((item, index) => {
+      {notificationData?.length > 0 ? (
+        <ScrollView
+          contentContainerStyle={{
+            paddingBottom: 10,
+            // flex: 1,
+          }}
+        >
+          <CustomHeader title={"Notification"} />
+          <View className="m-3 rounded-lg flex-1 ">
+            {notificationData.map((item, index) => {
               return item?.type === "checkoutOtp" ? (
                 <OTPCard
                   key={item.id || index}
@@ -387,12 +387,12 @@ export default function Notifications() {
                   onDelete={() => deleteNotification(item?.id)}
                 />
               );
-            })
-          ) : (
-            <EmptyNotifications />
-          )}
-        </View>
-      </ScrollView>
+            })}
+          </View>
+        </ScrollView>
+      ) : (
+        <EmptyNotifications />
+      )}
     </View>
   );
 }

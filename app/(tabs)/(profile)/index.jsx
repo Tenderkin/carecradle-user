@@ -8,6 +8,7 @@ import { useState } from "react";
 import {
   Dimensions,
   Image,
+  Linking,
   ScrollView,
   Text,
   TouchableOpacity,
@@ -17,6 +18,7 @@ import AboutApp from "../../../assets/svgs/aboutapp";
 import BabyIcon from "../../../assets/svgs/baby";
 import SubscriptionIcon from "../../../assets/svgs/subIcon";
 
+import Constants from "expo-constants";
 import { router } from "expo-router";
 import CustomHeader from "../../../components/customHeader";
 import CustomButton from "../../../components/custombutton";
@@ -24,7 +26,6 @@ import images from "../../../constants/images";
 import { useAuth } from "../../../context/authContext";
 import { useModal } from "../../../context/modalcontext";
 import DashedLineIcon from "../../../helpers/dashedLine";
-
 export default function Index() {
   const { width } = Dimensions.get("window");
   const { ShowGlobalModal } = useModal();
@@ -61,6 +62,7 @@ export default function Index() {
       route: () => router.navigate("/deleteaccount"),
     },
   ]);
+  const version = Constants.expoConfig.version ?? "1.1.1";
   return (
     <ScrollView
       className="flex-1 bg-[#f8f8ff]"
@@ -181,6 +183,24 @@ export default function Index() {
             );
           }}
         />
+
+        <View className="items-center my-8 justify-center">
+          <Text className="text-sm font-fira text-gray-400 text-center self-center">
+            Version {version}
+          </Text>
+
+          <View className="flex-row justify-center items-center gap-x-1 mt-1">
+            <TouchableOpacity
+              onPress={() =>
+                Linking.openURL("https://analogueitsolutions.com/")
+              }
+            >
+              <Text className="text-sm font-arvo text-primary underline pt-1 self-center">
+                &#169;Analogue IT Solutions
+              </Text>
+            </TouchableOpacity>
+          </View>
+        </View>
       </View>
     </ScrollView>
   );
