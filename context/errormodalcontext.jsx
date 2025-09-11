@@ -1,4 +1,5 @@
 import { createContext, useCallback, useContext, useState } from "react";
+import { View } from "react-native";
 import ErrModal from "../components/Modals/errormodal";
 
 // import your existing modal
@@ -23,7 +24,9 @@ export const ErrModalProvider = ({ children }) => {
     <ErrModalContext.Provider value={{ showError, hideError }}>
       {children}
       {/* Global error modal */}
-      <ErrModal isModalVisible={visible} onclose={hideError} err={message} />
+      <View className="flex justify-center items-center">
+        <ErrModal isModalVisible={visible} onclose={hideError} err={message} />
+      </View>
     </ErrModalContext.Provider>
   );
 };

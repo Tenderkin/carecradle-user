@@ -39,9 +39,8 @@ export const AuthProvider = ({ children }) => {
   });
 
   const { data: settings } = useQuery({
-    queryKey: ["settings", token],
+    queryKey: ["settings"],
     queryFn: SettingsApi,
-    enabled: !!token,
   });
 
   const { data: notifications, refetch: notificationRefetch } = useQuery({

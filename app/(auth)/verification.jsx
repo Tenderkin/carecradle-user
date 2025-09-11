@@ -12,6 +12,7 @@ import {
   View,
 } from "react-native";
 import Custombutton from "../../components/custombutton";
+import Customheader from "../../components/customHeader";
 import OTPinput from "../../components/customOTP";
 import images from "../../constants/images";
 import { VerifyOtp } from "../../constants/validations";
@@ -47,11 +48,20 @@ export default function Verification() {
       const statusCode = OTPMutation.status;
       console.log("otp success data", successData);
       if (successData?.status === "success" || statusCode === 200) {
-        if (successData?.data?.data?.isProfileSubmitted) {
+        if (
+          successData?.data?.data?.isProfileSubmitted &&
+          successData?.data?.data?.kycStatus === "notRequested"
+        ) {
+          // await HandleLogin(phoneNumber);
+          router.replace({
+            pathname: "/kycverification",
+            params: { phoneNumber: phoneNumber },
+          });
+        } else if (successData?.data?.data?.isProfileSubmitted) {
           await HandleLogin(phoneNumber);
           router.replace("/(home)");
         } else {
-          router.navigate({
+          router.replace({
             pathname: "/personalinfo",
             params: { phoneNum: phoneNumber },
           });
@@ -145,7 +155,8 @@ export default function Verification() {
     setFieldValue("otp", newCodes.join(""));
   };
   return (
-    <View className="flex-1 justify-center">
+    <View className="flex-1 justify-center bg-background">
+      <Customheader />
       <KeyboardAvoidingView
         style={{ flex: 1 }}
         behavior={Platform.OS === "ios" ? "padding" : "padding"}
@@ -176,19 +187,20 @@ export default function Verification() {
               A 4 digit code is sent to your mobile number
             </Text>
           </View>
-
-          <OTPinput
-            codes={codes}
-            refs={refs}
-            errorMessages={errorMessages}
-            onChangeCode={onChangeCode}
-          />
-          {errors.otp && touched.otp && (
-            <Text className={` text-center mt-4 text-red-500 text-sm`}>
-              {errors.otp}
-            </Text>
-          )}
-          {ApiErr && <Text className="text-red-500 text-center">{ApiErr}</Text>}
+          <View className="flex flex-col  items-start">
+            <OTPinput
+              codes={codes}
+              refs={refs}
+              errorMessages={errorMessages}
+              onChangeCode={onChangeCode}
+            />
+            {errors.otp && touched.otp && (
+              <Text className={` mt-4 text-red-500 text-sm mx-20`}>
+                {errors.otp}
+              </Text>
+            )}
+            {ApiErr && <Text className="text-red-500  ">{ApiErr}</Text>}
+          </View>
           <View className="mx-10 mt-20">
             <Custombutton
               label={"Submit"}

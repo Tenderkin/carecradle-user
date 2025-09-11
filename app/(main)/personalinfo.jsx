@@ -10,7 +10,10 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import {
+  SafeAreaView,
+  useSafeAreaInsets,
+} from "react-native-safe-area-context";
 import CustomHeader from "../../components/customHeader";
 import InputControl from "../../components/customTextInput";
 import Custombutton from "../../components/custombutton";
@@ -24,6 +27,7 @@ import { AddProfielApi } from "../../services/calls";
 export default function Index() {
   const { showError } = useErrModal();
   const { type, phoneNum } = useLocalSearchParams();
+  console.log("phoneNum", phoneNum);
   const insets = useSafeAreaInsets();
   const {
     phoneNumber,
@@ -52,8 +56,10 @@ export default function Index() {
           router.back();
           return;
         } else {
-          await HandleLogin(phoneNum);
-          router.navigate("/kycverification");
+          router.navigate({
+            pathname: "/kycverification",
+            params: { phoneNumber: phoneNum },
+          });
         }
       }
     },
@@ -64,7 +70,7 @@ export default function Index() {
       setApiErr(errorMsg);
     },
   });
-  const { values, handleSubmit, setFieldValue, errors } = useFormik({
+  const { values, handleSubmit, setFieldValue, errors, resetForm } = useFormik({
     initialValues: {
       fullName: profileData?.profile?.fullName || "",
       emergencyContactNumber:
@@ -91,111 +97,126 @@ export default function Index() {
   });
   return (
     <>
-      <CustomHeader title="My Profile" />
-      <KeyboardAvoidingView
-        style={{ flex: 1, backgroundColor: "#f8f8ff" }}
-        className="bg-background"
-        behavior={Platform.OS === "ios" ? "padding" : "height"}
-      >
-        <ScrollView
-          contentContainerStyle={{
-            paddingBottom: Platform.OS === "ios" ? 10 : 10,
-            paddingTop: 20,
-          }}
-          keyboardShouldPersistTaps="handled"
-          showsVerticalScrollIndicator={true}
+      <CustomHeader
+        title="My Profile"
+        handlingroute={() => {
+          if (phoneNum) {
+            router.replace("/(auth)");
+          } else {
+            router.back();
+          }
+        }}
+      />
+      <SafeAreaView className="flex-1 bg-background" edges={["bottom"]}>
+        <KeyboardAvoidingView
+          style={{ flex: 1, backgroundColor: "#f8f8ff" }}
+          className="bg-background"
+          behavior={Platform.OS === "ios" ? "padding" : "height"}
+          keyboardVerticalOffset={40}
         >
-          <InputControl
-            lableName="Full Name"
-            placeholder="Enter Full Name"
-            important={true}
-            value={values.fullName}
-            onChangeText={(text) => setFieldValue("fullName", text)}
-            error={errors.fullName}
-          />
-          <InputControl
-            lableName="Phone Number"
-            placeholder="Enter Phone Number"
-            icon={<MaterialIcons name="phone" size={20} color="black" />}
-            keyboardType="phone-pad"
-            important={true}
-            disabled={true}
-            value={phoneNum || profileData?.phoneNumber}
-            maxLength={10}
-          />
-          <InputControl
-            lableName="Emergency Contact Number "
-            placeholder="Enter Phone Number"
-            icon={<MaterialIcons name="phone" size={20} color="black" />}
-            value={values.emergencyContactNumber}
-            onChangeText={(text) =>
-              setFieldValue("emergencyContactNumber", text)
-            }
-            keyboardType="phone-pad"
-            maxLength={10}
-            error={errors.emergencyContactNumber}
-          />
-          <InputControl
-            lableName="Aadhaar Card / Pan Card"
-            placeholder="Enter Aadhaar Card / Pan Card"
-            icon={<FontAwesome name="id-card" size={20} color="black" />}
-            important={true}
-            value={values.aadhaarCard}
-            onChangeText={(text) => setFieldValue("aadhaarCard", text)}
-            keyboardType="number-pad"
-            maxLength={12}
-            error={errors.aadhaarCard}
-          />
-          <InputControl
-            lableName="Address"
-            placeholder="Enter Address"
-            icon={
-              <TouchableOpacity
-                onPress={() => router.push("/selectaddressinmap")}
-              >
-                <Entypo name="location-pin" size={24} color="black" />
-              </TouchableOpacity>
-            }
-            important={true}
-            value={values.address}
-            onChangeText={(text) => setFieldValue("address", text)}
-            error={errors.address}
-            multiline={true}
-            numberofline={4}
-          />
-          <InputControl
-            lableName="Email ID"
-            placeholder="Enter Email ID"
-            icon={<FontAwesome name="envelope" size={20} color="black" />}
-            important={true}
-            value={values.emailID}
-            onChangeText={(text) => {
-              const sanitizedEmail = text.replace(/\s/g, "").toLowerCase();
-              setFieldValue("emailID", sanitizedEmail);
+          <ScrollView
+            contentContainerStyle={{
+              paddingBottom: Platform.OS === "ios" ? 10 : 0,
+              paddingTop: 20,
+              backgroundColor: "#f8f8ff",
             }}
-            error={errors.emailID}
-          />
-          {apiErr && (
-            <Text className="text-red-500 text-center mt-2">{apiErr}</Text>
-          )}
-
-          <View className="flex flex-row items-center gap-x-3 justify-center mx-4 mt-7">
-            <TouchableOpacity
-              className="border border-[#5F47FF] rounded-lg p-3 flex-1"
-              onPress={() => router.back()}
-            >
-              <Text className="text-[#5F47FF] text-center">Cancel</Text>
-            </TouchableOpacity>
-            <Custombutton
-              label={"Submit"}
-              loading={AddProfile.isPending}
-              onPress={handleSubmit}
-              buttonstyles={"flex-1"}
-              textstyle={"font-bold text-white"}
+            keyboardShouldPersistTaps="handled"
+            showsVerticalScrollIndicator={true}
+          >
+            <InputControl
+              lableName="Full Name"
+              placeholder="Enter Full Name"
+              important={true}
+              value={values.fullName}
+              onChangeText={(text) => setFieldValue("fullName", text)}
+              error={errors.fullName}
             />
-          </View>
-        </ScrollView>
-      </KeyboardAvoidingView>
+            <InputControl
+              lableName="Phone Number"
+              placeholder="Enter Phone Number"
+              icon={<MaterialIcons name="phone" size={20} color="black" />}
+              keyboardType="phone-pad"
+              important={true}
+              disabled={true}
+              value={phoneNum || profileData?.phoneNumber}
+              maxLength={10}
+            />
+            <InputControl
+              lableName="Emergency Contact Number "
+              placeholder="Enter Phone Number"
+              icon={<MaterialIcons name="phone" size={20} color="black" />}
+              value={values.emergencyContactNumber}
+              onChangeText={(text) =>
+                setFieldValue("emergencyContactNumber", text)
+              }
+              keyboardType="phone-pad"
+              maxLength={10}
+              error={errors.emergencyContactNumber}
+            />
+            <InputControl
+              lableName="Aadhaar Card / Pan Card"
+              placeholder="Enter Aadhaar Card / Pan Card"
+              icon={<FontAwesome name="id-card" size={20} color="black" />}
+              important={true}
+              value={values.aadhaarCard}
+              onChangeText={(text) => setFieldValue("aadhaarCard", text)}
+              keyboardType="number-pad"
+              maxLength={12}
+              error={errors.aadhaarCard}
+            />
+            <InputControl
+              lableName="Address"
+              placeholder="Enter Address"
+              icon={
+                <TouchableOpacity
+                  onPress={() => router.push("/selectaddressinmap")}
+                >
+                  <Entypo name="location-pin" size={24} color="black" />
+                </TouchableOpacity>
+              }
+              important={true}
+              value={values.address}
+              onChangeText={(text) => setFieldValue("address", text)}
+              error={errors.address}
+              multiline={true}
+              // numberofline={4}
+            />
+            <InputControl
+              lableName="Email ID"
+              placeholder="Enter Email ID"
+              icon={<FontAwesome name="envelope" size={20} color="black" />}
+              important={true}
+              value={values.emailID}
+              onChangeText={(text) => {
+                const sanitizedEmail = text.replace(/\s/g, "").toLowerCase();
+                setFieldValue("emailID", sanitizedEmail);
+              }}
+              error={errors.emailID}
+            />
+            {apiErr && (
+              <Text className="text-red-500 text-center mt-2">{apiErr}</Text>
+            )}
+
+            <View className="flex flex-row items-center gap-x-3 justify-center mx-4 mt-7">
+              {type !== "update" && (
+                <TouchableOpacity
+                  className="border border-[#5F47FF] rounded-lg p-3 flex-1"
+                  onPress={() => resetForm()}
+                >
+                  <Text className="text-[#5F47FF] text-center">Clear</Text>
+                </TouchableOpacity>
+              )}
+              <Custombutton
+                label={type === "update" ? "Update" : "Submit"}
+                loading={AddProfile.isPending}
+                onPress={handleSubmit}
+                buttonstyles={"flex-1"}
+                textstyle={"font-bold text-white"}
+              />
+            </View>
+          </ScrollView>
+        </KeyboardAvoidingView>
+      </SafeAreaView>
     </>
   );
 }

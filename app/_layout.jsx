@@ -16,6 +16,7 @@ import { ErrModalProvider } from "../context/errormodalcontext";
 import { NotificationProvider } from "../context/notifications";
 import { SubscriptionProvider } from "../context/subscriptioncontext";
 
+import { NetworkProvider } from "@/context/NetworkContext";
 import "../global.css";
 export default function RootLayout() {
   const { width } = Dimensions.get("window");
@@ -77,52 +78,54 @@ export default function RootLayout() {
     <QueryClientProvider client={queryClient}>
       <PaperProvider>
         <ToastProvider>
-          <AuthProvider>
-            <NotificationProvider>
-              <ModalContextProvider>
-                <ErrModalProvider>
-                  <SubscriptionProvider>
-                    <Stack>
-                      <Stack.Screen
-                        name="onboarding"
-                        options={{
-                          headerShown: false,
-                        }}
-                      />
-                      <Stack.Screen
-                        name="(auth)"
-                        options={{
-                          headerShown: false,
-                        }}
-                      />
-                      <Stack.Screen
-                        name="(tabs)"
-                        options={{ headerShown: false }}
-                      />
-                      <Stack.Screen
-                        name="(main)"
-                        options={{ headerShown: false }}
-                      />
-                      <Stack.Screen
-                        name="(masterdata)"
-                        options={{
-                          headerShown: false,
-                        }}
-                      />
-                      <Stack.Screen
-                        name="(others)"
-                        options={{
-                          headerShown: false,
-                        }}
-                      />
+          <NetworkProvider>
+            <AuthProvider>
+              <NotificationProvider>
+                <ModalContextProvider>
+                  <ErrModalProvider>
+                    <SubscriptionProvider>
+                      <Stack>
+                        <Stack.Screen
+                          name="onboarding"
+                          options={{
+                            headerShown: false,
+                          }}
+                        />
+                        <Stack.Screen
+                          name="(auth)"
+                          options={{
+                            headerShown: false,
+                          }}
+                        />
+                        <Stack.Screen
+                          name="(tabs)"
+                          options={{ headerShown: false }}
+                        />
+                        <Stack.Screen
+                          name="(main)"
+                          options={{ headerShown: false }}
+                        />
+                        <Stack.Screen
+                          name="(masterdata)"
+                          options={{
+                            headerShown: false,
+                          }}
+                        />
+                        <Stack.Screen
+                          name="(others)"
+                          options={{
+                            headerShown: false,
+                          }}
+                        />
 
-                      <Stack.Screen name="+not-found" />
-                    </Stack>
-                  </SubscriptionProvider>
-                </ErrModalProvider>
-              </ModalContextProvider>
-            </NotificationProvider>
-          </AuthProvider>
+                        <Stack.Screen name="+not-found" />
+                      </Stack>
+                    </SubscriptionProvider>
+                  </ErrModalProvider>
+                </ModalContextProvider>
+              </NotificationProvider>
+            </AuthProvider>
+          </NetworkProvider>
         </ToastProvider>
       </PaperProvider>
       {/* <StatusBar style="light" backgroundColor="green" /> */}

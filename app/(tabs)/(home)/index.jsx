@@ -1,12 +1,7 @@
 import { FontAwesome5, Ionicons } from "@expo/vector-icons";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import {
-  router,
-  Stack,
-  useFocusEffect,
-  useLocalSearchParams,
-} from "expo-router";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { router, Stack, useLocalSearchParams } from "expo-router";
+import { useEffect, useRef, useState } from "react";
 import {
   Dimensions,
   RefreshControl,
@@ -62,7 +57,7 @@ function HomeScreen() {
     RefetchHome,
   } = useDashboardData();
 
-  console.log("subscriptionstatussubscriptionstatus", subscriptionstatus);
+  console.log("subscriptionstatussubscriptionstatus", KYCStatusdata);
   useEffect(() => {
     const handleStop = async () => {
       console.log("🎉 Tour finished/skipped");
@@ -84,7 +79,7 @@ function HomeScreen() {
           "Your KYC Under Verification ", // title
           "Our Security Person Will be there to verify your kyc.", // description
           () => {
-            setTourShown(true)
+            setTourShown(true);
           }, // event when pressing Yes,
           "Ok",
           false
@@ -94,13 +89,12 @@ function HomeScreen() {
     fun();
   }, []);
 
-
   useEffect(() => {
     let isActive = true;
 
     async function runWalkthrough() {
       const res = await AsyncStorage.getItem("homeonboard");
-      console.log("res--------", res)
+      console.log("res--------", res);
 
       if (isActive && res === null && tourShown && message === "KYC") {
         setTimeout(() => {
@@ -119,13 +113,14 @@ function HomeScreen() {
   useEffect(() => {
     if (
       !hasShownModal.current &&
-      remainderdays?.data?.subscription?.statusMessage && ShowReminderModal === "true"
+      remainderdays?.data?.subscription?.statusMessage &&
+      ShowReminderModal === "true"
     ) {
       ShowGlobalModal(
         true,
         "Subscription Reminder",
         `${remainderdays?.data?.subscription?.statusMessage}`,
-        () => { },
+        () => {},
         "Subscribe",
         false
       );
@@ -161,7 +156,7 @@ function HomeScreen() {
                       {profileData?.profile?.fullName || ""}
                     </Text>
                     {KYCStatusdata?.data?.message ===
-                      "Your KYC Is Verified" && <VerifiedIcon />}
+                      "Your KYC is Verified" && <VerifiedIcon />}
                   </View>
                 </View>
                 <TouchableOpacity
@@ -209,7 +204,7 @@ function HomeScreen() {
         </View>
 
         {/* <FreeTrailCard /> */}
-        {KYCStatusdata?.data?.message !== "Your KYC Is Verified" && (
+        {KYCStatusdata?.data?.message !== "Your KYC is Verified" && (
           <KYCStatus />
         )}
         <View className="flex flex-row items-center justify-between px-10 mb-6 relative">

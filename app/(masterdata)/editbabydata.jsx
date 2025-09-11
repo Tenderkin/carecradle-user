@@ -12,6 +12,7 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 import CustomDateandAge from "../../components/babydata/dateandage";
 import FeedingandVaccine from "../../components/babydata/feedingandvaccanie";
 import GenderAndWeight from "../../components/babydata/genderandwiegth";
@@ -76,7 +77,7 @@ export default function EditBabyData() {
 
         setHealthStatus(known);
         // if only one custom tag → store as string
-        setOtherStatusTag(others.length ? others[0] : "");
+        setOtherStatusTag(others.length ? others[others.length - 1] : "");
       }
       if (babyData.data.baby.medicalHistoryFiles?.length > 0) {
         setMedicalHistoryFiles(babyData.data.baby.medicalHistoryFiles);
@@ -184,15 +185,21 @@ export default function EditBabyData() {
         formdata.append("hasMedicalHistory", hasMedicalHistory);
         formdata.append("note", values.notes);
         formdata.append("aadharNumber", values.aadharNumber);
-        formdata.append("medicalHistoryFiles", medicalHistoryFiles);
+        {
+          babyId
+            ? formdata.append("medicalHistoryFiles", medicalHistoryFiles)
+            : medicalHistoryFiles.forEach((file) => {
+                formdata.append("medicalHistoryFiles", {
+                  uri: file,
+                  name: file.split("/").pop(),
+                  type: "image/jpeg", // or "application/pdf" dynamically
+                });
+              });
+        }
         formdata.append("birthWeightUnit", birthWeightUnit);
         formdata.append("heightUnit", heightUnit);
         formdata.append("headCircumferenceUnit", "cm");
-        console.log(
-          "baby data sendin g to backend",
-          healthStatus,
-          typeof healthStatus
-        );
+        console.log("baby data sendin g to backend", medicalHistoryFiles);
         if (babyId) {
           UpdateBaby.mutate({
             id: babyId,
@@ -206,188 +213,192 @@ export default function EditBabyData() {
     });
   console.log("formik errros", values?.dob, values?.age, errors);
   return (
-    <KeyboardAvoidingView
-      style={{ flex: 1, backgroundColor: "#f8f8ff" }}
-      behavior={Platform.OS === "ios" ? "padding" : "height"}
-    >
-      <ScrollView
-        contentContainerStyle={{
-          flexGrow: 1, // allow scrolling when content expands
-          paddingBottom: 10, // spacing at bottom
-        }}
-        keyboardShouldPersistTaps="handled"
-        showsVerticalScrollIndicator={false}
+    <SafeAreaView className="flex-1 bg-background" edges={["bottom"]}>
+      <KeyboardAvoidingView
+        style={{ flex: 1, backgroundColor: "#f8f8ff" }}
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
       >
-        <CustomHeader
-          title={babyId ? "Update Baby Details" : "Add Baby Details"}
-        />
-        <View className="mt-3">
-          <CustomTextInput
-            placeholder="Enter dependent name"
-            label={"Name"}
-            value={values.name}
-            name="name"
-            onChangeText={(txt) => setFieldValue("name", txt)}
-            err={errors.name}
+        <ScrollView
+          contentContainerStyle={{
+            flexGrow: 1, // allow scrolling when content expands
+            paddingBottom: 10, // spacing at bottom
+          }}
+          keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}
+        >
+          <CustomHeader
+            title={babyId ? "Update Baby Details" : "Add Baby Details"}
           />
+          <View className="mt-3">
+            <CustomTextInput
+              placeholder="Enter dependent name"
+              label={"Name"}
+              value={values.name}
+              name="name"
+              onChangeText={(txt) => setFieldValue("name", txt)}
+              err={errors.name}
+            />
 
-          <CustomDateandAge
-            namefordate="dob"
-            date={values.dob}
-            setDate={(date) => setFieldValue("dob", date)}
-            err={errors.dob}
-            nameforage="age"
-            agevalue={values.age}
-            setAgevalue={(age) => setFieldValue("age", age)}
-            ageerr={errors.age}
-          />
+            <CustomDateandAge
+              namefordate="dob"
+              date={values.dob}
+              setDate={(date) => setFieldValue("dob", date)}
+              err={errors.dob}
+              nameforage="age"
+              agevalue={values.age}
+              setAgevalue={(age) => setFieldValue("age", age)}
+              ageerr={errors.age}
+            />
 
-          <CustomTextInput
-            placeholder="eg: 4512 4521 4512"
-            label="Aadhar Number"
-            value={values.aadharNumber}
-            name="aadharNumber"
-            onChangeText={(txt) => setFieldValue("aadharNumber", txt)}
-            err={errors.aadharNumber}
-            imp={false}
-          />
-          <GenderAndWeight
-            name="gender"
-            value={values.gender}
-            setValue={(gender) => setFieldValue("gender", gender)}
-            err={errors.gender}
-            nameforweight="birthWeight"
-            weightvalue={values.birthWeight}
-            setWeightvalue={(weight) => setFieldValue("birthWeight", weight)}
-            weighterr={errors.birthWeight}
-            nameforheight="height"
-            heightvalue={values.height}
-            setHeightvalue={(height) => setFieldValue("height", height)}
-            heighterr={errors.height}
-            nameforcircumference="healthCircumference"
-            circumferencevalue={values.healthCircumference}
-            setCircumferencevalue={(circumference) =>
-              setFieldValue("healthCircumference", circumference)
-            }
-            circumferenceerr={errors.healthCircumference}
-            setBirthWeightUnit={setBirthWeightUnit}
-            setheightUnit={setheightUnit}
-            heightUnitValue={heightUnit}
-            weightUnitValue={birthWeightUnit}
-          />
-          <FeedingandVaccine
-            name="feeding"
-            value={feeding}
-            setValue={(feeding) => setFeeding(feeding)}
-            err={!feeding && "Feeding is required"}
-            nameforvaccine="vaccine"
-            vaccinevalue={values.vaccine}
-            setVaccinevalue={(vaccine) => setFieldValue("vaccine", vaccine)}
-            vaccineerr={errors.vaccine}
-          />
-          {/*heath status*/}
-          <Text className="font-interMedium px-4 my-3">Health Status *</Text>
-          <View className="flex flex-row flex-wrap gap-3 px-4">
-            {healthOptions.map((option, index) => (
-              <TouchableOpacity
-                key={index}
-                onPress={() => {
-                  setApierr("");
-                  setHealthStatus(
-                    (prev) =>
-                      prev.includes(option)
-                        ? prev.filter((item) => item !== option) // deselect
-                        : [...prev, option] // select
-                  );
-                }}
-                className={`p-3 rounded-full mb-2 ${
-                  healthStatus.includes(option) ? "bg-primary" : "bg-[#ECEEFF]"
-                }`}
-              >
-                <Text
-                  className={`text-center  ${
+            <CustomTextInput
+              placeholder="eg: 4512 4521 4512"
+              label="Aadhar Number"
+              value={values.aadharNumber}
+              name="aadharNumber"
+              onChangeText={(txt) => setFieldValue("aadharNumber", txt)}
+              err={errors.aadharNumber}
+              imp={false}
+            />
+            <GenderAndWeight
+              name="gender"
+              value={values.gender}
+              setValue={(gender) => setFieldValue("gender", gender)}
+              err={errors.gender}
+              nameforweight="birthWeight"
+              weightvalue={values.birthWeight}
+              setWeightvalue={(weight) => setFieldValue("birthWeight", weight)}
+              weighterr={errors.birthWeight}
+              nameforheight="height"
+              heightvalue={values.height}
+              setHeightvalue={(height) => setFieldValue("height", height)}
+              heighterr={errors.height}
+              nameforcircumference="healthCircumference"
+              circumferencevalue={values.healthCircumference}
+              setCircumferencevalue={(circumference) =>
+                setFieldValue("healthCircumference", circumference)
+              }
+              circumferenceerr={errors.healthCircumference}
+              setBirthWeightUnit={setBirthWeightUnit}
+              setheightUnit={setheightUnit}
+              heightUnitValue={heightUnit}
+              weightUnitValue={birthWeightUnit}
+            />
+            <FeedingandVaccine
+              name="feeding"
+              value={feeding}
+              setValue={(feeding) => setFeeding(feeding)}
+              err={!feeding && "Feeding is required"}
+              nameforvaccine="vaccine"
+              vaccinevalue={values.vaccine}
+              setVaccinevalue={(vaccine) => setFieldValue("vaccine", vaccine)}
+              vaccineerr={errors.vaccine}
+            />
+            {/*heath status*/}
+            <Text className="font-interMedium px-4 my-3">Health Status *</Text>
+            <View className="flex flex-row flex-wrap gap-3 px-4">
+              {healthOptions.map((option, index) => (
+                <TouchableOpacity
+                  key={index}
+                  onPress={() => {
+                    setApierr("");
+                    setHealthStatus(
+                      (prev) =>
+                        prev.includes(option)
+                          ? prev.filter((item) => item !== option) // deselect
+                          : [...prev, option] // select
+                    );
+                  }}
+                  className={`p-3 rounded-full mb-2 ${
                     healthStatus.includes(option)
-                      ? "text-white"
-                      : "text-[#252525]"
+                      ? "bg-primary"
+                      : "bg-[#ECEEFF]"
                   }`}
                 >
-                  {option}
-                </Text>
-              </TouchableOpacity>
-            ))}
-          </View>
-          {healthStatus.includes("Other+") && (
-            <CustomTextInput
-              placeholder="Enter other health status"
-              multiline={true}
-              value={otherStatusTag}
-              onChangeText={(text) => {
-                setOtherStatusTag(text);
-
-                setHealthStatus((prev) => {
-                  // add text only if not empty and not already included
-                  if (text && !prev.includes(text)) {
-                    return [...prev, text];
-                  }
-                  return prev;
-                });
-              }}
-            />
-          )}
-          <UploadDocs
-            hasMedicalHistory={hasMedicalHistory}
-            setHasMedicalHistory={setHasMedicalHistory}
-            medicalHistoryFiles={medicalHistoryFiles}
-            setMedicalHistoryFiles={setMedicalHistoryFiles}
-            allDocs={allDocs}
-            setAllDocs={setAllDocs}
-          />
-          <CustomTextInput
-            label={"Notes"}
-            imp={false}
-            placeholder=""
-            multiline={true}
-            value={values.notes}
-            name="notes"
-            onChangeText={(txt) => setFieldValue("notes", txt)}
-          />
-          {apiErr && (
-            <Text className="text-center text-red-500 ">{apiErr}</Text>
-          )}
-          <View className="flex flex-row items-center gap-x-3 justify-center mx-4 mt-7">
-            <TouchableOpacity
-              className="border border-[#5F47FF] rounded-lg p-3 flex-1"
-              onPress={() => router.back()}
-            >
-              <Text className="text-[#5F47FF] text-center">Cancel</Text>
-            </TouchableOpacity>
-            <Custombutton
-              label={
-                AddBaby.isPending || UpdateBaby.isPending ? (
-                  <View
-                    className="self-center"
-                    style={{
-                      alignSelf: "center",
-                    }}
+                  <Text
+                    className={`text-center  ${
+                      healthStatus.includes(option)
+                        ? "text-white"
+                        : "text-[#252525]"
+                    }`}
                   >
-                    <ActivityIndicator
-                      color={"#ffff"}
-                      className="self-center"
-                    />
-                  </View>
-                ) : babyId ? (
-                  "Update"
-                ) : (
-                  "Submit"
-                )
-              }
-              onPress={handleSubmit}
-              buttonstyles={"flex-1"}
-              textstyle={"font-bold text-white"}
+                    {option}
+                  </Text>
+                </TouchableOpacity>
+              ))}
+            </View>
+            {healthStatus.includes("Other+") && (
+              <CustomTextInput
+                placeholder="Enter other health status"
+                multiline={true}
+                value={otherStatusTag}
+                onChangeText={(text) => {
+                  setOtherStatusTag(text);
+
+                  setHealthStatus((prev) => {
+                    // add text only if not empty and not already included
+                    if (text && !prev.includes(text)) {
+                      return [...prev, text];
+                    }
+                    return prev;
+                  });
+                }}
+              />
+            )}
+            <UploadDocs
+              hasMedicalHistory={hasMedicalHistory}
+              setHasMedicalHistory={setHasMedicalHistory}
+              medicalHistoryFiles={medicalHistoryFiles}
+              setMedicalHistoryFiles={setMedicalHistoryFiles}
+              allDocs={allDocs}
+              setAllDocs={setAllDocs}
             />
+            <CustomTextInput
+              label={"Notes"}
+              imp={false}
+              placeholder=""
+              multiline={true}
+              value={values.notes}
+              name="notes"
+              onChangeText={(txt) => setFieldValue("notes", txt)}
+            />
+            {apiErr && (
+              <Text className="text-center text-red-500 ">{apiErr}</Text>
+            )}
+            <View className="flex flex-row items-center gap-x-3 justify-center mx-4 mt-7">
+              <TouchableOpacity
+                className="border border-[#5F47FF] rounded-lg p-3 flex-1"
+                onPress={() => router.back()}
+              >
+                <Text className="text-[#5F47FF] text-center">Cancel</Text>
+              </TouchableOpacity>
+              <Custombutton
+                label={
+                  AddBaby.isPending || UpdateBaby.isPending ? (
+                    <View
+                      className="self-center"
+                      style={{
+                        alignSelf: "center",
+                      }}
+                    >
+                      <ActivityIndicator
+                        color={"#ffff"}
+                        className="self-center"
+                      />
+                    </View>
+                  ) : babyId ? (
+                    "Update"
+                  ) : (
+                    "Submit"
+                  )
+                }
+                onPress={handleSubmit}
+                buttonstyles={"flex-1"}
+                textstyle={"font-bold text-white"}
+              />
+            </View>
           </View>
-        </View>
-      </ScrollView>
-    </KeyboardAvoidingView>
+        </ScrollView>
+      </KeyboardAvoidingView>
+    </SafeAreaView>
   );
 }

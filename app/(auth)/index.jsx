@@ -2,7 +2,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import Checkbox from "expo-checkbox";
 import { router, useFocusEffect } from "expo-router";
 import { useFormik } from "formik";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useState } from "react";
 import {
   Dimensions,
   Image,
@@ -11,6 +11,7 @@ import {
   ScrollView,
   Text,
   TextInput,
+  TouchableOpacity,
   View,
 } from "react-native";
 import Custombutton from "../../components/custombutton";
@@ -30,16 +31,17 @@ export default function Index() {
   const [fcm, SetFcm] = useState("");
 
   async function FetchFcm() {
-    console.log("-0-0-0-0-0-00-0-9999")
+    console.log("-0-0-0-0-0-00-0-9999");
     const res = await registerForPushNotificationsAsync();
     console.log("fcm token", res);
     SetFcm(res);
   }
 
-
-  useFocusEffect(useCallback(() => {
-    FetchFcm();
-  }, []))
+  useFocusEffect(
+    useCallback(() => {
+      FetchFcm();
+    }, [])
+  );
   const Loginmutation = useCustomMutation(loginRequest, "Login Success");
   useMutationEffect({
     isSuccess: Loginmutation.isSuccess,
@@ -59,7 +61,7 @@ export default function Index() {
           "nonverifiedtoken",
           successData?.data?.data?.token
         );
-        router.navigate({
+        router.push({
           pathname: "/verification",
           params: { phoneNumber: values.phoneNumber },
         });
@@ -100,7 +102,10 @@ export default function Index() {
         behavior={Platform.OS === "ios" ? "padding" : "padding"}
         keyboardVerticalOffset={Platform.OS === "ios" ? 40 : 0}
       >
-        <ScrollView contentContainerStyle={{ flex: 1, justifyContent: "center" }} keyboardShouldPersistTaps="handled">
+        <ScrollView
+          contentContainerStyle={{ flex: 1, justifyContent: "center" }}
+          keyboardShouldPersistTaps="handled"
+        >
           <View
             style={{ width: width * 0.76, height: width * 0.56 }}
             className="self-center"
@@ -116,8 +121,12 @@ export default function Index() {
         behavior={Platform.OS === "ios" ? "padding" : undefined}
       > */}
           <View className="mt-10 px-5">
-            <Text className="font-interMedium text-black text-[28px]">Login</Text>
-            <Text className="text-[#252525] text-[17px] mt-3">Mobile number</Text>
+            <Text className="font-interMedium text-black text-[28px]">
+              Login
+            </Text>
+            <Text className="text-[#252525] text-[17px] mt-3">
+              Mobile number
+            </Text>
             <View className="mt-2  flex-row items-center p-3 bg-[#FFFFFF]">
               <View>
                 <Text className="text-[16px] text-[#252525]">+91</Text>
@@ -131,8 +140,9 @@ export default function Index() {
                   name="phoneNumber"
                   keyboardType="number-pad"
                   value={values.phoneNumber}
-                  onChangeText={(e) => {
-                    setFieldValue("phoneNumber", e);
+                  onChangeText={(text) => {
+                    const digitsOnly = text.replace(/[^0-9]/g, ""); // remove anything not 0-9
+                    setFieldValue("phoneNumber", digitsOnly);
                   }}
                   onBlur={handleBlur("phoneNumber")}
                   maxLength={10}
@@ -153,13 +163,24 @@ export default function Index() {
                   borderColor: err ? "red" : "",
                 }}
               />
-              <Text
-                className={`font-interMedium ${err ? "text-red-500" : "text-[#252525]"} text-[13px]`}
-              >
-                Accept Terms & Condition
-              </Text>
+              <View className="flex flex-row items-center">
+                <Text
+                  className={`font-interMedium ${err ? "text-red-500" : "text-[#252525]"} text-[13px]`}
+                >
+                  Accept{" "}
+                </Text>
+                <TouchableOpacity onPress={() => router.navigate("/tandc")}>
+                  <Text
+                    className={`font-interMedium underline ${err ? "text-red-500" : "text-primary "} text-[13px]`}
+                  >
+                    Terms & Condition
+                  </Text>
+                </TouchableOpacity>
+              </View>
             </View>
-            {ApiErr && <Text className="text-red-500 text-center">{ApiErr}</Text>}
+            {ApiErr && (
+              <Text className="text-red-500 text-center">{ApiErr}</Text>
+            )}
             <Custombutton
               label="Send OTP"
               loading={Loginmutation?.isPending}

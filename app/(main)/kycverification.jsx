@@ -1,5 +1,5 @@
 import { MaterialCommunityIcons } from "@expo/vector-icons";
-import { router } from "expo-router";
+import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import {
   ActivityIndicator,
@@ -12,11 +12,15 @@ import {
 import Next3DaysCalender from "../../components/calenders/kycCalender";
 import CustomHeader from "../../components/customHeader";
 import Custombutton from "../../components/custombutton";
+import { useAuth } from "../../context/authContext";
 import { useErrModal } from "../../context/errormodalcontext";
 import { useMutationEffect } from "../../hooks/ApiHook";
 import { useCustomMutation } from "../../hooks/customMutation";
 import { KYCSlot } from "../../services/calls";
 export default function Kycverification() {
+  const { phoneNumber } = useLocalSearchParams();
+  console.log("phoneNumber", phoneNumber);
+  const { HandleLogin } = useAuth();
   const { showError } = useErrModal();
   const [selectedDate, setSelectedDate] = useState("");
   const [selectedTimeSlot, setSelectedTimeSlot] = useState("9:00AM - 11:00AM");
@@ -33,6 +37,7 @@ export default function Kycverification() {
       const statusCode = KYCSlotMutation.status;
       console.log("Profile Added", successData);
       if (successData?.status === "success" || statusCode === 200) {
+        await HandleLogin(phoneNumber);
         router.replace({
           pathname: "/(home)",
           params: { message: "KYC" },
@@ -50,7 +55,16 @@ export default function Kycverification() {
   });
   return (
     <View className="flex-1 bg-background">
-      <CustomHeader title="KYC Verification Date" />
+      <CustomHeader
+        title="KYC Verification Date"
+        handlingroute={() => {
+          if (router.canGoBack()) {
+            router.back();
+          } else {
+            router.replace("/(auth)");
+          }
+        }}
+      />
 
       <Next3DaysCalender
         setSelectedKYCDate={(date) => {

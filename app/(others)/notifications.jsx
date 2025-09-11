@@ -364,6 +364,7 @@ export default function Notifications() {
   console.log("notificationData", notificationData);
   return (
     <View className="flex-1 bg-background">
+      <CustomHeader title={"Notifications"} />
       {notificationData?.length > 0 ? (
         <ScrollView
           contentContainerStyle={{
@@ -371,7 +372,6 @@ export default function Notifications() {
             // flex: 1,
           }}
         >
-          <CustomHeader title={"Notification"} />
           <View className="m-3 rounded-lg flex-1 ">
             {notificationData.map((item, index) => {
               return item?.type === "checkoutOtp" ? (
