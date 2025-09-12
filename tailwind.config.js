@@ -17,6 +17,11 @@ module.exports = {
         interSemiBold: ["interSemiBold"],
         arvoRegular: ["arvoRegular"],
         InterBold: ["InterBold"],
+        // ✅ Nunito font mappings
+        nunitoRegular: ['nunitoRegular'],
+        nunitoMedium: ['nunitoMedium'],
+        nunitoSemiBold: ['nunitoSemiBold'],
+        nunitoBold: ['nunitoBold']
       },
     },
   },

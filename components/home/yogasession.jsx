@@ -1,11 +1,11 @@
 import { Feather } from "@expo/vector-icons";
 import {
-  Dimensions,
-  Image,
-  Linking,
-  Text,
-  TouchableOpacity,
-  View,
+    Dimensions,
+    Image,
+    Linking,
+    Text,
+    TouchableOpacity,
+    View,
 } from "react-native";
 import VideoIcon from "../../assets/svgs/videoicon";
 import images from "../../constants/images";
@@ -25,7 +25,7 @@ export const JoinYogaSession = ({ data, videocall = false }) => {
       <View className="absolute flex flex-row items-start top-3 left-3 gap-x-3">
         <VideoIcon />
         <View>
-          <Text className="text-[14px] font-interMedium">
+          <Text className="text-[14px] font-nunitoMedium">
             {videocall
               ? "Your Video Consultation Is Scheduled"
               : "Join Our Yoga Session"}
@@ -42,14 +42,14 @@ export const JoinYogaSession = ({ data, videocall = false }) => {
             />
 
             <View>
-              <Text className="text-[14px] font-interMedium">
+              <Text className="text-[14px] font-nunitoMedium">
                 {videocall ? data?.doctorName : data?.instructorName}
               </Text>
               <View className="mt-4 flex flex-row items-center flex-wrap gap-x-4">
-                <Text className="text-[13px] font-interRegular">
+                <Text className="text-[13px] font-nunitoRegular">
                   Date: {data?.date}
                 </Text>
-                <Text className="text-[13px] font-interRegular">
+                <Text className="text-[13px] font-nunitoRegular">
                   Time: {videocall ? data?.time : data?.startTime}
                 </Text>
               </View>
@@ -64,7 +64,7 @@ export const JoinYogaSession = ({ data, videocall = false }) => {
         }}
         className="absolute bottom-0 right-6 bg-primary p-3 rounded-full flex flex-row items-center gap-x-3"
       >
-        <Text className="text-white font-interMedium">Join Now</Text>
+        <Text className="text-white font-nunitoMedium">Join Now</Text>
         <View className="border-white border rounded-full p-1">
           <Feather name="arrow-right" size={17} color="white" />
         </View>

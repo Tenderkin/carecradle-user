@@ -18,7 +18,7 @@ export default function Custombutton({
       {loading ? (
         <ActivityIndicator color={"#ffff"} className="self-center" />
       ) : (
-        <Text className={`text-center text-[14px] text-[#FEF2F2] ${textstyle}`}>
+        <Text className={`font-nunitoRegular text-center text-[14px] text-[#FEF2F2] ${textstyle}`}>
           {label}
         </Text>
       )}

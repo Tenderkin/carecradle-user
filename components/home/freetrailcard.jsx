@@ -48,7 +48,7 @@ export const FreeTrailCard = ({ data }) => {
           resizeMode="cover"
         />
         <View className="absolute  left-3" style={{ top: 24 }}>
-          <Text className="font-interMedium text-[16px]">Free Trail</Text>
+          <Text className="font-nunitoMedium text-[16px]">Free Trail</Text>
           <Text className="py-2 text-[14px] text-gray-700">
             {data?.carePackage}: {data?.hours} hrs
           </Text>
@@ -71,7 +71,7 @@ export const FreeTrailCard = ({ data }) => {
             className="bg-primary p-3 rounded-md "
             onPress={() => router.replace("/(subscription)")}
           >
-            <Text className="font-interMedium text-white">Subscribe Now</Text>
+            <Text className="font-nunitoMedium text-white">Subscribe Now</Text>
           </TouchableOpacity>
         </View>
       </View>

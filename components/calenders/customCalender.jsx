@@ -113,7 +113,7 @@ const CustomCalender = ({ count = 30, setPacakgeStartdate, noselect }) => {
       {/* Clear button */}
       {startDate && (
         <TouchableOpacity className="mt-4 mb-7" onPress={clearDates}>
-          <Text className="text-center text-red-500 font-interMedium p-3 bg-red-50 rounded-lg">
+          <Text className="text-center text-red-500 font-nunitoMedium p-3 bg-red-50 rounded-lg">
             Clear Selection
           </Text>
         </TouchableOpacity>

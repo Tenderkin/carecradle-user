@@ -37,7 +37,7 @@ export default function CustomModal({
             }}
             onStartShouldSetResponder={() => true} // <-- prevent clicks inside from closing
           >
-            <Text className="text-[16px] font-interMedium text-center mb-2">
+            <Text className="text-[16px] font-nunitoMedium text-center mb-2">
               {title}
             </Text>
             <Text className="text-[#5D5D5D] text-center">{description}</Text>
@@ -52,7 +52,7 @@ export default function CustomModal({
                 }}
                 className="bg-primary py-3 mt-5 rounded-lg px-20"
               >
-                <Text className="text-white font-interMedium text-center text-[16px]">
+                <Text className="text-white font-nunitoMedium text-center text-[16px]">
                   {buttonName}
                 </Text>
               </TouchableOpacity>
@@ -63,7 +63,7 @@ export default function CustomModal({
                   style={{ borderColor: "#5F47FF", borderWidth: 1 }}
                   className=" py-3  rounded-lg px-20"
                 >
-                  <Text className="text-black font-interMedium text-[16px]">
+                  <Text className="text-black font-nunitoMedium text-[16px]">
                     No
                   </Text>
                 </TouchableOpacity>
@@ -75,7 +75,7 @@ export default function CustomModal({
                   }}
                   className="bg-primary py-3  rounded-lg px-20"
                 >
-                  <Text className="text-white font-interMedium  text-[16px]">
+                  <Text className="text-white font-nunitoMedium  text-[16px]">
                     Yes
                   </Text>
                 </TouchableOpacity>

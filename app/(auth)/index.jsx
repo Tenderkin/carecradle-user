@@ -121,20 +121,20 @@ export default function Index() {
         behavior={Platform.OS === "ios" ? "padding" : undefined}
       > */}
           <View className="mt-10 px-5">
-            <Text className="font-interMedium text-black text-[28px]">
+            <Text className="font-nunitoMedium text-black text-[28px]">
               Login
             </Text>
-            <Text className="text-[#252525] text-[17px] mt-3">
+            <Text className="font-nunitoRegular text-[#252525] text-[17px] mt-3">
               Mobile number
             </Text>
             <View className="mt-2  flex-row items-center p-3 bg-[#FFFFFF]">
               <View>
-                <Text className="text-[16px] text-[#252525]">+91</Text>
+                <Text className="font-nunitoRegular text-[16px] text-[#252525]">+91</Text>
               </View>
               <View className="w-[1px] ml-2 h-full bg-[#888888]" />
               <View className="pl-3 flex-1">
                 <TextInput
-                  className=" text-black"
+                  className="font-nunitoRegular text-black"
                   placeholder="Enter your number"
                   placeholderTextColor="#888888"
                   name="phoneNumber"
@@ -150,7 +150,7 @@ export default function Index() {
               </View>
             </View>
             {errors.phoneNumber && touched.phoneNumber && (
-              <Text className="text-red-500 ">{errors.phoneNumber}</Text>
+              <Text className="font-nunitoRegular text-red-500 ">{errors.phoneNumber}</Text>
             )}
             <View className="flex flex-row mt-2 items-center gap-x-3">
               <Checkbox
@@ -165,13 +165,13 @@ export default function Index() {
               />
               <View className="flex flex-row items-center">
                 <Text
-                  className={`font-interMedium ${err ? "text-red-500" : "text-[#252525]"} text-[13px]`}
+                  className={`font-nunitoMedium ${err ? "text-red-500" : "text-[#252525]"} text-[13px]`}
                 >
                   Accept{" "}
                 </Text>
                 <TouchableOpacity onPress={() => router.navigate("/tandc")}>
                   <Text
-                    className={`font-interMedium underline ${err ? "text-red-500" : "text-primary "} text-[13px]`}
+                    className={`font-nunitoMedium underline ${err ? "text-red-500" : "text-primary "} text-[13px]`}
                   >
                     Terms & Condition
                   </Text>
@@ -197,7 +197,7 @@ export default function Index() {
                 resizeMode="cover"
               />
             </View>
-            <Text className="font-interMedium text-[#252525]">
+            <Text className="font-nunitoMedium text-[#252525]">
               Continue With Google
             </Text>
           </TouchableOpacity> */}

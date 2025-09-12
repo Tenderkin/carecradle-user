@@ -2,13 +2,13 @@ import { router, useLocalSearchParams } from "expo-router";
 import { useFormik } from "formik";
 import { useEffect, useRef, useState } from "react";
 import {
-  Dimensions,
-  Image,
-  KeyboardAvoidingView,
-  Platform,
-  ScrollView,
-  Text,
-  View,
+    Dimensions,
+    Image,
+    KeyboardAvoidingView,
+    Platform,
+    ScrollView,
+    Text,
+    View,
 } from "react-native";
 import Custombutton from "../../components/custombutton";
 import Customheader from "../../components/customHeader";
@@ -178,13 +178,13 @@ export default function Verification() {
             />
           </View>
           <View className="self-center mt-9">
-            <Text className="font-interMedium text-[28px] text-black">
+            <Text className="font-nunitoMedium text-[28px] text-black">
               OTP Verification
             </Text>
-            <Text className="text-secondary text-[18px] font-interMedium mt-4">
+            <Text className="text-secondary text-[18px] font-nunitoMedium mt-4">
               Enter the OTP
             </Text>
-            <Text className="text-[#888888] text-[14px] font-interMedium">
+            <Text className="text-[#888888] text-[14px] font-nunitoMedium">
               A 4 digit code is sent to your mobile number
             </Text>
           </View>

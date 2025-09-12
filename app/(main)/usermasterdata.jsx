@@ -29,7 +29,7 @@ export default function Usermasterdata() {
           flex: allbabies?.data?.babies.length === 0 ? 1 : undefined,
         }}
       >
-        <Text className="font-interMedium text-xl p-3 m-2 text-[#252525]">
+        <Text className="font-nunitoMedium text-xl p-3 m-2 text-[#252525]">
           Your Dependent
         </Text>
         {allbabies?.data?.babies.length > 0 ? (
@@ -49,7 +49,7 @@ export default function Usermasterdata() {
             );
           })
         ) : (
-          <View className="flex-1 justify-center items-center">
+          <View className="font-nunitoRegular flex-1 justify-center items-center">
             <Text className="text-gray-500 text-lg">
               Get started by adding your baby's profile
             </Text>
@@ -69,7 +69,7 @@ export default function Usermasterdata() {
             className="border border-[#5F47FF] rounded-lg p-3 flex-1"
             onPress={() => router.navigate("/editbabydata")}
           >
-            <Text className="text-[#5F47FF] text-center">Add New Member</Text>
+            <Text className="font-nunitoRegular text-[#5F47FF] text-center">Add New Member</Text>
           </TouchableOpacity>
           <Custombutton
             label={"Update Slot"}
@@ -94,7 +94,7 @@ export default function Usermasterdata() {
               });
             }}
             buttonstyles={`flex-1 ${allbabies?.data?.babies.length === 0 && "opacity-45"}`}
-            textstyle={"font-bold text-white"}
+            textstyle={"font-nunitoBold text-white"}
           />
         </View>
       </ScrollView>

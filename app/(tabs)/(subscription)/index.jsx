@@ -56,7 +56,7 @@ export default function Index() {
         disabled={!selectedPackage}
       >
         <Text
-          className={`font-interMedium ${selectedPackage ? "text-primary" : "text-gray-500"} text-[15px]`}
+          className={`font-nunitoMedium ${selectedPackage ? "text-primary" : "text-gray-500"} text-[15px]`}
         >
           {" "}
           Start one day free trail

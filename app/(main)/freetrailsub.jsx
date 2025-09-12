@@ -82,7 +82,7 @@ export default function FreeTrailSub() {
         className="flex-1 bg-background px-3"
         contentContainerStyle={{ paddingBottom: 100 }}
       >
-        <Text className="p-3 pt-7 font-interMedium text-[2opx]">
+        <Text className="p-3 pt-7 font-nunitoMedium text-[2opx]">
           Select Date & Time Slots
         </Text>
         <View className="bg-white p-3 flex flex-row items-center gap-x-2 px-3 rounded-lg">
@@ -103,7 +103,7 @@ export default function FreeTrailSub() {
           onPress={HandleSubscription}
           loading={CreatOrderMutation.isPending}
           buttonstyles={"mt-10 mb-20"}
-          textstyle={"font-interMedium text-white"}
+          textstyle={"font-nunitoMedium text-white"}
         />
       </ScrollView>
     </>

@@ -3,18 +3,18 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import { router, Stack, useLocalSearchParams } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import {
-  Dimensions,
-  RefreshControl,
-  ScrollView,
-  Text,
-  TouchableOpacity,
-  View,
+    Dimensions,
+    RefreshControl,
+    ScrollView,
+    Text,
+    TouchableOpacity,
+    View,
 } from "react-native";
 import {
-  CopilotProvider,
-  CopilotStep,
-  useCopilot,
-  walkthroughable,
+    CopilotProvider,
+    CopilotStep,
+    useCopilot,
+    walkthroughable,
 } from "react-native-copilot";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import BodyBata1 from "../../../assets/svgs/bd1";
@@ -153,7 +153,7 @@ function HomeScreen() {
                     <FontAwesome5 name="user-alt" size={20} color="white" />
                   </View>
                   <View className="flex flex-row items-center">
-                    <Text className="font-interMedium text-[16px]">
+                    <Text className="font-nunitoMedium text-[16px]">
                       {profileData?.profile?.fullName || ""}
                     </Text>
                     {KYCStatusdata?.data?.message ===

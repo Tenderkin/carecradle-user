@@ -27,7 +27,7 @@ const NurseVisitCalender = ({ setSelectedKYCDate }) => {
   return (
     <View style={styles.container}>
       <View style={{ marginBottom: 10 }}>
-        <Text className="text-[15px] font-interMedium">Select Date</Text>
+        <Text className="text-[15px] font-nunitoMedium">Select Date</Text>
         <View
           className="flex flex-row  items-center p-3 px-5 bg-white gap-x-3 rounded-lg"
           style={{ width: width * 0.4 }}

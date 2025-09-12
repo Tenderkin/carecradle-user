@@ -38,7 +38,7 @@ export default function UploadDocs({
   console.log(medicalHistoryFiles);
   return (
     <View className="m-3">
-      <Text className="font-interMedium">Significant Medical History *</Text>
+      <Text className="font-nunitoMedium">Significant Medical History *</Text>
       <View
         className={`flex-row w-44 ${
           Platform.OS === "ios" ? "bg-[#DDECFF]" : "bg-gray-300"
@@ -56,7 +56,7 @@ export default function UploadDocs({
           }`}
         >
           <Text
-            className={`font-interMedium ${
+            className={`font-nunitoMedium ${
               selected === "yes" ? "text-white" : "text-gray-600"
             }`}
           >
@@ -75,7 +75,7 @@ export default function UploadDocs({
           }`}
         >
           <Text
-            className={`font-interMedium ${
+            className={`font-nunitoMedium ${
               selected === "no" ? "text-white" : "text-gray-600"
             }`}
           >

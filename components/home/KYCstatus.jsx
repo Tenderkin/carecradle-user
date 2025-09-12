@@ -10,7 +10,7 @@ export const KYCStatus = () => {
       }}
     >
       <DangerIcon />
-      <Text className="font-interMedium text-[#ED0000] text-md">
+      <Text className="font-nunitoMedium text-[#ED0000] text-md">
         Your KYC is not verified yet!
       </Text>
     </View>

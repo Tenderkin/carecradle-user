@@ -34,8 +34,8 @@ const NotifyCard = ({ data }) => {
     <TouchableOpacity className="bg-white p-3 flex flex-row items-start gap-x-3 mb-4">
       <CalenderIcon />
       <View className="flex-1">
-        <Text className="font-interMedium mb-1">{data?.title}</Text>
-        <Text className="font-interRegular text-[13px]">{data?.body}</Text>
+        <Text className="font-nunitoMedium mb-1">{data?.title}</Text>
+        <Text className="font-nunitoRegular text-[13px]">{data?.body}</Text>
         <View className="flex flex-row items-center gap-x-1 my-1 mt-2">
           <Text className="">
             {formatNotificationDateTime(data?.createdAt)}

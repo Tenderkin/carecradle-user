@@ -2,11 +2,11 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import RadioButtonGroup, { RadioButtonItem } from "expo-radio-button";
 import { useState } from "react";
 import {
-  Platform,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  View,
+    Platform,
+    Text,
+    TextInput,
+    TouchableOpacity,
+    View,
 } from "react-native";
 import { RadioButton } from "react-native-paper";
 import CustomHeader from "../../components/customHeader";
@@ -110,7 +110,7 @@ export default function Deleteaccount() {
 
         {reason === "Other (please specify)" && (
           <View className="my-4">
-            <Text className="text-[15px] font-interMedium">
+            <Text className="text-[15px] font-nunitoMedium">
               Please Specify Here *
             </Text>
             <TextInput

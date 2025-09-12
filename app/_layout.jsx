@@ -29,6 +29,11 @@ export default function RootLayout() {
     interSemiBold: require("../assets/fonts/Inter_18pt-SemiBold.ttf"),
     arvoRegular: require("../assets/fonts/Arvo-Regular.ttf"),
     InterBold: require("../assets/fonts/Inter_18pt-Bold.ttf"),
+    // Nunito fonts
+    nunitoRegular: require("../assets/fonts/Nunito_18pt-Regular.ttf"),
+    nunitoMedium: require("../assets/fonts/Nunito_18pt-Medium.ttf"),
+    nunitoSemiBold: require("../assets/fonts/Nunito_18pt-SemiBold.ttf"),
+    nunitoBold: require("../assets/fonts/Nunito_18pt-Bold.ttf"),
   });
   useEffect(() => {
     async function Check() {

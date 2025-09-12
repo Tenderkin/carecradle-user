@@ -3,14 +3,14 @@ import { router, useLocalSearchParams } from "expo-router";
 import { useFormik } from "formik";
 import { useEffect, useState } from "react";
 import {
-  ActivityIndicator,
-  Alert,
-  KeyboardAvoidingView,
-  Platform,
-  ScrollView,
-  Text,
-  TouchableOpacity,
-  View,
+    ActivityIndicator,
+    Alert,
+    KeyboardAvoidingView,
+    Platform,
+    ScrollView,
+    Text,
+    TouchableOpacity,
+    View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import CustomDateandAge from "../../components/babydata/dateandage";
@@ -25,9 +25,9 @@ import { useAuth } from "../../context/authContext";
 import { useMutationEffect } from "../../hooks/ApiHook";
 import { useCustomMutation } from "../../hooks/customMutation";
 import {
-  AddBabyDataApi,
-  GetBabysApi,
-  UpdateBabysApi,
+    AddBabyDataApi,
+    GetBabysApi,
+    UpdateBabysApi,
 } from "../../services/calls";
 
 export default function EditBabyData() {
@@ -294,7 +294,7 @@ export default function EditBabyData() {
               vaccineerr={errors.vaccine}
             />
             {/*heath status*/}
-            <Text className="font-interMedium px-4 my-3">Health Status *</Text>
+            <Text className="font-nunitoMedium px-4 my-3">Health Status *</Text>
             <View className="flex flex-row flex-wrap gap-3 px-4">
               {healthOptions.map((option, index) => (
                 <TouchableOpacity

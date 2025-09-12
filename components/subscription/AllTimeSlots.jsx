@@ -11,7 +11,7 @@ export const AllTimeSlots = ({
 }) => {
   return (
     <View className="bg-white p-3 mx-4 rounded-lg">
-      <Text className="font-interMedium text-[18px]">{title}</Text>
+      <Text className="font-nunitoMedium text-[18px]">{title}</Text>
       <Text className="text-sm text-[#777777] mt-1">{desc}</Text>
       <View className="flex flex-row flex-wrap justify-between items-center gap-x-3 gap-y-2 mt-3">
         {slots?.length > 0 &&

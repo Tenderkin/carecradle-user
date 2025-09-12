@@ -29,7 +29,7 @@ export default function Dependentcard({
         className={`absolute top-4 left-5 ${Platform.OS === "ios" ? "gap-x-3" : "gap-x-7"} flex flex-row items-start justify-between `}
       >
         <View>
-          <Text className="font-interMedium text-[17px]">{title}</Text>
+          <Text className="font-nunitoMedium text-[17px]">{title}</Text>
           {!updateslot && <Text className="my-3">Slot: {slot} </Text>}
           {updateslot && <Text className="my-3">Slot: {packagename} </Text>}
         </View>

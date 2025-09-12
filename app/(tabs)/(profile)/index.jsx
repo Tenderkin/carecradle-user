@@ -1,18 +1,18 @@
 import {
-  Entypo,
-  FontAwesome5,
-  Foundation,
-  MaterialIcons,
+    Entypo,
+    FontAwesome5,
+    Foundation,
+    MaterialIcons,
 } from "@expo/vector-icons";
 import { useState } from "react";
 import {
-  Dimensions,
-  Image,
-  Linking,
-  ScrollView,
-  Text,
-  TouchableOpacity,
-  View,
+    Dimensions,
+    Image,
+    Linking,
+    ScrollView,
+    Text,
+    TouchableOpacity,
+    View,
 } from "react-native";
 import AboutApp from "../../../assets/svgs/aboutapp";
 import BabyIcon from "../../../assets/svgs/baby";
@@ -78,7 +78,7 @@ export default function Index() {
           className="bg-white shadow-md rounded-lg"
           style={{ padding: 15, elevation: 6 }}
         >
-          <Text className="text-[16px] font-interMedium mb-2">
+          <Text className="text-[16px] font-nunitoMedium mb-2">
             {profileData?.profile?.fullName}
           </Text>
           <Text className="text-[14px] text-[#5D5D5D]">
@@ -102,8 +102,8 @@ export default function Index() {
                 resizeMode="cover"
               />
               <View className="absolute " style={{ top: 18, left: 18 }}>
-                <Text className="font-interMedium text-[14px]">My</Text>
-                <Text className="font-interMedium text-[14px]">
+                <Text className="font-nunitoMedium text-[14px]">My</Text>
+                <Text className="font-nunitoMedium text-[14px]">
                   Profile Details
                 </Text>
               </View>
@@ -122,8 +122,8 @@ export default function Index() {
                 resizeMode="cover"
               />
               <View className="absolute " style={{ top: 18, left: 18 }}>
-                <Text className="font-interMedium text-[14px]">User</Text>
-                <Text className="font-interMedium text-[14px]">
+                <Text className="font-nunitoMedium text-[14px]">User</Text>
+                <Text className="font-nunitoMedium text-[14px]">
                   Master Data
                 </Text>
               </View>
@@ -155,7 +155,7 @@ export default function Index() {
                 >
                   <View className="flex flex-row items-center gap-x-3">
                     <View className="">{item.icon}</View>
-                    <Text className="text-[16px] font-interMedium">
+                    <Text className="text-[16px] font-nunitoMedium">
                       {item.name}
                     </Text>
                   </View>

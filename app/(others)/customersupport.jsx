@@ -59,7 +59,7 @@ export default function Customersupport() {
           <AntDesign name="message1" size={25} color="white" />
         </View>
       </View>
-      <Text className="font-interMedium text-[16px] text-center my-2">
+      <Text className="font-nunitoMedium text-[16px] text-center my-2">
         Need Help?
       </Text>
 
@@ -86,7 +86,7 @@ export default function Customersupport() {
                   }
                 }}
               >
-                <Text className="text-[16px] font-interMedium">
+                <Text className="text-[16px] font-nunitoMedium">
                   {item.name}
                 </Text>
                 <Text className="my-1 text-primary">{item.value}</Text>

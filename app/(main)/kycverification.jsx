@@ -2,12 +2,12 @@ import { MaterialCommunityIcons } from "@expo/vector-icons";
 import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import {
-  ActivityIndicator,
-  Dimensions,
-  Platform,
-  Text,
-  TouchableOpacity,
-  View,
+    ActivityIndicator,
+    Dimensions,
+    Platform,
+    Text,
+    TouchableOpacity,
+    View,
 } from "react-native";
 import Next3DaysCalender from "../../components/calenders/kycCalender";
 import CustomHeader from "../../components/customHeader";
@@ -81,7 +81,7 @@ export default function Kycverification() {
           paddingVertical: 20,
         }}
       >
-        <Text className="font-interMedium text-[15px]">Selected Time Slot</Text>
+        <Text className="font-nunitoMedium text-[15px]">Selected Time Slot</Text>
         <View
           style={{
             marginTop: 10,

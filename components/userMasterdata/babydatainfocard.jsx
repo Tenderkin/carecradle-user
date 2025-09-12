@@ -69,23 +69,23 @@ export default function Babydatainfocard({
           <BabyIcon />
           <View>
             <Text
-              className={`${selectedBaby !== data?._id ? "text-[#252525]" : "text-white"} font-interMedium text-[15px]`}
+              className={`${selectedBaby !== data?._id ? "text-[#252525]" : "text-white"} font-nunitoMedium text-[15px]`}
             >
               {data?.name}
             </Text>
             <View className="pt-2">
               <Text
-                className={`${selectedBaby !== data?._id ? "text-[#4F4F4F]" : "text-white"}`}
+                className={`${selectedBaby !== data?._id ? "text-[#4F4F4F]" : "text-white"} font-nunitoRegular`}
               >
                 Date Of Birth - {formatDate(data?.dob)}
               </Text>
               <Text
-                className={`${selectedBaby !== data?._id ? "text-[#4F4F4F]" : "text-white"} my-1`}
+                className={`${selectedBaby !== data?._id ? "text-[#4F4F4F]" : "text-white"} my-1 font-nunitoRegular`}
               >
                 Gestational Age - {data?.age} Months Old
               </Text>
               <Text
-                className={`${selectedBaby !== data?._id ? "text-[#4F4F4F]" : "text-white"} `}
+                className={`${selectedBaby !== data?._id ? "text-[#4F4F4F]" : "text-white"} font-nunitoRegular`}
               >
                 Gender - {data?.gender}
               </Text>
@@ -134,7 +134,7 @@ export default function Babydatainfocard({
               });
             }}
           >
-            <Text className="text-black text-center text-sm">Edit</Text>
+            <Text className="text-black text-center text-sm font-nunitoRegular">Edit</Text>
           </TouchableOpacity>
 
           <TouchableOpacity
@@ -161,7 +161,7 @@ export default function Babydatainfocard({
               );
             }}
           >
-            <Text className="text-black text-center text-sm">Delete</Text>
+            <Text className="text-black text-center text-sm font-nunitoRegular">Delete</Text>
           </TouchableOpacity>
         </View>
       )}
@@ -169,12 +169,12 @@ export default function Babydatainfocard({
       {data?.note && (
         <View className="absolute bottom-4 left-5 right-5">
           <Text
-            className={`${selectedBaby !== data?._id ? "text-[#252525]" : "text-white"} font-interMedium`}
+            className={`${selectedBaby !== data?._id ? "text-[#252525]" : "text-white"} font-nunitoMedium`}
           >
             Note:
           </Text>
           <Text
-            className={`${selectedBaby !== data?._id ? "text-[#4F4F4F]" : "text-white"} flex-wrap`}
+            className={`${selectedBaby !== data?._id ? "text-[#4F4F4F]" : "text-white"} flex-wrap font-nunitoRegular`}
             numberOfLines={2}
             ellipsizeMode="tail"
           >

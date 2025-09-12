@@ -3,11 +3,11 @@ import RadioButtonGroup, { RadioButtonItem } from "expo-radio-button";
 import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import {
-  Platform,
-  ScrollView,
-  Text,
-  TouchableOpacity,
-  View,
+    Platform,
+    ScrollView,
+    Text,
+    TouchableOpacity,
+    View,
 } from "react-native";
 import { RadioButton } from "react-native-paper";
 import Selectbabycard from "../../components/cards/selectbabycard";
@@ -44,7 +44,7 @@ export default function Selectdependent() {
       {/* <Dependentcard /> */}
       {/**select dependent */}
       <View className="mx-10 p-4 bg-white shadow-md rounded-md mt-10 ">
-        <Text className="font-interMedium text-[14px]">Select Dependent</Text>
+        <Text className="font-nunitoMedium text-[14px]">Select Dependent</Text>
         <Text className="my-1 text-[11px]">
           Lorem ipsum dolor sit amet consectetur.
         </Text>

@@ -2,13 +2,13 @@ import { useQuery } from "@tanstack/react-query";
 import { router } from "expo-router";
 import { useState } from "react";
 import {
-  Dimensions,
-  Image,
-  Modal,
-  Pressable,
-  Text,
-  TouchableOpacity,
-  View,
+    Dimensions,
+    Image,
+    Modal,
+    Pressable,
+    Text,
+    TouchableOpacity,
+    View,
 } from "react-native";
 import BabyIcon from "../../assets/svgs/baby";
 import images from "../../constants/images";
@@ -78,7 +78,7 @@ export const ActiveSubscriptionCard = ({ data }) => {
           resizeMode="cover"
         />
         <View className="absolute  left-3" style={{ top: 24 }}>
-          <Text className="font-interMedium text-[16px]">
+          <Text className="font-nunitoMedium text-[16px]">
             Active Subscription
           </Text>
           <Text className="py-2 text-[14px] text-gray-700">
@@ -134,7 +134,7 @@ export const ActiveSubscriptionCard = ({ data }) => {
                   );
                 }}
               >
-                <Text className="text-red-500 text-center font-interMedium">
+                <Text className="text-red-500 text-center font-nunitoMedium">
                   Cancel Subscription
                 </Text>
               </TouchableOpacity>
@@ -155,7 +155,7 @@ export const ActiveSubscriptionCard = ({ data }) => {
                   );
                 }}
               >
-                <Text className="font-interMedium text-white text-center">
+                <Text className="font-nunitoMedium text-white text-center">
                   Upgrade
                 </Text>
               </TouchableOpacity>
@@ -187,7 +187,7 @@ export const ActiveSubscriptionCard = ({ data }) => {
                   });
                 }}
               >
-                <Text className="text-[#EF8323] text-center font-interMedium">
+                <Text className="text-[#EF8323] text-center font-nunitoMedium">
                   Nurse Visit
                 </Text>
               </TouchableOpacity>
@@ -226,7 +226,7 @@ export const ActiveSubscriptionCard = ({ data }) => {
                 );
               }}
             >
-              <Text className="text-primary text-center font-interMedium">
+              <Text className="text-primary text-center font-nunitoMedium">
                 Pause Subscription
               </Text>
             </TouchableOpacity>
@@ -242,7 +242,7 @@ export const ActiveSubscriptionCard = ({ data }) => {
                 })
               }
             >
-              <Text className="font-interMedium text-white">
+              <Text className="font-nunitoMedium text-white">
                 Video Consultation
               </Text>
             </TouchableOpacity>
@@ -286,7 +286,7 @@ export const ActiveSubscriptionCard = ({ data }) => {
               }}
               onStartShouldSetResponder={() => true} // <-- prevent clicks inside from closing
             >
-              <Text className="text-[16px] font-interMedium text-center mb-2">
+              <Text className="text-[16px] font-nunitoMedium text-center mb-2">
                 Days Puased Details
               </Text>
               <Text className="text-[#5D5D5D] text-center">

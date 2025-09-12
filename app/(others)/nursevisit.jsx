@@ -2,11 +2,11 @@ import { useQuery } from "@tanstack/react-query";
 import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import {
-  ActivityIndicator,
-  Dimensions,
-  ScrollView,
-  Text,
-  View,
+    ActivityIndicator,
+    Dimensions,
+    ScrollView,
+    Text,
+    View,
 } from "react-native";
 import NurseVisitCalender from "../../components/calenders/nursevisit";
 import CustomHeader from "../../components/customHeader";
@@ -69,10 +69,10 @@ export default function NurseVisit() {
       <CustomHeader title="Nurse Visit" />
       <ScrollView contentContainerStyle={{ paddingBottom: 40 }}>
         <View className="px-5 m-3 mt-7">
-          <Text className="font-interMedium text-[15px]">
+          <Text className="font-nunitoMedium text-[15px]">
             Date & Time Slots
           </Text>
-          <Text className="font-interRegular">
+          <Text className="font-nunitoRegular">
             Lorem ipsum dolor sit amet consectetur.
           </Text>
         </View>

@@ -41,7 +41,7 @@ export const PackageCard = ({
         />
       </View>
       <Text
-        className="font-InterBold text-[17px] text-center"
+        className="font-nunitoBold text-[17px] text-center"
         style={{
           fontFamily: "InterBold",
         }}
@@ -49,17 +49,17 @@ export const PackageCard = ({
         {data?.name}
       </Text>
       <View className="text-center my-2 flex flex-row justify-center items-center gap-x-2">
-        <Text className="font-interSemiBold">₹{data?.price}</Text>
-        <Text className="line-through font-interRegular">
+        <Text className="font-nunitoSemiBold">₹{data?.price}</Text>
+        <Text className="line-through font-nunitoRegular">
           ₹{data?.originalPrice}
         </Text>
       </View>
-      <Text className="text-center text-[12px] font-interMedium">
+      <Text className="text-center text-[12px] font-nunitoMedium">
         per month
       </Text>
       <View className="self-center border border-primary p-2 rounded-xl my-3 px-7">
         <Text
-          className="text-primary text-center font-InterBold"
+          className="text-primary text-center font-nunitoBold"
           style={{
             fontFamily: "InterBold",
           }}
@@ -67,11 +67,11 @@ export const PackageCard = ({
           {data?.duration} Hours Daily
         </Text>
       </View>
-      <Text className="text-center px-10 text-[#252525] font-interMedium">
+      <Text className="text-center px-10 text-[#252525] font-nunitoMedium">
         {data?.description}
       </Text>
       <Text
-        className="font-InterBold px-6 my-2 text-[15px] mb-2"
+        className="font-nunitoBold px-6 my-2 text-[15px] mb-2"
         style={{
           fontFamily: "InterBold",
         }}
@@ -80,13 +80,13 @@ export const PackageCard = ({
       </Text>
       <View className="flex flex-row flex-wrap  justify-center items-start gap-x-5 mt-3">
         {data?.timeSlots.map((slot, index) => (
-          <Text key={index} className="text-[#252525] mb-6 font-interRegular">
+          <Text key={index} className="text-[#252525] mb-6 font-nunitoRegular">
             {slot}
           </Text>
         ))}
       </View>
       <Text
-        className="font-InterBold px-6  text-[15px] mb-2"
+        className="font-nunitoBold px-6  text-[15px] mb-2"
         style={{
           fontFamily: "InterBold",
         }}
@@ -97,7 +97,7 @@ export const PackageCard = ({
         {visibleFeatures.map((item, index) => (
           <View key={index} className="flex flex-row items-center mb-1">
             <Entypo name="dot-single" size={20} color="black" />
-            <Text className="text-[#252525] text-[14px] mb-1 font-interRegular">
+            <Text className="text-[#252525] text-[14px] mb-1 font-nunitoRegular">
               {item}
             </Text>
           </View>
@@ -113,7 +113,7 @@ export const PackageCard = ({
             setShowMore(!showmore);
           }}
         >
-          <Text className="text-primary font-interMedium ">
+          <Text className="text-primary font-nunitoMedium ">
             {!showmore ? "Show More" : "Show Less"}
           </Text>
         </TouchableOpacity>

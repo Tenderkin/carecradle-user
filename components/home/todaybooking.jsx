@@ -1,12 +1,12 @@
 import { AntDesign, FontAwesome } from "@expo/vector-icons";
 import { useState } from "react";
 import {
-  Image,
-  Linking,
-  Platform,
-  Text,
-  TouchableOpacity,
-  View,
+    Image,
+    Linking,
+    Platform,
+    Text,
+    TouchableOpacity,
+    View,
 } from "react-native";
 import MingNurseIcon from "../../assets/svgs/mingcute_nurse";
 import NurseReviewModal from "../Modals/reviewModal";
@@ -27,19 +27,19 @@ export const TodayBookingCard = ({ data }) => {
         />
       </View>
       <View className="flex-1 ">
-        <Text className="text-[14px] font-interMedium ">{data?.nurseName}</Text>
-        <Text className="mt-3 text-gray-700 font-interRegular">
+        <Text className="text-[14px] font-nunitoMedium ">{data?.nurseName}</Text>
+        <Text className="mt-3 text-gray-700 font-nunitoRegular">
           Service - {data?.service}
         </Text>
         <View className="flex flex-row items-center gap-x-3 mt-7">
           <MingNurseIcon />
-          <Text className="font-interRegular">Exp: {data?.experience}</Text>
+          <Text className="font-nunitoRegular">Exp: {data?.experience}</Text>
         </View>
       </View>
       <View>
         <TouchableOpacity className="bg-primary p-2 px-3 rounded-full">
           <Text
-            className={`text-white font-interRegular text-center ${Platform.OS === "ios" && "text-sm"}`}
+            className={`text-white font-nunitoRegular text-center ${Platform.OS === "ios" && "text-sm"}`}
           >
             {data?.timeSlot}
           </Text>
@@ -52,7 +52,7 @@ export const TodayBookingCard = ({ data }) => {
               setImage(data?.nurseImage);
             }}
           >
-            <Text className=" font-interRegular text-center underline text-black">
+            <Text className=" font-nunitoRegular text-center underline text-black">
               CheckIn-{data?.checkInOtp}
             </Text>
           </TouchableOpacity>
@@ -66,7 +66,7 @@ export const TodayBookingCard = ({ data }) => {
             }}
             // disabled={data?.checkOutOtp === undefined}
           >
-            <Text className=" font-interRegular text-center underline text-black">
+            <Text className=" font-nunitoRegular text-center underline text-black">
               Checkout
             </Text>
           </TouchableOpacity>
@@ -79,7 +79,7 @@ export const TodayBookingCard = ({ data }) => {
             onPress={() => Linking.openURL(`tel:${data?.phone}`)}
           >
             <Text
-              className={`text-primary font-interRegular ${Platform.OS === "ios" && "text-md"}`}
+              className={`text-primary font-nunitoRegular ${Platform.OS === "ios" && "text-md"}`}
             >
               +91{data?.phone}
             </Text>

@@ -15,12 +15,12 @@ const NoSubscriptionState = ({ onExplorePressed }) => {
       </View>
 
       {/* Main Message */}
-      <Text className="font-interBold text-xl text-gray-900 text-center mb-3">
+      <Text className="font-nunitoBold text-xl text-gray-900 text-center mb-3">
         No Active Subscription
       </Text>
 
       {/* Description */}
-      <Text className="font-interRegular text-gray-600 text-center text-base leading-6 mb-8">
+      <Text className="font-nunitoRegular text-gray-600 text-center text-base leading-6 mb-8">
         You don't have any active subscriptions yet. Explore our plans to find
         the perfect fit for your needs.
       </Text>
@@ -30,7 +30,7 @@ const NoSubscriptionState = ({ onExplorePressed }) => {
         className="bg-primary px-8 py-4 rounded-lg"
         onPress={onExplorePressed}
       >
-        <Text className="font-interMedium text-white text-base">
+        <Text className="font-nunitoMedium text-white text-base">
           Explore Plans
         </Text>
       </TouchableOpacity>
@@ -64,11 +64,11 @@ export default function Subscriptiondeatils() {
       {/* Show loading state if needed */}
       {isLoading ? (
         <View className="flex-1 justify-center items-center py-12">
-          <Text className="font-interMedium text-gray-600">Loading...</Text>
+          <Text className="font-nunitoMedium text-gray-600">Loading...</Text>
         </View>
       ) : hasSubscriptions ? (
         <>
-          <Text className="m-3 p-2 font-interMedium text-[15px]">
+          <Text className="m-3 p-2 font-nunitoMedium text-[15px]">
             Current Plan
           </Text>
           {subscriptions.map((item, index) => (

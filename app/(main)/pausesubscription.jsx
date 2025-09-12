@@ -2,14 +2,14 @@ import { Entypo, FontAwesome5, Ionicons } from "@expo/vector-icons";
 import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import {
-  KeyboardAvoidingView,
-  Modal,
-  Platform,
-  ScrollView,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  View,
+    KeyboardAvoidingView,
+    Modal,
+    Platform,
+    ScrollView,
+    Text,
+    TextInput,
+    TouchableOpacity,
+    View,
 } from "react-native";
 import { Calendar } from "react-native-calendars";
 import CustomHeader from "../../components/customHeader";
@@ -108,7 +108,7 @@ export default function Pausesubscription() {
               maiores corporis quod dolorum eius, cumque repudiandae, ipsa
               minus! Ipsam, consectetur incidunt. Id?
             </Text>
-            <Text className="font-interMedium text-[15px] my-3">
+            <Text className="font-nunitoMedium text-[15px] my-3">
               Select upto 3 dates
             </Text>
             <View className="flex flex-row items-center justify-between gap-x-4">
@@ -133,7 +133,7 @@ export default function Pausesubscription() {
                   }
                 }}
               >
-                <Text className="text-white font-interMedium">Add</Text>
+                <Text className="text-white font-nunitoMedium">Add</Text>
               </TouchableOpacity>
             </View>
             <View className="mt-5">
@@ -159,7 +159,7 @@ export default function Pausesubscription() {
                   );
                 })}
             </View>
-            <Text className="font-interMedium text-[15px] my-3">
+            <Text className="font-nunitoMedium text-[15px] my-3">
               Reason for pause
             </Text>
             <View className="bg-white p-2 mt-2 rounded-lg">

@@ -52,18 +52,18 @@ export default function Subscriptiondetailscard({ previous = false, data }) {
         style={{ flex: 1 }}
       >
         <View className="bg-[#ECEEFF] p-3 rounded-md px-7 flex-1">
-          <Text className="font-interMedium text-[14px]">
+          <Text className="font-nunitoMedium text-[14px]">
             {data?.daysLeft} days
           </Text>
-          <Text className="font-interMedium">Until next renewal</Text>
-          <Text className="text-[14px] font-interMedium mt-7">
+          <Text className="font-nunitoMedium">Until next renewal</Text>
+          <Text className="text-[14px] font-nunitoMedium mt-7">
             Remaining Days
           </Text>
           <Text className="text-[11px]"></Text>
         </View>
 
         <View className="bg-[#ECEEFF] p-3 rounded-md px-7 flex-1">
-          <Text className="font-interMedium text-[14px]">
+          <Text className="font-nunitoMedium text-[14px]">
             {data?.daysPaused === 0
               ? 3
               : data?.daysPaused === 1
@@ -73,14 +73,14 @@ export default function Subscriptiondetailscard({ previous = false, data }) {
                   : 0}{" "}
             left
           </Text>
-          <Text className="font-interMedium">Until next renewal</Text>
+          <Text className="font-nunitoMedium">Until next renewal</Text>
           {data?.pauseRanges?.length > 0 ? (
             <View className="mt-7">
-              <Text className="text-[14px] font-interMedium">Pause Days:</Text>
+              <Text className="text-[14px] font-nunitoMedium">Pause Days:</Text>
               <Text className="text-[11px]">{data.pauseRanges.join(",")}</Text>
             </View>
           ) : (
-            <Text className="mt-12 font-interMedium">No Pause dates</Text>
+            <Text className="mt-12 font-nunitoMedium">No Pause dates</Text>
           )}
         </View>
       </View>

@@ -18,7 +18,7 @@ export default function InputControl({
 }) {
   return (
     <View style={{ marginVertical: 8 }} className="px-4">
-      <Text className="font-interMedium text-[14px] mb-2">
+      <Text className="font-nunitoMedium text-[14px] mb-2">
         {lableName} {important && "*"}
       </Text>
       <TextInput

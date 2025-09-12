@@ -1,12 +1,12 @@
 import { FontAwesome, Ionicons } from "@expo/vector-icons";
 import { useEffect, useState } from "react";
 import {
-  Modal,
-  Platform,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  View,
+    Modal,
+    Platform,
+    Text,
+    TextInput,
+    TouchableOpacity,
+    View,
 } from "react-native";
 import { Calendar } from "react-native-calendars";
 
@@ -76,7 +76,7 @@ export default function CustomDateandAge({
   return (
     <View className="m-3 flex-1 flex-row gap-x-3 items-center -mb-1">
       <View className="flex-1">
-        <Text className="font-interMedium text-[14px]">Date of Birth *</Text>
+        <Text className="font-nunitoMedium text-[14px]">Date of Birth *</Text>
         <TouchableOpacity
           className="bg-white p-3 mt-2 rounded-lg flex flex-row items-center gap-x-2"
           onPress={() => setIsCalendarVisible(true)}
@@ -94,7 +94,7 @@ export default function CustomDateandAge({
       </View>
 
       <View className="flex-1">
-        <Text className="font-interMedium text-[14px]">Age *</Text>
+        <Text className="font-nunitoMedium text-[14px]">Age *</Text>
         <View
           className="bg-white p-1 mt-2 px-3 rounded-lg flex flex-row items-center gap-x-2"
           style={{

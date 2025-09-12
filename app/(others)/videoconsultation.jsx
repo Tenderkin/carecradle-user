@@ -105,7 +105,7 @@ export default function Videoconsultation() {
     <ScrollView className="flex-1 bg-background p-3">
       <CustomHeader title={"Scheduled Video Consultantion"} />
       <View className="p-3 m-3">
-        <Text className="font-interMedium text-[18px]">Select Date</Text>
+        <Text className="font-nunitoMedium text-[18px]">Select Date</Text>
         <TouchableOpacity
           onPress={openCalendar}
           className="flex flex-row justify-between p-3 border-gray-700 border-[1px] my-3 rounded-lg"
@@ -116,7 +116,7 @@ export default function Videoconsultation() {
         <Text className="text-[#454545] text-sm">
           * Video Consultation will be for 45 min.
         </Text>
-        <Text className="font-interMedium text-[18px] mt-7">Select Time</Text>
+        <Text className="font-nunitoMedium text-[18px] mt-7">Select Time</Text>
         <View className="flex-1 flex-row flex-wrap justify-start items-center gap-x-2 p-3 ">
           {slotsForDate.length > 0 ? (
             slotsForDate.map((item, index) => {

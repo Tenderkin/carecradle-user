@@ -251,8 +251,8 @@ const NotifyCard = ({ data, onDelete }) => {
         >
           <CalenderIcon />
           <View className="flex-1">
-            <Text className="font-interMedium mb-1">{data?.title}</Text>
-            <Text className="font-interRegular text-[13px]">{data?.body}</Text>
+            <Text className="font-nunitoMedium mb-1">{data?.title}</Text>
+            <Text className="font-nunitoRegular text-[13px]">{data?.body}</Text>
             <View className="flex flex-row items-center gap-x-1 my-1 mt-2">
               <Text className="">
                 {formatNotificationDateTime(data?.createdAt)}
@@ -273,10 +273,10 @@ const EmptyNotifications = () => (
     <View className="bg-gray-100 w-16 h-16 rounded-full items-center justify-center mb-4">
       <Text className="text-gray-500 text-2xl font-bold">!</Text>
     </View>
-    <Text className="text-gray-800 font-bold text-lg text-center">
+    <Text className="text-gray-800 font-nunitoBold text-lg text-center">
       No Notifications
     </Text>
-    <Text className="text-gray-500 text-center mt-2">
+    <Text className="font-nunitoRegular text-gray-500 text-center mt-2">
       You don't have any notifications at the moment. We'll notify you when
       something new arrives.
     </Text>

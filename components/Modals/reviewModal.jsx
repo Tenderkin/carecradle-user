@@ -2,16 +2,16 @@ import RadioButtonGroup, { RadioButtonItem } from "expo-radio-button";
 import { router } from "expo-router";
 import { useState } from "react";
 import {
-  Dimensions,
-  Image,
-  Modal,
-  Platform,
-  Pressable,
-  ScrollView,
-  Text,
-  TextInput,
-  TouchableOpacity,
-  View,
+    Dimensions,
+    Image,
+    Modal,
+    Platform,
+    Pressable,
+    ScrollView,
+    Text,
+    TextInput,
+    TouchableOpacity,
+    View,
 } from "react-native";
 import { RadioButton } from "react-native-paper";
 import StarIcon from "../../assets/svgs/starIcon";
@@ -107,7 +107,7 @@ export default function NurseReviewModal({
                     />
                     <View className="">
                       <Text
-                        className="text-[15px] font-interMedium flex-wrap"
+                        className="text-[15px] font-nunitoMedium flex-wrap"
                         numberOfLines={1} // 👈 limit to 1 line
                         ellipsizeMode="tail"
                       >
@@ -128,7 +128,7 @@ export default function NurseReviewModal({
                     </View>
                   </View>
                   <View>
-                    <Text className="text-[#4F4F4F] font-interMedium text-[14px]">
+                    <Text className="text-[#4F4F4F] font-nunitoMedium text-[14px]">
                       Check Out OTP:
                     </Text>
                     <Text
@@ -213,7 +213,7 @@ export default function NurseReviewModal({
                     </View>
                   )}
                   <View className="my-4">
-                    <Text className="text-[15px] font-interMedium">
+                    <Text className="text-[15px] font-nunitoMedium">
                       Please Specify Here{" "}
                       {reason === "Other (please specify)" && "*"}
                     </Text>

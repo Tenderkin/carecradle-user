@@ -10,9 +10,9 @@ import { useErrModal } from "../../context/errormodalcontext";
 import { useMutationEffect } from "../../hooks/ApiHook";
 import { useCustomMutation } from "../../hooks/customMutation";
 import {
-  AllSlotsApi,
-  SubscriptionStatusApi,
-  UpdateSlotApi,
+    AllSlotsApi,
+    SubscriptionStatusApi,
+    UpdateSlotApi,
 } from "../../services/calls";
 
 export default function Updateslot() {
@@ -84,7 +84,7 @@ export default function Updateslot() {
         days={subdetails?.daysLeft + " days left"}
         packagename={subdetails?.carePackage}
       />
-      <Text className="m-2 px-6 text-sm font-interMedium">
+      <Text className="m-2 px-6 text-sm font-nunitoMedium">
         *Heads up! You’re allowed to update your slots up to 2 times only.
       </Text>
       <AllTimeSlots
