@@ -8,7 +8,6 @@ import {
   Platform,
   ScrollView,
   Text,
-  TouchableOpacity,
   View,
 } from "react-native";
 import Custombutton from "../../components/custombutton";
@@ -18,6 +17,7 @@ import images from "../../constants/images";
 import { VerifyOtp } from "../../constants/validations";
 import { useAuth } from "../../context/authContext";
 import useCustomToast from "../../helpers/customTost";
+import Timer from "../../helpers/otptimmer";
 import { useMutationEffect } from "../../hooks/ApiHook";
 import { useCustomMutation } from "../../hooks/customMutation";
 import { OTPVerificationApi, ResendOTPApi } from "../../services/calls";
@@ -28,6 +28,7 @@ export default function Verification() {
   const [codes, setCodes] = useState(Array(4).fill(""));
   const { HandleLogin } = useAuth();
   const [errorMessages, setErrorMessages] = useState();
+  const [seconds, setSeconds] = useState(10);
   const refs = [
     useRef(null),
     useRef(null),
@@ -208,23 +209,15 @@ export default function Verification() {
               loading={OTPMutation?.isPending}
             />
           </View>
-          {isDisabled ? (
-            <View className="self-center my-3">
-              <Text className="text-[13px] text-[#4F4F4F]">{timer} sec</Text>
-            </View>
-          ) : (
-            <View className="self-center my-3">
-              <TouchableOpacity
-                onPress={() => {
-                  ResendMutation.mutate();
-                }}
-              >
-                <Text className="text-[#4F4F4F] text-[14px] text-center my-4">
-                  Resend OTP
-                </Text>
-              </TouchableOpacity>
-            </View>
-          )}
+
+          <Timer
+            seconds={seconds}
+            setSeconds={setSeconds}
+            duration={10}
+            handleResendOTP={() => {
+              ResendMutation.mutate();
+            }}
+          />
         </ScrollView>
       </KeyboardAvoidingView>
     </View>

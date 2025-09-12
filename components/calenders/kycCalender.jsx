@@ -20,7 +20,10 @@ const CustomCalendar = ({ setSelectedKYCDate }) => {
   const maxDateStr = maxDateObj.toISOString().split("T")[0];
 
   const onDayPress = (day) => {
-    setSelectedDate(day.dateString);
+    const [year, month, dayOfMonth] = day.dateString.split("-");
+    const formattedDate = `${dayOfMonth}/${month}/${year.slice(2)}`;
+
+    setSelectedDate(formattedDate);
     setSelectedKYCDate(day.dateString);
   };
 
@@ -44,7 +47,7 @@ const CustomCalendar = ({ setSelectedKYCDate }) => {
         >
           <Ionicons name="calendar-clear" size={24} color="black" />
           <Text className="text-[15px] ">
-            {selectedDate ? selectedDate : "yyyy/mm/dd"}
+            {selectedDate ? selectedDate : "dd/mm/yyyy"}
           </Text>
         </View>
       </View>

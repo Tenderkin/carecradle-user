@@ -15,6 +15,8 @@ module.exports = {
         interMedium: ["interMedium"],
         interRegular: ["inter"],
         interSemiBold: ["interSemiBold"],
+        arvoRegular: ["arvoRegular"],
+        InterBold: ["InterBold"],
       },
     },
   },

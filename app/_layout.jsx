@@ -27,6 +27,8 @@ export default function RootLayout() {
     inter: require("../assets/fonts/Inter_18pt-Regular.ttf"),
     interMedium: require("../assets/fonts/Inter_18pt-Medium.ttf"),
     interSemiBold: require("../assets/fonts/Inter_18pt-SemiBold.ttf"),
+    arvoRegular: require("../assets/fonts/Arvo-Regular.ttf"),
+    InterBold: require("../assets/fonts/Inter_18pt-Bold.ttf"),
   });
   useEffect(() => {
     async function Check() {

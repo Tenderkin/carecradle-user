@@ -51,7 +51,7 @@ export default function Onboarding() {
           top: 50,
           right: 30,
         }}
-        onPress={() => router.replace("/(auth)")}
+        onPress={handleLast}
       >
         <Text
           className="underline text-white text-[23px] font-interMedium"

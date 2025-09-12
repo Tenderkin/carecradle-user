@@ -62,8 +62,9 @@ export const KYCValidation = yup.object({
 
   aadhaarCard: yup
     .string()
-    .required("Aadhaar card is required")
-    .matches(/^[0-9]{12}$/, "Aadhaar card must be a 12-digit number"),
+    .required("Aadhaar/PAN card is required")
+    .min(10, "Aadhaar/PAN card should be at least 10 characters")
+    .max(12, "Aadhaar/PAN card should be at most 12 characters"),
   address: yup.string().required("Address is required"),
   emailID: yup
     .string()

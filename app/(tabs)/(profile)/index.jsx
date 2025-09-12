@@ -195,7 +195,7 @@ export default function Index() {
                 Linking.openURL("https://analogueitsolutions.com/")
               }
             >
-              <Text className="text-sm font-arvo text-primary underline pt-1 self-center">
+              <Text className="text-sm font-arvoRegular text-primary underline pt-1 self-center">
                 &#169;Analogue IT Solutions
               </Text>
             </TouchableOpacity>

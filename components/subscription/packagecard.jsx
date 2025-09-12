@@ -40,38 +40,67 @@ export const PackageCard = ({
           className="w-10 h-10"
         />
       </View>
-      <Text className="font-bold text-[17px] text-center">{data?.name}</Text>
+      <Text
+        className="font-InterBold text-[17px] text-center"
+        style={{
+          fontFamily: "InterBold",
+        }}
+      >
+        {data?.name}
+      </Text>
       <View className="text-center my-2 flex flex-row justify-center items-center gap-x-2">
-        <Text className="font-bold">₹{data?.price}</Text>
-        <Text className="line-through">₹{data?.originalPrice}</Text>
+        <Text className="font-interSemiBold">₹{data?.price}</Text>
+        <Text className="line-through font-interRegular">
+          ₹{data?.originalPrice}
+        </Text>
       </View>
-      <Text className="text-center text-[12px]">per month</Text>
+      <Text className="text-center text-[12px] font-interMedium">
+        per month
+      </Text>
       <View className="self-center border border-primary p-2 rounded-xl my-3 px-7">
-        <Text className="text-primary text-center font-semibold">
+        <Text
+          className="text-primary text-center font-InterBold"
+          style={{
+            fontFamily: "InterBold",
+          }}
+        >
           {data?.duration} Hours Daily
         </Text>
       </View>
-      <Text className="text-center px-10 text-[#252525]">
+      <Text className="text-center px-10 text-[#252525] font-interMedium">
         {data?.description}
       </Text>
-      <Text className="font-semibold px-6 my-2 text-[15px] mb-2">
+      <Text
+        className="font-InterBold px-6 my-2 text-[15px] mb-2"
+        style={{
+          fontFamily: "InterBold",
+        }}
+      >
         Available Time slots
       </Text>
-      <View className="flex flex-row flex-wrap  justify-center items-start gap-x-5 my-3">
+      <View className="flex flex-row flex-wrap  justify-center items-start gap-x-5 mt-3">
         {data?.timeSlots.map((slot, index) => (
-          <Text key={index} className="text-[#252525] mb-6">
+          <Text key={index} className="text-[#252525] mb-6 font-interRegular">
             {slot}
           </Text>
         ))}
       </View>
-      <Text className="font-semibold px-6 my-2 text-[15px] mb-2">
+      <Text
+        className="font-InterBold px-6  text-[15px] mb-2"
+        style={{
+          fontFamily: "InterBold",
+        }}
+      >
         Key features
       </Text>
       <View className="px-7">
         {visibleFeatures.map((item, index) => (
-          <Text key={index} className="text-[#252525] text-[14px] mb-1">
-            <Entypo name="dot-single" size={20} color="black" /> {item}
-          </Text>
+          <View key={index} className="flex flex-row items-center mb-1">
+            <Entypo name="dot-single" size={20} color="black" />
+            <Text className="text-[#252525] text-[14px] mb-1 font-interRegular">
+              {item}
+            </Text>
+          </View>
         ))}
       </View>
       {features.length > 3 && (

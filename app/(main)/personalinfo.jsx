@@ -178,8 +178,8 @@ export default function Index() {
               value={values.address}
               onChangeText={(text) => setFieldValue("address", text)}
               error={errors.address}
-              multiline={true}
-              // numberofline={4}
+              multiline={Platform.OS === "ios" && true}
+              numberofline={Platform.OS === "ios" && 4}
             />
             <InputControl
               lableName="Email ID"

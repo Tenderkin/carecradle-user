@@ -18,8 +18,8 @@ import {
 } from "react-native-copilot";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import BodyBata1 from "../../../assets/svgs/bd1";
-import UpdateSlot1 from "../../../assets/svgs/Frame1";
 import VerifiedIcon from "../../../assets/svgs/verified";
+import Homesectioncard from "../../../components/cards/homesectioncard";
 import { ActiveSubscriptionCard } from "../../../components/home/activesubscription";
 import HomeCarousel from "../../../components/home/banners";
 import { FreeTrailCard } from "../../../components/home/freetrailcard";
@@ -208,11 +208,19 @@ function HomeScreen() {
         {KYCStatusdata?.data?.message !== "Your KYC is Verified" && (
           <KYCStatus />
         )}
-        <View className="flex flex-row items-center justify-between px-10 mb-6 relative">
+        <View
+          className="flex flex-row items-center justify-center gap-x-4 mb-6 relative"
+          style={{
+            marginLeft: -10,
+          }}
+        >
           <CopilotStep text="Register your baby data" order={1} name="hello">
             <CopilotText style={{ fontSize: 18, marginBottom: 20 }}>
               <TouchableOpacity
                 className="flex-1 shadow-lg  self-center"
+                style={{
+                  width: width * 0.4,
+                }}
                 onPress={() => {
                   if (profileData?.babiesCount === 0) {
                     router.navigate("/editbabydata");
@@ -232,9 +240,30 @@ function HomeScreen() {
             <CopilotText style={{ fontSize: 18, marginBottom: 20 }}>
               <TouchableOpacity
                 className="flex-1 shadow-lg"
-                onPress={() => router.navigate("/usermasterdata")}
+                onPress={() => {
+                  if (subscriptionstatus?.data?.subscriptions.length > 0) {
+                    router.navigate("/usermasterdata");
+                  } else {
+                    router.replace("/(subscription)");
+                  }
+                }}
+                style={{
+                  width: width * 0.35,
+                }}
               >
-                <UpdateSlot1 />
+                {/* <UpdateSlot1 /> */}
+                <Homesectioncard
+                  title={
+                    subscriptionstatus?.data?.subscriptions.length > 0
+                      ? "Update Slot"
+                      : "Subscriptions"
+                  }
+                  subtitle={
+                    subscriptionstatus?.data?.subscriptions.length > 0
+                      ? "Care Packages"
+                      : "Take subscription"
+                  }
+                />
               </TouchableOpacity>
             </CopilotText>
           </CopilotStep>

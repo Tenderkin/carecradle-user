@@ -6,6 +6,7 @@ import logo from "../assets/images/logo.png";
 import activesub from "../assets/images/main/activesub.png";
 import BodyData from "../assets/images/main/bd.png";
 import frame from "../assets/images/main/frame.png";
+import homesection from "../assets/images/main/homesection.png";
 import nursereview from "../assets/images/main/nursereview.png";
 import onboard from "../assets/images/main/onboarding.png";
 import packageframe from "../assets/images/main/packageframe.png";
@@ -39,4 +40,5 @@ export default {
   loading1,
   video,
   logo,
+  homesection,
 };

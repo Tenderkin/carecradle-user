@@ -14,6 +14,7 @@ export default function InputControl({
   disabled = false,
   icon = <FontAwesome5 name="user-alt" size={15} color="black" />,
   multiline = false,
+  numberofline = { numberofline },
 }) {
   return (
     <View style={{ marginVertical: 8 }} className="px-4">
@@ -42,6 +43,8 @@ export default function InputControl({
         mode="outlined"
         disabled={disabled}
         maxLength={maxLength}
+        multiline={multiline}
+        numberofline={numberofline}
         keyboardType={keyboardType}
         left={<TextInput.Icon size={18} icon={() => icon} />}
       />
