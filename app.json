@@ -36,7 +36,7 @@
       "googleServicesFile": "./google-services.json",
       "config": {
         "googleMaps": {
-          "apiKey": "process.env.GOOGLE_MAPS_API_KEY_ANDROID"
+          "apiKey": "AIzaSyDH80SrnSb-5sJcQHbuuAGQWA8PU6PVKsM"
         }
       }
     },
@@ -46,6 +46,14 @@
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true
+          }
+        }
+      ],
       "expo-router",
       [
         "expo-splash-screen",
