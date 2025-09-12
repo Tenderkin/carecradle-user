@@ -3,17 +3,16 @@ import { useFormik } from "formik";
 import { useEffect, useRef, useState } from "react";
 import {
   Dimensions,
-  Image,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
   Text,
   View,
 } from "react-native";
+import VerifyOTPIcon from "../../assets/svgs/verify";
 import Custombutton from "../../components/custombutton";
 import Customheader from "../../components/customHeader";
 import OTPinput from "../../components/customOTP";
-import images from "../../constants/images";
 import { VerifyOtp } from "../../constants/validations";
 import { useAuth } from "../../context/authContext";
 import useCustomToast from "../../helpers/customTost";
@@ -28,7 +27,7 @@ export default function Verification() {
   const [codes, setCodes] = useState(Array(4).fill(""));
   const { HandleLogin } = useAuth();
   const [errorMessages, setErrorMessages] = useState();
-  const [seconds, setSeconds] = useState(10);
+  const [seconds, setSeconds] = useState(60);
   const refs = [
     useRef(null),
     useRef(null),
@@ -168,14 +167,15 @@ export default function Verification() {
           keyboardShouldPersistTaps="handled"
         >
           <View
-            style={{ width: width * 0.76, height: width * 0.56 }}
+            // style={{ width: width * 0.76, height: width * 0.56 }}
             className="self-center"
           >
-            <Image
+            {/* <Image
               source={images.verify}
               resizeMode="cover"
               className="w-full h-full"
-            />
+            /> */}
+            <VerifyOTPIcon />
           </View>
           <View className="self-center mt-9">
             <Text className="font-interMedium text-[28px] text-black">

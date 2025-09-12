@@ -2,6 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { useErrModal } from "../context/errormodalcontext";
 import {
+  AllBannersApi,
   GetTodayBookingsApi,
   GetVideoSessionsApi,
   GetYogaSessionsApi,
@@ -13,6 +14,11 @@ import {
 export function useDashboardData() {
   const { showError } = useErrModal();
   const [showLoading, setShowLoading] = useState(false);
+
+  const { data: banners } = useQuery({
+    queryKey: ["AllBanners"],
+    queryFn: AllBannersApi,
+  });
   const { data: KYCStatusdata, refetch: KYCrefetch } = useQuery({
     queryKey: ["KYCstatus"],
     queryFn: KYCStatusApi,
@@ -106,5 +112,6 @@ export function useDashboardData() {
     refetchRemainderDays,
     showLoading,
     RefetchHome,
+    banners,
   };
 }

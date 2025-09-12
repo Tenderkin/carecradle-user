@@ -5,7 +5,6 @@ import { useFormik } from "formik";
 import { useCallback, useState } from "react";
 import {
   Dimensions,
-  Image,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
@@ -14,8 +13,8 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
+import MomBabyIcon from "../../assets/svgs/mom baby";
 import Custombutton from "../../components/custombutton";
-import images from "../../constants/images";
 import { LoginInYup } from "../../constants/validations";
 import useCustomToast from "../../helpers/customTost";
 import { useMutationEffect } from "../../hooks/ApiHook";
@@ -96,7 +95,7 @@ export default function Index() {
       },
     });
   return (
-    <View className="flex-1 justify-center ">
+    <View className="flex-1 justify-center bg-background">
       <KeyboardAvoidingView
         style={{ flex: 1 }}
         behavior={Platform.OS === "ios" ? "padding" : "padding"}
@@ -107,14 +106,15 @@ export default function Index() {
           keyboardShouldPersistTaps="handled"
         >
           <View
-            style={{ width: width * 0.76, height: width * 0.56 }}
+            // style={{ width: width * 0.76, height: width * 0.56 }}
             className="self-center"
           >
-            <Image
+            {/* <Image
               source={images.mombaby}
               resizeMode="cover"
               className="w-full h-full"
-            />
+            /> */}
+            <MomBabyIcon />
           </View>
           {/* <KeyboardAvoidingView
         style={{ flex: 1 }}
