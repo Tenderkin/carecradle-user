@@ -80,6 +80,7 @@ function HomeScreen() {
           "Our Security Person Will be there to verify your kyc.", // description
           () => {
             setTourShown(true);
+            start();
           }, // event when pressing Yes,
           "Ok",
           false
@@ -99,7 +100,7 @@ function HomeScreen() {
       if (isActive && res === null && tourShown && message === "KYC") {
         setTimeout(() => {
           console.log("🚀 Copilot starting");
-          // start();
+          //
         }, 500); // small delay so steps are mounted
       }
     }

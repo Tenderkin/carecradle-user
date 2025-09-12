@@ -160,7 +160,7 @@ export default function Index() {
               important={true}
               value={values.aadhaarCard}
               onChangeText={(text) => setFieldValue("aadhaarCard", text)}
-              keyboardType="number-pad"
+              // keyboardType="number-pad"
               maxLength={12}
               error={errors.aadhaarCard}
             />
