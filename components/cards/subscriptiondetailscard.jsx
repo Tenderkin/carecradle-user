@@ -3,6 +3,16 @@ import { Text, TouchableOpacity, View } from "react-native";
 import BabyIcon from "../../assets/svgs/baby";
 import Custombutton from "../custombutton";
 
+function isSubscriptionStarted(dateString) {
+  const inputDate = new Date(dateString);
+  const today = new Date();
+
+  inputDate.setHours(0, 0, 0, 0); // normalize input date
+  today.setHours(0, 0, 0, 0); // normalize today
+
+  return inputDate <= today;
+}
+
 export default function Subscriptiondetailscard({ previous = false, data }) {
   console.log("susbcription details", data);
   return (
@@ -75,39 +85,41 @@ export default function Subscriptiondetailscard({ previous = false, data }) {
         </View>
       </View>
 
-      {!previous && data?.isTrial === false && (
-        <View className="flex flex-row items-center gap-x-3 justify-center mt-4">
-          <TouchableOpacity
-            className={`border border-[#5F47FF] rounded-lg p-3 flex-1 ${data?.pauseButton ? "" : "opacity-50"}`}
-            disabled={!data?.pauseButton}
-            onPress={() => {
-              router.navigate({
-                pathname: "/pausesubscription",
-                params: { id: data?.subscriptionId },
-              });
-            }}
-          >
-            <Text className="text-[#5F47FF] text-center">
-              Pause Subscription
-            </Text>
-          </TouchableOpacity>
-          <Custombutton
-            label={"Video Consultation"}
-            // onPress={handleSubmit}
-            onPress={() =>
-              router.navigate({
-                pathname: "/videoconsultation",
-                params: {
-                  subscriptionId: data?.subscriptionId,
-                  babyId: data?.babyId,
-                },
-              })
-            }
-            buttonstyles={"flex-1"}
-            textstyle={"font-bold text-white"}
-          />
-        </View>
-      )}
+      {!previous &&
+        data?.isTrial === false &&
+        isSubscriptionStarted(data?.startDate) && (
+          <View className="flex flex-row items-center gap-x-3 justify-center mt-4">
+            <TouchableOpacity
+              className={`border border-[#5F47FF] rounded-lg p-3 flex-1 ${data?.pauseButton ? "" : "opacity-50"}`}
+              disabled={!data?.pauseButton}
+              onPress={() => {
+                router.navigate({
+                  pathname: "/pausesubscription",
+                  params: { id: data?.subscriptionId },
+                });
+              }}
+            >
+              <Text className="text-[#5F47FF] text-center">
+                Pause Subscription
+              </Text>
+            </TouchableOpacity>
+            <Custombutton
+              label={"Video Consultation"}
+              // onPress={handleSubmit}
+              onPress={() =>
+                router.navigate({
+                  pathname: "/videoconsultation",
+                  params: {
+                    subscriptionId: data?.subscriptionId,
+                    babyId: data?.babyId,
+                  },
+                })
+              }
+              buttonstyles={"flex-1"}
+              textstyle={"font-bold text-white"}
+            />
+          </View>
+        )}
       {previous && (
         <Text className="text-[#252525]">Date: June 13th, 2025</Text>
       )}
