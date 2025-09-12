@@ -101,6 +101,7 @@ export default function Index() {
                 className="w-full h-full relative "
                 resizeMode="cover"
               />
+              {/* <ProfileFrameIcon  /> */}
               <View className="absolute " style={{ top: 18, left: 18 }}>
                 <Text className="font-nunitoMedium text-[14px]">My</Text>
                 <Text className="font-nunitoMedium text-[14px]">

@@ -80,7 +80,14 @@ export const PackageCard = ({
       </Text>
       <View className="flex flex-row flex-wrap  justify-center items-start gap-x-5 mt-3">
         {data?.timeSlots.map((slot, index) => (
-          <Text key={index} className="text-[#252525] mb-6 font-nunitoRegular">
+          <Text
+            key={index}
+            className="text-[#252525] mb-6 font-nunitoRegular border p-2 rounded-xl border-gray-600"
+            style={{
+              borderWidth: 0.6,
+              borderColor: "#5F47FF",
+            }}
+          >
             {slot}
           </Text>
         ))}

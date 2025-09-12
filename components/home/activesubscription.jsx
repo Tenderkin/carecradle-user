@@ -28,6 +28,7 @@ function isFutureDate(dateString) {
   return inputDate > today;
 }
 export const ActiveSubscriptionCard = ({ data }) => {
+  console.log("active subscription");
   const { storePackageData } = useSubContext();
   console.log("isFutureDate", isFutureDate(data?.startDate));
   const { ShowGlobalModal } = useModal();
@@ -69,7 +70,7 @@ export const ActiveSubscriptionCard = ({ data }) => {
         className="self-center"
         style={{
           width: width - 50,
-          height: isFutureDate(data?.startDate) ? width * 0.55 : width * 0.5,
+          height: isFutureDate(data?.startDate) ? width * 0.6 : width * 0.5,
         }}
       >
         <Image
@@ -160,7 +161,7 @@ export const ActiveSubscriptionCard = ({ data }) => {
                 </Text>
               </TouchableOpacity>
             </View>
-            {!data?.canUpdateNurseVisit && (
+            {data?.canUpdateNurseVisit && (
               <TouchableOpacity
                 className="border border-[#EF8323] rounded-lg p-2 my-2 "
                 style={{
