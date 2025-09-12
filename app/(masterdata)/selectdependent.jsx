@@ -3,11 +3,11 @@ import RadioButtonGroup, { RadioButtonItem } from "expo-radio-button";
 import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import {
-    Platform,
-    ScrollView,
-    Text,
-    TouchableOpacity,
-    View,
+  Platform,
+  ScrollView,
+  Text,
+  TouchableOpacity,
+  View,
 } from "react-native";
 import { RadioButton } from "react-native-paper";
 import Selectbabycard from "../../components/cards/selectbabycard";
@@ -78,7 +78,18 @@ export default function Selectdependent() {
               <RadioButtonItem
                 value={"Select from user master data."}
                 style={{ width: 16, height: 16, borderRadius: 50 }}
-                label={"Select from user master data."} // simple
+                // label={"Select from user master data."} // simple
+                label={
+                  <Text
+                    style={{
+                      fontFamily: "nunitoMedium",
+                      fontSize: 13,
+                      color: "#000",
+                    }}
+                  >
+                    Select from user master data.
+                  </Text>
+                }
                 radioStyle={{
                   width: 20,
                   height: 20,
@@ -126,7 +137,17 @@ export default function Selectdependent() {
               <RadioButtonItem
                 value={"Add new dependents."}
                 style={{ width: 16, height: 16, borderRadius: 50 }}
-                label={"Add new dependents."} // simple
+                label={
+                  <Text
+                    style={{
+                      fontFamily: "nunitoMedium",
+                      fontSize: 13,
+                      color: "#000",
+                    }}
+                  >
+                    Add new dependents.
+                  </Text>
+                }
                 radioStyle={{
                   width: 20,
                   height: 20,
@@ -158,7 +179,7 @@ export default function Selectdependent() {
             );
           })
         ) : (
-          <Text className="text-center py-3 font-medium text-primary">
+          <Text className="text-center py-3 font-nunitoMedium text-primary">
             You don’t have any babies added yet. Please add a baby to take a
             subscription.
           </Text>
@@ -170,10 +191,12 @@ export default function Selectdependent() {
           className="border border-[#5F47FF] rounded-lg p-3 flex-1"
           onPress={() => router.back()}
         >
-          <Text className="text-[#5F47FF] text-center">Cancel</Text>
+          <Text className="text-[#5F47FF] text-center font-nunitoRegular">
+            Cancel
+          </Text>
         </TouchableOpacity>
         <Custombutton
-          label={"continue"}
+          label={"Continue"}
           disable={data?.data?.babies.length === 0}
           onPress={() => {
             if (!selectBaby) {

@@ -25,13 +25,13 @@ export default function Subscriptiondetailscard({ previous = false, data }) {
     >
       <View className="flex flex-row justify-between items-start pt-5">
         <View>
-          <Text className="text-black text-[16px] font-bold">
+          <Text className="text-black text-[16px] font-nunitoBold">
             Care Plus Subscription
           </Text>
-          <Text className="text-[14px] my-2">
+          <Text className="text-[14px] my-2 font-nunitoMedium">
             {data?.hours} Hours daily care
           </Text>
-          <Text className="text-[14px] ">
+          <Text className="text-[14px] font-nunitoRegular">
             {data?.isTrial ? "Free Trail" : `₹${data?.price}/ Month`}
           </Text>
         </View>
@@ -42,7 +42,10 @@ export default function Subscriptiondetailscard({ previous = false, data }) {
             borderRadius: 50,
           }}
         >
-          <Text className="text-center text-white">
+          <Text
+            className="text-center text-white font-nunitoSemiBold
+          "
+          >
             {previous ? "Completed" : "Active"}
           </Text>
         </View>
@@ -132,7 +135,7 @@ export default function Subscriptiondetailscard({ previous = false, data }) {
         }}
       >
         <BabyIcon />
-        <Text>{data?.babyName}</Text>
+        <Text className="font-nunitoMedium">{data?.babyName}</Text>
       </View>
     </View>
   );

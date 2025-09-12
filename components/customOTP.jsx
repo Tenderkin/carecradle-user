@@ -1,4 +1,4 @@
-import { Platform, TextInput, View } from "react-native";
+import { TextInput, View } from "react-native";
 
 const OTPinput = ({ codes, refs, errorMessages, onChangeCode }) => {
   return (
@@ -9,9 +9,7 @@ const OTPinput = ({ codes, refs, errorMessages, onChangeCode }) => {
           autoComplete="one-time-code"
           enterKeyHint="next"
           keyboardType="numeric"
-          className={`text-[16px] ${
-            Platform.OS === "ios" ? "font-GeistRegular" : "font-GeistRegular"
-          } h-[55] w-[55] rounded-lg bg-[#f2f2f2] m-2 px-2 py-1 text-center border-[#e0e0e0] border focus:border-[#0A80FB] ${
+          className={`text-[16px] font-nunitoRegular  h-[55] w-[55] rounded-lg bg-[#f2f2f2] m-2 px-2 py-1 text-center border-[#e0e0e0] border focus:border-[#0A80FB] ${
             errorMessages !== undefined
               ? "border border-[#ef4444] text-[#ef4444]"
               : "text-[#000]"

@@ -50,7 +50,7 @@ export default function Usermasterdata() {
           })
         ) : (
           <View className="font-nunitoRegular flex-1 justify-center items-center">
-            <Text className="text-gray-500 text-lg">
+            <Text className="text-gray-500 text-lg font-nunitoSemiBold">
               Get started by adding your baby's profile
             </Text>
           </View>
@@ -69,7 +69,9 @@ export default function Usermasterdata() {
             className="border border-[#5F47FF] rounded-lg p-3 flex-1"
             onPress={() => router.navigate("/editbabydata")}
           >
-            <Text className="font-nunitoRegular text-[#5F47FF] text-center">Add New Member</Text>
+            <Text className="font-nunitoRegular text-[#5F47FF] text-center">
+              Add New Member
+            </Text>
           </TouchableOpacity>
           <Custombutton
             label={"Update Slot"}
@@ -94,7 +96,7 @@ export default function Usermasterdata() {
               });
             }}
             buttonstyles={`flex-1 ${allbabies?.data?.babies.length === 0 && "opacity-45"}`}
-            textstyle={"font-nunitoBold text-white"}
+            textstyle={"font-nunitoRegular text-white"}
           />
         </View>
       </ScrollView>

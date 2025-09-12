@@ -26,7 +26,7 @@ export default function Selectbabycard({ data, isselectBaby, setSelectbaby }) {
       <View className="absolute top-2 p-3">
         <BabyIcon />
         <Text
-          className={`${!isselectBaby ? "text-black" : "text-white"} text-[14px] pt-2 pb-5`}
+          className={`${!isselectBaby ? "text-black" : "text-white"} text-[14px] pt-2 pb-5 font-nunitoMedium`}
         >
           {data?.name}
         </Text>

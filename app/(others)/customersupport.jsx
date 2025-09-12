@@ -89,8 +89,12 @@ export default function Customersupport() {
                 <Text className="text-[16px] font-nunitoMedium">
                   {item.name}
                 </Text>
-                <Text className="my-1 text-primary">{item.value}</Text>
-                <Text className="text-[#5D5D5D]">{item.available}</Text>
+                <Text className="my-1 text-primary font-nunitoMedium">
+                  {item.value}
+                </Text>
+                <Text className="text-[#5D5D5D] font-nunitoMedium">
+                  {item.available}
+                </Text>
               </TouchableOpacity>
             );
           })}

@@ -2,13 +2,13 @@ import { useQuery } from "@tanstack/react-query";
 import { router } from "expo-router";
 import { useState } from "react";
 import {
-    Dimensions,
-    Image,
-    Modal,
-    Pressable,
-    Text,
-    TouchableOpacity,
-    View,
+  Dimensions,
+  Image,
+  Modal,
+  Pressable,
+  Text,
+  TouchableOpacity,
+  View,
 } from "react-native";
 import BabyIcon from "../../assets/svgs/baby";
 import images from "../../constants/images";
@@ -79,35 +79,41 @@ export const ActiveSubscriptionCard = ({ data }) => {
           resizeMode="cover"
         />
         <View className="absolute  left-3" style={{ top: 24 }}>
-          <Text className="font-nunitoMedium text-[16px]">
+          <Text className="font-nunitoMedium text-[16px] font-nunitoBold">
             Active Subscription
           </Text>
-          <Text className="py-2 text-[14px] text-gray-700">
+          <Text className="py-2 text-[14px] text-gray-700 font-nunitoMedium">
             {data?.carePackage}: {data?.hours} hrs
           </Text>
-          <Text className="pb-2 text-[13px] text-gray-700">
+          <Text className="pb-2 text-[13px] text-gray-700 font-nunitoMedium">
             Slot: {data?.timeSlot}{" "}
           </Text>
         </View>
         <View className="absolute top-2 right-3 flex flex-col items-end">
           {data?.daysPaused > 0 && (
             <TouchableOpacity onPress={() => setShoModal(true)}>
-              <Text className="text-[14px] underline">Days Paused</Text>
+              <Text className="text-[14px] underline font-nunitoRegular">
+                Days Paused
+              </Text>
             </TouchableOpacity>
           )}
           <View className="mt-4 flex flex-row gap-x-2">
             <View className="items-start">
-              <Text className="text-[#4225AE] font-bold">
+              <Text className="text-[#4225AE] font-bold font-nunitoMedium">
                 {data?.daysPaused}
               </Text>
               {}{" "}
               <TouchableOpacity>
-                <Text className="text-[12px]">days paused</Text>
+                <Text className="text-[12px] font-nunitoMedium">
+                  {data?.daysPaused > 1 ? "days" : "day"} paused
+                </Text>
               </TouchableOpacity>
             </View>
             <View className="items-start">
-              <Text className="text-[#4225AE] font-bold">{data?.daysLeft}</Text>
-              <Text className="text-[12px]">days left</Text>
+              <Text className="text-[#4225AE] font-bold font-nunitoMedium">
+                {data?.daysLeft}
+              </Text>
+              <Text className="text-[12px] font-nunitoMedium">days left</Text>
             </View>
           </View>
         </View>
@@ -258,7 +264,7 @@ export const ActiveSubscriptionCard = ({ data }) => {
         }}
       >
         <BabyIcon />
-        <Text>{data?.babyName}</Text>
+        <Text className="font-nunitoMedium">{data?.babyName}</Text>
       </View>
 
       <Modal

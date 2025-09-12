@@ -18,7 +18,7 @@ export default function Slotupdated() {
           className="self-center"
           resizeMode="cover"
         />
-        <Text className="text-center text-[#4F4F4F] text-lg my-3">
+        <Text className="text-center text-[#4F4F4F] text-lg my-3 font-nunitoRegular">
           It will be updated with in 48 hours.
         </Text>
         <CustomButton label="Back to Home" buttonstyles={"mt-20 mx-10"} />

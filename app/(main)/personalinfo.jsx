@@ -203,7 +203,7 @@ export default function Index() {
                   className="border border-[#5F47FF] rounded-lg p-3 flex-1"
                   onPress={() => resetForm()}
                 >
-                  <Text className="text-[#5F47FF] text-center">Clear</Text>
+                  <Text className="text-[#5F47FF] text-center ">Clear</Text>
                 </TouchableOpacity>
               )}
               <Custombutton
@@ -211,7 +211,7 @@ export default function Index() {
                 loading={AddProfile.isPending}
                 onPress={handleSubmit}
                 buttonstyles={"flex-1"}
-                textstyle={"font-bold text-white"}
+                textstyle={"font-nunitoBold text-white"}
               />
             </View>
           </ScrollView>

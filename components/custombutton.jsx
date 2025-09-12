@@ -11,14 +11,19 @@ export default function Custombutton({
 }) {
   return (
     <TouchableOpacity
-      className={`${!buttonColor && "bg-primary"} py-4 rounded-md ${buttonstyles} `}
+      className={`${!buttonColor && "bg-primary"} py-3 rounded-md ${buttonstyles} `}
       onPress={onPress}
       disabled={disable}
     >
       {loading ? (
         <ActivityIndicator color={"#ffff"} className="self-center" />
       ) : (
-        <Text className={`font-nunitoRegular text-center text-[14px] text-[#FEF2F2] ${textstyle}`}>
+        <Text
+          className={` text-center text-[14px] text-[#FEF2F2] ${textstyle}`}
+          style={{
+            fontFamily: "nunitoRegular",
+          }}
+        >
           {label}
         </Text>
       )}

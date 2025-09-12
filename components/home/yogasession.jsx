@@ -1,11 +1,11 @@
 import { Feather } from "@expo/vector-icons";
 import {
-    Dimensions,
-    Image,
-    Linking,
-    Text,
-    TouchableOpacity,
-    View,
+  Dimensions,
+  Image,
+  Linking,
+  Text,
+  TouchableOpacity,
+  View,
 } from "react-native";
 import VideoIcon from "../../assets/svgs/videoicon";
 import images from "../../constants/images";
@@ -25,7 +25,7 @@ export const JoinYogaSession = ({ data, videocall = false }) => {
       <View className="absolute flex flex-row items-start top-3 left-3 gap-x-3">
         <VideoIcon />
         <View>
-          <Text className="text-[14px] font-nunitoMedium">
+          <Text className="text-[15px] font-nunitoMedium">
             {videocall
               ? "Your Video Consultation Is Scheduled"
               : "Join Our Yoga Session"}

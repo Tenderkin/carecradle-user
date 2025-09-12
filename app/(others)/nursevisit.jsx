@@ -2,11 +2,11 @@ import { useQuery } from "@tanstack/react-query";
 import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import {
-    ActivityIndicator,
-    Dimensions,
-    ScrollView,
-    Text,
-    View,
+  ActivityIndicator,
+  Dimensions,
+  ScrollView,
+  Text,
+  View,
 } from "react-native";
 import NurseVisitCalender from "../../components/calenders/nursevisit";
 import CustomHeader from "../../components/customHeader";
@@ -91,7 +91,9 @@ export default function NurseVisit() {
         />
         <View className="mx-10">
           {err ? (
-            <Text className="text-red-500 text-center my-3">{err}</Text>
+            <Text className="text-red-500 text-center my-3 font-nunitoMedium">
+              {err}
+            </Text>
           ) : null}
           <Custombutton
             label={

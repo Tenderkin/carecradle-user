@@ -3,14 +3,14 @@ import { router, useLocalSearchParams } from "expo-router";
 import { useFormik } from "formik";
 import { useEffect, useState } from "react";
 import {
-    ActivityIndicator,
-    Alert,
-    KeyboardAvoidingView,
-    Platform,
-    ScrollView,
-    Text,
-    TouchableOpacity,
-    View,
+  ActivityIndicator,
+  Alert,
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  Text,
+  TouchableOpacity,
+  View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import CustomDateandAge from "../../components/babydata/dateandage";
@@ -25,9 +25,9 @@ import { useAuth } from "../../context/authContext";
 import { useMutationEffect } from "../../hooks/ApiHook";
 import { useCustomMutation } from "../../hooks/customMutation";
 import {
-    AddBabyDataApi,
-    GetBabysApi,
-    UpdateBabysApi,
+  AddBabyDataApi,
+  GetBabysApi,
+  UpdateBabysApi,
 } from "../../services/calls";
 
 export default function EditBabyData() {
@@ -319,7 +319,7 @@ export default function EditBabyData() {
                       healthStatus.includes(option)
                         ? "text-white"
                         : "text-[#252525]"
-                    }`}
+                    } font-nunitoMedium`}
                   >
                     {option}
                   </Text>
@@ -393,7 +393,7 @@ export default function EditBabyData() {
                 }
                 onPress={handleSubmit}
                 buttonstyles={"flex-1"}
-                textstyle={"font-bold text-white"}
+                textstyle={"text-white"}
               />
             </View>
           </View>

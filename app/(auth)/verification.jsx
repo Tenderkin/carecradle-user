@@ -178,13 +178,28 @@ export default function Verification() {
             <VerifyOTPIcon />
           </View>
           <View className="self-center mt-9">
-            <Text className="font-nunitoMedium text-[28px] text-black">
+            <Text
+              className="font-nunitoMedium text-[28px] text-black"
+              style={{
+                fontFamily: "nunitoBold",
+              }}
+            >
               OTP Verification
             </Text>
-            <Text className="text-secondary text-[18px] font-nunitoMedium mt-4">
+            <Text
+              className="text-secondary text-[18px] font-nunitoMedium mt-4"
+              style={{
+                fontFamily: "nunitoSemiBold",
+              }}
+            >
               Enter the OTP
             </Text>
-            <Text className="text-[#888888] text-[14px] font-nunitoMedium">
+            <Text
+              className="text-[#888888] text-[14px] font-nunitoMedium"
+              style={{
+                fontFamily: "nunitoMedium",
+              }}
+            >
               A 4 digit code is sent to your mobile number
             </Text>
           </View>

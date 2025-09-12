@@ -113,7 +113,7 @@ export default function Videoconsultation() {
           <Text> {formatDate(selectedDate)}</Text>
           <FontAwesome5 name="calendar-day" size={24} color="black" />
         </TouchableOpacity>
-        <Text className="text-[#454545] text-sm">
+        <Text className="text-[#454545] text-sm font-nunitoSemiBold">
           * Video Consultation will be for 45 min.
         </Text>
         <Text className="font-nunitoMedium text-[18px] mt-7">Select Time</Text>
@@ -136,7 +136,7 @@ export default function Videoconsultation() {
             })
           ) : (
             <View className="bg-white rounded-lg p-3  w-full">
-              <Text className="text-center text-[15px]">
+              <Text className="text-center text-[15px] font-nunitoMedium">
                 {!selectedDate
                   ? "Select date to get slots"
                   : "No Slots available on this date"}

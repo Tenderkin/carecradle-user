@@ -65,7 +65,7 @@ export default function Nursereview() {
                 status={reason === item ? "checked" : "unchecked"}
                 onPress={() => setReason(item)}
               />
-              <Text>{item}</Text>
+              <Text className="font-nunitoMedium">{item}</Text>
             </TouchableOpacity>
           );
         })}
@@ -79,7 +79,7 @@ export default function Nursereview() {
                   onPress={() => setOtherReason(item)}
                 >
                   <Text
-                    className={`${otherReason === item ? "text-white" : "text-black"}`}
+                    className={`${otherReason === item ? "text-white" : "text-black"} font-nunitoMedium`}
                   >
                     {item}
                   </Text>
