@@ -94,3 +94,41 @@ export default function AllPackagesCarosual({
     </View>
   );
 }
+
+
+
+
+
+
+
+
+  const startTourCallback = useCallback(() => {
+    console.log("Starting tour via callback...");
+    setTourShown(true);
+    setTimeout(() => {
+      start();
+    }, 500);
+  }, [start]);
+
+  const showKYCModal = useCallback(() => {
+    ShowGlobalModal(
+      true,
+      "Your KYC Under Verification",
+      "Our Security Person Will be there to verify your kyc.",
+      startTourCallback,
+      "Ok",
+      false
+    );
+  }, [startTourCallback]);
+    useEffect(() => {
+    const handleStop = async () => {
+      console.log("🎉 Tour finished/skipped");
+      await AsyncStorage.setItem("homeonboard", "true"); // never show again
+    };
+
+    copilotEvents.on("stop", handleStop);
+
+    return () => {
+      copilotEvents.off("stop", handleStop);
+    };
+  }, [copilotEvents]);

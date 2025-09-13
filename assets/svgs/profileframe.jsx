@@ -8,12 +8,12 @@ import Svg, {
   Stop,
 } from "react-native-svg";
 
-const ProfileFrameIcon = ({ width = 208, height = 157, ...props }) => (
+const ProfileFrameIcon = ({ width = "100%", height = "100%", ...props }) => (
   <Svg
-    xmlns="http://www.w3.org/2000/svg"
     width={width}
     height={height}
     viewBox="0 0 208 157"
+    preserveAspectRatio="xMidYMid slice" // fills container better
     fill="none"
     {...props}
   >

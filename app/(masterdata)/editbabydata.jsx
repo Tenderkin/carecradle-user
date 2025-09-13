@@ -4,7 +4,6 @@ import { useFormik } from "formik";
 import { useEffect, useState } from "react";
 import {
   ActivityIndicator,
-  Alert,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
@@ -22,6 +21,7 @@ import Custombutton from "../../components/custombutton";
 import CustomHeader from "../../components/customHeader";
 import { BabyDataValidation } from "../../constants/validations";
 import { useAuth } from "../../context/authContext";
+import { useModal } from "../../context/modalcontext";
 import { useMutationEffect } from "../../hooks/ApiHook";
 import { useCustomMutation } from "../../hooks/customMutation";
 import {
@@ -43,6 +43,7 @@ export default function EditBabyData() {
   const [heightUnit, setheightUnit] = useState("ft");
   const [apiErr, setApierr] = useState("");
   const [otherStatusTag, setOtherStatusTag] = useState("");
+  const { ShowGlobalModal } = useModal();
 
   // get baby api
   const { data: babyData } = useQuery({
@@ -118,8 +119,17 @@ export default function EditBabyData() {
       const statusCode = UpdateBaby.status;
       if (successData?.status === "success" || statusCode === 200) {
         console.log("baby data addded");
-        Alert.alert("updated");
-        router.back();
+        // Alert.alert("updated");
+        ShowGlobalModal(
+          true,
+          "Updated",
+          ``,
+          () => {
+            router.back();
+          },
+          "Ok",
+          false
+        );
       }
     },
     onError: () => {

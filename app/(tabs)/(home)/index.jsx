@@ -1,6 +1,6 @@
 import { FontAwesome5, Ionicons } from "@expo/vector-icons";
 import { router, Stack, useLocalSearchParams } from "expo-router";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Dimensions,
   RefreshControl,
@@ -54,37 +54,8 @@ function HomeScreen() {
     remainderdays,
     showLoading,
     RefetchHome,
+    banners,
   } = useDashboardData();
-
-  const startTourCallback = useCallback(() => {
-    console.log("Starting tour via callback...");
-    setTourShown(true);
-    setTimeout(() => {
-      start();
-    }, 500);
-  }, [start]);
-
-  const showKYCModal = useCallback(() => {
-    ShowGlobalModal(
-      true,
-      "Your KYC Under Verification",
-      "Our Security Person Will be there to verify your kyc.",
-      startTourCallback,
-      "Ok",
-      false
-    );
-  }, [startTourCallback]);
-
-  useEffect(() => {
-    if (message === "KYC") {
-      console.log("KYC detected - using callback approach");
-      const timer = setTimeout(() => {
-        showKYCModal();
-      }, 2000);
-
-      return () => clearTimeout(timer);
-    }
-  }, [message]);
 
   useEffect(() => {
     if (
@@ -105,21 +76,6 @@ function HomeScreen() {
     }
   }, [remainderdays]);
 
-  const manualStartTour = () => {
-    ShowGlobalModal(
-      true, // show modal
-      "Your KYC Under Verification ", // title
-      "Our Security Person Will be there to verify your kyc.", // description
-      () => {
-        setTourShown(true);
-        setTimeout(() => {
-          start();
-        }, 2000);
-      }, // event when pressing Yes,
-      "Ok",
-      false
-    );
-  };
   return (
     <ScrollView
       className="bg-[#f8f8ff] flex-1"
@@ -178,7 +134,7 @@ function HomeScreen() {
         }}
       />
       <View className="flex-1 mt-10">
-        <HomeCarousel />
+        <HomeCarousel banners={banners} />
 
         <View>
           {subscriptionstatus?.data?.subscriptions.length > 0 &&

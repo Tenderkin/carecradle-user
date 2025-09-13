@@ -7,7 +7,6 @@ import {
 import { useState } from "react";
 import {
   Dimensions,
-  Image,
   Linking,
   ScrollView,
   Text,
@@ -20,9 +19,10 @@ import SubscriptionIcon from "../../../assets/svgs/subIcon";
 
 import Constants from "expo-constants";
 import { router } from "expo-router";
+import ProfileFrame2Icon from "../../../assets/svgs/ProfileFrame2";
+import ProfileFrameIcon from "../../../assets/svgs/profileframe";
 import CustomHeader from "../../../components/customHeader";
 import CustomButton from "../../../components/custombutton";
-import images from "../../../constants/images";
 import { useAuth } from "../../../context/authContext";
 import { useModal } from "../../../context/modalcontext";
 import DashedLineIcon from "../../../helpers/dashedLine";
@@ -90,9 +90,8 @@ export default function Index() {
             +91{profileData?.phoneNumber}
           </Text>
         </View>
-
-        <View className="flex flex-row  gap-x-3">
-          <View className="flex-1" style={{ height: width * 0.45 }}>
+        <View className="flex flex-row gap-x-3">
+          <View className="flex-1 " style={{ height: width * 0.45 }}>
             <TouchableOpacity
               onPress={() =>
                 router.navigate({
@@ -100,74 +99,55 @@ export default function Index() {
                   params: { type: "update" },
                 })
               }
+              className="w-full h-full "
             >
-              <Image
-                source={images.frame}
-                className="w-full h-full relative "
-                resizeMode="cover"
-              />
-              {/* <ProfileFrameIcon  /> */}
-              <View className="absolute " style={{ top: 18, left: 18 }}>
-                <Text
-                  className="font-nunitoMedium text-[14px]"
-                  style={{
-                    fontFamily: "nunitoMedium",
-                  }}
-                >
-                  My
-                </Text>
-                <Text
-                  className="font-nunitoMedium text-[14px]"
-                  style={{
-                    fontFamily: "nunitoMedium",
-                  }}
-                >
-                  Profile Details
-                </Text>
-              </View>
-              <View className="absolute " style={{ bottom: 60, left: 20 }}>
-                <FontAwesome5 name="user-alt" size={17} color="#5F47FF" />
-              </View>
-            </TouchableOpacity>
-          </View>
-          <View className="flex-1 h-40" style={{ height: width * 0.45 }}>
-            <TouchableOpacity
-              onPress={() => router.navigate("/usermasterdata")}
-            >
-              <Image
-                source={images.frame}
-                className="w-full h-full relative"
-                resizeMode="cover"
-              />
-              <View className="absolute " style={{ top: 18, left: 18 }}>
-                <Text
-                  className="font-nunitoMedium text-[14px]"
-                  style={{
-                    fontFamily: "nunitoMedium",
-                  }}
-                >
-                  User
-                </Text>
-                <Text
-                  className="font-nunitoMedium text-[14px]"
-                  style={{
-                    fontFamily: "nunitoMedium",
-                  }}
-                >
-                  Master Data
-                </Text>
-              </View>
-              <View className="absolute " style={{ bottom: 60, left: 20 }}>
-                <View className="flex flex-row items-center">
-                  <BabyIcon />
-                  <Text className="ml-2 font-bold text-[#5F47FF]">
-                    {profileData?.babiesCount}
+              <View className="relative w-full h-full ">
+                {profileData?.babiesCount === 0 ? (
+                  <ProfileFrame2Icon width="100%" height="100%" />
+                ) : (
+                  <ProfileFrameIcon width="100%" height="100%" />
+                )}
+                <View className="absolute" style={{ top: 18, left: 18 }}>
+                  <Text className="font-nunitoMedium text-[14px]">My</Text>
+                  <Text className="font-nunitoMedium text-[14px]">
+                    Profile Details
                   </Text>
+                </View>
+                <View className="absolute" style={{ bottom: 60, left: 20 }}>
+                  <FontAwesome5 name="user-alt" size={17} color="#5F47FF" />
                 </View>
               </View>
             </TouchableOpacity>
           </View>
+
+          {profileData?.babiesCount > 0 && (
+            <View className="flex-1" style={{ height: width * 0.45 }}>
+              <TouchableOpacity
+                onPress={() => router.navigate("/usermasterdata")}
+                className="w-full h-full"
+              >
+                <View className="relative w-full h-full">
+                  <ProfileFrameIcon width="100%" height="100%" />
+                  <View className="absolute" style={{ top: 18, left: 18 }}>
+                    <Text className="font-nunitoMedium text-[14px]">User</Text>
+                    <Text className="font-nunitoMedium text-[14px]">
+                      Master Data
+                    </Text>
+                  </View>
+                  <View className="absolute" style={{ bottom: 60, left: 20 }}>
+                    <View className="flex flex-row items-center">
+                      <BabyIcon />
+                      <Text className="ml-2 font-bold text-[#5F47FF]">
+                        {profileData?.babiesCount}
+                      </Text>
+                    </View>
+                  </View>
+                </View>
+              </TouchableOpacity>
+            </View>
+          )}
         </View>
+
         {/* <View className="border self-center">
           <Fullframe />
         </View> */}

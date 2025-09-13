@@ -15,7 +15,7 @@ export function useDashboardData() {
   const { showError } = useErrModal();
   const [showLoading, setShowLoading] = useState(false);
 
-  const { data: banners } = useQuery({
+  const { data: banners, refetch: BannerRefetch } = useQuery({
     queryKey: ["AllBanners"],
     queryFn: AllBannersApi,
   });
@@ -101,6 +101,7 @@ export function useDashboardData() {
     await TodayRefetch();
     await VideoRefetch();
     await KYCrefetch();
+    await BannerRefetch();
   }
   return {
     KYCStatusdata,

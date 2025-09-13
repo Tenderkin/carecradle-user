@@ -1,19 +1,18 @@
-import { useQuery } from "@tanstack/react-query";
 import { useCallback, useState } from "react";
 import { Dimensions, Image, Pressable, View } from "react-native";
 import Carousel from "react-native-reanimated-carousel";
-import { AllBannersApi } from "../../services/calls";
 
-export default function HomeCarousel() {
+export default function HomeCarousel({ banners }) {
   // console.log("ccc", data);
   const { width } = Dimensions.get("window");
   const isTablet = width >= 768; // Adjust based on your design breakpoints
   const [currentIndex, setCurrentIndex] = useState(0);
 
-  const { data: banners } = useQuery({
-    queryKey: ["AllBanners"],
-    queryFn: AllBannersApi,
-  });
+  // const { data: banners } = useQuery({
+  //   queryKey: ["AllBanners"],
+  //   queryFn: AllBannersApi,
+  // });
+  console.log("aalll abnners", banners);
   const renderPaginationDots = () => {
     return (
       <View className="flex-row justify-center mb-4 items-center mt-3 space-x-1 gap-x-1">
