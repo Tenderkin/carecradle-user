@@ -134,7 +134,9 @@ export default function Babydatainfocard({
               });
             }}
           >
-            <Text className="text-black text-center text-sm font-nunitoRegular">Edit</Text>
+            <Text className="text-black text-center text-sm font-nunitoRegular">
+              Edit
+            </Text>
           </TouchableOpacity>
 
           <TouchableOpacity
@@ -161,7 +163,9 @@ export default function Babydatainfocard({
               );
             }}
           >
-            <Text className="text-black text-center text-sm font-nunitoRegular">Delete</Text>
+            <Text className="text-black text-center text-sm font-nunitoRegular">
+              Delete
+            </Text>
           </TouchableOpacity>
         </View>
       )}

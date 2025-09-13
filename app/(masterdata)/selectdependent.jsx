@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import RadioButtonGroup, { RadioButtonItem } from "expo-radio-button";
 import { router, useLocalSearchParams } from "expo-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Platform,
   ScrollView,
@@ -17,7 +17,7 @@ import { useSubContext } from "../../context/subscriptioncontext";
 import { AllBabiesApi } from "../../services/calls";
 export default function Selectdependent() {
   const { sub } = useLocalSearchParams();
-  const { storePackageData } = useSubContext();
+  const { storePackageData, RemovePackageData } = useSubContext();
   const [checked, setChecked] = useState("Select from user master data.");
   const [selectBaby, setSelectbaby] = useState("");
   const [err, setErr] = useState("");
@@ -26,6 +26,13 @@ export default function Selectdependent() {
     queryFn: AllBabiesApi,
   });
   console.log("baby data", data);
+
+  useEffect(() => {
+    return () => {
+      RemovePackageData();
+    };
+  }, []);
+
   return (
     <ScrollView
       className="flex-1 bg-background"

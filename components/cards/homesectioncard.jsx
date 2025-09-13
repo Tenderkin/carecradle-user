@@ -13,7 +13,7 @@ export default function Homesectioncard({ title, subtitle }) {
           <SheildIcon />
           <Text
             className={`font-nunitoRegular text-[10px]`}
-            style={{ fontSize: 10 }}
+            style={{ fontSize: 11 }}
           >
             {subtitle}
           </Text>
