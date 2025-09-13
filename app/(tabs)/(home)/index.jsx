@@ -76,6 +76,22 @@ function HomeScreen() {
     }
   }, [remainderdays]);
 
+  useEffect(() => {
+    async function fun() {
+      if (message === "KYC") {
+        ShowGlobalModal(
+          true, // show modal
+          "Your KYC Under Verification ", // title
+          "Our Security Person Will be there to verify your kyc.", // description
+          () => {}, // event when pressing Yes,
+          "Ok",
+          false
+        );
+      }
+    }
+    fun();
+  }, []);
+
   return (
     <ScrollView
       className="bg-[#f8f8ff] flex-1"
