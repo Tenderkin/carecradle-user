@@ -23,7 +23,9 @@ export default function PayFail() {
         style={{ width: width * 0.4, height: width * 0.4 }}
         className="self-center"
       /> */}
-      <CryingBabyIcon />
+      <View className="self-center">
+        <CryingBabyIcon />
+      </View>
       <CustomButton
         label={
           comingFrom === "logout" ||

@@ -1,20 +1,19 @@
 import { FontAwesome5, Ionicons } from "@expo/vector-icons";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import { router, Stack, useLocalSearchParams } from "expo-router";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
-    Dimensions,
-    RefreshControl,
-    ScrollView,
-    Text,
-    TouchableOpacity,
-    View,
+  Dimensions,
+  RefreshControl,
+  ScrollView,
+  Text,
+  TouchableOpacity,
+  View,
 } from "react-native";
 import {
-    CopilotProvider,
-    CopilotStep,
-    useCopilot,
-    walkthroughable,
+  CopilotProvider,
+  CopilotStep,
+  useCopilot,
+  walkthroughable,
 } from "react-native-copilot";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import BodyBata1 from "../../../assets/svgs/bd1";
@@ -57,60 +56,36 @@ function HomeScreen() {
     RefetchHome,
   } = useDashboardData();
 
-  console.log("subscriptionstatussubscriptionstatus", KYCStatusdata);
+  const startTourCallback = useCallback(() => {
+    console.log("Starting tour via callback...");
+    setTourShown(true);
+    setTimeout(() => {
+      start();
+    }, 500);
+  }, [start]);
+
+  const showKYCModal = useCallback(() => {
+    ShowGlobalModal(
+      true,
+      "Your KYC Under Verification",
+      "Our Security Person Will be there to verify your kyc.",
+      startTourCallback,
+      "Ok",
+      false
+    );
+  }, [startTourCallback]);
+
   useEffect(() => {
-    const handleStop = async () => {
-      console.log("🎉 Tour finished/skipped");
-      await AsyncStorage.setItem("homeonboard", "true"); // never show again
-    };
+    if (message === "KYC") {
+      console.log("KYC detected - using callback approach");
+      const timer = setTimeout(() => {
+        showKYCModal();
+      }, 2000);
 
-    copilotEvents.on("stop", handleStop);
-
-    return () => {
-      copilotEvents.off("stop", handleStop);
-    };
-  }, [copilotEvents]);
-
-  useEffect(() => {
-    async function fun() {
-      if (message === "KYC") {
-        ShowGlobalModal(
-          true, // show modal
-          "Your KYC Under Verification ", // title
-          "Our Security Person Will be there to verify your kyc.", // description
-          () => {
-            setTourShown(true);
-            start();
-          }, // event when pressing Yes,
-          "Ok",
-          false
-        );
-      }
+      return () => clearTimeout(timer);
     }
-    fun();
-  }, []);
+  }, [message]);
 
-  useEffect(() => {
-    let isActive = true;
-
-    async function runWalkthrough() {
-      const res = await AsyncStorage.getItem("homeonboard");
-      console.log("res--------", res);
-
-      if (isActive && res === null && tourShown && message === "KYC") {
-        setTimeout(() => {
-          console.log("🚀 Copilot starting");
-          //
-        }, 500); // small delay so steps are mounted
-      }
-    }
-
-    runWalkthrough();
-
-    return () => {
-      isActive = false;
-    };
-  }, [tourShown]);
   useEffect(() => {
     if (
       !hasShownModal.current &&
@@ -130,7 +105,21 @@ function HomeScreen() {
     }
   }, [remainderdays]);
 
-  console.log("notficationCount", notficationCount);
+  const manualStartTour = () => {
+    ShowGlobalModal(
+      true, // show modal
+      "Your KYC Under Verification ", // title
+      "Our Security Person Will be there to verify your kyc.", // description
+      () => {
+        setTourShown(true);
+        setTimeout(() => {
+          start();
+        }, 2000);
+      }, // event when pressing Yes,
+      "Ok",
+      false
+    );
+  };
   return (
     <ScrollView
       className="bg-[#f8f8ff] flex-1"
@@ -218,9 +207,9 @@ function HomeScreen() {
             <CopilotText style={{ fontSize: 18, marginBottom: 20 }}>
               <TouchableOpacity
                 className="flex-1 shadow-lg  self-center"
-                style={{
-                  width: width * 0.4,
-                }}
+                // style={{
+                //   width: width * 0.4,
+                // }}
                 onPress={() => {
                   if (profileData?.babiesCount === 0) {
                     router.navigate("/editbabydata");
@@ -246,9 +235,6 @@ function HomeScreen() {
                   } else {
                     router.replace("/(subscription)");
                   }
-                }}
-                style={{
-                  width: width * 0.35,
                 }}
               >
                 {/* <UpdateSlot1 /> */}
@@ -294,6 +280,18 @@ function HomeScreen() {
           <YourTodayBokkings data={todaybookings?.data?.data} />
         )}
       </View>
+
+      <TouchableOpacity
+        onPress={manualStartTour}
+        style={{
+          backgroundColor: "green",
+          padding: 10,
+          margin: 5,
+          borderRadius: 5,
+        }}
+      >
+        <Text style={{ color: "white" }}>Manual Start Tour (Debug)</Text>
+      </TouchableOpacity>
       {/* <NurseReviewModal /> */}
     </ScrollView>
   );
@@ -303,12 +301,11 @@ export default function App() {
     <CopilotProvider
       overlay="svg" // ✅ Customize tooltip
       tooltipStyle={{
-        // backgroundColor: "#5F47FF", // tooltip background
         borderRadius: 12,
         padding: 12,
       }}
       labels={{
-        finish: "Done 🎉", // finish button text
+        finish: "Done", // finish button text
         next: "Next", // next button text
         previous: " Back", // previous button text
         skip: "Skip", // skip button text

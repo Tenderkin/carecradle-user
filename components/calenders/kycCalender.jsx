@@ -5,6 +5,7 @@ import { Calendar } from "react-native-calendars";
 
 const CustomCalendar = ({ setSelectedKYCDate }) => {
   const [selectedDate, setSelectedDate] = useState(null);
+  const [showDate, setShowDate] = useState(null);
   const { width } = Dimensions.get("window");
   // Today
   const today = new Date();
@@ -22,8 +23,8 @@ const CustomCalendar = ({ setSelectedKYCDate }) => {
   const onDayPress = (day) => {
     const [year, month, dayOfMonth] = day.dateString.split("-");
     const formattedDate = `${dayOfMonth}/${month}/${year.slice(2)}`;
-
-    setSelectedDate(formattedDate);
+    setShowDate(formattedDate);
+    setSelectedDate(day.dateString);
     setSelectedKYCDate(day.dateString);
   };
 
@@ -47,7 +48,7 @@ const CustomCalendar = ({ setSelectedKYCDate }) => {
         >
           <Ionicons name="calendar-clear" size={24} color="black" />
           <Text className="text-[15px] ">
-            {selectedDate ? selectedDate : "dd/mm/yyyy"}
+            {selectedDate ? showDate : "dd/mm/yyyy"}
           </Text>
         </View>
       </View>
