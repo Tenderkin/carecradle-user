@@ -281,7 +281,7 @@ function HomeScreen() {
         )}
       </View>
 
-      <TouchableOpacity
+      {/* <TouchableOpacity
         onPress={manualStartTour}
         style={{
           backgroundColor: "green",
@@ -291,7 +291,7 @@ function HomeScreen() {
         }}
       >
         <Text style={{ color: "white" }}>Manual Start Tour (Debug)</Text>
-      </TouchableOpacity>
+      </TouchableOpacity> */}
       {/* <NurseReviewModal /> */}
     </ScrollView>
   );
