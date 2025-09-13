@@ -9,13 +9,12 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import {
-  CopilotProvider,
-  CopilotStep,
-  useCopilot,
-  walkthroughable,
-} from "react-native-copilot";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import {
+  TourGuideProvider,
+  TourGuideZone,
+  useTourGuideController,
+} from "rn-tourguide";
 import BodyBata1 from "../../../assets/svgs/bd1";
 import VerifiedIcon from "../../../assets/svgs/verified";
 import Homesectioncard from "../../../components/cards/homesectioncard";
@@ -30,7 +29,7 @@ import { useAuth } from "../../../context/authContext";
 import { useErrModal } from "../../../context/errormodalcontext";
 import { useModal } from "../../../context/modalcontext";
 import { useDashboardData } from "../../../hooks/Dashboardapi";
-const CopilotText = walkthroughable(Text);
+
 function HomeScreen() {
   const { message, ShowReminderModal } = useLocalSearchParams();
   const { showError } = useErrModal();
@@ -39,12 +38,13 @@ function HomeScreen() {
   const { ShowGlobalModal } = useModal();
 
   const { width, height } = Dimensions.get("window");
-  const { start, isLastStep, copilotEvents } = useCopilot();
-  // 👇 Auto start when component mounts
+  const { start, stop, eventEmitter } = useTourGuideController();
+
   const [tourShown, setTourShown] = useState(false);
   const [isRefersh, setIsRefresh] = useState(false);
   const [showReminderModal, setShowReminderModal] = useState(false);
   const hasShownModal = useRef(false);
+
   const {
     KYCStatusdata,
     subscriptionstatus,
@@ -56,6 +56,7 @@ function HomeScreen() {
     RefetchHome,
   } = useDashboardData();
 
+  // Start tour after modal
   const startTourCallback = useCallback(() => {
     console.log("Starting tour via callback...");
     setTourShown(true);
@@ -86,6 +87,7 @@ function HomeScreen() {
     }
   }, [message]);
 
+  // Subscription reminder modal
   useEffect(() => {
     if (
       !hasShownModal.current &&
@@ -100,26 +102,26 @@ function HomeScreen() {
         "Subscribe",
         false
       );
-
       hasShownModal.current = true;
     }
   }, [remainderdays]);
 
   const manualStartTour = () => {
     ShowGlobalModal(
-      true, // show modal
-      "Your KYC Under Verification ", // title
-      "Our Security Person Will be there to verify your kyc.", // description
+      true,
+      "Your KYC Under Verification ",
+      "Our Security Person Will be there to verify your kyc.",
       () => {
         setTourShown(true);
         setTimeout(() => {
           start();
         }, 2000);
-      }, // event when pressing Yes,
+      },
       "Ok",
       false
     );
   };
+
   return (
     <ScrollView
       className="bg-[#f8f8ff] flex-1"
@@ -129,6 +131,8 @@ function HomeScreen() {
       }
     >
       <LoadingModal setShowReminderModal={setShowReminderModal} />
+
+      {/* Header */}
       <Stack.Screen
         options={{
           header: () => {
@@ -150,9 +154,7 @@ function HomeScreen() {
                   </View>
                 </View>
                 <TouchableOpacity
-                  onPress={() => {
-                    router.navigate("/notifications");
-                  }}
+                  onPress={() => router.navigate("/notifications")}
                   className="relative"
                 >
                   <Ionicons
@@ -177,13 +179,16 @@ function HomeScreen() {
           },
         }}
       />
+
+      {/* Content */}
       <View className="flex-1 mt-10">
         <HomeCarousel />
 
+        {/* Subscriptions */}
         <View>
           {subscriptionstatus?.data?.subscriptions.length > 0 &&
             subscriptionstatus?.data?.subscriptions
-              ?.filter((item) => item?.status !== "Expired") // remove expired
+              ?.filter((item) => item?.status !== "Expired")
               .map((item, index) =>
                 !item?.isTrial ? (
                   <ActiveSubscriptionCard key={index} data={item} />
@@ -193,95 +198,86 @@ function HomeScreen() {
               )}
         </View>
 
-        {/* <FreeTrailCard /> */}
         {KYCStatusdata?.data?.message !== "Your KYC is Verified" && (
           <KYCStatus />
         )}
+
+        {/* Tour Zones */}
         <View
           className="flex flex-row items-center justify-center gap-x-4 mb-6 relative"
-          style={{
-            marginLeft: -10,
-          }}
+          style={{ justifyContent: "center" }}
         >
-          <CopilotStep text="Register your baby data" order={1} name="hello">
-            <CopilotText style={{ fontSize: 18, marginBottom: 20 }}>
-              <TouchableOpacity
-                className="flex-1 shadow-lg  self-center"
-                // style={{
-                //   width: width * 0.4,
-                // }}
-                onPress={() => {
-                  if (profileData?.babiesCount === 0) {
-                    router.navigate("/editbabydata");
-                  } else {
-                    router.navigate({
-                      pathname: "/usermasterdata",
-                      params: { coimgFrom: "Home" },
-                    });
-                  }
-                }}
-              >
-                <BodyBata1 />
-              </TouchableOpacity>
-            </CopilotText>
-          </CopilotStep>
-          <CopilotStep text="Book your slot from here." order={2} name="second">
-            <CopilotText style={{ fontSize: 18, marginBottom: 20 }}>
-              <TouchableOpacity
-                className="flex-1 shadow-lg"
-                onPress={() => {
-                  if (subscriptionstatus?.data?.subscriptions.length > 0) {
-                    router.navigate("/usermasterdata");
-                  } else {
-                    router.replace("/(subscription)");
-                  }
-                }}
-              >
-                {/* <UpdateSlot1 /> */}
-                <Homesectioncard
-                  title={
-                    subscriptionstatus?.data?.subscriptions.length > 0
-                      ? "Update Slot"
-                      : "Subscriptions"
-                  }
-                  subtitle={
-                    subscriptionstatus?.data?.subscriptions.length > 0
-                      ? "Care Packages"
-                      : "Take subscription"
-                  }
-                />
-              </TouchableOpacity>
-            </CopilotText>
-          </CopilotStep>
-          <CopilotStep text="Book your slot from here." order={3} name="last">
-            <CopilotText
-              style={{
-                fontSize: 18,
-                marginBottom: 20,
-                position: "absolute",
-                top: height - 500,
-                left: width / 2,
+          <TouchableOpacity
+            className="flex-1 shadow-lg self-center"
+            onPress={() => {
+              if (profileData?.babiesCount === 0) {
+                router.navigate("/editbabydata");
+              } else {
+                router.navigate({
+                  pathname: "/usermasterdata",
+                  params: { coimgFrom: "Home" },
+                });
+              }
+            }}
+          >
+            {/* <TourGuideZone
+              zone={1}
+              text="Register your baby data"
+              borderRadius={3}
+            >
+            </TourGuideZone> */}
+            <BodyBata1 />
+          </TouchableOpacity>
+
+          <TourGuideZone zone={2} text="Book your slot from here.">
+            <TouchableOpacity
+              className="flex-1 shadow-lg"
+              onPress={() => {
+                if (subscriptionstatus?.data?.subscriptions.length > 0) {
+                  router.navigate("/usermasterdata");
+                } else {
+                  router.replace("/(subscription)");
+                }
               }}
             >
-              <View></View>
-            </CopilotText>
-          </CopilotStep>
+              <Homesectioncard
+                title={
+                  subscriptionstatus?.data?.subscriptions.length > 0
+                    ? "Update Slot"
+                    : "Subscriptions"
+                }
+                subtitle={
+                  subscriptionstatus?.data?.subscriptions.length > 0
+                    ? "Care Packages"
+                    : "Take subscription"
+                }
+              />
+            </TouchableOpacity>
+          </TourGuideZone>
         </View>
+        <TourGuideZone zone={3} text="Other feature">
+          <View
+            style={{ width: 40, height: 40, backgroundColor: "transparent" }}
+          />
+        </TourGuideZone>
+
+        {/* Yoga Sessions */}
         {yogasessions?.data?.sessions.length > 0 &&
-          yogasessions?.data?.sessions.map((item, index) => {
-            return <JoinYogaSession key={index} data={item} />;
-          })}
+          yogasessions?.data?.sessions.map((item, index) => (
+            <JoinYogaSession key={index} data={item} />
+          ))}
         {videosessions?.data?.consultations.length > 0 &&
-          videosessions?.data?.consultations.map((item, index) => {
-            return <JoinYogaSession key={index} data={item} videocall={true} />;
-          })}
+          videosessions?.data?.consultations.map((item, index) => (
+            <JoinYogaSession key={index} data={item} videocall />
+          ))}
 
         {todaybookings?.data?.data?.length > 0 && (
           <YourTodayBokkings data={todaybookings?.data?.data} />
         )}
       </View>
 
-      {/* <TouchableOpacity
+      {/* Debug button */}
+      <TouchableOpacity
         onPress={manualStartTour}
         style={{
           backgroundColor: "green",
@@ -291,32 +287,19 @@ function HomeScreen() {
         }}
       >
         <Text style={{ color: "white" }}>Manual Start Tour (Debug)</Text>
-      </TouchableOpacity> */}
-      {/* <NurseReviewModal /> */}
+      </TouchableOpacity>
     </ScrollView>
   );
 }
+
 export default function App() {
   return (
-    <CopilotProvider
-      overlay="svg" // ✅ Customize tooltip
-      tooltipStyle={{
-        borderRadius: 12,
-        padding: 12,
-      }}
-      labels={{
-        finish: "Done", // finish button text
-        next: "Next", // next button text
-        previous: " Back", // previous button text
-        skip: "Skip", // skip button text
-      }}
-      stepNumberComponent={({ currentStepNumber, currentStep }) => (
-        <Text style={{ color: "white", fontWeight: "bold" }}>
-          {/* {currentStepNumber}/{currentStep?.order} */}
-        </Text>
-      )}
+    <TourGuideProvider
+      tooltipStyle={{ borderRadius: 12, padding: 12 }}
+      androidStatusBarVisible
+      preventOutsideInteraction={false}
     >
       <HomeScreen />
-    </CopilotProvider>
+    </TourGuideProvider>
   );
 }
