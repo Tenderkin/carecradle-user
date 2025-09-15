@@ -28,6 +28,7 @@ import { useModal } from "../../../context/modalcontext";
 import DashedLineIcon from "../../../helpers/dashedLine";
 export default function Index() {
   const { width } = Dimensions.get("window");
+  const isTablet = width >= 768;
   const { ShowGlobalModal } = useModal();
   const { HandleLogout, profileData, notficationCount } = useAuth();
   const [items] = useState([
@@ -107,13 +108,22 @@ export default function Index() {
                 ) : (
                   <ProfileFrameIcon width="100%" height="100%" />
                 )}
-                <View className="absolute" style={{ top: 18, left: 18 }}>
+                <View
+                  className="absolute"
+                  style={{ top: isTablet ? 25 : 18, left: isTablet ? 25 : 18 }}
+                >
                   <Text className="font-nunitoMedium text-[14px]">My</Text>
                   <Text className="font-nunitoMedium text-[14px]">
                     Profile Details
                   </Text>
                 </View>
-                <View className="absolute" style={{ bottom: 60, left: 20 }}>
+                <View
+                  className="absolute"
+                  style={{
+                    bottom: isTablet ? 80 : 60,
+                    left: isTablet ? 30 : 20,
+                  }}
+                >
                   <FontAwesome5 name="user-alt" size={17} color="#5F47FF" />
                 </View>
               </View>
@@ -128,13 +138,25 @@ export default function Index() {
               >
                 <View className="relative w-full h-full">
                   <ProfileFrameIcon width="100%" height="100%" />
-                  <View className="absolute" style={{ top: 18, left: 18 }}>
+                  <View
+                    className="absolute"
+                    style={{
+                      top: isTablet ? 25 : 18,
+                      left: isTablet ? 25 : 18,
+                    }}
+                  >
                     <Text className="font-nunitoMedium text-[14px]">User</Text>
                     <Text className="font-nunitoMedium text-[14px]">
                       Master Data
                     </Text>
                   </View>
-                  <View className="absolute" style={{ bottom: 60, left: 20 }}>
+                  <View
+                    className="absolute"
+                    style={{
+                      bottom: isTablet ? 80 : 60,
+                      left: isTablet ? 30 : 20,
+                    }}
+                  >
                     <View className="flex flex-row items-center">
                       <BabyIcon />
                       <Text className="ml-2 font-bold text-[#5F47FF]">

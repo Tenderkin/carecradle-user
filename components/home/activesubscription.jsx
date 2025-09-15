@@ -33,6 +33,7 @@ export const ActiveSubscriptionCard = ({ data }) => {
   console.log("isFutureDate", isFutureDate(data?.startDate));
   const { ShowGlobalModal } = useModal();
   const { width } = Dimensions.get("window");
+  const isTablet = width >= 768;
   const [shoModal, setShoModal] = useState(false);
   const { data: pauseddays } = useQuery({
     queryKey: ["pauseddays"],
@@ -70,7 +71,13 @@ export const ActiveSubscriptionCard = ({ data }) => {
         className="self-center"
         style={{
           width: width - 50,
-          height: isFutureDate(data?.startDate) ? width * 0.6 : width * 0.5,
+          height: isFutureDate(data?.startDate)
+            ? isTablet
+              ? width * 0.3
+              : width * 0.6
+            : isTablet
+              ? width * 0.25
+              : width * 0.5,
         }}
       >
         <Image

@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
-import { router } from "expo-router";
-import { useState } from "react";
+import { router, useFocusEffect } from "expo-router";
+import { useCallback, useState } from "react";
 import { ScrollView, Text, TouchableOpacity } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Custombutton from "../../../components/custombutton";
@@ -9,13 +9,19 @@ import { useSubContext } from "../../../context/subscriptioncontext";
 import { AllPackagesApi } from "../../../services/calls";
 export default function Index() {
   const [selectedPackage, setSelectedPackage] = useState("");
-  const { subscriptionPackage } = useSubContext();
+  const { subscriptionPackage, RemovePackageData } = useSubContext();
   const insets = useSafeAreaInsets();
   const { data } = useQuery({
     queryKey: ["allpackages"],
     queryFn: AllPackagesApi,
   });
   console.log("all packages", subscriptionPackage);
+
+  useFocusEffect(
+    useCallback(() => {
+      RemovePackageData();
+    }, [])
+  );
   return (
     <ScrollView
       className="flex-1 bg-background"

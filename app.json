@@ -18,8 +18,10 @@
         "ITSAppUsesNonExemptEncryption": false,
         "NSPhotoLibraryUsageDescription": "We need access to your photo library so you can upload and select images.",
         "NSCameraUsageDescription": "We need access to your camera to allow you to take and upload photos.",
-        "NSDocumentsFolderUsageDescription": "We need access to your documents so you can upload files.",
-        "NSUserNotificationUsageDescription": "We use notifications to remind you about important updates and alerts."
+        "NSDocumentsFolderUsageDescription": "We need access to your documents so you can upload your baby's medical records securely.",
+        "NSLocationWhenInUseUsageDescription": "We need your location to let you select your address or find your current location on the map.",
+        "NSUserNotificationUsageDescription": "We use notifications to help you connect with nurses, receive OTPs for checkouts, and get reminders for yoga sessions.",
+        "UIBackgroundModes": ["remote-notification"]
       },
       "googleServicesFile": "./GoogleService-Info.plist",
       "config": {

@@ -71,7 +71,7 @@ const CustomCalender = ({ count = 30, setPacakgeStartdate, noselect }) => {
           <Text className="text-lg font-bold text-start mb-2">Start Date</Text>
           <View className="flex-row gap-x-3 items-start shadow-sm mb-4 bg-white p-3 rounded-lg px-3">
             <Ionicons name="calendar-clear" size={24} color="black" />
-            <Text className="text-lg">
+            <Text className="text-lg font-nunitoBold">
               {startDate ? startDate : "Start Date"}
             </Text>
           </View>
@@ -80,7 +80,9 @@ const CustomCalender = ({ count = 30, setPacakgeStartdate, noselect }) => {
           <Text className="text-lg font-bold text-start mb-2">End Date</Text>
           <View className="flex-row gap-x-3 items-start shadow-sm mb-4 bg-white p-3 rounded-lg px-5">
             <Ionicons name="calendar-clear" size={24} color="black" />
-            <Text className="text-lg">{endDate ? endDate : "End Date"}</Text>
+            <Text className="text-lg font-nunitoBold">
+              {endDate ? endDate : "End Date"}
+            </Text>
           </View>
         </View>
       </View>

@@ -37,7 +37,7 @@ export default function Onboarding() {
           {options[index]?.title}
         </Text>
         <Text
-          className="my-4 text-white text-[24px]"
+          className="my-4 text-white text-[24px] font-nunitoMedium"
           style={{
             fontSize: 24,
           }}

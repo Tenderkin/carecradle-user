@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
-import { router } from "expo-router";
-import { useState } from "react";
+import { router, useFocusEffect } from "expo-router";
+import { useCallback, useState } from "react";
 import { ScrollView, View } from "react-native";
 import RazorpayCheckout from "react-native-razorpay";
 import CustomCalender from "../../components/calenders/customCalender";
@@ -8,6 +8,7 @@ import Custombutton from "../../components/custombutton";
 import CustomHeader from "../../components/customHeader";
 import { AllTimeSlots } from "../../components/subscription/AllTimeSlots";
 import { SelectSubPackageCard } from "../../components/subscription/selectsubpackagecard";
+import { useAuth } from "../../context/authContext";
 import { useErrModal } from "../../context/errormodalcontext";
 import { useSubContext } from "../../context/subscriptioncontext";
 import { useMutationEffect } from "../../hooks/ApiHook";
@@ -20,6 +21,7 @@ import {
 
 export default function ChooseSubscription() {
   const { showError } = useErrModal();
+  const { profileData } = useAuth();
   const { subscriptionPackage, RemovePackageData } = useSubContext();
   const [packageStartdate, setPacakgeStartdate] = useState("");
   const [selectedPackage, setSelectedPackage] = useState(0);
@@ -109,12 +111,12 @@ export default function ChooseSubscription() {
       currency: "INR",
       key: key, // 🔑 Replace with your Razorpay Key ID
       amount: "5000", // 💰 Amount in paise (5000 paise = ₹50)
-      name: "Acme Corp",
+      name: "Cradlewell",
       order_id: orderId, // 🧾 Must be generated from your backend using Razorpay Orders API
       prefill: {
-        email: "gaurav.kumar@example.com",
-        contact: "9191919191",
-        name: "Gaurav Kumar",
+        email: profileData?.profile?.email || "gaurav.kumar@example.com",
+        contact: profileData?.phoneNumber,
+        name: profileData?.profile?.fullName,
       },
       theme: {
         color: "#53a20e",
@@ -148,7 +150,6 @@ export default function ChooseSubscription() {
       });
   };
 
-  console.log("subscriptionPackage", subscriptionPackage);
   return (
     <ScrollView
       showsVerticalScrollIndicator={false}

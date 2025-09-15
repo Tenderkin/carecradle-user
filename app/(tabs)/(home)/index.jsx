@@ -39,6 +39,7 @@ function HomeScreen() {
   const { ShowGlobalModal } = useModal();
 
   const { width, height } = Dimensions.get("window");
+  const isTablet = width >= 768;
   const { start, isLastStep, copilotEvents } = useCopilot();
   // 👇 Auto start when component mounts
   const [tourShown, setTourShown] = useState(false);

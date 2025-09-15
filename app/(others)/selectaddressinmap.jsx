@@ -1,6 +1,6 @@
 import * as Location from "expo-location";
 import { router } from "expo-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ActivityIndicator,
   Alert,
@@ -21,6 +21,7 @@ export default function SelectAddressinMap() {
   const [initialLoading, setInitialLoading] = useState(true);
   const [mapReady, setMapReady] = useState(false);
   const { coards, SaveAddress } = useAuth();
+  const mapRef = useRef(null);
 
   // Default location (Hyderabad)
   const defaultLocation = {
@@ -166,10 +167,20 @@ export default function SelectAddressinMap() {
   // Reset to current location
   const resetToCurrentLocation = async () => {
     if (currentLocation) {
+      const { latitude, longitude } = currentLocation;
       setSelectedLocation({
         latitude: currentLocation.latitude,
         longitude: currentLocation.longitude,
       });
+      mapRef.current?.animateToRegion(
+        {
+          latitude,
+          longitude,
+          latitudeDelta: 0.01, // zoom level
+          longitudeDelta: 0.01,
+        },
+        1000 // duration in ms
+      );
       await getAddressFromCoordinates(
         currentLocation.latitude,
         currentLocation.longitude
@@ -192,6 +203,7 @@ export default function SelectAddressinMap() {
     <View style={styles.container}>
       <CustomHeader title={"Select Address"} />
       <MapView
+        ref={mapRef}
         style={styles.map}
         initialRegion={currentLocation || defaultLocation}
         onPress={handleMapPress}

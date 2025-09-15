@@ -29,11 +29,13 @@ export const SelectSubPackageCard = ({
         resizeMode="cover"
       />
       <View className="absolute bottom-0 left-0 top-0 p-2 rounded-lg">
-        <Text className="text-lg font-semibold">{name}</Text>
+        <Text className="text-lg font-nunitoSemiBold">{name}</Text>
       </View>
       <View className="absolute bottom-0 left-0 right-0 p-2 rounded-lg flex flex-row items-center gap-x-3">
-        <Text className="text-lg text-[#4225AE] font-semibold">₹{amount}</Text>
-        <Text>({days} days)</Text>
+        <Text className="text-lg text-[#4225AE] font-nunitoSemiBold">
+          ₹{amount}
+        </Text>
+        <Text className="font-nunitoMedium">({days} days)</Text>
       </View>
     </TouchableOpacity>
   );
