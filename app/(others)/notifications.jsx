@@ -288,6 +288,8 @@ export default function Notifications() {
   const { ShowGlobalModal } = useModal();
   const { showError } = useErrModal();
 
+  console.log("notificationData", notificationData);
+
   const ReadNotification = useCustomMutation(ReadNotificationsApi, [
     "notifications",
     token,

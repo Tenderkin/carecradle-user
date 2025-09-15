@@ -10,10 +10,11 @@ import { useErrModal } from "../../context/errormodalcontext";
 import { useMutationEffect } from "../../hooks/ApiHook";
 import { useCustomMutation } from "../../hooks/customMutation";
 import {
-    AllSlotsApi,
-    SubscriptionStatusApi,
-    UpdateSlotApi,
+  AllSlotsApi,
+  SubscriptionStatusApi,
+  UpdateSlotApi,
 } from "../../services/calls";
+import ContentData from "../../utlis/content";
 
 export default function Updateslot() {
   const { showError } = useErrModal();
@@ -69,12 +70,7 @@ export default function Updateslot() {
     >
       <CustomHeader title="Update Slot" />
       <View className="p-3 m-3">
-        <Text>
-          Lorem ipsum dolor sit amet consectetur adipisicing elit. Numquam earum
-          iste molestiae voluptates blanditiis. Quam, debitis animi harum
-          reiciendis dolores unde incidunt! Corporis, quam voluptatem vero iure
-          exercitationem ex! Eligendi!
-        </Text>{" "}
+        <Text>{ContentData.updateSlot}</Text>{" "}
       </View>
       <Dependentcard
         title="Active Subscription"
@@ -89,7 +85,7 @@ export default function Updateslot() {
       </Text>
       <AllTimeSlots
         title="Update Time Slots"
-        desc="kjhjjgj"
+        desc={ContentData?.timeslot}
         slots={data?.data?.timeSlots}
         setSelectedTimeSlot={(slot) => {
           setSelectedTimeSlot(slot);

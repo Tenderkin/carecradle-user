@@ -42,7 +42,7 @@ export default function Paymentsuccess() {
       <CustomButton
         label="Go to Home"
         onPress={() => {
-          router.navigate("/(home)");
+          router.replace("/(home)");
         }}
         buttonstyles={"mx-10 mt-20"}
       />

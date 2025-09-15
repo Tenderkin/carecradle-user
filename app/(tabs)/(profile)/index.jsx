@@ -25,12 +25,17 @@ import VerifiedIcon from "../../../assets/svgs/verified";
 import CustomHeader from "../../../components/customHeader";
 import CustomButton from "../../../components/custombutton";
 import { useAuth } from "../../../context/authContext";
+import { useErrModal } from "../../../context/errormodalcontext";
 import { useModal } from "../../../context/modalcontext";
 import DashedLineIcon from "../../../helpers/dashedLine";
+import { useMutationEffect } from "../../../hooks/ApiHook";
+import { useCustomMutation } from "../../../hooks/customMutation";
+import { LogoutApi } from "../../../services/calls";
 export default function Index() {
   const { width } = Dimensions.get("window");
   const isTablet = width >= 768;
   const { ShowGlobalModal } = useModal();
+  const { showError } = useErrModal();
   const { HandleLogout, profileData, notficationCount } = useAuth();
   const [items] = useState([
     {
@@ -66,6 +71,25 @@ export default function Index() {
   ]);
   const version = Constants.expoConfig.version ?? "1.1.1";
   console.log("profiledata", profileData);
+
+  const LogoutMutation = useCustomMutation(LogoutApi, "Login Success");
+  useMutationEffect({
+    isSuccess: LogoutMutation.isSuccess,
+    isError: LogoutMutation.isError,
+    onSuccess: async () => {
+      const successData = LogoutMutation;
+      console.log("success ", successData?.data?.data);
+      const statusCode = LogoutMutation.status;
+      if (successData?.status === "success" || statusCode === 200) {
+        HandleLogout();
+      }
+    },
+    onError: () => {
+      console.log("error status", LogoutMutation);
+      const errorMsg = LogoutMutation.error?.message || "Internal server error";
+      showError(errorMsg);
+    },
+  });
   return (
     <ScrollView
       className="flex-1 bg-[#f8f8ff]"
@@ -210,16 +234,17 @@ export default function Index() {
         <CustomButton
           label="Logout"
           buttonstyles={"mt-10"}
+          loading={LogoutMutation.isPending}
           onPress={() => {
             ShowGlobalModal(
               true, // show modal
-              "“Are You Sure You Want to Logout?”", // title
-              "notified", // description
+              "Are You Sure You Want to Logout?",
+              "You will be signed out of your account. Don’t worry, you can log back in anytime.",
               () => router.navigate("/paymentsuccess"), // event when pressing Yes,
               "Continue", // inital button name
               true, // for 2 buttons
               () => {
-                HandleLogout();
+                LogoutMutation.mutate();
               }
             );
           }}

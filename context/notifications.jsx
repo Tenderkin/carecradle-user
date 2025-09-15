@@ -56,7 +56,7 @@ export const NotificationProvider = ({ children }) => {
         if (Platform.OS === "android") {
           console.log("notification handling for android", response);
           const data = response?.notification?.request?.content?.data;
-          if (data?.type === "review") {
+          if (data?.type === "give-review") {
             router.replace({
               pathname: "/nursereview",
               params: { dateId: data?.dateId },
@@ -67,14 +67,13 @@ export const NotificationProvider = ({ children }) => {
         } else {
           const responseData =
             response?.notification?.request?.trigger?.payload;
-          const action = responseData?.action;
-          const bookingId = responseData?.bookingId;
-          if (action) {
-            console.log("Navigating to screen:", action);
-            router.navigate({
-              pathname: `/${action}`,
-              params: { id: bookingId, message: "notify" },
+          if (responseData?.type === "give-review") {
+            router.replace({
+              pathname: "/nursereview",
+              params: { dateId: responseData?.dateId },
             });
+          } else {
+            router.replace("/notifications");
           }
         }
       });

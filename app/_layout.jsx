@@ -1,21 +1,17 @@
 import { ModalContextProvider } from "@/context/modalcontext";
 import { useColorScheme } from "@/hooks/useColorScheme";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useFonts } from "expo-font";
-import { LinearGradient } from "expo-linear-gradient";
-import { router, Stack } from "expo-router";
-import React, { useEffect, useState } from "react";
-import { ActivityIndicator, Dimensions, Image } from "react-native";
+import { Stack } from "expo-router";
+import React from "react";
+import { Dimensions } from "react-native";
 import { PaperProvider } from "react-native-paper";
 import "react-native-reanimated";
 import { ToastProvider } from "react-native-toast-notifications";
-import images from "../constants/images";
 import { AuthProvider } from "../context/authContext";
 import { ErrModalProvider } from "../context/errormodalcontext";
 import { NotificationProvider } from "../context/notifications";
 import { SubscriptionProvider } from "../context/subscriptioncontext";
-
 import { NetworkProvider } from "@/context/NetworkContext";
 import "../global.css";
 export default function RootLayout() {
@@ -35,49 +31,10 @@ export default function RootLayout() {
     nunitoSemiBold: require("../assets/fonts/Nunito_18pt-SemiBold.ttf"),
     nunitoBold: require("../assets/fonts/Nunito_18pt-Bold.ttf"),
   });
-  const [checkingAuth, setCheckingAuth] = useState(true);
-  useEffect(() => {
-    async function Check() {
-      const token = await AsyncStorage.getItem("token");
-      const isOnboarded = await AsyncStorage.getItem("onboarded");
-      if (isOnboarded) {
-        if (token) {
-          router.replace({
-            pathname: "/(home)",
-            params: { ShowReminderModal: "true" },
-          });
-        } else {
-          router.replace("/(auth)");
-        }
-        return;
-      } else {
-        router.replace("/onboarding");
-      }
-    }
-    Check();
-  }, []);
+
   if (!loaded) {
     // Async font loading only occurs in development.
-    return (
-      <LinearGradient
-        colors={["#6388FF", "#5F47FF"]}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 1 }}
-        style={{
-          flex: 1,
-          justifyContent: "center",
-          alignItems: "center",
-          paddingHorizontal: 24,
-        }}
-      >
-        <Image
-          source={images.logo}
-          resizeMode="cover"
-          style={{ width: width * 0.38, height: width * 0.4 }}
-        />
-        <ActivityIndicator color={"white"} />
-      </LinearGradient>
-    );
+    return;
   }
 
   return (
@@ -91,6 +48,12 @@ export default function RootLayout() {
                   <ErrModalProvider>
                     <SubscriptionProvider>
                       <Stack>
+                        <Stack.Screen
+                          name="index"
+                          options={{
+                            headerShown: false,
+                          }}
+                        />
                         <Stack.Screen
                           name="onboarding"
                           options={{

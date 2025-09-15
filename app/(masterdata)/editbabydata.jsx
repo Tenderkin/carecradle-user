@@ -122,8 +122,8 @@ export default function EditBabyData() {
         // Alert.alert("updated");
         ShowGlobalModal(
           true,
-          "Updated",
-          ``,
+          "Details Updated",
+          `The baby profile has been updated successfully.`,
           () => {
             router.back();
           },

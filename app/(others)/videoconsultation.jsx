@@ -49,7 +49,7 @@ export default function Videoconsultation() {
         ShowGlobalModal(
           true, // show modal
           "Video Consultation Requested Submitted", // title
-          "notified", // description
+          "Your request for a video consultation has been submitted successfully. You will be notified with further details.", // description
           () => router.back(), // event when pressing Yes,
           "Ok",
           false,

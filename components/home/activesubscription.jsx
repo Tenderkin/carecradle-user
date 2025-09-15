@@ -134,7 +134,7 @@ export const ActiveSubscriptionCard = ({ data }) => {
                   ShowGlobalModal(
                     true, // show modal
                     "Are You Sure Want To Cancel Your Subscription?", // title
-                    "notified", // description
+                    "Cancelling your subscription will permanently stop your plan and related services. Please confirm to proceed. ", // description
                     () => router.navigate("/paymentsuccess"), // event when pressing Yes,
                     "Continue",
                     true,

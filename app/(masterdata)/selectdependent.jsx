@@ -15,6 +15,7 @@ import CustomHeader from "../../components/customHeader";
 import Custombutton from "../../components/custombutton";
 import { useSubContext } from "../../context/subscriptioncontext";
 import { AllBabiesApi } from "../../services/calls";
+import ContentData from "../../utlis/content";
 export default function Selectdependent() {
   const { sub } = useLocalSearchParams();
   const { storePackageData, RemovePackageData } = useSubContext();
@@ -43,17 +44,16 @@ export default function Selectdependent() {
         route={() => router.replace("/(subscription)")}
       />
       <View className="p-3 m-3">
-        <Text>
-          Lorem ipsum dolor sit amet consectetur. Pharetra netus mattis faucibus
-          tellus dui in.
+        <Text className="font-nunitoRegular">
+          {ContentData.selectDependent}
         </Text>
       </View>
       {/* <Dependentcard /> */}
       {/**select dependent */}
       <View className="mx-10 p-4 bg-white shadow-md rounded-md mt-10 ">
         <Text className="font-nunitoMedium text-[14px]">Select Dependent</Text>
-        <Text className="my-1 text-[11px]">
-          Lorem ipsum dolor sit amet consectetur.
+        <Text className="my-1 text-[11px] font-nunitoRegular">
+          {ContentData.selectDependent}
         </Text>
         <View>
           {Platform.OS === "android" ? (
@@ -67,7 +67,9 @@ export default function Selectdependent() {
                 }
                 onPress={() => setChecked("Select from user master data.")}
               />
-              <Text className="text-[13px]">Select from user master data.</Text>
+              <Text className="text-[13px] font-nunitoMedium">
+                Select from user master data.
+              </Text>
             </View>
           ) : (
             <RadioButtonGroup
@@ -93,6 +95,7 @@ export default function Selectdependent() {
                       fontSize: 13,
                       color: "#000",
                     }}
+                    className="font-nunitoMedium"
                   >
                     Select from user master data.
                   </Text>

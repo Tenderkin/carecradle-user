@@ -17,6 +17,7 @@ import { useModal } from "../../context/modalcontext";
 import { useMutationEffect } from "../../hooks/ApiHook";
 import { useCustomMutation } from "../../hooks/customMutation";
 import { AllSlotsApi, UpdateNurseVisitApi } from "../../services/calls";
+import ContentData from "../../utlis/content";
 export default function NurseVisit() {
   const { id, packageId } = useLocalSearchParams();
   console.log("subscription id", id, packageId);
@@ -72,8 +73,8 @@ export default function NurseVisit() {
           <Text className="font-nunitoMedium text-[15px]">
             Date & Time Slots
           </Text>
-          <Text className="font-nunitoRegular">
-            Lorem ipsum dolor sit amet consectetur.
+          <Text className="font-nunitoRegular text-start">
+            {ContentData.nursevisit}
           </Text>
         </View>
 

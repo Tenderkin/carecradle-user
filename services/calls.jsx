@@ -255,3 +255,8 @@ export const ReadNotificationsApi = async () => {
   const res = await AxiosServices.request(`/user/notifications`, "PATCH");
   return res;
 };
+//logout api
+export const LogoutApi = async () => {
+  const res = await AxiosServices.request(`/user/logout`, "POST");
+  return res;
+};

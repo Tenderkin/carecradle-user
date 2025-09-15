@@ -19,6 +19,7 @@ import { useModal } from "../../context/modalcontext";
 import { useMutationEffect } from "../../hooks/ApiHook";
 import { useCustomMutation } from "../../hooks/customMutation";
 import { PauseSubscriptionApi } from "../../services/calls";
+import ContentData from "../../utlis/content";
 
 export default function Pausesubscription() {
   const { id } = useLocalSearchParams();
@@ -71,8 +72,8 @@ export default function Pausesubscription() {
         console.log("sdfdfddf");
         ShowGlobalModal(
           true, // show modal
-          "Pause Requested Is Submitted", // title
-          "notified", // description
+          "Pause Request Submitted", // title
+          "Your subscription pause request has been submitted successfully and will be applied to the selected dates.", // description
           () => router.back(), // event when pressing Yes,
           "OK",
           false,
@@ -102,12 +103,7 @@ export default function Pausesubscription() {
           behavior={Platform.OS === "ios" ? "padding" : undefined}
         >
           <View className="m-3 p-2">
-            <Text>
-              Lorem ipsum dolor, sit amet consectetur adipisicing elit. Facilis
-              reiciendis fuga voluptates officiis voluptas sint ut ducimus
-              maiores corporis quod dolorum eius, cumque repudiandae, ipsa
-              minus! Ipsam, consectetur incidunt. Id?
-            </Text>
+            <Text>{ContentData.pauseSubscription}</Text>
             <Text className="font-nunitoMedium text-[15px] my-3">
               Select upto 3 dates
             </Text>

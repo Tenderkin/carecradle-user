@@ -4,7 +4,7 @@ import ClockIcon from "../../assets/svgs/clock";
 export const AllTimeSlots = ({
   slots,
   title = "All Time Slots",
-  desc = "description",
+  desc = "Slots for selected plan",
   selectedTimeSlot,
   setSelectedTimeSlot,
   disableSlots,

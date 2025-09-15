@@ -8,11 +8,6 @@ export default function HomeCarousel({ banners }) {
   const isTablet = width >= 768; // Adjust based on your design breakpoints
   const [currentIndex, setCurrentIndex] = useState(0);
 
-  // const { data: banners } = useQuery({
-  //   queryKey: ["AllBanners"],
-  //   queryFn: AllBannersApi,
-  // });
-  console.log("aalll abnners", banners);
   const renderPaginationDots = () => {
     return (
       <View className="flex-row justify-center mb-4 items-center mt-3 space-x-1 gap-x-1">
@@ -34,7 +29,7 @@ export default function HomeCarousel({ banners }) {
     <View id="carousel-component self-center ">
       {/* {!hideCarosual && data?.length > 1 ? ( */}
       <Carousel
-        loop
+        loop={banners?.data.length > 1 ? true : false}
         width={width}
         height={width * 0.55}
         autoPlay={true}
