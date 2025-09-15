@@ -1,4 +1,11 @@
-import { Modal, Pressable, Text, TouchableOpacity, View } from "react-native";
+import {
+  ActivityIndicator,
+  Modal,
+  Pressable,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
 
 export default function CustomModal({
   isModalVisible = true,
@@ -9,6 +16,7 @@ export default function CustomModal({
   buttonName,
   isTwoButtons,
   secondbuttonaction,
+  isLoading = false,
 }) {
   return (
     <Modal
@@ -77,9 +85,15 @@ export default function CustomModal({
                   }}
                   className="bg-primary py-3  rounded-lg px-20"
                 >
-                  <Text className="text-white font-nunitoMedium  text-[16px]">
-                    Yes
-                  </Text>
+                  {isLoading ? (
+                    <View className="self-center">
+                      <ActivityIndicator color={"white"} />
+                    </View>
+                  ) : (
+                    <Text className="text-white font-nunitoMedium  text-[16px]">
+                      Yes
+                    </Text>
+                  )}
                 </TouchableOpacity>
               </View>
             )}

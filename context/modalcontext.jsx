@@ -14,9 +14,28 @@ export const ModalContextProvider = ({ children }) => {
   const [buttonName, setButtonName] = useState("");
   const [isTwoButtons, setIsTwoButtons] = useState(false);
   const [secondbuttonaction, setSecondButtonAction] = useState(null);
+  const [isLoading, setIsloading] = useState(false);
   const ShowGlobalModal = useCallback(
-    (showmodal, title, desc, event, buttonName, istwoButtons, secondbutton) => {
-      console.log(showmodal, title, desc, event, istwoButtons, secondbutton);
+    (
+      showmodal,
+      title,
+      desc,
+      event,
+      buttonName,
+      istwoButtons,
+      secondbutton,
+      isLoading
+    ) => {
+      console.log(
+        "/././.",
+        showmodal,
+        title,
+        desc,
+        event,
+        istwoButtons,
+        secondbutton,
+        isLoading
+      );
       setShowModal(showmodal);
       setTitle(title);
       setDesc(desc);
@@ -24,6 +43,7 @@ export const ModalContextProvider = ({ children }) => {
       setButtonName(buttonName);
       setIsTwoButtons(istwoButtons);
       setSecondButtonAction(() => secondbutton);
+      setIsloading(isLoading);
     }
   );
   const HideGlobalModal = useCallback(() => {
@@ -45,6 +65,7 @@ export const ModalContextProvider = ({ children }) => {
           buttonName={buttonName}
           isTwoButtons={isTwoButtons}
           secondbuttonaction={secondbuttonaction}
+          isLoading={isLoading}
         />
       </View>
     </ModalContext.Provider>

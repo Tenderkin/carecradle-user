@@ -13,12 +13,14 @@ import CustomHeader from "../../components/customHeader";
 import CustomButton from "../../components/custombutton";
 import { useAuth } from "../../context/authContext";
 import { useErrModal } from "../../context/errormodalcontext";
+import { useModal } from "../../context/modalcontext";
 import { useMutationEffect } from "../../hooks/ApiHook";
 import { useCustomMutation } from "../../hooks/customMutation";
 import { DeleteAccountApi } from "../../services/calls";
 
 export default function Deleteaccount() {
   const { showError } = useErrModal();
+  const { ShowGlobalModal } = useModal();
   const { HandleLogout, profileData } = useAuth();
   const options = [
     "Booking process was complicated",
@@ -29,6 +31,7 @@ export default function Deleteaccount() {
     "Other (please specify)",
   ];
   const [reason, setReason] = useState("");
+  const [otherReason, setOtherReason] = useState("");
   const DeleteAccount = useCustomMutation(DeleteAccountApi, "Login Success");
   useMutationEffect({
     isSuccess: DeleteAccount.isSuccess,
@@ -119,6 +122,8 @@ export default function Deleteaccount() {
               multiline
               textAlignVertical="top"
               placeholder="Type something..."
+              onChangeText={setOtherReason}
+              value={otherReason}
             />
           </View>
         )}
@@ -132,14 +137,32 @@ export default function Deleteaccount() {
             label={"Delete "}
             loading={DeleteAccount?.isPending}
             onPress={() => {
+              if (reason === "Other (please specify)") {
+                if (!otherReason) {
+                  showError("Please write other reason");
+                  return;
+                }
+              }
               if (!reason) {
                 showError("Please select reason");
                 return;
               }
-              const data = {
-                reason: reason,
-              };
-              DeleteAccount.mutate(data);
+
+              ShowGlobalModal(
+                true,
+                "Confirm Account Deletion",
+                "Deleting your account will permanently erase your data and subscriptions. This action cannot be undone.",
+                () => {},
+                "Subscribe",
+                true,
+                () => {
+                  const data = {
+                    reason: reason,
+                  };
+                  DeleteAccount.mutate(data);
+                },
+                DeleteAccount.isPending
+              );
             }}
           />
         </View>
