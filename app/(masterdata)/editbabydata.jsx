@@ -51,7 +51,7 @@ export default function EditBabyData() {
     queryFn: () => GetBabysApi(babyId),
     enabled: !!babyId,
   });
-  console.log("baby data", healthStatus);
+  console.log("baby data", babyData);
   useEffect(() => {
     if (babyData?.data?.baby) {
       setHasMedicalHistory(babyData.data.baby.hasMedicalHistory);
@@ -372,7 +372,9 @@ export default function EditBabyData() {
               onChangeText={(txt) => setFieldValue("notes", txt)}
             />
             {apiErr && (
-              <Text className="text-center text-red-500 ">{apiErr}</Text>
+              <Text className="text-center text-red-500 font-nunitoMedium ">
+                {apiErr}
+              </Text>
             )}
             <View className="flex flex-row items-center gap-x-3 justify-center mx-4 mt-7">
               <TouchableOpacity

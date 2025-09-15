@@ -5,7 +5,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useFonts } from "expo-font";
 import { LinearGradient } from "expo-linear-gradient";
 import { router, Stack } from "expo-router";
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { ActivityIndicator, Dimensions, Image } from "react-native";
 import { PaperProvider } from "react-native-paper";
 import "react-native-reanimated";
@@ -35,12 +35,11 @@ export default function RootLayout() {
     nunitoSemiBold: require("../assets/fonts/Nunito_18pt-SemiBold.ttf"),
     nunitoBold: require("../assets/fonts/Nunito_18pt-Bold.ttf"),
   });
+  const [checkingAuth, setCheckingAuth] = useState(true);
   useEffect(() => {
     async function Check() {
       const token = await AsyncStorage.getItem("token");
       const isOnboarded = await AsyncStorage.getItem("onboarded");
-      console.log("isOnboarded", isOnboarded);
-      console.log("totktktjothj kgihtik ghktrhktj hjkhg", token);
       if (isOnboarded) {
         if (token) {
           router.replace({

@@ -67,8 +67,13 @@ export default function Index() {
       }
     },
     onError: () => {
+      console.log("error status", Loginmutation);
       const errorMsg = Loginmutation.error?.message || "Internal server error";
-      setApiErr(errorMsg);
+      setApiErr(
+        errorMsg === "Request failed with status code 502"
+          ? "Bad Gateway"
+          : errorMsg
+      );
     },
   });
   const { values, setFieldValue, errors, touched, handleBlur, handleSubmit } =
@@ -129,7 +134,9 @@ export default function Index() {
             </Text>
             <View className="mt-2  flex-row items-center p-3 bg-[#FFFFFF]">
               <View>
-                <Text className="font-nunitoRegular text-[16px] text-[#252525]">+91</Text>
+                <Text className="font-nunitoRegular text-[16px] text-[#252525]">
+                  +91
+                </Text>
               </View>
               <View className="w-[1px] ml-2 h-full bg-[#888888]" />
               <View className="pl-3 flex-1">
@@ -150,7 +157,9 @@ export default function Index() {
               </View>
             </View>
             {errors.phoneNumber && touched.phoneNumber && (
-              <Text className="font-nunitoRegular text-red-500 ">{errors.phoneNumber}</Text>
+              <Text className="font-nunitoRegular text-red-500 ">
+                {errors.phoneNumber}
+              </Text>
             )}
             <View className="flex flex-row mt-2 items-center gap-x-3">
               <Checkbox
@@ -179,7 +188,9 @@ export default function Index() {
               </View>
             </View>
             {ApiErr && (
-              <Text className="text-red-500 text-center">{ApiErr}</Text>
+              <Text className="text-red-500 text-center font-nunitoMedium">
+                {ApiErr}
+              </Text>
             )}
             <Custombutton
               label="Send OTP"

@@ -1,17 +1,24 @@
 import { useQuery } from "@tanstack/react-query";
 import { router, useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
-import { ScrollView, Text, TouchableOpacity } from "react-native";
+import {
+  ActivityIndicator,
+  ScrollView,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Custombutton from "../../../components/custombutton";
 import AllPackagesCarosual from "../../../components/subscription/packagecarsual";
 import { useSubContext } from "../../../context/subscriptioncontext";
 import { AllPackagesApi } from "../../../services/calls";
+
 export default function Index() {
   const [selectedPackage, setSelectedPackage] = useState("");
   const { subscriptionPackage, RemovePackageData } = useSubContext();
   const insets = useSafeAreaInsets();
-  const { data } = useQuery({
+  const { data, error, isError, refetch, isLoading } = useQuery({
     queryKey: ["allpackages"],
     queryFn: AllPackagesApi,
   });
@@ -22,6 +29,30 @@ export default function Index() {
       RemovePackageData();
     }, [])
   );
+
+  if (error && isError) {
+    return (
+      <View className="flex-1 justify-center items-center">
+        <Text className="text-center font-nunitoSemiBold text-lg">
+          Something went wrong
+        </Text>
+        <TouchableOpacity
+          className="bg-primary p-3 px-10 rounded-lg my-4"
+          onPress={refetch}
+        >
+          <Text className="font-interMedium text-white">Reload</Text>
+        </TouchableOpacity>
+      </View>
+    );
+  }
+  if (isLoading) {
+    return (
+      <View className="flex-1 justify-center items-center">
+        <ActivityIndicator color={"#5F47FF"} />
+        <Text className="font-interMedium text-black">Loading Packages...</Text>
+      </View>
+    );
+  }
   return (
     <ScrollView
       className="flex-1 bg-background"

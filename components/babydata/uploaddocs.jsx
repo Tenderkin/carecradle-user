@@ -2,6 +2,7 @@ import { Entypo, MaterialIcons } from "@expo/vector-icons";
 import * as DocumentPicker from "expo-document-picker";
 import { useEffect, useState } from "react";
 import { Platform, Text, TouchableOpacity, View } from "react-native";
+import { useErrModal } from "../../context/errormodalcontext";
 export default function UploadDocs({
   hasMedicalHistory,
   setHasMedicalHistory,
@@ -12,6 +13,7 @@ export default function UploadDocs({
 }) {
   console.log("all docs", allDocs);
   const [selected, setSelected] = useState("no"); // default
+  const { showError } = useErrModal();
 
   useEffect(() => {
     if (hasMedicalHistory !== undefined) {
@@ -26,15 +28,26 @@ export default function UploadDocs({
     });
 
     if (!documents.canceled) {
-      const newFiles = documents.assets.map((file) => file.uri);
-      const newNames = documents.assets.map((file) =>
-        file.uri.split("/").pop()
-      );
+      const maxSize = 5 * 1024 * 1024; // 5 MB
+      const validFiles = [];
+      const validNames = [];
 
-      setMedicalHistoryFiles((prev) => [...prev, ...newFiles]);
-      setAllDocs((prev) => [...prev, ...newNames]);
+      documents.assets.forEach((file) => {
+        if (file.size && file.size <= maxSize) {
+          validFiles.push(file.uri);
+          validNames.push(file.name || file.uri.split("/").pop());
+        } else {
+          showError("File Should be less than 5 mb");
+        }
+      });
+
+      if (validFiles.length > 0) {
+        setMedicalHistoryFiles((prev) => [...prev, ...validFiles]);
+        setAllDocs((prev) => [...prev, ...validNames]);
+      }
     }
   };
+
   console.log(medicalHistoryFiles);
   return (
     <View className="m-3">

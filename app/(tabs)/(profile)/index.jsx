@@ -21,6 +21,7 @@ import Constants from "expo-constants";
 import { router } from "expo-router";
 import ProfileFrame2Icon from "../../../assets/svgs/ProfileFrame2";
 import ProfileFrameIcon from "../../../assets/svgs/profileframe";
+import VerifiedIcon from "../../../assets/svgs/verified";
 import CustomHeader from "../../../components/customHeader";
 import CustomButton from "../../../components/custombutton";
 import { useAuth } from "../../../context/authContext";
@@ -64,6 +65,7 @@ export default function Index() {
     },
   ]);
   const version = Constants.expoConfig.version ?? "1.1.1";
+  console.log("profiledata", profileData);
   return (
     <ScrollView
       className="flex-1 bg-[#f8f8ff]"
@@ -79,14 +81,21 @@ export default function Index() {
           className="bg-white shadow-md rounded-lg"
           style={{ padding: 15, elevation: 6 }}
         >
-          <Text
-            className="text-[16px] font-nunitoMedium mb-2"
-            style={{
-              fontFamily: "nunitoMedium",
-            }}
-          >
-            {profileData?.profile?.fullName}
-          </Text>
+          <View className="flex flex-row items-center gap-x-1">
+            <Text
+              className="text-[16px] font-nunitoMedium mb-2"
+              style={{
+                fontFamily: "nunitoMedium",
+              }}
+            >
+              {profileData?.profile?.fullName}
+            </Text>
+            {profileData?.profile?.kycStatus === "accepted" && (
+              <Text className="-mt-1">
+                <VerifiedIcon />
+              </Text>
+            )}
+          </View>
           <Text className="text-[14px] text-[#5D5D5D]">
             +91{profileData?.phoneNumber}
           </Text>

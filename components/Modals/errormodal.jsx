@@ -123,6 +123,7 @@ export default function ErrModal({ isModalVisible, onclose, err }) {
                     color: "#DC2626",
                     fontSize: 20,
                     fontWeight: "bold",
+                    fontFamily: "nunitoMedium",
                   }}
                 >
                   !

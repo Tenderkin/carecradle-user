@@ -211,11 +211,17 @@ export default function Verification() {
               onChangeCode={onChangeCode}
             />
             {errors.otp && touched.otp && (
-              <Text className={` mt-4 text-red-500 text-sm mx-20`}>
+              <Text
+                className={` mt-4 text-red-500 text-sm mx-20 font-nunitoMedium`}
+              >
                 {errors.otp}
               </Text>
             )}
-            {ApiErr && <Text className="text-red-500 mx-20 ">{ApiErr}</Text>}
+            {ApiErr && (
+              <Text className="text-red-500 mx-20 font-nunitoMedium">
+                {ApiErr}
+              </Text>
+            )}
           </View>
           <View className="mx-10 mt-20">
             <Custombutton
