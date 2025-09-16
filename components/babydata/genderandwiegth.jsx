@@ -281,7 +281,7 @@ export default function GenderAndWeight({
             activeOpacity={1}
           >
             <Text className="text-lg font-semibold mb-4 text-center">
-              Select Feeding Type
+              Select Gender Type
             </Text>
 
             {GenderOptions.map((item, index) => (
