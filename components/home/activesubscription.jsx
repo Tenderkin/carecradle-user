@@ -158,19 +158,22 @@ export const ActiveSubscriptionCard = ({ data }) => {
                   ShowGlobalModal(
                     true, // show modal
                     "Are You Sure Want To Upgrade Your Subscription?", // title
-                    "If you select yes , then you subscription will delete", // description
+                    "If you select yes , then you subscription will upgrade", // description
                     () => router.navigate("/paymentsuccess"), // event when pressing Yes,
                     "Continue",
                     true,
                     () => {
                       storePackageData({ babyId: data?.babyId });
-                      router.replace("/(subscription)");
+                      router.replace({
+                        pathname: "/(subscription)",
+                        params: { babyId: data?.babyId },
+                      });
                     }
                   );
                 }}
               >
                 <Text className="font-nunitoMedium text-white text-center">
-                  Upgrade
+                  Upgrade Subscription
                 </Text>
               </TouchableOpacity>
             </View>
@@ -210,7 +213,7 @@ export const ActiveSubscriptionCard = ({ data }) => {
         ) : (
           <View className="absolute bottom-4 flex-1 flex-row items-center justify-center self-center px-3 gap-x-2">
             <TouchableOpacity
-              className={`border-[1px] border-primary p-3 rounded-md ${data?.daysPaused >= 3 && "opacity-40"} `}
+              className={`border-[1px] border-primary p-3 flex-1 rounded-md ${data?.daysPaused >= 3 && "opacity-40"} `}
               disabled={data?.daysPaused >= 3}
               onPress={() => {
                 if (!data?.isNurseAssigned) {
@@ -245,7 +248,7 @@ export const ActiveSubscriptionCard = ({ data }) => {
               </Text>
             </TouchableOpacity>
             <TouchableOpacity
-              className="bg-primary p-3 rounded-md "
+              className="bg-primary p-3 rounded-md  flex-grow"
               onPress={() =>
                 router.navigate({
                   pathname: "/videoconsultation",
@@ -256,7 +259,7 @@ export const ActiveSubscriptionCard = ({ data }) => {
                 })
               }
             >
-              <Text className="font-nunitoMedium text-white">
+              <Text className="font-nunitoMedium text-white text-center">
                 Video Consultation
               </Text>
             </TouchableOpacity>

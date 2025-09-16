@@ -15,6 +15,7 @@ export default function InputControl({
   icon = <FontAwesome5 name="user-alt" size={15} color="black" />,
   multiline = false,
   numberofline = { numberofline },
+  add = false,
 }) {
   return (
     <View style={{ marginVertical: 8 }} className="px-4">
@@ -38,6 +39,7 @@ export default function InputControl({
           color: "black",
           minHeight: 50, // 👈 ensures it starts small
           maxHeight: 150,
+          paddingLeft: add ? 10 : 0,
         }}
         onChangeText={onChangeText}
         mode="outlined"
@@ -46,7 +48,38 @@ export default function InputControl({
         multiline={multiline}
         numberofline={numberofline}
         keyboardType={keyboardType}
-        left={<TextInput.Icon size={18} icon={() => icon} />}
+        // left={<TextInput.Icon size={18} icon={() => icon} />}
+        left={
+          <TextInput.Icon
+            size={18}
+            style={{ width: add ? 84 : 32, paddingLeft: add ? 30 : 0 }}
+            icon={() => (
+              <View
+                style={{
+                  flexDirection: "row",
+                  alignItems: "center",
+                  paddingLeft: add ? 4 : 0,
+                  // minWidth: add ? 55 : undefined, // ensures space for +91
+                }}
+              >
+                {icon}
+                {add && (
+                  <Text
+                    style={{
+                      marginLeft: 6,
+                      fontSize: 15,
+                      fontWeight: "500",
+                      color: "black",
+                      marginRight: add ? 10 : 0,
+                    }}
+                  >
+                    +91
+                  </Text>
+                )}
+              </View>
+            )}
+          />
+        }
       />
       {error && <Text style={{ color: "red" }}>{error}</Text>}
     </View>

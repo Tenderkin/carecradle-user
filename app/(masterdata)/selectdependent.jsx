@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import RadioButtonGroup, { RadioButtonItem } from "expo-radio-button";
 import { router, useLocalSearchParams } from "expo-router";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   Platform,
   ScrollView,
@@ -27,12 +27,6 @@ export default function Selectdependent() {
     queryFn: AllBabiesApi,
   });
   console.log("baby data", data);
-
-  useEffect(() => {
-    return () => {
-      RemovePackageData();
-    };
-  }, []);
 
   return (
     <ScrollView

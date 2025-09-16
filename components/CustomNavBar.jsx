@@ -1,3 +1,4 @@
+import { useSubContext } from "@/context/subscriptioncontext";
 import Feather from "@expo/vector-icons/Feather";
 import { StyleSheet, TouchableOpacity, View } from "react-native";
 import Animated, {
@@ -16,6 +17,7 @@ const PRIMARY_COLOR = "#f8f8ff";
 const SECONDARY_COLOR = "#5F47FF";
 
 const CustomNavBar = ({ state, descriptors, navigation }) => {
+  const { RemovePackageData } = useSubContext();
   return (
     <View style={styles.container}>
       {state.routes.map((route, index) => {
@@ -37,7 +39,9 @@ const CustomNavBar = ({ state, descriptors, navigation }) => {
             target: route.key,
             canPreventDefault: true,
           });
-          // if (route.name === "(profile)") {
+          if (route.name !== "(subscription)") {
+            RemovePackageData();
+          }
           if (!isFocused && !event.defaultPrevented) {
             navigation.navigate(route.name, route.params);
             // router.dismissAll();

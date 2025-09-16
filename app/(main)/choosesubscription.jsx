@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
-import { router } from "expo-router";
-import { useState } from "react";
+import { router, useFocusEffect } from "expo-router";
+import { useCallback, useState } from "react";
 import { ScrollView, View } from "react-native";
 import RazorpayCheckout from "react-native-razorpay";
 import CustomCalender from "../../components/calenders/customCalender";
@@ -150,6 +150,15 @@ export default function ChooseSubscription() {
       });
   };
 
+  console.log("subscriptionPackage", subscriptionPackage);
+
+  useFocusEffect(
+    useCallback(() => {
+      return () => {
+        RemovePackageData();
+      };
+    }, [])
+  );
   return (
     <ScrollView
       showsVerticalScrollIndicator={false}
@@ -178,7 +187,7 @@ export default function ChooseSubscription() {
         noselect={!selectedPackage}
         setPacakgeStartdate={(date) => {
           if (!selectedPackage) {
-            showError("Please Select Pacakge");
+            showError("Please Select Above Pacakge");
 
             return;
           } else {
@@ -200,14 +209,22 @@ export default function ChooseSubscription() {
           label={"Continue"}
           loading={CreatOrderMutation?.isPending}
           textstyle={"text-[15px]"}
+          buttonstyles={"mx-5"}
           onPress={() => {
-            HandleSubscription();
             console.log(
               "pacakge to order",
               subscriptionPackage,
               packageStartdate,
               selectedTimeSlot
             );
+            if (!packageStartdate) {
+              showError("Please select startdate");
+              return;
+            } else if (!selectedTimeSlot) {
+              showError("Please select timeslot");
+              return;
+            }
+            HandleSubscription();
           }}
         />
       </View>

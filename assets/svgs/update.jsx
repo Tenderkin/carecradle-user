@@ -1,9 +1,11 @@
 import Svg, { Path, Rect } from "react-native-svg";
-const SlotSVG = (props) => (
+
+const SlotSVG = ({ width = 152, height = 108, ...props }) => (
   <Svg
     xmlns="http://www.w3.org/2000/svg"
-    width={152}
-    height={108}
+    width={width}
+    height={height}
+    viewBox="0 0 152 108"
     fill="none"
     {...props}
   >
@@ -25,4 +27,5 @@ const SlotSVG = (props) => (
     />
   </Svg>
 );
+
 export default SlotSVG;

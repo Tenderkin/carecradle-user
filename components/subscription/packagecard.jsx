@@ -21,8 +21,8 @@ export const PackageCard = ({
   }, [hideShowMore]);
   return (
     <TouchableOpacity
-      onPress={() => {
-        storePackageData({
+      onPress={async () => {
+        await storePackageData({
           id: data?._id,
           name: data?.name,
           amount: data?.price,

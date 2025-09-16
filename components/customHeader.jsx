@@ -69,7 +69,9 @@ export default function CustomHeader({
                         top: 0,
                       }}
                     >
-                      <Text className="text-xs">{notficationCount}</Text>
+                      <Text className="text-xs text-white">
+                        {notficationCount}
+                      </Text>
                     </View>
                   )}
                 </TouchableOpacity>

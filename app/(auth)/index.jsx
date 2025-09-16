@@ -21,6 +21,8 @@ import { useMutationEffect } from "../../hooks/ApiHook";
 import { useCustomMutation } from "../../hooks/customMutation";
 import { loginRequest } from "../../services/calls";
 import { registerForPushNotificationsAsync } from "../../utlis/registrationsPushNotifications";
+
+import { RFValue } from "react-native-responsive-fontsize";
 export default function Index() {
   const { width } = Dimensions.get("window");
   const { showToast } = useCustomToast();
@@ -134,7 +136,10 @@ export default function Index() {
             </Text>
             <View className="mt-2  flex-row items-center p-3 bg-[#FFFFFF]">
               <View>
-                <Text className="font-nunitoRegular text-[16px] text-[#252525]">
+                <Text
+                  className="font-nunitoRegular text-[16px] text-[#252525]"
+                  style={{ fontSize: RFValue(11) }}
+                >
                   +91
                 </Text>
               </View>

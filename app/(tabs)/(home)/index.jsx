@@ -11,12 +11,10 @@ import {
 } from "react-native";
 import {
   CopilotProvider,
-  CopilotStep,
   useCopilot,
   walkthroughable,
 } from "react-native-copilot";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import BodyBata1 from "../../../assets/svgs/bd1";
 import VerifiedIcon from "../../../assets/svgs/verified";
 import Homesectioncard from "../../../components/cards/homesectioncard";
 import { ActiveSubscriptionCard } from "../../../components/home/activesubscription";
@@ -29,6 +27,7 @@ import { YourTodayBokkings } from "../../../components/ui/youtTodayBooking";
 import { useAuth } from "../../../context/authContext";
 import { useErrModal } from "../../../context/errormodalcontext";
 import { useModal } from "../../../context/modalcontext";
+import { useSubContext } from "../../../context/subscriptioncontext";
 import { useDashboardData } from "../../../hooks/Dashboardapi";
 const CopilotText = walkthroughable(Text);
 function HomeScreen() {
@@ -36,6 +35,7 @@ function HomeScreen() {
   const { showError } = useErrModal();
   const { profileData, notficationCount } = useAuth();
   const insets = useSafeAreaInsets();
+  const { RemovePackageData } = useSubContext();
   const { ShowGlobalModal } = useModal();
 
   const { width, height } = Dimensions.get("window");
@@ -130,7 +130,7 @@ function HomeScreen() {
                 >
                   <Ionicons
                     name="notifications-sharp"
-                    size={24}
+                    size={26}
                     color="black"
                   />
                   {notficationCount > 0 && (
@@ -141,7 +141,9 @@ function HomeScreen() {
                         top: 0,
                       }}
                     >
-                      <Text className="text-xs">{notficationCount}</Text>
+                      <Text className="text-xs text-white">
+                        {notficationCount}
+                      </Text>
                     </View>
                   )}
                 </TouchableOpacity>
@@ -171,75 +173,59 @@ function HomeScreen() {
           <KYCStatus />
         )}
         <View
-          className="flex flex-row items-center justify-center gap-x-4 mb-6 relative"
+          className="flex-1 flex-row justify-center items-center mb-6 px-4 gap-x-5"
           style={{
-            marginLeft: -10,
+            flex: 1,
+            flexDirection: "row",
+            alignItems: "center",
           }}
         >
-          <CopilotStep text="Register your baby data" order={1} name="hello">
-            <CopilotText style={{ fontSize: 18, marginBottom: 20 }}>
-              <TouchableOpacity
-                className="flex-1 shadow-lg  self-center"
-                // style={{
-                //   width: width * 0.4,
-                // }}
-                onPress={() => {
-                  if (profileData?.babiesCount === 0) {
-                    router.navigate("/editbabydata");
-                  } else {
-                    router.navigate({
-                      pathname: "/usermasterdata",
-                      params: { coimgFrom: "Home" },
-                    });
-                  }
-                }}
-              >
-                <BodyBata1 />
-              </TouchableOpacity>
-            </CopilotText>
-          </CopilotStep>
-          <CopilotStep text="Book your slot from here." order={2} name="second">
-            <CopilotText style={{ fontSize: 18, marginBottom: 20 }}>
-              <TouchableOpacity
-                className="flex-1 shadow-lg"
-                onPress={() => {
-                  if (subscriptionstatus?.data?.subscriptions.length > 0) {
-                    router.navigate("/usermasterdata");
-                  } else {
-                    router.replace("/(subscription)");
-                  }
-                }}
-              >
-                {/* <UpdateSlot1 /> */}
-                <Homesectioncard
-                  title={
-                    subscriptionstatus?.data?.subscriptions.length > 0
-                      ? "Update Slot"
-                      : "Subscriptions"
-                  }
-                  subtitle={
-                    subscriptionstatus?.data?.subscriptions.length > 0
-                      ? "Care Packages"
-                      : "Take subscription"
-                  }
-                />
-              </TouchableOpacity>
-            </CopilotText>
-          </CopilotStep>
-          <CopilotStep text="Book your slot from here." order={3} name="last">
-            <CopilotText
-              style={{
-                fontSize: 18,
-                marginBottom: 20,
-                position: "absolute",
-                top: height - 500,
-                left: width / 2,
-              }}
-            >
-              <View></View>
-            </CopilotText>
-          </CopilotStep>
+          <TouchableOpacity
+            onPress={() => {
+              if (profileData?.babiesCount === 0) {
+                router.navigate("/editbabydata");
+              } else {
+                router.navigate({
+                  pathname: "/usermasterdata",
+                  params: { coimgFrom: "Home" },
+                });
+              }
+            }}
+          >
+            <Homesectioncard
+              title={"Baby Data"}
+              subtitle={
+                subscriptionstatus?.data?.subscriptions.length > 0
+                  ? "Care Packages"
+                  : "Take subscription"
+              }
+            />
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            onPress={() => {
+              if (subscriptionstatus?.data?.subscriptions.length > 0) {
+                router.navigate("/usermasterdata");
+              } else {
+                router.replace("/(subscription)");
+              }
+            }}
+          >
+            <Homesectioncard
+              title={
+                subscriptionstatus?.data?.subscriptions.length > 0
+                  ? "Update Slot"
+                  : "Subscriptions"
+              }
+              subtitle={
+                subscriptionstatus?.data?.subscriptions.length > 0
+                  ? "Care Packages"
+                  : "Take subscription"
+              }
+            />
+          </TouchableOpacity>
         </View>
+
         {yogasessions?.data?.sessions.length > 0 &&
           yogasessions?.data?.sessions.map((item, index) => {
             return <JoinYogaSession key={index} data={item} />;

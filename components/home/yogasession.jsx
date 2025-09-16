@@ -62,7 +62,7 @@ export const JoinYogaSession = ({ data, videocall = false }) => {
         onPress={() => {
           Linking.openURL(data?.zoomLink);
         }}
-        className="absolute bottom-0 right-6 bg-primary p-3 rounded-full flex flex-row items-center gap-x-3"
+        className="absolute bottom-4 right-6 bg-primary p-3 rounded-full flex flex-row items-center gap-x-3"
       >
         <Text className="text-white font-nunitoMedium">Join Now</Text>
         <View className="border-white border rounded-full p-1">

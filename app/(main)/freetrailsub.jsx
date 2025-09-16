@@ -85,7 +85,7 @@ export default function FreeTrailSub() {
         <Text className="p-3 pt-7 font-nunitoMedium text-[2opx]">
           Select Date & Time Slots
         </Text>
-        <View className="bg-white p-3 flex flex-row items-center gap-x-2 px-3 rounded-lg">
+        <View className="bg-white p-3 flex flex-row items-center gap-x-2 px-3 rounded-lg mx-5">
           <Ionicons name="calendar-clear" size={22} color="black" />
           <Text className="font-nunitoMedium text-[15px]">
             {freeTrailDate ? showDate : "dd/mm/yyyy"}
@@ -107,7 +107,7 @@ export default function FreeTrailSub() {
           label="Continue"
           onPress={HandleSubscription}
           loading={CreatOrderMutation.isPending}
-          buttonstyles={"mt-10 mb-20"}
+          buttonstyles={"mt-10 mb-20 mx-5"}
           textstyle={"font-nunitoMedium text-white"}
         />
       </ScrollView>

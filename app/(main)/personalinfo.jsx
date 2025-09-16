@@ -140,7 +140,11 @@ export default function Index() {
               disabled={true}
               value={phoneNum || profileData?.phoneNumber}
               maxLength={10}
+              add={true}
             />
+            <Text className="font-nunitoRegular mx-5 mb-3">
+              *Your Register Phone Number Can’t be Changed.
+            </Text>
             <InputControl
               lableName="Emergency Contact Number "
               placeholder="Enter Phone Number"
@@ -154,6 +158,7 @@ export default function Index() {
               keyboardType="phone-pad"
               maxLength={10}
               error={errors.emergencyContactNumber}
+              add={true}
             />
             <InputControl
               lableName="Aadhaar Card / Pan Card"

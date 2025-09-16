@@ -1,19 +1,34 @@
 import { Dimensions, Image, Text, TouchableOpacity, View } from "react-native";
 import BabyIcon from "../../assets/svgs/baby";
 import images from "../../constants/images";
+import { useModal } from "../../context/modalcontext";
 import { useSubContext } from "../../context/subscriptioncontext";
 import { formatDate } from "../../helpers/dateformate";
 
 export default function Selectbabycard({ data, isselectBaby, setSelectbaby }) {
   const { storePackageData } = useSubContext();
   const { width } = Dimensions.get("window");
+  const { ShowGlobalModal } = useModal();
   return (
     <TouchableOpacity
       style={{ width: width * 0.7, height: width * 0.32, borderRadius: 10 }}
       className="relative self-center rounded-lg mt-2 bg-[#ECEEFF]"
       onPress={() => {
-        storePackageData({ babyId: data?._id });
-        setSelectbaby(data?._id);
+        console.log("ssss", data);
+        if (data?.subscriptionId) {
+          ShowGlobalModal(
+            true, // show modal
+            "Conformation", // title
+            "Selected baby already has a subscription. Do you want to change it?",
+            null,
+            "Continue",
+            true,
+            () => {
+              storePackageData({ babyId: data?._id });
+              setSelectbaby(data?._id);
+            }
+          );
+        }
       }}
     >
       {isselectBaby && (

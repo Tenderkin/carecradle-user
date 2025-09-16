@@ -1,33 +1,48 @@
-import { AntDesign, FontAwesome } from "@expo/vector-icons";
+import { AntDesign, EvilIcons, FontAwesome } from "@expo/vector-icons";
 import { useState } from "react";
 import {
-    Image,
-    Linking,
-    Platform,
-    Text,
-    TouchableOpacity,
-    View,
+  Dimensions,
+  Image,
+  Linking,
+  Platform,
+  Text,
+  TouchableOpacity,
+  View,
 } from "react-native";
 import MingNurseIcon from "../../assets/svgs/mingcute_nurse";
 import NurseReviewModal from "../Modals/reviewModal";
 
 export const TodayBookingCard = ({ data }) => {
+  const { width } = Dimensions.get("window");
   console.log("otp ", data);
   const [showModal, setShowModal] = useState(false);
   const [image, setImage] = useState(data?.nurseImage);
+  const [imageError, setImageError] = useState(false);
   return (
-    <View className="bg-[#ECEEFF] p-4  mb-10 rounded-lg flex flex-row gap-x-2 justify-between relative">
+    <View
+      className="bg-[#ECEEFF] p-4  mb-10 rounded-lg flex flex-row gap-x-2 justify-between relative"
+      style={{
+        height: width * 0.33,
+      }}
+    >
       <View className="mt-4">
-        <Image
-          source={{
-            uri: `${process.env.EXPO_PUBLIC_BASEURL}${data?.nurseImage}`,
-          }}
-          className="w-7 h-7 rounded-full"
-          resizeMode="cover"
-        />
+        {imageError ? (
+          <EvilIcons name="user" size={32} color="black" />
+        ) : (
+          <Image
+            source={{
+              uri: `${process.env.EXPO_PUBLIC_BASEURL}${data?.nurseImage}`,
+            }}
+            className="w-7 h-7 rounded-full"
+            resizeMode="cover"
+            onError={() => setImageError(true)}
+          />
+        )}
       </View>
       <View className="flex-1 ">
-        <Text className="text-[14px] font-nunitoMedium ">{data?.nurseName}</Text>
+        <Text className="text-[14px] font-nunitoMedium ">
+          {data?.nurseName}
+        </Text>
         <Text className="mt-3 text-gray-700 font-nunitoRegular">
           Service - {data?.service}
         </Text>
@@ -37,7 +52,7 @@ export const TodayBookingCard = ({ data }) => {
         </View>
       </View>
       <View>
-        <TouchableOpacity className="bg-primary p-2 px-3 rounded-full">
+        <TouchableOpacity className="bg-primary p-2 px-3 rounded-full mb-3">
           <Text
             className={`text-white font-nunitoRegular text-center ${Platform.OS === "ios" && "text-sm"}`}
           >

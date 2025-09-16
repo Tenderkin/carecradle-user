@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
-import { router, useFocusEffect } from "expo-router";
-import { useCallback, useState } from "react";
+import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
+import { useCallback, useEffect, useState } from "react";
 import {
   ActivityIndicator,
   ScrollView,
@@ -17,10 +17,12 @@ import { useSubContext } from "../../../context/subscriptioncontext";
 import { AllPackagesApi } from "../../../services/calls";
 
 export default function Index() {
+  const { babyId } = useLocalSearchParams();
   const [selectedPackage, setSelectedPackage] = useState("");
   const { profileData } = useAuth();
   const { showError } = useErrModal();
-  const { subscriptionPackage, RemovePackageData } = useSubContext();
+  const { subscriptionPackage, RemovePackageData, storePackageData } =
+    useSubContext();
   const insets = useSafeAreaInsets();
   const { data, error, isError, refetch, isLoading } = useQuery({
     queryKey: ["allpackages"],
@@ -28,9 +30,26 @@ export default function Index() {
   });
   console.log("all packages", subscriptionPackage);
 
+  useEffect(() => {
+    if (!babyId) return; // guard clause to skip if no id
+
+    const fun = async () => {
+      try {
+        console.log("baby---", babyId);
+        await storePackageData({ babyId });
+      } catch (error) {
+        console.error("Error storing package data:", error);
+      }
+    };
+
+    fun();
+  }, [babyId]);
+
   useFocusEffect(
     useCallback(() => {
-      RemovePackageData();
+      return () => {
+        setSelectedPackage("");
+      };
     }, [])
   );
 
@@ -97,7 +116,13 @@ export default function Index() {
       />
       <TouchableOpacity
         className="self-center my-3"
-        onPress={() => router.navigate("/selectdependent")}
+        onPress={() => {
+          if (profileData?.profile?.kycStatus !== "accepted") {
+            showError("Yout KYC is not verified yet");
+            return;
+          }
+          router.navigate("/selectdependent");
+        }}
         disabled={!selectedPackage}
       >
         <Text

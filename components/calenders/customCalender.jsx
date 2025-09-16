@@ -1,5 +1,5 @@
 import Ionicons from "@expo/vector-icons/Ionicons";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Text, TouchableOpacity, View } from "react-native";
 import { Calendar } from "react-native-calendars";
 
@@ -8,37 +8,51 @@ const CustomCalender = ({ count = 30, setPacakgeStartdate, noselect }) => {
   const [endDate, setEndDate] = useState(null);
   const [showStartdate, setShowStartdate] = useState(null);
   const [showEndate, setShowEnddate] = useState(null);
-  // const today = new Date().toISOString().split("T")[0];
+
   const today = new Date();
   const tomorrow = new Date(today);
   tomorrow.setDate(today.getDate() + 1);
-
   const tomorrowStr = tomorrow.toISOString().split("T")[0];
 
-  const onDayPress = (day) => {
-    // Always set the selected day as start date and automatically calculate end date
-    const selectedDate = new Date(day.dateString);
-    const calculatedEndDate = new Date(selectedDate);
-    calculatedEndDate.setDate(selectedDate.getDate() + count - 1); // -1 because we include the start date
-
-    setStartDate(day.dateString);
-    setPacakgeStartdate(day.dateString);
-    setEndDate(calculatedEndDate.toISOString().split("T")[0]);
-
-    const [year, month, dayOfMonth] = day.dateString.split("-");
-    const [endYear, endMonth, endDayOfMonth] = calculatedEndDate
-      .toISOString()
-      .split("T")[0]
-      .split("-");
-    const formattedEndDate = `${endDayOfMonth}/${endMonth}/${endYear}`;
-    const formattedDate = `${dayOfMonth}/${month}/${year}`;
-    setShowStartdate(formattedDate);
-    setShowEnddate(formattedEndDate);
+  const formatDate = (dateStr) => {
+    const [year, month, dayOfMonth] = dateStr.split("-");
+    return `${dayOfMonth}/${month}/${year}`;
   };
+
+  const calculateEndDate = (start, count) => {
+    const startObj = new Date(start);
+    const calculatedEndDate = new Date(startObj);
+    calculatedEndDate.setDate(startObj.getDate() + count - 1);
+    return calculatedEndDate.toISOString().split("T")[0];
+  };
+
+  const onDayPress = (day) => {
+    const start = day.dateString;
+    const end = calculateEndDate(start, count);
+
+    setStartDate(start);
+    setPacakgeStartdate(start);
+    setEndDate(end);
+
+    setShowStartdate(formatDate(start));
+    setShowEnddate(formatDate(end));
+  };
+
+  // 🔥 Recalculate when count changes
+  useEffect(() => {
+    if (startDate) {
+      const newEnd = calculateEndDate(startDate, count);
+      setPacakgeStartdate(startDate);
+      setEndDate(newEnd);
+      setShowEnddate(formatDate(newEnd));
+    }
+  }, [count]);
 
   const clearDates = () => {
     setStartDate(null);
     setEndDate(null);
+    setShowStartdate(null);
+    setShowEnddate(null);
   };
 
   // Mark selected range
@@ -60,7 +74,7 @@ const CustomCalender = ({ count = 30, setPacakgeStartdate, noselect }) => {
       selected: true,
       selectedColor: "#5F47FF",
     };
-    // Fill dates in between
+    // Fill in-between dates
     let start = new Date(startDate);
     let end = new Date(endDate);
     let current = new Date(start);
@@ -104,9 +118,7 @@ const CustomCalender = ({ count = 30, setPacakgeStartdate, noselect }) => {
         markedDates={markedDates}
         markingType={"period"}
         minDate={tomorrowStr}
-        style={{
-          marginHorizontal: 14,
-        }}
+        style={{ marginHorizontal: 14 }}
         theme={{
           selectedDayBackgroundColor: "#ECEEFF",
           selectedDayTextColor: "#ffffff",
@@ -118,18 +130,14 @@ const CustomCalender = ({ count = 30, setPacakgeStartdate, noselect }) => {
           arrowColor: "#5F47FF",
           monthTextColor: "#2d4150",
           indicatorColor: "#ECEEFF",
-          textDayFontFamily: "System",
-          textMonthFontFamily: "System",
-          textDayHeaderFontFamily: "System",
           textDayFontSize: 16,
           textMonthFontSize: 18,
           textDayHeaderFontSize: 13,
         }}
       />
 
-      {/* Clear button */}
       {startDate && (
-        <TouchableOpacity className="mt-4 mb-7" onPress={clearDates}>
+        <TouchableOpacity className="mt-4 mb-7 mx-5" onPress={clearDates}>
           <Text className="text-center text-red-500 font-nunitoMedium p-3 bg-red-50 rounded-lg">
             Clear Selection
           </Text>
