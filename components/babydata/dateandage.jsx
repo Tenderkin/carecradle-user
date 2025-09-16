@@ -1,12 +1,12 @@
 import { FontAwesome, Ionicons } from "@expo/vector-icons";
 import { useEffect, useState } from "react";
 import {
-    Modal,
-    Platform,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
+  Modal,
+  Platform,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
 } from "react-native";
 import { Calendar } from "react-native-calendars";
 
@@ -108,6 +108,7 @@ export default function CustomDateandAge({
             onChangeText={setAgevalue}
             keyboardType="numeric"
             name={nameforage}
+            readOnly
           />
         </View>
         {ageerr ? (

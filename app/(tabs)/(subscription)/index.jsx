@@ -11,11 +11,15 @@ import {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import Custombutton from "../../../components/custombutton";
 import AllPackagesCarosual from "../../../components/subscription/packagecarsual";
+import { useAuth } from "../../../context/authContext";
+import { useErrModal } from "../../../context/errormodalcontext";
 import { useSubContext } from "../../../context/subscriptioncontext";
 import { AllPackagesApi } from "../../../services/calls";
 
 export default function Index() {
   const [selectedPackage, setSelectedPackage] = useState("");
+  const { profileData } = useAuth();
+  const { showError } = useErrModal();
   const { subscriptionPackage, RemovePackageData } = useSubContext();
   const insets = useSafeAreaInsets();
   const { data, error, isError, refetch, isLoading } = useQuery({
@@ -77,6 +81,10 @@ export default function Index() {
         disable={!selectedPackage}
         buttonColor={true}
         onPress={() => {
+          if (profileData?.profile?.kycStatus !== "accepted") {
+            showError("Yout KYC is not verified yet");
+            return;
+          }
           if (subscriptionPackage?.babyId) {
             router.navigate("/choosesubscription");
           } else {
