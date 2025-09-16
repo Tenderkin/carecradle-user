@@ -60,14 +60,8 @@ export const TodayBookingCard = ({ data }) => {
           </Text>
         </TouchableOpacity>
         {!data?.isCheckInCompleted && (
-          <TouchableOpacity
-            className=" p-2 px-3 rounded-full"
-            onPress={() => {
-              setShowModal(true);
-              setImage(data?.nurseImage);
-            }}
-          >
-            <Text className=" font-nunitoRegular text-center underline text-black">
+          <TouchableOpacity className=" p-2 px-3 rounded-full">
+            <Text className=" font-nunitoRegular text-center  text-black">
               CheckIn-{data?.checkInOtp}
             </Text>
           </TouchableOpacity>

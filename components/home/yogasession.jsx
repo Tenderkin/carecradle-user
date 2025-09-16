@@ -42,14 +42,14 @@ export const JoinYogaSession = ({ data, videocall = false }) => {
             />
 
             <View>
-              <Text className="text-[14px] font-nunitoMedium">
+              <Text className="text-[16px] font-nunitoSemiBold">
                 {videocall ? data?.doctorName : data?.instructorName}
               </Text>
               <View className="mt-4 flex flex-row items-center flex-wrap gap-x-4">
-                <Text className="text-[13px] font-nunitoRegular">
+                <Text className="text-[15px] font-nunitoMedium">
                   Date: {data?.date}
                 </Text>
-                <Text className="text-[13px] font-nunitoRegular">
+                <Text className="text-[15px] font-nunitoMedium">
                   Time: {videocall ? data?.time : data?.startTime}
                 </Text>
               </View>
@@ -62,7 +62,7 @@ export const JoinYogaSession = ({ data, videocall = false }) => {
         onPress={() => {
           Linking.openURL(data?.zoomLink);
         }}
-        className="absolute bottom-4 right-6 bg-primary p-3 rounded-full flex flex-row items-center gap-x-3"
+        className="absolute bottom-4 right-6 bg-primary p-3 px-5 rounded-full flex flex-row items-center gap-x-3"
       >
         <Text className="text-white font-nunitoMedium">Join Now</Text>
         <View className="border-white border rounded-full p-1">

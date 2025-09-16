@@ -74,7 +74,7 @@ export default function Usermasterdata() {
             </Text>
           </TouchableOpacity>
           <Custombutton
-            label={"Update Slot"}
+            label={"Update Time Slot"}
             disable={allbabies?.data?.babies.length === 0}
             onPress={() => {
               if (!selectedBaby) {

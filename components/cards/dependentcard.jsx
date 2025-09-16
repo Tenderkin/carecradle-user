@@ -8,8 +8,11 @@ export default function Dependentcard({
   image = images.selectdependent,
   updateslot = false,
   packagename = "Care Plus: 8 hrs",
+  data,
 }) {
   const { width } = Dimensions.get("window");
+
+  console.log("datadatadatadatadata", data);
 
   return (
     <View
@@ -31,7 +34,11 @@ export default function Dependentcard({
         <View>
           <Text className="font-nunitoMedium text-[17px]">{title}</Text>
           {!updateslot && <Text className="my-3">Slot: {slot} </Text>}
-          {updateslot && <Text className="my-3">Slot: {packagename} </Text>}
+          {updateslot && (
+            <Text className="my-3">
+              {packagename}-{data?.hours}hrs{" "}
+            </Text>
+          )}
         </View>
         <View
           className="bg-primary p-2 rounded-full px-3"
@@ -40,7 +47,9 @@ export default function Dependentcard({
           <Text className="text-center text-white text-xs">{days}</Text>
         </View>
       </View>
-      {updateslot && <Text className="absolute bottom-3 left-5">{slot}</Text>}
+      {updateslot && (
+        <Text className="absolute bottom-3 left-5">Slot: {slot}</Text>
+      )}
     </View>
   );
 }

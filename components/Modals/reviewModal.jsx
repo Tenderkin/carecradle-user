@@ -1,20 +1,22 @@
+import { EvilIcons } from "@expo/vector-icons";
 import RadioButtonGroup, { RadioButtonItem } from "expo-radio-button";
 import { router } from "expo-router";
 import { useState } from "react";
 import {
-    Dimensions,
-    Image,
-    Modal,
-    Platform,
-    Pressable,
-    ScrollView,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
+  Dimensions,
+  Image,
+  Modal,
+  Platform,
+  Pressable,
+  ScrollView,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
 } from "react-native";
 import { RadioButton } from "react-native-paper";
 import StarIcon from "../../assets/svgs/starIcon";
+import { useErrModal } from "../../context/errormodalcontext";
 import { useMutationEffect } from "../../hooks/ApiHook";
 import { useCustomMutation } from "../../hooks/customMutation";
 import { AddReviewApi } from "../../services/calls";
@@ -30,6 +32,8 @@ export default function NurseReviewModal({
 }) {
   const { height } = Dimensions.get("window");
   const [rating, setRating] = useState(2);
+  const [imageError, setImageError] = useState(false);
+  const { showError } = useErrModal();
   const options = [
     "User behavior was good.",
     "Language beerier.",
@@ -64,9 +68,12 @@ export default function NurseReviewModal({
       }
     },
     onError: () => {
+      console.log("nurse modal error", AddReviewMutation);
       const errorMsg =
-        AddReviewMutation.error?.message || "Internal server error";
+        AddReviewMutation.error?.response?.data?.message ||
+        "Internal server error";
       // setApiErr(errorMsg);
+      showError(errorMsg);
     },
   });
   return (
@@ -97,14 +104,19 @@ export default function NurseReviewModal({
             >
               <View>
                 <View className="flex flex-row  justify-between items-start gap-x-2">
-                  <View className="flex flex-row items-center gap-x-4 ">
-                    <Image
-                      source={{
-                        uri: `${process.env.EXPO_PUBLIC_BASEURL}${image}`,
-                      }}
-                      className="w-10 h-10 rounded-full"
-                      resizeMode="cover"
-                    />
+                  <View className="flex flex-row items-start gap-x-4 ">
+                    {imageError ? (
+                      <EvilIcons name="user" size={36} color="black" />
+                    ) : (
+                      <Image
+                        source={{
+                          uri: `${process.env.EXPO_PUBLIC_BASEURL}${image}`,
+                        }}
+                        className="w-10 h-10 rounded-full"
+                        resizeMode="cover"
+                        onError={() => setImageError(true)}
+                      />
+                    )}
                     <View className="">
                       <Text
                         className="text-[15px] font-nunitoMedium flex-wrap"
@@ -228,6 +240,7 @@ export default function NurseReviewModal({
                   <View className="mt-7 w-full self-center">
                     <Custombutton
                       label={"Submit"}
+                      loading={AddReviewMutation?.isPending}
                       onPress={() => {
                         const data = {
                           rating: rating + 1,
@@ -236,6 +249,11 @@ export default function NurseReviewModal({
                               ? otherReason
                               : reason,
                         };
+
+                        if (!reason) {
+                          showError("Please specify the reason");
+                          return;
+                        }
 
                         AddReviewMutation.mutate({ id: dateId, data: data });
                       }}

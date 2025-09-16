@@ -179,10 +179,11 @@ export const ActiveSubscriptionCard = ({ data }) => {
             </View>
             {data?.canUpdateNurseVisit && (
               <TouchableOpacity
-                className="border border-[#EF8323] rounded-lg p-2 my-2 "
+                className={`border border-[#EF8323] rounded-lg p-2 my-2 ${data?.isNurseAssigned && "opacity-45"}`}
                 style={{
                   marginHorizontal: 10,
                 }}
+                disabled={data?.isNurseAssigned}
                 onPress={() => {
                   if (data?.isNurseAssigned) {
                     ShowGlobalModal(

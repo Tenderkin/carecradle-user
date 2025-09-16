@@ -166,7 +166,16 @@ export default function Index() {
               icon={<FontAwesome name="id-card" size={20} color="black" />}
               important={true}
               value={values.aadhaarCard}
-              onChangeText={(text) => setFieldValue("aadhaarCard", text)}
+              onChangeText={(text) => {
+                // 1. Remove spaces and special characters
+                let formatted = text.replace(/[^a-zA-Z0-9]/g, "");
+
+                // 2. Force uppercase
+                formatted = formatted.toUpperCase();
+
+                // 3. Update formik
+                setFieldValue("aadhaarCard", formatted);
+              }}
               // keyboardType="number-pad"
               maxLength={12}
               error={errors.aadhaarCard}

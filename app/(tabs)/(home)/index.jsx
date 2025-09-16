@@ -100,6 +100,8 @@ function HomeScreen() {
       refreshControl={
         <RefreshControl refreshing={isRefersh} onRefresh={RefetchHome} />
       }
+      persistentScrollbar={true}
+      keyboardShouldPersistTaps="handled"
     >
       <LoadingModal setShowReminderModal={setShowReminderModal} />
       <Stack.Screen
@@ -214,7 +216,7 @@ function HomeScreen() {
             <Homesectioncard
               title={
                 subscriptionstatus?.data?.subscriptions.length > 0
-                  ? "Update Slot"
+                  ? "Update Time Slot"
                   : "Subscriptions"
               }
               subtitle={

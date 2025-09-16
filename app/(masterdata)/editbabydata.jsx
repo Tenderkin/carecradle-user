@@ -371,7 +371,7 @@ export default function EditBabyData() {
               placeholder=""
               multiline={true}
               value={values.notes}
-              name="notes"
+              name="note"
               onChangeText={(txt) => setFieldValue("notes", txt)}
             />
             {apiErr && (

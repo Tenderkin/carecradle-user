@@ -68,7 +68,7 @@ export default function Updateslot() {
       contentContainerStyle={{ paddingBottom: 100 }}
       className="flex-1 bg-background"
     >
-      <CustomHeader title="Update Slot" />
+      <CustomHeader title="Update Time Slot" />
       <View className="p-3 m-3">
         <Text>{ContentData.updateSlot}</Text>{" "}
       </View>
