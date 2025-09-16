@@ -9,6 +9,8 @@ export default function CustomTextInput({
   name,
   imp = true,
   err,
+  maxLength,
+  keyBaordType,
 }) {
   return (
     <View className="m-3">
@@ -24,10 +26,12 @@ export default function CustomTextInput({
           value={value}
           name={name}
           onChangeText={onChangeText}
+          maxLength={maxLength}
           style={{
             textAlignVertical: multiline ? "top" : "center",
             minHeight: multiline ? 120 : 40, // set height for multiline
           }}
+          keyboardType={keyBaordType ? keyBaordType : "default"}
         />
       </View>
       {err && <Text className="text-red-500 text-[12px] p-1">{err}</Text>}

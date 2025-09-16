@@ -146,9 +146,11 @@ export default function Index() {
               placeholder="Enter Phone Number"
               icon={<MaterialIcons name="phone" size={20} color="black" />}
               value={values.emergencyContactNumber}
-              onChangeText={(text) =>
-                setFieldValue("emergencyContactNumber", text)
-              }
+              onChangeText={(text) => {
+                const digitsOnly = text.replace(/[^0-9]/g, ""); // remove anything not 0-9
+
+                setFieldValue("emergencyContactNumber", digitsOnly);
+              }}
               keyboardType="phone-pad"
               maxLength={10}
               error={errors.emergencyContactNumber}

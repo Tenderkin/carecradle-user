@@ -6,6 +6,8 @@ import { Calendar } from "react-native-calendars";
 const CustomCalender = ({ count = 30, setPacakgeStartdate, noselect }) => {
   const [startDate, setStartDate] = useState(null);
   const [endDate, setEndDate] = useState(null);
+  const [showStartdate, setShowStartdate] = useState(null);
+  const [showEndate, setShowEnddate] = useState(null);
   // const today = new Date().toISOString().split("T")[0];
   const today = new Date();
   const tomorrow = new Date(today);
@@ -22,6 +24,16 @@ const CustomCalender = ({ count = 30, setPacakgeStartdate, noselect }) => {
     setStartDate(day.dateString);
     setPacakgeStartdate(day.dateString);
     setEndDate(calculatedEndDate.toISOString().split("T")[0]);
+
+    const [year, month, dayOfMonth] = day.dateString.split("-");
+    const [endYear, endMonth, endDayOfMonth] = calculatedEndDate
+      .toISOString()
+      .split("T")[0]
+      .split("-");
+    const formattedEndDate = `${endDayOfMonth}/${endMonth}/${endYear}`;
+    const formattedDate = `${dayOfMonth}/${month}/${year}`;
+    setShowStartdate(formattedDate);
+    setShowEnddate(formattedEndDate);
   };
 
   const clearDates = () => {
@@ -65,14 +77,14 @@ const CustomCalender = ({ count = 30, setPacakgeStartdate, noselect }) => {
   }
 
   return (
-    <View className="flex-1 px-4 self-center mt-5 rounded-lg w-full">
-      <View className="flex-row justify-between items-center mb-4 gap-x-4">
+    <View className="flex-1 px-4 self-center mt-5 rounded-lg w-full ">
+      <View className="flex-row justify-around items-center mb-4 gap-x-4">
         <View>
           <Text className="text-lg font-bold text-start mb-2">Start Date</Text>
           <View className="flex-row gap-x-3 items-start shadow-sm mb-4 bg-white p-3 rounded-lg px-3">
             <Ionicons name="calendar-clear" size={24} color="black" />
             <Text className="text-lg font-nunitoBold">
-              {startDate ? startDate : "Start Date"}
+              {startDate ? showStartdate : "dd/mm/yyyy"}
             </Text>
           </View>
         </View>
@@ -81,7 +93,7 @@ const CustomCalender = ({ count = 30, setPacakgeStartdate, noselect }) => {
           <View className="flex-row gap-x-3 items-start shadow-sm mb-4 bg-white p-3 rounded-lg px-5">
             <Ionicons name="calendar-clear" size={24} color="black" />
             <Text className="text-lg font-nunitoBold">
-              {endDate ? endDate : "End Date"}
+              {endDate ? showEndate : "dd/mm/yyyy"}
             </Text>
           </View>
         </View>
@@ -92,6 +104,9 @@ const CustomCalender = ({ count = 30, setPacakgeStartdate, noselect }) => {
         markedDates={markedDates}
         markingType={"period"}
         minDate={tomorrowStr}
+        style={{
+          marginHorizontal: 14,
+        }}
         theme={{
           selectedDayBackgroundColor: "#ECEEFF",
           selectedDayTextColor: "#ffffff",

@@ -1,4 +1,5 @@
 import { AntDesign } from "@expo/vector-icons";
+import { router } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import {
   Alert,
@@ -248,6 +249,14 @@ const NotifyCard = ({ data, onDelete }) => {
           className="bg-white p-3 flex flex-row items-start gap-x-3"
           disabled={isDeleting}
           activeOpacity={0.7}
+          onPress={() => {
+            if (data?.type === "give-review") {
+              router.navigate({
+                pathname: "/nursereview",
+                params: { dateId: data?.dateId },
+              });
+            }
+          }}
         >
           <CalenderIcon />
           <View className="flex-1">

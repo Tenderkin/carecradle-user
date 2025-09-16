@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
-import { router, useFocusEffect } from "expo-router";
-import { useCallback, useState } from "react";
+import { router } from "expo-router";
+import { useState } from "react";
 import { ScrollView, View } from "react-native";
 import RazorpayCheckout from "react-native-razorpay";
 import CustomCalender from "../../components/calenders/customCalender";
@@ -186,7 +186,7 @@ export default function ChooseSubscription() {
           }
         }}
       />
-      <View className="mt-6">
+      <View className="mt-6 mx-5">
         <AllTimeSlots
           slots={data?.data?.timeSlots}
           setSelectedTimeSlot={setSelectedTimeSlot}
@@ -199,6 +199,7 @@ export default function ChooseSubscription() {
         <Custombutton
           label={"Continue"}
           loading={CreatOrderMutation?.isPending}
+          textstyle={"text-[15px]"}
           onPress={() => {
             HandleSubscription();
             console.log(

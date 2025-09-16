@@ -19,8 +19,8 @@ export default function FreeTrailSub() {
   const [freeTrailDate, setFreeTrailDate] = useState("");
   const [selectedTimeSlot, setSelectedTimeSlot] = useState("");
   const [apierr, setApiErr] = useState("");
+  const [showDate, setShowDate] = useState(null);
   const { ShowGlobalModal } = useModal();
-
   const { data } = useQuery({
     queryKey: ["allslots", subscriptionPackage?.id],
     queryFn: () => AllSlotsApi(subscriptionPackage?.id),
@@ -86,10 +86,15 @@ export default function FreeTrailSub() {
           Select Date & Time Slots
         </Text>
         <View className="bg-white p-3 flex flex-row items-center gap-x-2 px-3 rounded-lg">
-          <Ionicons name="calendar-clear" size={20} color="black" />
-          <Text>{freeTrailDate ? freeTrailDate : "Select date"}</Text>
+          <Ionicons name="calendar-clear" size={22} color="black" />
+          <Text className="font-nunitoMedium text-[15px]">
+            {freeTrailDate ? showDate : "dd/mm/yyyy"}
+          </Text>
         </View>
-        <FreeTrailCalender setFreeTrailDate={setFreeTrailDate} />
+        <FreeTrailCalender
+          setFreeTrailDate={setFreeTrailDate}
+          setShowDate={setShowDate}
+        />
         <AllTimeSlots
           slots={data?.data?.timeSlots}
           setSelectedTimeSlot={setSelectedTimeSlot}

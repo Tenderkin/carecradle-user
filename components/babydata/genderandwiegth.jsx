@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import {
-    Platform,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
+  Modal,
+  Platform,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
 } from "react-native";
 import GenderIcon from "../../assets/svgs/gender";
 
@@ -34,6 +35,9 @@ export default function GenderAndWeight({
   const [heightUnit, setHeightUnit] = useState("ft"); // 'cm' or 'in'
   const [weight, setWeight] = useState(weightvalue);
   const [height, setHeight] = useState(heightvalue);
+
+  const [isModalVisible, setIsModalVisible] = useState(false);
+  const [selectGender, setselectetedGender] = useState("");
 
   useEffect(() => {
     setHeightUnit(heightUnitValue);
@@ -69,26 +73,45 @@ export default function GenderAndWeight({
     }
   };
 
+  const GenderOptions = ["Male", "Female", "Other"];
+
+  const handleFeedingSelect = (gender) => {
+    let value = "";
+    setValue(gender);
+    setselectetedGender(gender);
+    setIsModalVisible(false);
+  };
+
+  const openModal = () => {
+    setIsModalVisible(true);
+  };
+
+  const closeModal = () => {
+    setIsModalVisible(false);
+  };
+
   return (
     <View className="-mb-1">
       <View className="m-3 flex-1 flex-row gap-x-3 items-start ">
         <View className="flex-1 ">
           <Text className="font-nunitoMedium text-[14px]">Gender *</Text>
-          <View
+          <TouchableOpacity
+            onPress={openModal}
             className="bg-white p-2 mt-2 rounded-lg flex flex-row items-center gap-x-2"
             style={{
-              padding: Platform.OS === "ios" && 12,
+              padding: 12,
             }}
           >
             <GenderIcon />
-            <TextInput
+            <Text>{value ? value : "Select Gender"}</Text>
+            {/* <TextInput
               className="flex-1"
               placeholder="Select"
               value={value}
               name={name}
               onChangeText={setValue}
-            />
-          </View>
+            /> */}
+          </TouchableOpacity>
           {err ? (
             <Text className="text-red-500 text-xs mt-1 pt-[1px]">{err}</Text>
           ) : (
@@ -241,6 +264,59 @@ export default function GenderAndWeight({
           )}
         </View>
       </View>
+
+      <Modal
+        animationType="fade"
+        transparent={true}
+        visible={isModalVisible}
+        onRequestClose={closeModal}
+      >
+        <TouchableOpacity
+          className="flex-1 bg-black/50 justify-center items-center"
+          activeOpacity={1}
+          onPress={closeModal}
+        >
+          <TouchableOpacity
+            className="bg-white rounded-lg m-4 p-4 w-full max-w-sm mx-4"
+            activeOpacity={1}
+          >
+            <Text className="text-lg font-semibold mb-4 text-center">
+              Select Feeding Type
+            </Text>
+
+            {GenderOptions.map((item, index) => (
+              <TouchableOpacity
+                key={index}
+                onPress={() => handleFeedingSelect(item)}
+                className={`p-3 rounded-lg mb-2 ${
+                  selectGender === item || value === item
+                    ? "bg-third"
+                    : "bg-gray-100"
+                }`}
+              >
+                <Text
+                  className={`text-center font-nunitoMedium ${
+                    selectGender === item || value === item
+                      ? "text-blue-600"
+                      : "text-gray-700"
+                  }`}
+                >
+                  {item}
+                </Text>
+              </TouchableOpacity>
+            ))}
+
+            <TouchableOpacity
+              onPress={closeModal}
+              className="mt-4 p-3 bg-gray-200 rounded-lg"
+            >
+              <Text className="text-center font-nunitoMedium text-gray-700">
+                Cancel
+              </Text>
+            </TouchableOpacity>
+          </TouchableOpacity>
+        </TouchableOpacity>
+      </Modal>
     </View>
   );
 }

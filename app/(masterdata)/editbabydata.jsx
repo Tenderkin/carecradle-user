@@ -133,8 +133,9 @@ export default function EditBabyData() {
       }
     },
     onError: () => {
+      console.log("upaaaaaaaa", UpdateBaby?.error);
       const errorMsg =
-        UpdateBaby.error?.response?.data?.message || "Failed to add baby!";
+        UpdateBaby.error?.response?.data?.message || "Failed to update baby!";
       setApierr(errorMsg);
     },
   });
@@ -268,6 +269,8 @@ export default function EditBabyData() {
               onChangeText={(txt) => setFieldValue("aadharNumber", txt)}
               err={errors.aadharNumber}
               imp={false}
+              maxLength={12}
+              keyBaordType="numeric"
             />
             <GenderAndWeight
               name="gender"
