@@ -91,7 +91,7 @@ export default function GenderAndWeight({
   };
 
   return (
-    <View className="-mb-1">
+    <View className="-mb-1 -mt-2">
       <View className="m-3 flex-1 flex-row gap-x-3 items-start ">
         <View className="flex-1 ">
           <Text className="font-nunitoMedium text-[14px]">Gender *</Text>
@@ -103,7 +103,9 @@ export default function GenderAndWeight({
             }}
           >
             <GenderIcon />
-            <Text>{value ? value : "Select Gender"}</Text>
+            <Text className="font-nunitoMedium">
+              {value ? value : "Select Gender"}
+            </Text>
             {/* <TextInput
               className="flex-1"
               placeholder="Select"
@@ -113,7 +115,9 @@ export default function GenderAndWeight({
             /> */}
           </TouchableOpacity>
           {err ? (
-            <Text className="text-red-500 text-xs mt-1 pt-[1px]">{err}</Text>
+            <Text className="text-red-500 text-xs mt-1 pt-[1px] font-nunitoMedium">
+              {err}
+            </Text>
           ) : (
             <Text className=""></Text>
           )}
@@ -130,6 +134,7 @@ export default function GenderAndWeight({
             <TextInput
               className="flex-1"
               placeholder={`Enter`}
+              placeholderTextColor={"gray"}
               keyboardType="numeric"
               value={weight || weightvalue}
               name={nameforweight}
@@ -171,7 +176,9 @@ export default function GenderAndWeight({
             </TouchableOpacity>
           </View>
           {weighterr ? (
-            <Text className="text-red-500 text-xs mt-1">{weighterr}</Text>
+            <Text className="text-red-500 text-xs mt-1 font-nunitoMedium">
+              {weighterr}
+            </Text>
           ) : (
             <Text className=""></Text>
           )}
@@ -229,7 +236,9 @@ export default function GenderAndWeight({
             </TouchableOpacity>
           </View>
           {heighterr ? (
-            <Text className="text-red-500 text-xs mt-1">{heighterr}</Text>
+            <Text className="text-red-500 text-xs mt-1 font-nunitoMedium">
+              {heighterr}
+            </Text>
           ) : (
             <Text className=""></Text>
           )}
@@ -256,7 +265,7 @@ export default function GenderAndWeight({
             <Text className="text-gray-500">cm</Text>
           </View>
           {circumferenceerr ? (
-            <Text className="text-red-500 text-xs mt-1">
+            <Text className="text-red-500 text-xs mt-1 font-nunitoMedium">
               {circumferenceerr}
             </Text>
           ) : (

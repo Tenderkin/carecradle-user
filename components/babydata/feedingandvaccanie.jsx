@@ -1,12 +1,12 @@
 import { Entypo } from "@expo/vector-icons";
 import { useEffect, useState } from "react";
 import {
-    Modal,
-    Platform,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
+  Modal,
+  Platform,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
 } from "react-native";
 
 export default function FeedingandVaccine({
@@ -59,12 +59,16 @@ export default function FeedingandVaccine({
           >
             <Entypo name="chevron-down" size={24} color="black" />
             <Text
-              className={`${selectedFeeding ? "text-black" : "text-gray-500"}`}
+              className={`${selectedFeeding ? "text-black" : "text-gray-500"} font-nunitoMedium`}
             >
               {selectedFeeding || "Select Feeding "}
             </Text>
           </TouchableOpacity>
-          {err && <Text className="text-red-500 text-xs mt-1">{err}</Text>}
+          {err && (
+            <Text className="text-red-500 text-xs mt-1 font-nunitoMedium">
+              {err}
+            </Text>
+          )}
         </View>
 
         <View className="flex-1">
@@ -84,7 +88,9 @@ export default function FeedingandVaccine({
             />
           </View>
           {vaccineerr ? (
-            <Text className="text-red-500 text-xs mt-1">{vaccineerr}</Text>
+            <Text className="text-red-500 text-xs mt-1 font-nunitoMedium">
+              {vaccineerr}
+            </Text>
           ) : (
             <Text className=""></Text>
           )}

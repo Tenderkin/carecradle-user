@@ -83,11 +83,13 @@ export default function CustomDateandAge({
         >
           <Ionicons name="calendar-clear" size={20} color="black" />
           <Text className={selectedDate ? "text-black" : "text-gray-500"}>
-            {selectedDate ? formatDate(selectedDate) : date}
+            {selectedDate ? formatDate(selectedDate) : "Select Date"}
           </Text>
         </TouchableOpacity>
         {err ? (
-          <Text className="text-red-500 text-xs mt-1">{err}</Text>
+          <Text className="text-red-500 text-xs mt-1 font-nunitoMedium">
+            {err}
+          </Text>
         ) : (
           <Text className="mt-1"></Text>
         )}
@@ -105,6 +107,7 @@ export default function CustomDateandAge({
           <TextInput
             className="flex-1"
             value={agevalue}
+            placeholder="Age"
             onChangeText={setAgevalue}
             keyboardType="numeric"
             name={nameforage}
@@ -112,7 +115,9 @@ export default function CustomDateandAge({
           />
         </View>
         {ageerr ? (
-          <Text className="text-red-500 text-xs mt-1">{ageerr}</Text>
+          <Text className="text-red-500 text-xs mt-1 font-nunitoMedium">
+            {ageerr}
+          </Text>
         ) : (
           <Text className="mt-1"></Text>
         )}

@@ -103,7 +103,9 @@ export default function Pausesubscription() {
           behavior={Platform.OS === "ios" ? "padding" : undefined}
         >
           <View className="m-3 p-2">
-            <Text>{ContentData.pauseSubscription}</Text>
+            <Text className="font-nunitoMedium">
+              {ContentData.pauseSubscription}
+            </Text>
             <Text className="font-nunitoMedium text-[15px] my-3">
               Select upto 3 dates
             </Text>
@@ -161,6 +163,7 @@ export default function Pausesubscription() {
             <View className="bg-white p-2 mt-2 rounded-lg">
               <TextInput
                 multiline={true}
+                placeholderTextColor={"gray"}
                 placeholder={
                   "Please provide a reason for pausing the service..."
                 }

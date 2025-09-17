@@ -3,6 +3,7 @@ import { router, useLocalSearchParams } from "expo-router";
 import { useFormik } from "formik";
 import { useState } from "react";
 import {
+  Keyboard,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
@@ -82,6 +83,7 @@ export default function Index() {
     enableReinitialize: true,
     validationSchema: KYCValidation,
     onSubmit: (values) => {
+      Keyboard.dismiss();
       console.log("errors", errors);
       const formdata = new FormData();
       formdata.append("fullName", values.fullName);
@@ -109,7 +111,7 @@ export default function Index() {
       />
       <SafeAreaView className="flex-1 bg-background" edges={["bottom"]}>
         <KeyboardAvoidingView
-          style={{ flex: 1, backgroundColor: "#f8f8ff" }}
+          style={{ flex: 1, backgroundColor: "#f8f8ff", paddingBottom: 60 }}
           className="bg-background"
           behavior={Platform.OS === "ios" ? "padding" : "height"}
           keyboardVerticalOffset={40}
@@ -217,7 +219,7 @@ export default function Index() {
             <View className="flex flex-row items-center gap-x-3 justify-center mx-4 mt-7">
               {type !== "update" && (
                 <TouchableOpacity
-                  className="border border-[#5F47FF] rounded-lg p-3 flex-1"
+                  className="border border-[#5F47FF] rounded-lg p-3 flex-1 py-4"
                   onPress={() => resetForm()}
                 >
                   <Text className="text-[#5F47FF] text-center ">Clear</Text>
@@ -227,7 +229,7 @@ export default function Index() {
                 label={type === "update" ? "Update" : "Submit"}
                 loading={AddProfile.isPending}
                 onPress={handleSubmit}
-                buttonstyles={"flex-1"}
+                buttonstyles={"flex-1 py-4"}
                 textstyle={"font-nunitoBold text-white"}
               />
             </View>

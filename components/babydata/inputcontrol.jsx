@@ -22,19 +22,25 @@ export default function CustomTextInput({
       <View className="bg-white p-2 mt-2 rounded-lg">
         <TextInput
           multiline={multiline}
+          placeholderTextColor={"gray"}
           placeholder={placeholder}
           value={value}
           name={name}
           onChangeText={onChangeText}
           maxLength={maxLength}
           style={{
+            fontFamily: "nunitoRegular",
             textAlignVertical: multiline ? "top" : "center",
             minHeight: multiline ? 120 : 40, // set height for multiline
           }}
           keyboardType={keyBaordType ? keyBaordType : "default"}
         />
       </View>
-      {err && <Text className="text-red-500 text-[12px] p-1">{err}</Text>}
+      {err && (
+        <Text className="text-red-500 text-[12px] p-1 font-nunitoMedium">
+          {err}
+        </Text>
+      )}
     </View>
   );
 }

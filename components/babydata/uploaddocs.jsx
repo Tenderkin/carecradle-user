@@ -103,9 +103,11 @@ export default function UploadDocs({
         >
           <View className="flex-row items-center gap-x-2 self-center">
             <MaterialIcons name="file-upload" size={24} color="#5D5D5D" />
-            <Text className="text-[#5D5D5D]">Upload Document up-to 1mb</Text>
+            <Text className="text-[#5D5D5D] font-nunitoSemiBold">
+              Upload Document up-to 1mb
+            </Text>
           </View>
-          <Text className="text-[#5D5D5D] text-sm text-center my-2">
+          <Text className="text-[#5D5D5D] text-sm text-center my-2 font-nunitoMedium">
             Format: PNG & JPG
           </Text>
         </TouchableOpacity>
@@ -121,7 +123,7 @@ export default function UploadDocs({
                   marginBottom: 5,
                 }}
               >
-                <Text>{Item}</Text>
+                <Text className="font-nunitoMedium">{Item}</Text>
                 <TouchableOpacity
                   onPress={() => {
                     // remove by index (safer than comparing names only)

@@ -368,7 +368,7 @@ export default function EditBabyData() {
             <CustomTextInput
               label={"Note"}
               imp={false}
-              placeholder=""
+              placeholder="Enter notes"
               multiline={true}
               value={values.notes}
               name="notes"
