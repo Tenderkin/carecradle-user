@@ -90,7 +90,7 @@ export default function Subscriptiondetailscard({ previous = false, data }) {
 
       {!previous &&
         data?.isTrial === false &&
-        !isSubscriptionStarted(data?.startDate) && (
+        isSubscriptionStarted(data?.startDate) && (
           <View className="flex w-full flex-row items-center gap-x-3 justify-center mt-4">
             <TouchableOpacity
               className={`border border-[#5F47FF] rounded-lg p-3 w-1/2  ${data?.pauseButton ? "" : "opacity-50"}`}
