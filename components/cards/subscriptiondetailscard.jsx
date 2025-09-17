@@ -91,9 +91,9 @@ export default function Subscriptiondetailscard({ previous = false, data }) {
       {!previous &&
         data?.isTrial === false &&
         isSubscriptionStarted(data?.startDate) && (
-          <View className="flex flex-row items-center gap-x-3 justify-center mt-4">
+          <View className="flex w-full flex-row items-center gap-x-3 justify-center mt-4">
             <TouchableOpacity
-              className={`border border-[#5F47FF] rounded-lg p-3 flex-1 ${data?.pauseButton ? "" : "opacity-50"}`}
+              className={`border border-[#5F47FF] rounded-lg p-3 w-1/2  ${data?.pauseButton ? "" : "opacity-50"}`}
               disabled={!data?.pauseButton}
               onPress={() => {
                 router.navigate({
@@ -102,7 +102,7 @@ export default function Subscriptiondetailscard({ previous = false, data }) {
                 });
               }}
             >
-              <Text className="text-[#5F47FF] text-center">
+              <Text className="text-[#5F47FF] text-center font-nunitoRegular">
                 Pause Subscription
               </Text>
             </TouchableOpacity>
@@ -118,8 +118,8 @@ export default function Subscriptiondetailscard({ previous = false, data }) {
                   },
                 })
               }
-              buttonstyles={"flex-1"}
-              textstyle={"font-bold text-white"}
+              buttonstyles={"w-1/2"}
+              textstyle={"text-white"}
             />
           </View>
         )}

@@ -1,5 +1,5 @@
 import { FontAwesome5, Ionicons } from "@expo/vector-icons";
-import { router, Stack, useLocalSearchParams } from "expo-router";
+import { router, Stack, useLocalSearchParams, usePathname } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import {
   Dimensions,
@@ -37,7 +37,7 @@ function HomeScreen() {
   const insets = useSafeAreaInsets();
   const { RemovePackageData } = useSubContext();
   const { ShowGlobalModal } = useModal();
-
+  const pathname = usePathname();
   const { width, height } = Dimensions.get("window");
   const isTablet = width >= 768;
   const { start, isLastStep, copilotEvents } = useCopilot();
@@ -46,6 +46,8 @@ function HomeScreen() {
   const [isRefersh, setIsRefresh] = useState(false);
   const [showReminderModal, setShowReminderModal] = useState(false);
   const hasShownModal = useRef(false);
+
+  console.log("pathname", pathname);
   const {
     KYCStatusdata,
     subscriptionstatus,
@@ -62,7 +64,8 @@ function HomeScreen() {
     if (
       !hasShownModal.current &&
       remainderdays?.data?.subscription?.statusMessage &&
-      ShowReminderModal === "true"
+      ShowReminderModal === "true" &&
+      pathname === "/"
     ) {
       ShowGlobalModal(
         true,

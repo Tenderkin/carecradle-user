@@ -47,12 +47,15 @@ export default function Updateslot() {
     isError: SlotUpdate.isError,
     onSuccess: async () => {
       const successData = SlotUpdate;
-      console.log("success ", successData?.data?.data?.otp);
+      console.log("success slot updated", successData);
       const statusCode = SlotUpdate.status;
       if (successData?.status === "success" || statusCode === 200) {
         router.navigate({
           pathname: "/paymentsuccess",
-          params: { comingFrom: "slotupdate" },
+          params: {
+            comingFrom: "slotupdate",
+            reqId: successData?.data?.data?.requestId,
+          },
         });
       }
     },
@@ -104,7 +107,8 @@ export default function Updateslot() {
           <Text className="text-[#5F47FF] text-center">Cancel</Text>
         </TouchableOpacity>
         <Custombutton
-          label={"Update"}
+          label={"Update Slot"}
+          loading={SlotUpdate?.isPending}
           onPress={() => {
             if (!selectedTimeSlot) {
               setApiErr("Please select a time slot");

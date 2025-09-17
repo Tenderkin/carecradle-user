@@ -33,7 +33,7 @@ export const AxiosServices = {
       const logintoken = await AsyncStorage.getItem("nonverifiedtoken");
       const isFormData = data instanceof FormData;
       const finaltoken = token || logintoken;
-      console.log("final token", finaltoken, data);
+      console.log("final token", process.env.EXPO_PUBLIC_BASEURL);
 
       const response = await api({
         url,
@@ -50,10 +50,9 @@ export const AxiosServices = {
     } catch (error) {
       console.log("url", url);
       console.error("Request Failed:", error?.response || error);
-      if(error?.response?.data?.message==="User not found")
-      {
-        await AsyncStorage.removeItem("token")
-        router.replace("/(auth)")
+      if (error?.response?.data?.message === "User not found") {
+        await AsyncStorage.removeItem("token");
+        router.replace("/(auth)");
       }
       throw error; // better to throw instead of returning error
     }

@@ -5,7 +5,7 @@ import CustomButton from "../../components/custombutton";
 import images from "../../constants/images";
 
 export default function Paymentsuccess() {
-  const { comingFrom } = useLocalSearchParams();
+  const { comingFrom, reqId } = useLocalSearchParams();
   const { width } = Dimensions.get("window");
   return (
     <View className="flex-1 justify-center  bg-background">
@@ -16,6 +16,11 @@ export default function Paymentsuccess() {
             ? "Your review successfully submitted!"
             : "Payment Successfully Done!"}
       </Text>
+      {reqId && (
+        <Text className="text-primary font-nunitoMedium text-center mb-3 text-[16px]">
+          Request ID: {reqId}
+        </Text>
+      )}
       {comingFrom === "slotupdate" || comingFrom === "review" ? (
         <Image
           source={
@@ -40,11 +45,11 @@ export default function Paymentsuccess() {
         </Text>
       )}
       <CustomButton
-        label="Go to Home"
+        label="Go to Home Screen"
         onPress={() => {
           router.replace("/(home)");
         }}
-        buttonstyles={"mx-10 mt-20"}
+        buttonstyles={"mx-10 mt-20 py-4"}
       />
     </View>
   );

@@ -36,7 +36,8 @@ export default function Index() {
   const isTablet = width >= 768;
   const { ShowGlobalModal } = useModal();
   const { showError } = useErrModal();
-  const { HandleLogout, profileData, notficationCount } = useAuth();
+  const { HandleLogout, profileData, notficationCount, settingsData } =
+    useAuth();
   const [items] = useState([
     {
       name: "Terms & Condition",
@@ -49,7 +50,12 @@ export default function Index() {
       route: () => router.navigate("/privacy"),
     },
     {
-      name: "About App",
+      name: "Cancellation Policy",
+      icon: <MaterialIcons name="privacy-tip" size={25} color="black" />,
+      route: () => router.navigate("/cancellationpolicy"),
+    },
+    {
+      name: "About Us",
       icon: <AboutApp />,
       route: () => router.navigate("/about"),
     },
@@ -70,7 +76,6 @@ export default function Index() {
     },
   ]);
   const version = Constants.expoConfig.version ?? "1.1.1";
-  console.log("profiledata", profileData);
 
   const LogoutMutation = useCustomMutation(LogoutApi, "Login Success");
   useMutationEffect({
@@ -251,7 +256,7 @@ export default function Index() {
         />
 
         <View className="items-center my-8 justify-center">
-          <Text className="text-sm font-arvoRegular text-gray-400 text-center self-center">
+          <Text className="text-sm font-nunitoRegular text-gray-400 text-center self-center">
             Version {version}
           </Text>
 

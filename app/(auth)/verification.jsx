@@ -203,7 +203,7 @@ export default function Verification() {
               A 4 digit code is sent to your mobile number
             </Text>
           </View>
-          <View className="flex flex-col  items-start">
+          <View className="flex flex-col  items-start ">
             <OTPinput
               codes={codes}
               refs={refs}
@@ -218,7 +218,7 @@ export default function Verification() {
               </Text>
             )}
             {ApiErr && (
-              <Text className="text-red-500 mx-20 font-nunitoMedium">
+              <Text className="text-red-500 mx-24 font-nunitoMedium">
                 {ApiErr}
               </Text>
             )}

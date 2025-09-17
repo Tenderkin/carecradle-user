@@ -123,7 +123,7 @@ const OTPCard = ({ data, onDelete }) => {
         <TouchableOpacity className="bg-white mb-3 p-3 flex flex-row items-start gap-x-3">
           <CalenderIcon />
           <View className="flex-1">
-            <Text>Nurse Check Out</Text>
+            <Text className="font-nunitoSemiBold">Nurse Check Out</Text>
 
             <View
               className="my-2 flex flex-row justify-between items-center "
@@ -132,14 +132,14 @@ const OTPCard = ({ data, onDelete }) => {
               }}
             >
               <Text
-                className="text-primary font-semibold "
+                className="text-primary font-semibold font-nunitoMedium"
                 style={{
                   fontSize: 25,
                 }}
               >
                 {data?.body}
               </Text>
-              <Text className="">
+              <Text className="font-nunitoRegular">
                 {formatNotificationDateTime(data?.createdAt)}
               </Text>
             </View>
@@ -263,7 +263,7 @@ const NotifyCard = ({ data, onDelete }) => {
             <Text className="font-nunitoMedium mb-1">{data?.title}</Text>
             <Text className="font-nunitoRegular text-[13px]">{data?.body}</Text>
             <View className="flex flex-row items-center gap-x-1 my-1 mt-2">
-              <Text className="">
+              <Text className="font-nunitoRegular">
                 {formatNotificationDateTime(data?.createdAt)}
               </Text>
               {!data?.read && (

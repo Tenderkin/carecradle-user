@@ -28,6 +28,9 @@ export default function Selectbabycard({ data, isselectBaby, setSelectbaby }) {
               setSelectbaby(data?._id);
             }
           );
+        } else {
+          storePackageData({ babyId: data?._id });
+          setSelectbaby(data?._id);
         }
       }}
     >

@@ -1,6 +1,12 @@
 import { TextInput, View } from "react-native";
 
-const OTPinput = ({ codes, refs, errorMessages, onChangeCode }) => {
+const OTPinput = ({
+  codes,
+  refs,
+  errorMessages,
+  onChangeCode,
+  err = "jhbhjbjbjbj",
+}) => {
   return (
     <View className="flex w-full flex-row justify-center mt-3">
       {codes.map((code, index) => (

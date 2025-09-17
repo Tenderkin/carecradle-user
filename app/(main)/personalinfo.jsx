@@ -166,6 +166,7 @@ export default function Index() {
               icon={<FontAwesome name="id-card" size={20} color="black" />}
               important={true}
               value={values.aadhaarCard}
+              disabled={profileData?.profile?.kycStatus === "accepted"}
               onChangeText={(text) => {
                 // 1. Remove spaces and special characters
                 let formatted = text.replace(/[^a-zA-Z0-9]/g, "");

@@ -41,7 +41,7 @@ export const PackageCard = ({
         />
       </View>
       <Text
-        className="font-nunitoBold text-[17px] text-center"
+        className="font-nunitoBold text-[17px] text-center flex-1"
         style={{
           fontFamily: "InterBold",
         }}

@@ -127,9 +127,9 @@ export const ActiveSubscriptionCard = ({ data }) => {
 
         {isFutureDate(data?.startDate) ? (
           <View className="absolute bottom-4 w-full">
-            <View className="flex-1 flex-row items-center justify-center self-center px-3 gap-x-2">
+            <View className="flex-1 flex-row w-full items-center justify-center self-center px-3 gap-x-2">
               <TouchableOpacity
-                className={`border-[1px] border-red-500 p-3 rounded-md `}
+                className={`border-[1px] border-red-500 p-3 rounded-md w-1/2`}
                 onPress={() => {
                   ShowGlobalModal(
                     true, // show modal
@@ -153,7 +153,7 @@ export const ActiveSubscriptionCard = ({ data }) => {
                 </Text>
               </TouchableOpacity>
               <TouchableOpacity
-                className="bg-primary p-3 rounded-md flex-1"
+                className="bg-primary p-3 rounded-md w-1/2"
                 onPress={() => {
                   ShowGlobalModal(
                     true, // show modal
@@ -212,9 +212,9 @@ export const ActiveSubscriptionCard = ({ data }) => {
             )}
           </View>
         ) : (
-          <View className="absolute bottom-4 flex-1 flex-row items-center justify-center self-center px-3 gap-x-2">
+          <View className="absolute bottom-4 flex-1 w-full flex-row items-center justify-center self-center px-3 gap-x-2">
             <TouchableOpacity
-              className={`border-[1px] border-primary p-3 flex-1 rounded-md ${data?.daysPaused >= 3 && "opacity-40"} `}
+              className={`border-[1px] border-primary p-3 w-1/2  rounded-md ${data?.daysPaused >= 3 && "opacity-40"} `}
               disabled={data?.daysPaused >= 3}
               onPress={() => {
                 if (!data?.isNurseAssigned) {
@@ -249,7 +249,7 @@ export const ActiveSubscriptionCard = ({ data }) => {
               </Text>
             </TouchableOpacity>
             <TouchableOpacity
-              className="bg-primary p-3 rounded-md  flex-grow"
+              className="bg-primary p-3 rounded-md  w-1/2"
               onPress={() =>
                 router.navigate({
                   pathname: "/videoconsultation",

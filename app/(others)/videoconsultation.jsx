@@ -108,10 +108,13 @@ export default function Videoconsultation() {
         <Text className="font-nunitoMedium text-[18px]">Select Date</Text>
         <TouchableOpacity
           onPress={openCalendar}
-          className="flex flex-row justify-between p-3 border-gray-700 border-[1px] my-3 rounded-lg"
+          className="flex flex-row justify-between items-center p-3 border-gray-700 border-[1px] my-3 rounded-lg"
         >
-          <Text> {formatDate(selectedDate)}</Text>
-          <FontAwesome5 name="calendar-day" size={24} color="black" />
+          <Text className="font-nunitoRegular">
+            {" "}
+            {formatDate(selectedDate)}
+          </Text>
+          <FontAwesome5 name="calendar-day" size={22} color="black" />
         </TouchableOpacity>
         <Text className="text-[#454545] text-sm font-nunitoSemiBold">
           * Video Consultation will be for 45 min.
@@ -135,7 +138,7 @@ export default function Videoconsultation() {
               );
             })
           ) : (
-            <View className="bg-white rounded-lg p-3  w-full">
+            <View className="bg-white rounded-lg p-3  w-full px-5">
               <Text className="text-center text-[15px] font-nunitoMedium">
                 {!selectedDate
                   ? "Select date to get slots"

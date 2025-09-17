@@ -366,12 +366,12 @@ export default function EditBabyData() {
               setAllDocs={setAllDocs}
             />
             <CustomTextInput
-              label={"Notes"}
+              label={"Note"}
               imp={false}
               placeholder=""
               multiline={true}
               value={values.notes}
-              name="note"
+              name="notes"
               onChangeText={(txt) => setFieldValue("notes", txt)}
             />
             {apiErr && (

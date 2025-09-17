@@ -39,7 +39,7 @@ export default function ChooseSubscription() {
     onSuccess: async () => {
       const successData = CreatOrderMutation;
       console.log(
-        "success ",
+        "success order created ",
         successData?.data?.data?.orderId,
         successData?.data?.data?.key_id
       );

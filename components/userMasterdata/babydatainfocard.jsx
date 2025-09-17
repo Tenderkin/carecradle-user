@@ -44,7 +44,6 @@ export default function Babydatainfocard({
   return (
     <TouchableOpacity
       onPress={() => {
-        console.log("selected baby id", data?._id, data?.subscriptionId);
         setSelectedbaby(data?._id);
         setBabySubscriptionId(data?.subscriptionId);
         setPackageid(data?.packageId);
