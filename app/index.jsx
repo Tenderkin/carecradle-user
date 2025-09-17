@@ -1,11 +1,11 @@
 import { LinearGradient } from "expo-linear-gradient";
-import { ActivityIndicator, Dimensions, Image, Platform } from "react-native";
+import { ActivityIndicator, Dimensions, Platform } from "react-native";
 
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Notifications from "expo-notifications";
 import { router } from "expo-router";
 import { useEffect } from "react";
-import images from "../constants/images";
+import LogoIcon from "../assets/svgs/logoicon";
 export default function Index() {
   const { width } = Dimensions.get("window");
 
@@ -90,11 +90,12 @@ export default function Index() {
         paddingHorizontal: 24,
       }}
     >
-      <Image
+      {/* <Image
         source={images.logo}
         resizeMode="cover"
         style={{ width: width * 0.38, height: width * 0.4 }}
-      />
+      /> */}
+      <LogoIcon />
       <ActivityIndicator color={"white"} />
     </LinearGradient>
   );

@@ -1,12 +1,6 @@
 import { TextInput, View } from "react-native";
 
-const OTPinput = ({
-  codes,
-  refs,
-  errorMessages,
-  onChangeCode,
-  err = "jhbhjbjbjbj",
-}) => {
+const OTPinput = ({ codes, refs, errorMessages, onChangeCode }) => {
   return (
     <View className="flex w-full flex-row justify-center mt-3">
       {codes.map((code, index) => (
@@ -26,7 +20,7 @@ const OTPinput = ({
           maxLength={1} // Max length of each code input is 1 digit
           ref={refs[index]}
           onKeyPress={({ nativeEvent: { key } }) => {
-            if (key === "Backspace" && index > 0) {
+            if (key === "Backspace" && index > 0 && codes[index] === "") {
               // Handle backspace, focus previous input
               const prevRef = refs[index - 1];
               if (prevRef && prevRef.current) {

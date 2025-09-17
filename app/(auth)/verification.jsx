@@ -3,13 +3,15 @@ import { useFormik } from "formik";
 import { useEffect, useRef, useState } from "react";
 import {
   Dimensions,
+  Keyboard,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
   Text,
   View,
 } from "react-native";
-import VerifyOTPIcon from "../../assets/svgs/verify";
+import VerifyBgIcon from "../../assets/svgs/verifybg";
+import VerifyFrontIcon from "../../assets/svgs/verifyfront";
 import Custombutton from "../../components/custombutton";
 import Customheader from "../../components/customHeader";
 import OTPinput from "../../components/customOTP";
@@ -28,14 +30,7 @@ export default function Verification() {
   const { HandleLogin } = useAuth();
   const [errorMessages, setErrorMessages] = useState();
   const [seconds, setSeconds] = useState(60);
-  const refs = [
-    useRef(null),
-    useRef(null),
-    useRef(null),
-    useRef(null),
-    useRef(null),
-    useRef(null),
-  ];
+  const refs = [useRef(null), useRef(null), useRef(null), useRef(null)];
   const [timer, setTimer] = useState(60);
   const [isDisabled, setIsDisabled] = useState(true);
   const [ApiErr, setApiErr] = useState("");
@@ -133,8 +128,14 @@ export default function Verification() {
       // Create a new codes array with all the numericText characters
       const newCodes = numericText.split(""); // Split text into individual digits
       setCodes(newCodes); // Set the new codes array
-      if (refs[5] && refs[5].current) {
-        refs[5].current.focus();
+      // if (refs[3] && refs[3].current) {
+      //   refs[3].current.focus();
+      // }
+      if (newCodes.length === 4) {
+        setFieldValue("otp", newCodes.join(""));
+        Keyboard.dismiss(); // ✅ Auto-close after 4 digits
+      } else if (refs[newCodes.length]?.current) {
+        refs[newCodes.length].current.focus();
       }
       return;
     }
@@ -146,13 +147,16 @@ export default function Verification() {
     // After updating, focus the next input if necessary
     if (
       numericText !== "" &&
-      index < 5 &&
+      index < 3 &&
       refs[index + 1] &&
       refs[index + 1].current
     ) {
       refs[index + 1].current.focus();
     }
     setFieldValue("otp", newCodes.join(""));
+    if (newCodes.every((digit) => digit !== "")) {
+      Keyboard.dismiss();
+    }
   };
   return (
     <View className="flex-1 justify-center bg-background">
@@ -170,12 +174,14 @@ export default function Verification() {
             // style={{ width: width * 0.76, height: width * 0.56 }}
             className="self-center"
           >
-            {/* <Image
-              source={images.verify}
-              resizeMode="cover"
-              className="w-full h-full"
-            /> */}
-            <VerifyOTPIcon />
+            <View>
+              <View className="relative">
+                <VerifyBgIcon />
+              </View>
+              <View className="absolute  self-center">
+                <VerifyFrontIcon />
+              </View>
+            </View>
           </View>
           <View className="self-center mt-9">
             <Text

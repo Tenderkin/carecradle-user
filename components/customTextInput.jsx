@@ -16,6 +16,7 @@ export default function InputControl({
   multiline = false,
   numberofline = { numberofline },
   add = false,
+  RightIcon,
 }) {
   return (
     <View style={{ marginVertical: 8 }} className="px-4">
@@ -48,7 +49,7 @@ export default function InputControl({
         multiline={multiline}
         numberofline={numberofline}
         keyboardType={keyboardType}
-        // left={<TextInput.Icon size={18} icon={() => icon} />}
+        right={<TextInput.Icon size={18} icon={() => RightIcon} />}
         left={
           <TextInput.Icon
             size={18}

@@ -1,6 +1,6 @@
 const ContentData = {
   pauseSubscription:
-    "Take a break without losing your benefits! You can pause your subscription for specific dates and resume whenever you’re ready—no extra charges, no hassle.",
+    "You can pause your service for up-to 3 days. These days will be added to your subscription end date. ",
   updateSlot:
     "Easily change your slot timings anytime to match your schedule. Stay flexible and in control.",
   nursevisit:

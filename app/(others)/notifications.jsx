@@ -17,6 +17,7 @@ import { useAuth } from "../../context/authContext";
 import { useErrModal } from "../../context/errormodalcontext";
 import { useModal } from "../../context/modalcontext";
 import { formatNotificationDateTime } from "../../helpers/notificationtime";
+import ReadMoreText from "../../helpers/ReadmeMore";
 import { useMutationEffect } from "../../hooks/ApiHook";
 import { useCustomMutation } from "../../hooks/customMutation";
 import {
@@ -261,7 +262,8 @@ const NotifyCard = ({ data, onDelete }) => {
           <CalenderIcon />
           <View className="flex-1">
             <Text className="font-nunitoMedium mb-1">{data?.title}</Text>
-            <Text className="font-nunitoRegular text-[13px]">{data?.body}</Text>
+            {/* <Text className="font-nunitoRegular text-[13px]">{data?.body}</Text> */}
+            <ReadMoreText text={data?.body} />
             <View className="flex flex-row items-center gap-x-1 my-1 mt-2">
               <Text className="font-nunitoRegular">
                 {formatNotificationDateTime(data?.createdAt)}

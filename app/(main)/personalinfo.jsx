@@ -1,4 +1,9 @@
-import { Entypo, FontAwesome, MaterialIcons } from "@expo/vector-icons";
+import {
+  Entypo,
+  FontAwesome,
+  FontAwesome6,
+  MaterialIcons,
+} from "@expo/vector-icons";
 import { router, useLocalSearchParams } from "expo-router";
 import { useFormik } from "formik";
 import { useState } from "react";
@@ -187,9 +192,7 @@ export default function Index() {
               lableName="Address"
               placeholder="Enter Address"
               icon={
-                <TouchableOpacity
-                  onPress={() => router.push("/selectaddressinmap")}
-                >
+                <TouchableOpacity>
                   <Entypo name="location-pin" size={24} color="black" />
                 </TouchableOpacity>
               }
@@ -199,6 +202,17 @@ export default function Index() {
               error={errors.address}
               multiline={Platform.OS === "ios" && true}
               numberofline={Platform.OS === "ios" && 4}
+              RightIcon={
+                <TouchableOpacity
+                  onPress={() => router.push("/selectaddressinmap")}
+                >
+                  <FontAwesome6
+                    name="map-location-dot"
+                    size={24}
+                    color="#0000ff"
+                  />
+                </TouchableOpacity>
+              }
             />
             <InputControl
               lableName="Email ID"

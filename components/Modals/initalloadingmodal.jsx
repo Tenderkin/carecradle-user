@@ -1,4 +1,3 @@
-import { Image } from "expo-image";
 import { useEffect, useState } from "react";
 import {
   Dimensions,
@@ -8,7 +7,7 @@ import {
   View,
 } from "react-native";
 import { CircleSnail } from "react-native-progress";
-import images from "../../constants/images";
+import LoadingIcon from "../../assets/svgs/loading1";
 import { useSubContext } from "../../context/subscriptioncontext";
 
 const LoadingModal = ({ setShowReminderModal }) => {
@@ -51,15 +50,17 @@ const LoadingModal = ({ setShowReminderModal }) => {
                 borderRadius: 999,
                 padding: 10,
               }}
+              className="self-center"
             >
-              <Image
+              {/* <Image
                 style={{
                   height: width * 0.175,
                   width: width * 0.175,
                 }}
                 contentFit="contain"
                 source={images.loading1}
-              />
+              /> */}
+              <LoadingIcon />
             </View>
             {/* <ActivityIndicator style={{ height: 10 }} className='absolute' color={'#5F47FF'} size={116} /> */}
             <CircleSnail
