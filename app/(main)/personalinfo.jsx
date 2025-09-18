@@ -6,7 +6,7 @@ import {
 } from "@expo/vector-icons";
 import { router, useLocalSearchParams } from "expo-router";
 import { useFormik } from "formik";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   Keyboard,
   KeyboardAvoidingView,
@@ -35,15 +35,7 @@ export default function Index() {
   const { type, phoneNum } = useLocalSearchParams();
   console.log("phoneNum", phoneNum);
   const insets = useSafeAreaInsets();
-  const {
-    phoneNumber,
-    profileData,
-    token,
-    refetch,
-    HandleLogin,
-    coards,
-    SaveAddress,
-  } = useAuth();
+  const { profileData, refetch, coards } = useAuth();
 
   console.log("coards in profile ", coards);
   const [apiErr, setApiErr] = useState("");
@@ -76,6 +68,7 @@ export default function Index() {
       setApiErr(errorMsg);
     },
   });
+
   const { values, handleSubmit, setFieldValue, errors, resetForm } = useFormik({
     initialValues: {
       fullName: profileData?.profile?.fullName || "",
@@ -85,7 +78,7 @@ export default function Index() {
       address: coards?.address || profileData?.profile?.address || "",
       emailID: profileData?.profile?.email || "",
     },
-    enableReinitialize: true,
+    enableReinitialize: type === "update" ? true : false,
     validationSchema: KYCValidation,
     onSubmit: (values) => {
       Keyboard.dismiss();
@@ -102,6 +95,12 @@ export default function Index() {
       console.log(values);
     },
   });
+
+  useEffect(() => {
+    if (coards?.address) {
+      setFieldValue("address", coards.address);
+    }
+  }, [coards]);
   return (
     <>
       <CustomHeader

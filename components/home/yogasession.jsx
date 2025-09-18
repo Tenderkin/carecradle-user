@@ -1,4 +1,5 @@
-import { Feather } from "@expo/vector-icons";
+import { EvilIcons, Feather } from "@expo/vector-icons";
+import { useState } from "react";
 import {
   Dimensions,
   Image,
@@ -12,6 +13,7 @@ import images from "../../constants/images";
 
 export const JoinYogaSession = ({ data, videocall = false }) => {
   const { width } = Dimensions.get("window");
+  const [imageError, setImageError] = useState(false);
   return (
     <View
       className="self-center mb-7 rounded-lg relative"
@@ -31,15 +33,20 @@ export const JoinYogaSession = ({ data, videocall = false }) => {
               : "Join Our Yoga Session"}
           </Text>
           <View className="flex flex-row items-start gap-x-4 mt-6">
-            <Image
-              source={{
-                uri: videocall
-                  ? `${process.env.EXPO_PUBLIC_BASEURL}${data?.doctorImage}`
-                  : `${process.env.EXPO_PUBLIC_BASEURL}${data?.instructorImage}`,
-              }}
-              className="w-7 h-7 rounded-lg"
-              resizeMode="cover"
-            />
+            {imageError ? (
+              <EvilIcons name="user" size={32} color="black" />
+            ) : (
+              <Image
+                source={{
+                  uri: videocall
+                    ? `${process.env.EXPO_PUBLIC_BASEURL}${data?.doctorImage}`
+                    : `${process.env.EXPO_PUBLIC_BASEURL}${data?.instructorImage}`,
+                }}
+                className="w-7 h-7 rounded-lg"
+                resizeMode="cover"
+                onError={() => setImageError(true)}
+              />
+            )}
 
             <View>
               <Text className="text-[16px] font-nunitoSemiBold">

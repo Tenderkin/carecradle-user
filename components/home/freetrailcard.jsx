@@ -23,9 +23,18 @@ export const FreeTrailCard = ({ data }) => {
 
       if (diffMs > 0) {
         setShow(true);
-        const diffHrs = Math.floor(diffMs / (1000 * 60 * 60));
+
+        const diffDays = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+        const diffHrs = Math.floor(
+          (diffMs % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+        );
         const diffMins = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60));
-        setHrsLeft(`${diffHrs}h ${diffMins}m left`);
+
+        if (diffDays > 0) {
+          setHrsLeft(`${diffDays}days left`);
+        } else {
+          setHrsLeft(`${diffHrs}h ${diffMins}m left`);
+        }
       } else {
         setHrsLeft("Expired");
       }
@@ -61,7 +70,7 @@ export const FreeTrailCard = ({ data }) => {
             <View className="items-start">
               <Text className="text-[#4225AE] font-bold">{hrsLeft}</Text>
               <TouchableOpacity>
-                <Text className="text-[12px]">hours left</Text>
+                {/* <Text className="text-[12px]">hours left</Text> */}
               </TouchableOpacity>
             </View>
           )}

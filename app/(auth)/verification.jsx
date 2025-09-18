@@ -233,6 +233,7 @@ export default function Verification() {
             <Custombutton
               label={"Submit"}
               onPress={handleSubmit}
+              buttonstyles={"py-3"}
               loading={OTPMutation?.isPending}
             />
           </View>

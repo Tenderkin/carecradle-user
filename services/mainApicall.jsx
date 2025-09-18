@@ -49,10 +49,13 @@ export const AxiosServices = {
       return response;
     } catch (error) {
       console.log("url", url);
-      console.error("Request Failed:", error?.response || error);
+      console.error("Request Failed:", error?.response?.status);
       if (error?.response?.data?.message === "User not found") {
         await AsyncStorage.removeItem("token");
         router.replace("/(auth)");
+      }
+
+      if (error?.response?.status === 502) {
       }
       throw error; // better to throw instead of returning error
     }

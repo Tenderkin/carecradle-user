@@ -14,7 +14,7 @@ import NurseReviewModal from "../Modals/reviewModal";
 
 export const TodayBookingCard = ({ data }) => {
   const { width } = Dimensions.get("window");
-  console.log("otp ", data);
+  console.log("TOODAY BOKKING ", data);
   const [showModal, setShowModal] = useState(false);
   const [image, setImage] = useState(data?.nurseImage);
   const [imageError, setImageError] = useState(false);
@@ -95,13 +95,12 @@ export const TodayBookingCard = ({ data }) => {
           </TouchableOpacity>
         </View>
       </View>
-      {data?.averageRating !== 0 ||
-        (data?.averageRating !== "0" && (
-          <View className="flex flex-row items-center absolute -top-3 px-2 -left-4 bg-[#C2C6FF] rounded-full gap-x-2 p-2 transform -rotate-12">
-            <AntDesign name="star" size={15} color="black" />
-            <Text>{data?.averageRating || 5}</Text>
-          </View>
-        ))}
+      {data?.averageRating !== "0.00" && (
+        <View className="flex flex-row items-center absolute -top-3 px-2 -left-4 bg-[#C2C6FF] rounded-full gap-x-2 p-2 transform -rotate-12">
+          <AntDesign name="star" size={15} color="black" />
+          <Text>{data?.averageRating || 5}</Text>
+        </View>
+      )}
       <NurseReviewModal
         isModalVisible={showModal}
         onclose={() => setShowModal(false)}

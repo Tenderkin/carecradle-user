@@ -2,6 +2,8 @@ import { Entypo } from "@expo/vector-icons";
 import { useEffect, useState } from "react";
 import { Dimensions, Image, Text, TouchableOpacity, View } from "react-native";
 import { useSubContext } from "../../context/subscriptioncontext";
+import ReadMoreText from "../../helpers/ReadmeMore";
+
 export const PackageCard = ({
   data,
   hideShowMore,
@@ -40,14 +42,19 @@ export const PackageCard = ({
           className="w-10 h-10"
         />
       </View>
-      <Text
+      {/* <Text
         className="font-nunitoBold text-[17px] text-center flex-1"
         style={{
           fontFamily: "InterBold",
         }}
       >
         {data?.name}
-      </Text>
+      </Text> */}
+      <ReadMoreText
+        text={data?.name}
+        fontName="nunitoBold"
+        styles={"font-nunitoBold text-[17px] text-center flex-1"}
+      />
       <View className="text-center my-2 flex flex-row justify-center items-center gap-x-2">
         <Text className="font-nunitoSemiBold">₹{data?.price}</Text>
         <Text className="line-through font-nunitoRegular">
@@ -70,6 +77,12 @@ export const PackageCard = ({
       <Text className="text-center px-10 text-[#252525] font-nunitoMedium">
         {data?.description}
       </Text>
+
+      <ReadMoreText
+        text={data?.description}
+        fontName="nunitoMedium"
+        styles={"text-center px-10 text-[#252525] font-nunitoMedium"}
+      />
       <Text
         className="font-nunitoBold px-6 my-2 text-[15px] mb-2"
         style={{

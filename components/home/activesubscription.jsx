@@ -28,7 +28,7 @@ function isFutureDate(dateString) {
   return inputDate > today;
 }
 export const ActiveSubscriptionCard = ({ data }) => {
-  console.log("active subscription");
+  console.log("active subscription", data);
   const { storePackageData } = useSubContext();
   console.log("isFutureDate", isFutureDate(data?.startDate));
   const { ShowGlobalModal } = useModal();
@@ -39,6 +39,7 @@ export const ActiveSubscriptionCard = ({ data }) => {
     queryKey: ["pauseddays"],
     queryFn: () => GetPausedDatesApi(data?.subscriptionId),
   });
+  console.log("pauseddayspauseddayspauseddays", pauseddays);
   const CancelSubMutation = useCustomMutation(
     CancelSubscriptionApi,
     "subscriptionstatus"
@@ -177,39 +178,43 @@ export const ActiveSubscriptionCard = ({ data }) => {
                 </Text>
               </TouchableOpacity>
             </View>
-            {data?.canUpdateNurseVisit && (
-              <TouchableOpacity
-                className={`border border-[#EF8323] rounded-lg p-2 my-2 ${data?.isNurseAssigned && "opacity-45"}`}
-                style={{
-                  marginHorizontal: 10,
-                }}
-                disabled={data?.isNurseAssigned}
-                onPress={() => {
-                  if (data?.isNurseAssigned) {
-                    ShowGlobalModal(
-                      true, // show modal
-                      "Nurse Already Allocated", // title
-                      "You cannot change the nurse visit once a nurse has been assigned.", // description
-                      () => {}, // event when pressing Yes,
-                      "Ok",
-                      false
-                    );
-                    return;
-                  }
-                  router.navigate({
-                    pathname: "/nursevisit",
-                    params: {
-                      id: data?.subscriptionId,
-                      packageId: data?.carePackageId,
-                    },
-                  });
-                }}
-              >
-                <Text className="text-[#EF8323] text-center font-nunitoMedium">
-                  Nurse Visit
-                </Text>
-              </TouchableOpacity>
-            )}
+            {/* {data?.canUpdateNurseVisit && ( */}
+            <TouchableOpacity
+              className={`border border-[#EF8323] rounded-lg p-2 my-2 ${
+                data?.isNurseAssigned || !data?.canUpdateNurseVisit
+                  ? "opacity-45"
+                  : ""
+              }`}
+              style={{
+                marginHorizontal: 10,
+              }}
+              disabled={data?.isNurseAssigned || !data?.canUpdateNurseVisit}
+              onPress={() => {
+                if (data?.isNurseAssigned) {
+                  ShowGlobalModal(
+                    true, // show modal
+                    "Nurse Already Allocated", // title
+                    "You cannot change the nurse visit once a nurse has been assigned.", // description
+                    () => {}, // event when pressing Yes,
+                    "Ok",
+                    false
+                  );
+                  return;
+                }
+                router.navigate({
+                  pathname: "/nursevisit",
+                  params: {
+                    id: data?.subscriptionId,
+                    packageId: data?.carePackageId,
+                  },
+                });
+              }}
+            >
+              <Text className="text-[#EF8323] text-center font-nunitoMedium">
+                Nurse Visit
+              </Text>
+            </TouchableOpacity>
+            {/* )} */}
           </View>
         ) : (
           <View className="absolute bottom-4 flex-1 w-full flex-row items-center justify-center self-center px-3 gap-x-2">

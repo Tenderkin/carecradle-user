@@ -1,6 +1,7 @@
 import { router } from "expo-router";
 import { Text, TouchableOpacity, View } from "react-native";
 import BabyIcon from "../../assets/svgs/baby";
+import { useModal } from "../../context/modalcontext";
 import Custombutton from "../custombutton";
 
 function isSubscriptionStarted(dateString) {
@@ -12,8 +13,29 @@ function isSubscriptionStarted(dateString) {
 
   return inputDate <= today;
 }
+function formatDate(isoString) {
+  const date = new Date(isoString);
 
+  const options = { month: "long", day: "numeric", year: "numeric" };
+  const formatted = date.toLocaleDateString("en-US", options);
+
+  // Add ordinal suffix (st, nd, rd, th)
+  const day = date.getDate();
+  const suffix =
+    day % 10 === 1 && day !== 11
+      ? "st"
+      : day % 10 === 2 && day !== 12
+        ? "nd"
+        : day % 10 === 3 && day !== 13
+          ? "rd"
+          : "th";
+
+  const parts = formatted.split(" ");
+  // parts = ["October", "4,", "2025"] → adjust
+  return `${parts[0]} ${day}${suffix}, ${parts[2]}`;
+}
 export default function Subscriptiondetailscard({ previous = false, data }) {
+  const { ShowGlobalModal } = useModal();
   console.log("susbcription details", data);
   return (
     <View
@@ -96,6 +118,17 @@ export default function Subscriptiondetailscard({ previous = false, data }) {
               className={`border border-[#5F47FF] rounded-lg p-3 w-1/2  ${data?.pauseButton ? "" : "opacity-50"}`}
               disabled={!data?.pauseButton}
               onPress={() => {
+                if (!data?.isNurseAssigned) {
+                  ShowGlobalModal(
+                    true,
+                    "Nurse Not Assigned", // title
+                    "No nurse has been assigned yet for this visit.", // description
+                    () => {},
+                    "Ok",
+                    false
+                  );
+                  return;
+                }
                 router.navigate({
                   pathname: "/pausesubscription",
                   params: { id: data?.subscriptionId },
@@ -124,7 +157,9 @@ export default function Subscriptiondetailscard({ previous = false, data }) {
           </View>
         )}
       {previous && (
-        <Text className="text-[#252525]">Date: June 13th, 2025</Text>
+        <Text className="text-[#252525] font-nunitoSemiBold">
+          Date: {formatDate(data?.endDate)}
+        </Text>
       )}
       {/**baby icon */}
       <View

@@ -263,7 +263,7 @@ const NotifyCard = ({ data, onDelete }) => {
           <View className="flex-1">
             <Text className="font-nunitoMedium mb-1">{data?.title}</Text>
             {/* <Text className="font-nunitoRegular text-[13px]">{data?.body}</Text> */}
-            <ReadMoreText text={data?.body} />
+            <ReadMoreText text={data?.body} styles={"text-[#666]"} />
             <View className="flex flex-row items-center gap-x-1 my-1 mt-2">
               <Text className="font-nunitoRegular">
                 {formatNotificationDateTime(data?.createdAt)}
