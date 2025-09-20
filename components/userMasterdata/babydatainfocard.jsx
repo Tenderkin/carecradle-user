@@ -151,8 +151,8 @@ export default function Babydatainfocard({
             onPress={() => {
               ShowGlobalModal(
                 true, // show modal
-                "Delete Baby Profile?", // title
-                "Are you sure you want to delete this baby’s profile? This action cannot be undone.", // description
+                "Are You Sure You Want to Remove This Dependent?", // title
+                "We just want to be sure deleting means this information will be gone forever.", // description
                 () => router.navigate("/paymentsuccess"), // event when pressing Yes,
                 "Continue",
                 true,

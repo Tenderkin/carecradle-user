@@ -19,7 +19,7 @@ import { useCustomMutation } from "../../hooks/customMutation";
 import { AllSlotsApi, UpdateNurseVisitApi } from "../../services/calls";
 import ContentData from "../../utlis/content";
 export default function NurseVisit() {
-  const { id, packageId } = useLocalSearchParams();
+  const { id, packageId, startDate, endDate } = useLocalSearchParams();
   console.log("subscription id", id, packageId);
   const { showError } = useErrModal();
   const [selectedDate, setSelectedDate] = useState("");
@@ -83,6 +83,8 @@ export default function NurseVisit() {
             setSelectedDate(date);
             setErr("");
           }}
+          startDate={startDate}
+          endDate={endDate}
         />
 
         <AllTimeSlots

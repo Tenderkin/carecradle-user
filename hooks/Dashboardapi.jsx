@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import { router } from "expo-router";
 import { useEffect, useState } from "react";
 import { useErrModal } from "../context/errormodalcontext";
 import {
@@ -28,6 +29,8 @@ export function useDashboardData() {
     data: subscriptionstatus,
     isLoading: load1,
     refetch: SubRefetch,
+    isError,
+    error: subscriptionError,
   } = useQuery({
     queryKey: ["subscriptionstatus"],
     queryFn: SubscriptionStatusApi,
@@ -64,6 +67,17 @@ export function useDashboardData() {
     queryFn: RemainderDaysApi,
     enabled: subscriptionstatus?.data?.subscriptions?.length > 0,
   });
+
+  useEffect(() => {
+    async function fun() {
+      if (
+        subscriptionError?.data?.response?.data?.message === "User not found"
+      ) {
+        router.replace("/(home)");
+      }
+    }
+    fun();
+  }, [subscriptionError]);
 
   // Handle errors centrally
   useEffect(() => {

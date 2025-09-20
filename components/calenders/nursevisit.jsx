@@ -3,11 +3,13 @@ import { useState } from "react";
 import { Dimensions, StyleSheet, Text, View } from "react-native";
 import { Calendar } from "react-native-calendars";
 
-const NurseVisitCalender = ({ setSelectedKYCDate }) => {
+const NurseVisitCalender = ({ setSelectedKYCDate, startDate, endDate }) => {
+  console.log("start date in calender", startDate, endDate);
   const [selectedDate, setSelectedDate] = useState(null);
   const { width } = Dimensions.get("window");
   // Today
-  const today = new Date();
+  const today = new Date(startDate).toISOString().split("T")[0];
+  const StopDate = new Date(endDate);
 
   const onDayPress = (day) => {
     setSelectedDate(day.dateString);
@@ -42,7 +44,14 @@ const NurseVisitCalender = ({ setSelectedKYCDate }) => {
       <Calendar
         onDayPress={onDayPress}
         markedDates={markedDates}
-        minDate={today} // start from tomorrow
+        minDate={
+          startDate
+            ? typeof startDate === "string"
+              ? startDate
+              : new Date(startDate).toISOString().split("T")[0]
+            : undefined
+        }
+        maxDate={StopDate.toISOString().split("T")[0]}
         disableAllTouchEventsForDisabledDays={true}
         theme={{
           todayTextColor: "#999", // today grayed out

@@ -22,7 +22,7 @@ const formatTime = (time) => {
 
 export default function Videoconsultation() {
   const { showError } = useErrModal();
-  const { babyId, subscriptionId } = useLocalSearchParams();
+  const { babyId, subscriptionId, endDate } = useLocalSearchParams();
   console.log(subscriptionId, babyId);
   const { ShowGlobalModal } = useModal();
   const [isCalendarVisible, setIsCalendarVisible] = useState(false);
@@ -30,6 +30,7 @@ export default function Videoconsultation() {
   const [selectedTime, setSelectedTime] = useState("");
   const [slotsForDate, setSlotsForDate] = useState([]);
   const today = new Date().toISOString().split("T")[0];
+  const StopDate = new Date(endDate);
 
   const { data: allslots } = useQuery({
     queryKey: ["videoslots"],
@@ -48,8 +49,8 @@ export default function Videoconsultation() {
       if (successData?.status === "success" || statusCode === 200) {
         ShowGlobalModal(
           true, // show modal
-          "Video Consultation Requested Submitted", // title
-          "Your request for a video consultation has been submitted successfully. You will be notified with further details.", // description
+          "Video Consultation Request Submitted", // title
+          "Thank you, Mama. Your video session is scheduled, and we’ll be here to support you every step of the way.", // description
           () => router.back(), // event when pressing Yes,
           "Ok",
           false,
@@ -151,12 +152,13 @@ export default function Videoconsultation() {
       <CustomButton
         label={"Request Consultation"}
         buttonstyles={"mx-5"}
+        loading={EnrollMutation.isPending}
         onPress={() => {
           if (!selectedDate) {
-            console.log("first");
+            showError("Please select date");
             return;
           } else if (!selectedTime) {
-            console.log("second");
+            showError("Please select time slot");
             return;
           } else {
             const data = {
@@ -199,6 +201,7 @@ export default function Videoconsultation() {
                   : {}
               }
               minDate={today}
+              maxDate={StopDate.toISOString().split("T")[0]}
               // maxDate={today} // Prevent future dates
               theme={{
                 selectedDayBackgroundColor: "#5F47FF",

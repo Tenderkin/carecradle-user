@@ -241,7 +241,7 @@ export default function Verification() {
           <Timer
             seconds={seconds}
             setSeconds={setSeconds}
-            duration={10}
+            duration={60}
             handleResendOTP={() => {
               ResendMutation.mutate();
             }}

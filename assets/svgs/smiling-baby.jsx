@@ -1,15 +1,16 @@
-import * as React from "react";
-import Svg, { Path, Defs, Pattern, Use, Image } from "react-native-svg";
-const SimilingBabyIcon = (props) => (
+import Svg, { Defs, Image, Path, Pattern, Use } from "react-native-svg";
+
+const SimilingBabyIcon = ({ width = 300, height = 300, ...props }) => (
   <Svg
     xmlns="http://www.w3.org/2000/svg"
     xmlnsXlink="http://www.w3.org/1999/xlink"
-    width={200}
-    height={200}
+    width={width}
+    height={height}
     fill="none"
     {...props}
   >
-    <Path fill="url(#a)" d="M0 0h200v200H0z" />
+    {/* Background rectangle adapts to passed width/height */}
+    <Path fill="url(#a)" d={`M0 0h${width}v${height}H0z`} />
     <Defs>
       <Pattern
         id="a"
@@ -29,4 +30,5 @@ const SimilingBabyIcon = (props) => (
     </Defs>
   </Svg>
 );
+
 export default SimilingBabyIcon;

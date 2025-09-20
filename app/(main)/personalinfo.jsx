@@ -16,29 +16,21 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
-import {
-  SafeAreaView,
-  useSafeAreaInsets,
-} from "react-native-safe-area-context";
+import { SafeAreaView } from "react-native-safe-area-context";
 import CustomHeader from "../../components/customHeader";
 import InputControl from "../../components/customTextInput";
 import Custombutton from "../../components/custombutton";
 import { KYCValidation } from "../../constants/validations";
 import { useAuth } from "../../context/authContext";
-import { useErrModal } from "../../context/errormodalcontext";
 import { useMutationEffect } from "../../hooks/ApiHook";
 import { useCustomMutation } from "../../hooks/customMutation";
 import { AddProfielApi } from "../../services/calls";
 
 export default function Index() {
-  const { showError } = useErrModal();
   const { type, phoneNum } = useLocalSearchParams();
-  console.log("phoneNum", phoneNum);
-  const insets = useSafeAreaInsets();
-  const { profileData, refetch, coards } = useAuth();
-
-  console.log("coards in profile ", coards);
+  const { profileData, refetch, coards, RemoveAddress } = useAuth();
   const [apiErr, setApiErr] = useState("");
+  const [coardsError, setCoardsError] = useState(false);
 
   const AddProfile = useCustomMutation(AddProfielApi, ["getProfile"]);
   useMutationEffect({
@@ -58,6 +50,7 @@ export default function Index() {
             pathname: "/kycverification",
             params: { phoneNumber: phoneNum },
           });
+          await RemoveAddress();
         }
       }
     },
@@ -68,7 +61,6 @@ export default function Index() {
       setApiErr(errorMsg);
     },
   });
-
   const { values, handleSubmit, setFieldValue, errors, resetForm } = useFormik({
     initialValues: {
       fullName: profileData?.profile?.fullName || "",
@@ -83,6 +75,10 @@ export default function Index() {
     onSubmit: (values) => {
       Keyboard.dismiss();
       console.log("errors", errors);
+      if (type !== "update" && !coards.lat && !coards.long) {
+        setCoardsError(true);
+        return;
+      }
       const formdata = new FormData();
       formdata.append("fullName", values.fullName);
       formdata.append("emergencyContactNumber", values.emergencyContactNumber);
@@ -208,7 +204,7 @@ export default function Index() {
                   <FontAwesome6
                     name="map-location-dot"
                     size={24}
-                    color="#0000ff"
+                    color={coardsError ? "red" : "#0000ff"}
                   />
                 </TouchableOpacity>
               }

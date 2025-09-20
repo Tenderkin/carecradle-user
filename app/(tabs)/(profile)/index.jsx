@@ -72,7 +72,19 @@ export default function Index() {
     {
       name: "Delete Account",
       icon: <MaterialIcons name="delete" size={26} color="black" />,
-      route: () => router.navigate("/deleteaccount"),
+      route: () => {
+        ShowGlobalModal(
+          true,
+          "Are You Sure You Want to Delete?",
+          "We’ll be sad to see you go. Deleting your account will remove all your details and your baby’s records permanently. This action cannot be undone.",
+          () => {},
+          "Subscribe",
+          true,
+          () => {
+            router.navigate("/deleteaccount");
+          }
+        );
+      },
     },
   ]);
   const version = Constants.expoConfig.version ?? "1.1.1";
@@ -244,7 +256,7 @@ export default function Index() {
             ShowGlobalModal(
               true, // show modal
               "Are You Sure You Want to Logout?",
-              "You will be signed out of your account. Don’t worry, you can log back in anytime.",
+              "You’ll be logged out, but your care and support for you and your little one will be here when you return.",
               () => router.navigate("/paymentsuccess"), // event when pressing Yes,
               "Continue", // inital button name
               true, // for 2 buttons

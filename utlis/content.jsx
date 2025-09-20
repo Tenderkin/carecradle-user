@@ -1,10 +1,9 @@
 const ContentData = {
   pauseSubscription:
     "You can pause your service for up-to 3 days. These days will be added to your subscription end date. ",
-  updateSlot:
-    "Easily change your slot timings anytime to match your schedule. Stay flexible and in control.",
+  updateSlot: "Choose a new time that works best for you and your little one.",
   nursevisit:
-    "Choose the start date and preferred time slots for your nurse visits—tailored to your subscription.",
+    "Choose a date & time that feels right, and we’ll be there to care for you and your little one.",
   selectDependent:
     "Choose your little one to continue with the subscription plan.",
   timeslot: "Slots for selected plan",

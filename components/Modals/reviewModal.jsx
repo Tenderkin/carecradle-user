@@ -31,7 +31,7 @@ export default function NurseReviewModal({
   dateId,
 }) {
   const { height } = Dimensions.get("window");
-  const [rating, setRating] = useState(2);
+  const [rating, setRating] = useState(-1);
   const [imageError, setImageError] = useState(false);
   const { showError } = useErrModal();
   const options = [
@@ -253,6 +253,9 @@ export default function NurseReviewModal({
                         if (!reason) {
                           showError("Please specify the reason");
                           return;
+                        }
+                        if (rating >= 0) {
+                          showError("Please give rating");
                         }
 
                         AddReviewMutation.mutate({ id: dateId, data: data });

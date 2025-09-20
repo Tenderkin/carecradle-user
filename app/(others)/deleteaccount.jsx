@@ -1,5 +1,6 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import RadioButtonGroup, { RadioButtonItem } from "expo-radio-button";
+import { router } from "expo-router";
 import { useState } from "react";
 import {
   Platform,
@@ -43,7 +44,12 @@ export default function Deleteaccount() {
       if (successData?.status === "success" || statusCode === 200) {
         await AsyncStorage.removeItem("nonverifiedtoken");
         await AsyncStorage.removeItem("token");
-        await HandleLogout(true);
+        // router.dismissAll();
+        router.replace({
+          pathname: "/paymentfailed",
+          params: { comingFrom: "delete" },
+        });
+        // await HandleLogout(true);
       }
     },
     onError: () => {
@@ -147,22 +153,10 @@ export default function Deleteaccount() {
                 showError("Please select reason");
                 return;
               }
-
-              ShowGlobalModal(
-                true,
-                "Confirm Account Deletion",
-                "Deleting your account will permanently erase your data and subscriptions. This action cannot be undone.",
-                () => {},
-                "Subscribe",
-                true,
-                () => {
-                  const data = {
-                    reason: reason,
-                  };
-                  DeleteAccount.mutate(data);
-                },
-                DeleteAccount.isPending
-              );
+              const data = {
+                reason: reason,
+              };
+              DeleteAccount.mutate(data);
             }}
           />
         </View>

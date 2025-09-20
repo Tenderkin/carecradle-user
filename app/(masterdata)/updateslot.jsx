@@ -103,7 +103,10 @@ export default function Updateslot() {
         ) /* Display error message if apierr is not empty */
       }
       <View className="flex flex-row items-center gap-x-3 justify-center mx-4 mt-7">
-        <TouchableOpacity className="border border-[#5F47FF] rounded-lg p-3 flex-1">
+        <TouchableOpacity
+          className="border border-[#5F47FF] rounded-lg p-3 flex-1"
+          onPress={() => router.back()}
+        >
           <Text className="text-[#5F47FF] text-center">Cancel</Text>
         </TouchableOpacity>
         <Custombutton

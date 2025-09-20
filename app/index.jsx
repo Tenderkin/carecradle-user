@@ -17,27 +17,28 @@ export default function Index() {
       try {
         const token = await AsyncStorage.getItem("token");
         const isOnboarded = await AsyncStorage.getItem("onboarded");
-
         // get last notification response
         const lastResponse =
           await Notifications.getLastNotificationResponseAsync();
-
         const handleNotificationResponse = async (response) => {
           if (!response) return;
-
-          if (Platform.OS === "android") {
-            const data = response?.notification?.request?.content?.data;
-            if (data?.type === "give-review") {
-              router.replace({
-                pathname: "/nursereview",
-                params: { dateId: data?.dateId },
-              });
+          if (token) {
+            if (Platform.OS === "android") {
+              const data = response?.notification?.request?.content?.data;
+              if (data?.type === "give-review") {
+                router.replace({
+                  pathname: "/nursereview",
+                  params: { dateId: data?.dateId },
+                });
+              } else {
+                router.replace("/notifications");
+              }
             } else {
+              const payload = response?.notification?.request?.trigger?.payload;
               router.replace("/notifications");
             }
           } else {
-            const payload = response?.notification?.request?.trigger?.payload;
-            router.replace("/notifications");
+            router.replace("/(auth)");
           }
         };
 

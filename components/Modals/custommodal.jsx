@@ -48,9 +48,11 @@ export default function CustomModal({
             <Text className="text-[16px] font-nunitoMedium text-center mb-2">
               {title}
             </Text>
-            <Text className="text-[#5D5D5D] text-center font-nunitoRegular">
-              {description}
-            </Text>
+            {description && (
+              <Text className="text-[#5D5D5D] text-center font-nunitoRegular">
+                {description}
+              </Text>
+            )}
             {!isTwoButtons ? (
               <TouchableOpacity
                 onPress={() => {

@@ -147,82 +147,88 @@ export default function EditBabyData() {
     "Preterm baby",
     "Other+",
   ];
-  const { values, handleChange, handleSubmit, setFieldValue, errors } =
-    useFormik({
-      initialValues: {
-        name: babyData?.data?.baby?.name || "",
-        dob: babyData?.data?.baby?.dob || "",
-        age:
-          babyData?.data?.baby?.age === undefined
-            ? ""
-            : String(babyData?.data?.baby?.age) || "",
-        aadharNumber: babyData?.data?.baby?.aadharNumber || "",
-        gender: babyData?.data?.baby?.gender || "",
-        birthWeight:
-          babyData?.data?.baby?.birthWeight === undefined
-            ? ""
-            : String(babyData?.data?.baby?.birthWeight) || "",
-        height:
-          babyData?.data?.baby?.height === undefined
-            ? ""
-            : String(babyData?.data?.baby?.height) || "",
-        healthCircumference:
-          babyData?.data?.baby?.headCircumference === undefined
-            ? ""
-            : String(babyData?.data?.baby?.headCircumference) || "",
-        vaccine: babyData?.data?.baby?.vaccine || "",
-        notes: babyData?.data?.baby?.note || "",
-      },
-      validationSchema: BabyDataValidation,
-      enableReinitialize: true,
-      onSubmit: (values) => {
-        if (healthStatus.length === 0) {
-          setApierr("Health Status is required");
-          return;
-        }
-        setApierr("");
-        const formdata = new FormData();
-        formdata.append("name", values.name);
-        formdata.append("dob", values.dob);
-        formdata.append("age", values.age);
-        formdata.append("gender", values.gender);
-        formdata.append("birthWeight", values.birthWeight);
-        formdata.append("height", values.height);
-        formdata.append("headCircumference", values.healthCircumference);
-        formdata.append("feeding", feeding);
-        formdata.append("vaccine", values.vaccine);
-        // healthStatus.map((item, _) => formdata.append("healthStatus", item));
-        formdata.append("healthStatus", healthStatus);
-        formdata.append("hasMedicalHistory", hasMedicalHistory);
-        formdata.append("note", values.notes);
-        formdata.append("aadharNumber", values.aadharNumber);
-        {
-          babyId
-            ? formdata.append("medicalHistoryFiles", medicalHistoryFiles)
-            : medicalHistoryFiles.forEach((file) => {
-                formdata.append("medicalHistoryFiles", {
-                  uri: file,
-                  name: file.split("/").pop(),
-                  type: "image/jpeg", // or "application/pdf" dynamically
-                });
+  const {
+    values,
+    handleChange,
+    handleSubmit,
+    setFieldValue,
+    errors,
+    resetForm,
+  } = useFormik({
+    initialValues: {
+      name: babyData?.data?.baby?.name || "",
+      dob: babyData?.data?.baby?.dob || "",
+      age:
+        babyData?.data?.baby?.age === undefined
+          ? ""
+          : String(babyData?.data?.baby?.age) || "",
+      aadharNumber: babyData?.data?.baby?.aadharNumber || "",
+      gender: babyData?.data?.baby?.gender || "",
+      birthWeight:
+        babyData?.data?.baby?.birthWeight === undefined
+          ? ""
+          : String(babyData?.data?.baby?.birthWeight) || "",
+      height:
+        babyData?.data?.baby?.height === undefined
+          ? ""
+          : String(babyData?.data?.baby?.height) || "",
+      healthCircumference:
+        babyData?.data?.baby?.headCircumference === undefined
+          ? ""
+          : String(babyData?.data?.baby?.headCircumference) || "",
+      vaccine: babyData?.data?.baby?.vaccine || "",
+      notes: babyData?.data?.baby?.note || "",
+    },
+    validationSchema: BabyDataValidation,
+    enableReinitialize: true,
+    onSubmit: (values) => {
+      if (healthStatus.length === 0) {
+        setApierr("Health Status is required");
+        return;
+      }
+      setApierr("");
+      const formdata = new FormData();
+      formdata.append("name", values.name);
+      formdata.append("dob", values.dob);
+      formdata.append("age", values.age);
+      formdata.append("gender", values.gender);
+      formdata.append("birthWeight", values.birthWeight);
+      formdata.append("height", values.height);
+      formdata.append("headCircumference", values.healthCircumference);
+      formdata.append("feeding", feeding);
+      formdata.append("vaccine", values.vaccine);
+      // healthStatus.map((item, _) => formdata.append("healthStatus", item));
+      formdata.append("healthStatus", healthStatus);
+      formdata.append("hasMedicalHistory", hasMedicalHistory);
+      formdata.append("note", values.notes);
+      formdata.append("aadharNumber", values.aadharNumber);
+      {
+        babyId
+          ? formdata.append("medicalHistoryFiles", medicalHistoryFiles)
+          : medicalHistoryFiles.forEach((file) => {
+              formdata.append("medicalHistoryFiles", {
+                uri: file,
+                name: file.split("/").pop(),
+                type: "image/jpeg", // or "application/pdf" dynamically
               });
-        }
-        formdata.append("birthWeightUnit", birthWeightUnit);
-        formdata.append("heightUnit", heightUnit);
-        formdata.append("headCircumferenceUnit", "cm");
-        console.log("baby data sendin g to backend", medicalHistoryFiles);
-        if (babyId) {
-          UpdateBaby.mutate({
-            id: babyId,
-            data: formdata, // 👈 your update payload
-          });
-        } else {
-          AddBaby.mutate(formdata);
-        }
-        // router.back();
-      },
-    });
-  console.log("formik errros", values?.dob, values?.age, errors);
+            });
+      }
+      formdata.append("birthWeightUnit", birthWeightUnit);
+      formdata.append("heightUnit", heightUnit);
+      formdata.append("headCircumferenceUnit", "cm");
+      console.log("baby data sendin g to backend", medicalHistoryFiles);
+      if (babyId) {
+        UpdateBaby.mutate({
+          id: babyId,
+          data: formdata, // 👈 your update payload
+        });
+      } else {
+        AddBaby.mutate(formdata);
+      }
+      // router.back();
+    },
+  });
+  console.log("formik errros", errors?.dob, values?.dob, values?.age, errors);
   return (
     <SafeAreaView className="flex-1 bg-background" edges={["bottom"]}>
       <KeyboardAvoidingView
@@ -382,9 +388,22 @@ export default function EditBabyData() {
             <View className="flex flex-row items-center gap-x-3 justify-center mx-4 mt-7">
               <TouchableOpacity
                 className="border border-[#5F47FF] rounded-lg p-3 flex-1"
-                onPress={() => router.back()}
+                onPress={() => {
+                  if (!babyId) {
+                    setMedicalHistoryFiles([]);
+                    setFeeding("");
+                    setHealthStatus([]);
+                    setOtherStatusTag("");
+                    setApierr("");
+                    resetForm();
+                  } else {
+                    router.back();
+                  }
+                }}
               >
-                <Text className="text-[#5F47FF] text-center">Cancel</Text>
+                <Text className="text-[#5F47FF] text-center">
+                  {babyId ? "Cancel" : "Clear"}
+                </Text>
               </TouchableOpacity>
               <Custombutton
                 label={

@@ -22,14 +22,20 @@ import { PauseSubscriptionApi } from "../../services/calls";
 import ContentData from "../../utlis/content";
 
 export default function Pausesubscription() {
-  const { id } = useLocalSearchParams();
+  const { id, endDate } = useLocalSearchParams();
   const { showError } = useErrModal();
-  console.log(id);
   const [isCalendarVisible, setIsCalendarVisible] = useState(false);
   const [selectedDate, setSelectedDate] = useState(null);
   const [alldates, setAlldates] = useState([]);
   const [reason, setreason] = useState("");
-  const today = new Date().toISOString().split("T")[0];
+  const today = new Date();
+  const tomorrow = new Date(today);
+  tomorrow.setDate(today.getDate() + 1);
+  const tomorrowStr = tomorrow.toISOString().split("T")[0];
+  const StopDate = new Date(endDate);
+  StopDate.setDate(StopDate.getDate());
+  const StopDateStr = StopDate.toISOString().split("T")[0];
+
   const { ShowGlobalModal } = useModal();
   const onDateSelect = (day) => {
     setSelectedDate(day.dateString);
@@ -72,8 +78,8 @@ export default function Pausesubscription() {
         console.log("sdfdfddf");
         ShowGlobalModal(
           true, // show modal
-          "Pause Request Submitted", // title
-          "Your subscription pause request has been submitted successfully and will be applied to the selected dates.", // description
+          "Your Pause Request Has Been Received", // title
+          "Take this time to rest and breathe, mama. We’ll be here, ready to care for you and your little one when you’re ready to continue.", // description
           () => router.back(), // event when pressing Yes,
           "OK",
           false,
@@ -92,6 +98,8 @@ export default function Pausesubscription() {
       //   setApiErr(errorMsg);
     },
   });
+
+  console.log("alldates", alldates);
   return (
     <View className="flex-1 bg-background">
       <CustomHeader title="Pause Subscription" />
@@ -125,8 +133,14 @@ export default function Pausesubscription() {
                   }
                   if (alldates.length === 0) {
                     setAlldates([selectedDate]);
+                  } else if (alldates.length === 3) {
+                    showError("You can select up to 3 dates only");
+                    return;
                   } else {
-                    setAlldates((...prev) => [...prev, selectedDate]);
+                    setAlldates((prev) => [
+                      ...new Set([...prev, selectedDate]),
+                    ]);
+
                     setSelectedDate("");
                   }
                 }}
@@ -169,6 +183,7 @@ export default function Pausesubscription() {
                 }
                 value={reason}
                 // name={name}
+
                 onChangeText={(text) => setreason(text)}
                 style={{
                   textAlignVertical: "top",
@@ -186,6 +201,14 @@ export default function Pausesubscription() {
                   pauseDates: alldates,
                   reason: reason,
                 };
+                if (reason.length < 3) {
+                  showError("Please should be at least 3 characters");
+                  return;
+                }
+                if (reason.length > 100) {
+                  showError("Reason should be less than 100 characters");
+                  return;
+                }
                 PauseSubcriptionMutation.mutate({ id: id, data: data });
               }}
             />
@@ -221,6 +244,8 @@ export default function Pausesubscription() {
                     }
                   : {}
               }
+              minDate={tomorrowStr}
+              maxDate={StopDateStr}
               // Prevent future dates
               theme={{
                 selectedDayBackgroundColor: "#5F47FF",

@@ -202,21 +202,19 @@ export default function Index() {
               loading={Loginmutation?.isPending}
               buttonstyles="my-8"
               onPress={async () => {
+                setApiErr("");
                 handleSubmit();
               }}
             />
-            {/* <TouchableOpacity className="flex flex-row items-center justify-center gap-x-3 border-[0.7px] p-3 rounded-md bg-white border-black">
-            <View className="w-7 h-7">
-              <Image
-                source={images.google}
-                className="h-full w-full"
-                resizeMode="cover"
-              />
-            </View>
-            <Text className="font-nunitoMedium text-[#252525]">
-              Continue With Google
-            </Text>
-          </TouchableOpacity> */}
+            {/* <Custombutton
+              label="Send OTP"
+              // loading={Loginmutation?.isPending}
+              buttonstyles="my-8"
+              onPress={async () => {
+                await AsyncStorage.removeItem("nonverifiedtoken");
+                await AsyncStorage.removeItem("token");
+              }}
+            /> */}
           </View>
         </ScrollView>
       </KeyboardAvoidingView>

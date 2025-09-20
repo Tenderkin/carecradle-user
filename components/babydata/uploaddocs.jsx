@@ -25,6 +25,12 @@ export default function UploadDocs({
     let documents = await DocumentPicker.getDocumentAsync({
       multiple: true,
       copyToCacheDirectory: true,
+      type: [
+        "image/*", // images (jpg, png, etc.)
+        "application/pdf", // PDF
+        "application/msword", // .doc
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document", // .docx
+      ],
     });
 
     if (!documents.canceled) {
@@ -104,7 +110,7 @@ export default function UploadDocs({
           <View className="flex-row items-center gap-x-2 self-center">
             <MaterialIcons name="file-upload" size={24} color="#5D5D5D" />
             <Text className="text-[#5D5D5D] font-nunitoSemiBold">
-              Upload Document up-to 1mb
+              Upload Document up-to 5mb
             </Text>
           </View>
           <Text className="text-[#5D5D5D] text-sm text-center my-2 font-nunitoMedium">

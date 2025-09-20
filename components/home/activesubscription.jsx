@@ -12,6 +12,7 @@ import {
 } from "react-native";
 import BabyIcon from "../../assets/svgs/baby";
 import images from "../../constants/images";
+import { useErrModal } from "../../context/errormodalcontext";
 import { useModal } from "../../context/modalcontext";
 import { useSubContext } from "../../context/subscriptioncontext";
 import { useMutationEffect } from "../../hooks/ApiHook";
@@ -28,6 +29,7 @@ function isFutureDate(dateString) {
   return inputDate > today;
 }
 export const ActiveSubscriptionCard = ({ data }) => {
+  const { showError } = useErrModal();
   console.log("active subscription", data);
   const { storePackageData } = useSubContext();
   console.log("isFutureDate", isFutureDate(data?.startDate));
@@ -62,10 +64,10 @@ export const ActiveSubscriptionCard = ({ data }) => {
       const errorMsg =
         CancelSubMutation.error?.response?.data?.message ||
         "Internal server error";
-      // console.log(errorMsg);
-      //   setApiErr(errorMsg);
+      showError(errorMsg);
     },
   });
+  console.log("data?.startDate", data?.endDate);
   return (
     <View className="self-center my-3 mb-4 relative">
       <View
@@ -134,8 +136,8 @@ export const ActiveSubscriptionCard = ({ data }) => {
                 onPress={() => {
                   ShowGlobalModal(
                     true, // show modal
-                    "Are You Sure Want To Cancel Your Subscription?", // title
-                    "Cancelling your subscription will permanently stop your plan and related services. Please confirm to proceed. ", // description
+                    "Do you wish to cancel your care with us?", // title
+                    "We’d be sad to see you go. Canceling means stepping away from the guidance and gentle support we provide for you and your little one. ", // description
                     () => router.navigate("/paymentsuccess"), // event when pressing Yes,
                     "Continue",
                     true,
@@ -158,8 +160,8 @@ export const ActiveSubscriptionCard = ({ data }) => {
                 onPress={() => {
                   ShowGlobalModal(
                     true, // show modal
-                    "Are You Sure Want To Upgrade Your Subscription?", // title
-                    "If you select yes , then you subscription will upgrade", // description
+                    "Ready to Upgrade Your Subscription?", // title
+                    "Upgrading means more support, more guidance, and more support for your motherhood journey.", // description
                     () => router.navigate("/paymentsuccess"), // event when pressing Yes,
                     "Continue",
                     true,
@@ -206,6 +208,8 @@ export const ActiveSubscriptionCard = ({ data }) => {
                   params: {
                     id: data?.subscriptionId,
                     packageId: data?.carePackageId,
+                    startDate: data?.startDate,
+                    endDate: data?.endDate,
                   },
                 });
               }}
@@ -235,15 +239,18 @@ export const ActiveSubscriptionCard = ({ data }) => {
                 }
                 ShowGlobalModal(
                   true, // show modal
-                  "Are You Sure Want To Pause Your Subscription?", // title
-                  "notified", // description
-                  () => router.navigate("/paymentsuccess"), // event when pressing Yes,
+                  "Would you like to pause your care journey?", // title
+                  "We know motherhood can feel overwhelming. Pausing means taking a step back from the gentle guidance and support we’ve been sharing with you.", // description
+                  null, // event when pressing Yes,
                   "Continue",
                   true,
                   () => {
                     router.navigate({
                       pathname: "/pausesubscription",
-                      params: { id: data?.subscriptionId },
+                      params: {
+                        id: data?.subscriptionId,
+                        endDate: data?.endDate,
+                      },
                     });
                   }
                 );
@@ -261,6 +268,7 @@ export const ActiveSubscriptionCard = ({ data }) => {
                   params: {
                     subscriptionId: data?.subscriptionId,
                     babyId: data?.babyId,
+                    endDate: data?.endDate,
                   },
                 })
               }

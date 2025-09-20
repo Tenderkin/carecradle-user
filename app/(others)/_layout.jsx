@@ -13,6 +13,7 @@ export default function _layout() {
         name="paymentfailed"
         options={{
           headerShown: false,
+          gestureEnabled: false,
         }}
       />
       <Stack.Screen name="slotupdated" />

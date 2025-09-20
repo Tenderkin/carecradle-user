@@ -3,7 +3,7 @@ import ClockIcon from "../../assets/svgs/clock";
 
 export const AllTimeSlots = ({
   slots,
-  title = "All Time Slots",
+  title = "Select Time Slot",
   desc = "Slots for selected plan",
   selectedTimeSlot,
   setSelectedTimeSlot,
@@ -12,7 +12,7 @@ export const AllTimeSlots = ({
   return (
     <View className="bg-white p-3 mx-4 rounded-lg">
       <Text className="font-nunitoMedium text-[18px]">{title}</Text>
-      <Text className="text-sm text-[#777777] mt-1">{desc}</Text>
+      {desc && <Text className="text-sm text-[#777777] mt-1">{desc}</Text>}
       <View className="flex flex-row flex-wrap justify-between items-center gap-x-3 gap-y-2 mt-3">
         {slots?.length > 0 &&
           slots.map((item, index) => {

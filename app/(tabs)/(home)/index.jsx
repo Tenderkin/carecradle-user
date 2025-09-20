@@ -69,8 +69,8 @@ function HomeScreen() {
     ) {
       ShowGlobalModal(
         true,
-        "Subscription Reminder",
-        `${remainderdays?.data?.subscription?.statusMessage}`,
+        "Your Subscription Ends in 7 Days",
+        `Don’t worry, mama you still have 7 days of support left. Renew now to keep the care and guidance flowing without pause.`,
         () => {},
         "Subscribe",
         false
@@ -210,7 +210,18 @@ function HomeScreen() {
           <TouchableOpacity
             onPress={() => {
               if (subscriptionstatus?.data?.subscriptions.length > 0) {
-                router.navigate("/usermasterdata");
+                // router.navigate("/usermasterdata");
+                ShowGlobalModal(
+                  true, // show modal
+                  "Would you like to change your care time?", // title
+                  "Updating your slot may shift your scheduled consultation. Are you sure this time works better for you and your little one?", // description
+                  null, // event when pressing Yes,
+                  "Continue",
+                  true,
+                  () => {
+                    router.navigate("/usermasterdata");
+                  }
+                );
               } else {
                 router.replace("/(subscription)");
               }

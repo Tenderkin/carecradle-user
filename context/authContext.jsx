@@ -93,6 +93,7 @@ export const AuthProvider = ({ children }) => {
         notificationRefetch: notificationRefetch,
         SaveAddress,
         coards,
+        RemoveAddress,
       }}
     >
       {children}

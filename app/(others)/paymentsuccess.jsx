@@ -1,5 +1,6 @@
 import { router, useLocalSearchParams } from "expo-router";
 import { Dimensions, Image, Text, View } from "react-native";
+import ReviewSvgIcon from "../../assets/svgs/reviewsvg";
 import SimilingBabyIcon from "../../assets/svgs/smiling-baby";
 import CustomButton from "../../components/custombutton";
 import images from "../../constants/images";
@@ -21,22 +22,16 @@ export default function Paymentsuccess() {
           Request ID: {reqId}
         </Text>
       )}
-      {comingFrom === "slotupdate" || comingFrom === "review" ? (
+      {comingFrom === "slotupdate" ? (
         <Image
-          source={
-            comingFrom === "slotupdate"
-              ? images.slotupdated
-              : comingFrom === "review"
-                ? images.nursereview
-                : images.paysuccess
-          }
+          source={images.slotupdated}
           resizeMode="cover"
           style={{ width: width * 0.7, height: width * 0.7 }}
           className="self-center"
         />
       ) : (
         <View className="self-center">
-          <SimilingBabyIcon />
+          {comingFrom === "review" ? <ReviewSvgIcon /> : <SimilingBabyIcon />}
         </View>
       )}
       {comingFrom === "slotupdate" && (

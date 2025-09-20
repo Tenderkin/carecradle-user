@@ -129,10 +129,20 @@ export default function Subscriptiondetailscard({ previous = false, data }) {
                   );
                   return;
                 }
-                router.navigate({
-                  pathname: "/pausesubscription",
-                  params: { id: data?.subscriptionId },
-                });
+                ShowGlobalModal(
+                  true, // show modal
+                  "Would you like to pause your care journey?", // title
+                  "We know motherhood can feel overwhelming. Pausing means taking a step back from the gentle guidance and support we’ve been sharing with you.", // description
+                  null, // event when pressing Yes,
+                  "Continue",
+                  true,
+                  () => {
+                    router.navigate({
+                      pathname: "/pausesubscription",
+                      params: { id: data?.subscriptionId },
+                    });
+                  }
+                );
               }}
             >
               <Text className="text-[#5F47FF] text-center font-nunitoRegular">

@@ -1,6 +1,7 @@
 import * as Notifications from "expo-notifications";
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { router } from "expo-router";
 import { Platform } from "react-native";
 import { useAuth } from "./authContext";
@@ -37,46 +38,56 @@ export const NotificationProvider = ({ children }) => {
       });
 
     responseListener.current =
-      Notifications.addNotificationResponseReceivedListener((response) => {
-        console.log(
-          "🔔 Notification Response: ",
-          JSON.stringify(response, null, 2),
-          JSON.stringify(response.notification.request.content.data, null, 2)
-        );
-        // setIndex(index + 1);
-        // Handle the notification response here
-        setBadgeCount((prev) => {
-          const updatedCount = prev + 1;
-          Notifications.setBadgeCountAsync(updatedCount);
-          return updatedCount;
-        });
+      Notifications.addNotificationResponseReceivedListener(
+        async (response) => {
+          console.log(
+            "🔔 Notification Response: ",
+            JSON.stringify(response, null, 2),
+            JSON.stringify(response.notification.request.content.data, null, 2)
+          );
+          // setIndex(index + 1);
+          // Handle the notification response here
+          setBadgeCount((prev) => {
+            const updatedCount = prev + 1;
+            Notifications.setBadgeCountAsync(updatedCount);
+            return updatedCount;
+          });
 
-        notificationRefetch();
-
-        if (Platform.OS === "android") {
-          console.log("notification handling for android", response);
-          const data = response?.notification?.request?.content?.data;
-          if (data?.type === "give-review") {
-            router.replace({
-              pathname: "/nursereview",
-              params: { dateId: data?.dateId },
-            });
+          notificationRefetch();
+          const token = await AsyncStorage.getItem("token");
+          if (Platform.OS === "android") {
+            console.log("notification handling for android", response);
+            const data = response?.notification?.request?.content?.data;
+            if (token) {
+              if (data?.type === "give-review") {
+                router.replace({
+                  pathname: "/nursereview",
+                  params: { dateId: data?.dateId },
+                });
+              } else {
+                router.replace("/notifications");
+              }
+            } else {
+              router.replace("/(auth)");
+            }
           } else {
-            router.replace("/notifications");
-          }
-        } else {
-          const responseData =
-            response?.notification?.request?.trigger?.payload;
-          if (responseData?.type === "give-review") {
-            router.replace({
-              pathname: "/nursereview",
-              params: { dateId: responseData?.dateId },
-            });
-          } else {
-            router.replace("/notifications");
+            const responseData =
+              response?.notification?.request?.trigger?.payload;
+            if (token) {
+              if (responseData?.type === "give-review") {
+                router.replace({
+                  pathname: "/nursereview",
+                  params: { dateId: responseData?.dateId },
+                });
+              } else {
+                router.replace("/notifications");
+              }
+            } else {
+              router.replace("/(auth)");
+            }
           }
         }
-      });
+      );
 
     return () => {
       if (notificationListener.current) {
