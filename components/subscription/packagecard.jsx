@@ -31,9 +31,14 @@ export const PackageCard = ({
         });
         setSelectedPackage(data?._id);
       }}
-      className={`bg-third self-center rounded-lg ${selectedPackage === data?._id && "border border-primary"}`}
+      className={`bg-third self-center rounded-lg relative ${selectedPackage === data?._id && "border border-primary"}`}
       style={{ width: width - 50 }}
     >
+      {selectedPackage === data?._id && (
+        <View className="absolute top-2 right-2 bg-primary p-1 rounded-full z-10">
+          <Entypo name="check" size={20} color="white" />
+        </View>
+      )}
       <View className="self-center my-3">
         {/* <MaterialIcons name="favorite-border" size={27} color="#4225AE" /> */}
         <Image
@@ -54,6 +59,7 @@ export const PackageCard = ({
         text={data?.name}
         fontName="nunitoBold"
         styles={"font-nunitoBold text-[17px] text-center flex-1"}
+        hideShowMore={hideShowMore}
       />
       <View className="text-center my-2 flex flex-row justify-center items-center gap-x-2">
         <Text className="font-nunitoSemiBold">₹{data?.price}</Text>
@@ -74,9 +80,9 @@ export const PackageCard = ({
           {data?.duration} Hours Daily
         </Text>
       </View>
-      <Text className="text-center px-10 text-[#252525] font-nunitoMedium">
+      {/* <Text className="text-center px-10 text-[#252525] font-nunitoMedium">
         {data?.description}
-      </Text>
+      </Text> */}
 
       <ReadMoreText
         text={data?.description}

@@ -10,7 +10,7 @@ export default function Onboarding() {
   const options = [
     {
       title: "Welcome to Cradlewell",
-      description: "Gentle Care for Your Little On",
+      description: "Gentle Care for Your Little One",
     },
     {
       title: "Personalized Baby Care",

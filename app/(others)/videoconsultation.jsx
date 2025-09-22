@@ -1,4 +1,4 @@
-import { FontAwesome5, Ionicons } from "@expo/vector-icons";
+import { FontAwesome, FontAwesome5, Ionicons } from "@expo/vector-icons";
 import { useQuery } from "@tanstack/react-query";
 import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
@@ -219,6 +219,13 @@ export default function Videoconsultation() {
                 textMonthFontSize: 18,
                 textDayHeaderFontSize: 13,
               }}
+              renderArrow={(direction) => (
+                <FontAwesome
+                  name={direction === "left" ? "chevron-left" : "chevron-right"}
+                  size={18}
+                  color="#0033cc"
+                />
+              )}
             />
 
             <View className="flex-row justify-end mt-4 gap-x-3">

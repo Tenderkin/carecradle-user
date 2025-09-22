@@ -1,4 +1,9 @@
-import { Entypo, FontAwesome5, Ionicons } from "@expo/vector-icons";
+import {
+  Entypo,
+  FontAwesome,
+  FontAwesome5,
+  Ionicons,
+} from "@expo/vector-icons";
 import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
 import {
@@ -263,6 +268,13 @@ export default function Pausesubscription() {
                 textMonthFontSize: 18,
                 textDayHeaderFontSize: 13,
               }}
+              renderArrow={(direction) => (
+                <FontAwesome
+                  name={direction === "left" ? "chevron-left" : "chevron-right"}
+                  size={18}
+                  color="#0033cc"
+                />
+              )}
             />
 
             <View className="flex-row justify-end mt-4 gap-x-3">

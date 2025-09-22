@@ -26,6 +26,7 @@ export default function ChooseSubscription() {
   const [packageStartdate, setPacakgeStartdate] = useState("");
   const [selectedPackage, setSelectedPackage] = useState(0);
   const [selectedTimeSlot, setSelectedTimeSlot] = useState(null);
+  const [orderId, setOrderId] = useState("");
   const [apierr, setApiErr] = useState("");
   const { data } = useQuery({
     queryKey: ["allslots", subscriptionPackage?.id],
@@ -71,7 +72,10 @@ export default function ChooseSubscription() {
       const statusCode = VerifyOrderMutation.status;
       if (successData?.status === "success" || statusCode === 200) {
         await RemovePackageData();
-        router.replace("/paymentsuccess");
+        router.replace({
+          pathname: "/paymentsuccess",
+          params: { reqId: orderId },
+        });
       }
     },
     onError: () => {
@@ -105,6 +109,7 @@ export default function ChooseSubscription() {
   };
 
   const handlePayment = (orderId, key) => {
+    setOrderId(orderId);
     const options = {
       description: "Credits towards consultation",
       image: "https://i.imgur.com/3g7nmJC.jpg",
@@ -165,7 +170,7 @@ export default function ChooseSubscription() {
       className="flex-1 bg-background "
       contentContainerStyle={{ paddingBottom: 100 }}
     >
-      <CustomHeader />
+      <CustomHeader title={"Select Date and Slot"} />
       <View className="flex flex-row items-center justify-center gap-x-3 mt-9 ">
         <SelectSubPackageCard
           setSelectedPackage={setSelectedPackage}

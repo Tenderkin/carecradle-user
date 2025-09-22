@@ -28,7 +28,7 @@ export default function Index() {
     queryKey: ["allpackages"],
     queryFn: AllPackagesApi,
   });
-  console.log("all packages", subscriptionPackage);
+  console.log("all packages", data);
 
   useEffect(() => {
     if (!babyId) return; // guard clause to skip if no id

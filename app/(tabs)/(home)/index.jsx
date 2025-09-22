@@ -1,4 +1,4 @@
-import { FontAwesome5, Ionicons } from "@expo/vector-icons";
+import { Ionicons } from "@expo/vector-icons";
 import { router, Stack, useLocalSearchParams, usePathname } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -59,22 +59,42 @@ function HomeScreen() {
     RefetchHome,
     banners,
   } = useDashboardData();
-
   useEffect(() => {
+    const daysCount = remainderdays?.data?.daysCount;
+
     if (
       !hasShownModal.current &&
-      remainderdays?.data?.subscription?.statusMessage &&
+      typeof daysCount === "number" &&
+      daysCount <= 7 &&
+      daysCount > 0 &&
       ShowReminderModal === "true" &&
       pathname === "/"
     ) {
       ShowGlobalModal(
         true,
-        "Your Subscription Ends in 7 Days",
-        `Don’t worry, mama you still have 7 days of support left. Renew now to keep the care and guidance flowing without pause.`,
+        `Your Subscription Ends in ${daysCount} Days`,
+        `Don’t worry, mama you still have ${daysCount} days of support left. Renew now to keep the care and guidance flowing without pause.`,
         () => {},
-        "Subscribe",
+        "Ok",
         false
       );
+
+      if (
+        !hasShownModal.current &&
+        typeof daysCount === "number" &&
+        daysCount === 0 &&
+        ShowReminderModal === "true" &&
+        pathname === "/"
+      ) {
+        ShowGlobalModal(
+          true,
+          `Your Subscription Has Ended`,
+          `We’re grateful for the time you spent with us. Your journey of care and guidance doesn’t have to stop here—our gentle nurse support is always ready to bring warmth and comfort whenever you need. Renew now to continue receiving uninterrupted support and reassurance.`,
+          () => {},
+          "Ok",
+          false
+        );
+      }
 
       hasShownModal.current = true;
     }
@@ -116,8 +136,13 @@ function HomeScreen() {
                 className="flex px-6 bg-[#f8f8ff] flex-row justify-between items-center pb-3"
               >
                 <View className="flex flex-row items-center gap-x-2">
-                  <View className="bg-primary p-2 rounded-full">
-                    <FontAwesome5 name="user-alt" size={20} color="white" />
+                  <View className="bg-primary px-3.5 py-2 rounded-full">
+                    {/* <FontAwesome5 name="user-alt" size={20} color="white" /> */}
+                    <Text className="text-white font-nunitoBold">
+                      {profileData?.profile?.fullName
+                        ? profileData.profile.fullName.slice(0, 1).toUpperCase()
+                        : ""}
+                    </Text>
                   </View>
                   <View className="flex flex-row items-center">
                     <Text className="font-nunitoMedium text-[16px]">
@@ -157,7 +182,7 @@ function HomeScreen() {
           },
         }}
       />
-      <View className="flex-1 mt-10">
+      <View className="flex-1 mt-2">
         <HomeCarousel banners={banners} />
 
         <View>
@@ -200,9 +225,9 @@ function HomeScreen() {
             <Homesectioncard
               title={"Baby Data"}
               subtitle={
-                subscriptionstatus?.data?.subscriptions.length > 0
-                  ? "Care Packages"
-                  : "Take subscription"
+                profileData?.babiesCount === 0
+                  ? "Register Baby Data"
+                  : "View Baby Data"
               }
             />
           </TouchableOpacity>

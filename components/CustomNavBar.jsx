@@ -6,6 +6,7 @@ import Animated, {
   FadeOut,
   LinearTransition,
 } from "react-native-reanimated";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import HomeIcon from "../assets/svgs/home";
 import ProfileIcon from "../assets/svgs/profile";
 import SubscriptionIcon from "../assets/svgs/subIcon";
@@ -18,8 +19,9 @@ const SECONDARY_COLOR = "#5F47FF";
 
 const CustomNavBar = ({ state, descriptors, navigation }) => {
   const { RemovePackageData } = useSubContext();
+  const insets = useSafeAreaInsets();
   return (
-    <View style={styles.container}>
+    <View style={[styles.container, { paddingBottom: insets.bottom + 10 }]}>
       {state.routes.map((route, index) => {
         if (["_sitemap", "+not-found"].includes(route.name)) return null;
 

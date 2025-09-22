@@ -1,3 +1,4 @@
+import { FontAwesome } from "@expo/vector-icons";
 import { useState } from "react";
 import { Dimensions, StyleSheet, View } from "react-native";
 import { Calendar } from "react-native-calendars";
@@ -52,6 +53,13 @@ const FreeTrailCalender = ({ setFreeTrailDate, setShowDate }) => {
           selectedDayBackgroundColor: "#ECEEFF",
           arrowColor: "#0033cc",
         }}
+        renderArrow={(direction) => (
+          <FontAwesome
+            name={direction === "left" ? "chevron-left" : "chevron-right"}
+            size={18}
+            color="#0033cc"
+          />
+        )}
       />
     </View>
   );

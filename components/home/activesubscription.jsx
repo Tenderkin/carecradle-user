@@ -132,7 +132,8 @@ export const ActiveSubscriptionCard = ({ data }) => {
           <View className="absolute bottom-4 w-full">
             <View className="flex-1 flex-row w-full items-center justify-center self-center px-3 gap-x-2">
               <TouchableOpacity
-                className={`border-[1px] border-red-500 p-3 rounded-md w-1/2`}
+                className={`border-[1px] border-red-500 p-3 rounded-md w-1/2 ${data?.cancelRequest === "pending" && "opacity-40"}`}
+                disabled={data?.cancelRequest === "pending"}
                 onPress={() => {
                   ShowGlobalModal(
                     true, // show modal
@@ -152,7 +153,9 @@ export const ActiveSubscriptionCard = ({ data }) => {
                 }}
               >
                 <Text className="text-red-500 text-center font-nunitoMedium">
-                  Cancel Subscription
+                  {data?.cancelRequest === "pending"
+                    ? "Cancellation Pending"
+                    : "Cancel Subscription"}
                 </Text>
               </TouchableOpacity>
               <TouchableOpacity

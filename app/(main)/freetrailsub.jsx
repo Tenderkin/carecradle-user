@@ -77,7 +77,7 @@ export default function FreeTrailSub() {
   };
   return (
     <>
-      <CustomHeader />
+      <CustomHeader title={"Select Date and Slot"} />
       <ScrollView
         className="flex-1 bg-background px-3"
         contentContainerStyle={{ paddingBottom: 100 }}

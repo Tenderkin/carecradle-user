@@ -53,6 +53,64 @@ export default function Selectdependent() {
           {Platform.OS === "android" ? (
             <View className="flex flex-row items-center gap-x-3">
               <RadioButton
+                value="second"
+                status={
+                  checked === "Add new dependents." ? "checked" : "unchecked"
+                }
+                onPress={() => {
+                  // setChecked("second");
+                  router.navigate("/editbabydata");
+                }}
+              />
+              <Text className="text-[13px]">Add new dependents.</Text>
+            </View>
+          ) : (
+            <RadioButtonGroup
+              containerStyle={{
+                marginBottom: 10,
+                flexDirection: "col",
+                gap: 25,
+              }}
+              name="selectbaby"
+              selected={checked}
+              onSelected={() => {
+                // setChecked("second");
+                router.navigate("/editbabydata");
+              }}
+              radioBackground="#5F47FF"
+            >
+              <RadioButtonItem
+                value={"Add new dependents."}
+                style={{ width: 16, height: 16, borderRadius: 50 }}
+                label={
+                  <Text
+                    style={{
+                      fontFamily: "nunitoMedium",
+                      fontSize: 13,
+                      color: "#000",
+                    }}
+                  >
+                    Add new dependents.
+                  </Text>
+                }
+                radioStyle={{
+                  width: 20,
+                  height: 20,
+                  borderRadius: 10, // outer circle
+                  borderWidth: 2,
+                  borderColor: "#5F47FF",
+                }}
+                radioInnerStyle={{
+                  borderRadius: 10, // inner dot
+                }}
+                // OR if you want custom label styling:
+                // label={<Text style={{ marginLeft: 10 }}>{item}</Text>}
+              />
+            </RadioButtonGroup>
+          )}
+          {Platform.OS === "android" ? (
+            <View className="flex flex-row items-center gap-x-3">
+              <RadioButton
                 value="first"
                 status={
                   checked === "Select from user master data."
@@ -92,64 +150,6 @@ export default function Selectdependent() {
                     className="font-nunitoMedium"
                   >
                     Select from user master data.
-                  </Text>
-                }
-                radioStyle={{
-                  width: 20,
-                  height: 20,
-                  borderRadius: 10, // outer circle
-                  borderWidth: 2,
-                  borderColor: "#5F47FF",
-                }}
-                radioInnerStyle={{
-                  borderRadius: 10, // inner dot
-                }}
-                // OR if you want custom label styling:
-                // label={<Text style={{ marginLeft: 10 }}>{item}</Text>}
-              />
-            </RadioButtonGroup>
-          )}
-          {Platform.OS === "android" ? (
-            <View className="flex flex-row items-center gap-x-3">
-              <RadioButton
-                value="second"
-                status={
-                  checked === "Add new dependents." ? "checked" : "unchecked"
-                }
-                onPress={() => {
-                  // setChecked("second");
-                  router.navigate("/editbabydata");
-                }}
-              />
-              <Text className="text-[13px]">Add new dependents.</Text>
-            </View>
-          ) : (
-            <RadioButtonGroup
-              containerStyle={{
-                marginBottom: 10,
-                flexDirection: "col",
-                gap: 25,
-              }}
-              name="selectbaby"
-              selected={checked}
-              onSelected={() => {
-                // setChecked("second");
-                router.navigate("/editbabydata");
-              }}
-              radioBackground="#5F47FF"
-            >
-              <RadioButtonItem
-                value={"Add new dependents."}
-                style={{ width: 16, height: 16, borderRadius: 50 }}
-                label={
-                  <Text
-                    style={{
-                      fontFamily: "nunitoMedium",
-                      fontSize: 13,
-                      color: "#000",
-                    }}
-                  >
-                    Add new dependents.
                   </Text>
                 }
                 radioStyle={{

@@ -1,3 +1,4 @@
+import { FontAwesome } from "@expo/vector-icons";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useEffect, useState } from "react";
 import { Text, TouchableOpacity, View } from "react-native";
@@ -134,6 +135,13 @@ const CustomCalender = ({ count = 30, setPacakgeStartdate, noselect }) => {
           textMonthFontSize: 18,
           textDayHeaderFontSize: 13,
         }}
+        renderArrow={(direction) => (
+          <FontAwesome
+            name={direction === "left" ? "chevron-left" : "chevron-right"}
+            size={18}
+            color="#0033cc"
+          />
+        )}
       />
 
       {startDate && (

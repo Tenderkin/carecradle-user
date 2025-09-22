@@ -1,4 +1,4 @@
-import { Ionicons } from "@expo/vector-icons";
+import { FontAwesome, Ionicons } from "@expo/vector-icons";
 import { useState } from "react";
 import { Dimensions, StyleSheet, Text, View } from "react-native";
 import { Calendar } from "react-native-calendars";
@@ -65,6 +65,13 @@ const CustomCalendar = ({ setSelectedKYCDate }) => {
           selectedDayBackgroundColor: "#ECEEFF",
           arrowColor: "#0033cc",
         }}
+        renderArrow={(direction) => (
+          <FontAwesome
+            name={direction === "left" ? "chevron-left" : "chevron-right"}
+            size={18}
+            color="#0033cc"
+          />
+        )}
       />
     </View>
   );

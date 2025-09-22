@@ -95,12 +95,17 @@ export const TodayBookingCard = ({ data }) => {
           </TouchableOpacity>
         </View>
       </View>
-      {data?.averageRating !== "0.00" && (
-        <View className="flex flex-row items-center absolute -top-3 px-2 -left-4 bg-[#C2C6FF] rounded-full gap-x-2 p-2 transform -rotate-12">
-          <AntDesign name="star" size={15} color="black" />
-          <Text>{data?.averageRating || 5}</Text>
-        </View>
-      )}
+      {data?.averageRating !== "0.00" ||
+        (data?.averageRating !== "0" && (
+          <View className="flex flex-row items-center absolute -top-3 px-2 -left-4 bg-[#C2C6FF] rounded-full gap-x-2 p-2 transform -rotate-12">
+            <AntDesign name="star" size={15} color="black" />
+            <Text className="font-nunitoBold text-black text-[12px]">
+              {Number(data?.averageRating) % 1 === 0
+                ? parseInt(data?.averageRating, 10)
+                : Number(data?.averageRating)}
+            </Text>
+          </View>
+        ))}
       <NurseReviewModal
         isModalVisible={showModal}
         onclose={() => setShowModal(false)}

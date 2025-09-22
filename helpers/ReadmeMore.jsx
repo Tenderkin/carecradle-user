@@ -6,6 +6,7 @@ const ReadMoreText = ({
   fontName = "nunitoMedium",
   subFontName = "nunitoSemiBold",
   styles,
+  hideShowMore = false,
 }) => {
   const [expanded, setExpanded] = useState(false);
   const toggleExpanded = () => setExpanded(!expanded);
