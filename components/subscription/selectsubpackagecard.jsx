@@ -1,6 +1,8 @@
 import { Dimensions, Image, Text, TouchableOpacity, View } from "react-native";
+import { RFValue } from "react-native-responsive-fontsize";
 import images from "../../constants/images";
 import { useSubContext } from "../../context/subscriptioncontext";
+
 export const SelectSubPackageCard = ({
   selectedPackage,
   setSelectedPackage,
@@ -35,7 +37,9 @@ export const SelectSubPackageCard = ({
         <Text className="text-lg text-[#4225AE] font-nunitoSemiBold">
           ₹{amount}
         </Text>
-        <Text className="font-nunitoMedium">({days} days)</Text>
+        <Text className="font-nunitoMedium" style={{ fontSize: RFValue(9.5) }}>
+          ({days} days)
+        </Text>
       </View>
     </TouchableOpacity>
   );

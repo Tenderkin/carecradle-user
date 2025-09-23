@@ -3,6 +3,7 @@ import { router, useFocusEffect, useLocalSearchParams } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
 import {
   ActivityIndicator,
+  RefreshControl,
   ScrollView,
   Text,
   TouchableOpacity,
@@ -24,11 +25,12 @@ export default function Index() {
   const { subscriptionPackage, RemovePackageData, storePackageData } =
     useSubContext();
   const insets = useSafeAreaInsets();
+  const [isRefersh, setIsRefresh] = useState(false);
+
   const { data, error, isError, refetch, isLoading } = useQuery({
     queryKey: ["allpackages"],
     queryFn: AllPackagesApi,
   });
-  console.log("all packages", data);
 
   useEffect(() => {
     if (!babyId) return; // guard clause to skip if no id
@@ -81,6 +83,10 @@ export default function Index() {
       className="flex-1 bg-background"
       showsVerticalScrollIndicator={false}
       nestedScrollEnabled={true}
+      refreshControl={
+        <RefreshControl onRefresh={refetch} refreshing={isRefersh} />
+      }
+      keyboardShouldPersistTaps="handled"
       contentContainerStyle={{
         paddingBottom: 100,
         paddingTop: insets.top + 15,

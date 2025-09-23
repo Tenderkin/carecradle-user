@@ -115,7 +115,10 @@ export const ActiveSubscriptionCard = ({ data }) => {
               </Text>
               {}{" "}
               <TouchableOpacity>
-                <Text className="text-[12px] font-nunitoMedium">
+                <Text
+                  className="text-[12px] font-nunitoMedium"
+                  style={{ fontSize: RFValue(9) }}
+                >
                   {data?.daysPaused > 1 ? "days" : "day"} paused
                 </Text>
               </TouchableOpacity>
@@ -124,7 +127,12 @@ export const ActiveSubscriptionCard = ({ data }) => {
               <Text className="text-[#4225AE] font-bold font-nunitoMedium">
                 {data?.daysLeft}
               </Text>
-              <Text className="text-[12px] font-nunitoMedium">days left</Text>
+              <Text
+                className="text-[12px] font-nunitoMedium"
+                style={{ fontSize: RFValue(9) }}
+              >
+                days left
+              </Text>
             </View>
           </View>
         </View>

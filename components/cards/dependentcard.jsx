@@ -1,4 +1,5 @@
 import { Dimensions, Image, Platform, Text, View } from "react-native";
+import { RFValue } from "react-native-responsive-fontsize";
 import images from "../../constants/images";
 
 export default function Dependentcard({
@@ -32,23 +33,41 @@ export default function Dependentcard({
         className={`absolute top-4 left-5 ${Platform.OS === "ios" ? "gap-x-3" : "gap-x-7"} flex flex-row items-start justify-between `}
       >
         <View>
-          <Text className="font-nunitoMedium text-[17px]">{title}</Text>
+          <Text
+            className="font-nunitoMedium text-[17px]"
+            style={{ fontSize: RFValue(13) }}
+          >
+            {title}
+          </Text>
           {!updateslot && <Text className="my-3">Slot: {slot} </Text>}
           {updateslot && (
-            <Text className="my-3">
+            <Text
+              className="my-3 font-nunitoMedium"
+              style={{ fontSize: RFValue(10) }}
+            >
               {packagename}-{data?.hours}hrs{" "}
             </Text>
           )}
         </View>
-        <View
-          className="bg-primary p-2 rounded-full px-3"
-          style={{ marginLeft: 20 }}
+      </View>
+      <View
+        className="bg-primary p-2 rounded-full px-3 absolute top-3 right-3"
+        style={{ marginLeft: 20 }}
+      >
+        <Text
+          className="text-center text-white text-xs font-nunitoRegular"
+          style={{ fontSize: RFValue(7) }}
         >
-          <Text className="text-center text-white text-xs">{days}</Text>
-        </View>
+          {days}
+        </Text>
       </View>
       {updateslot && (
-        <Text className="absolute bottom-3 left-5">Slot: {slot}</Text>
+        <Text
+          className="absolute bottom-3 left-5 font-nunitoMedium"
+          style={{ fontSize: RFValue(10) }}
+        >
+          Slot: {slot}
+        </Text>
       )}
     </View>
   );

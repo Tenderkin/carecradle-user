@@ -11,6 +11,7 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
+import { RFValue } from "react-native-responsive-fontsize";
 import CalenderIcon from "../../assets/svgs/calenderIcon";
 import CustomHeader from "../../components/customHeader";
 import { useAuth } from "../../context/authContext";
@@ -20,6 +21,7 @@ import { formatNotificationDateTime } from "../../helpers/notificationtime";
 import ReadMoreText from "../../helpers/ReadmeMore";
 import { useMutationEffect } from "../../hooks/ApiHook";
 import { useCustomMutation } from "../../hooks/customMutation";
+
 import {
   DeleteNotificatipnApi,
   ReadNotificationsApi,
@@ -134,13 +136,17 @@ const OTPCard = ({ data, onDelete }) => {
             >
               <Text
                 className="text-primary font-semibold font-nunitoMedium"
-                style={{
-                  fontSize: 25,
-                }}
+                // style={{
+                //   fontSize: 25,
+                // }}
+                style={{ fontSize: RFValue(15) }}
               >
                 {data?.body}
               </Text>
-              <Text className="font-nunitoRegular">
+              <Text
+                className="font-nunitoRegular"
+                style={{ fontSize: RFValue(10) }}
+              >
                 {formatNotificationDateTime(data?.createdAt)}
               </Text>
             </View>
@@ -266,7 +272,10 @@ const NotifyCard = ({ data, onDelete }) => {
             {/* <Text className="font-nunitoRegular text-[13px]">{data?.body}</Text> */}
             <ReadMoreText text={data?.body} styles={"text-[#666]"} />
             <View className="flex flex-row items-center gap-x-1 my-1 mt-2">
-              <Text className="font-nunitoRegular">
+              <Text
+                className="font-nunitoRegular"
+                style={{ fontSize: RFValue(10) }}
+              >
                 {formatNotificationDateTime(data?.createdAt)}
               </Text>
               {!data?.read && (

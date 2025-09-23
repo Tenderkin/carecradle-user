@@ -43,7 +43,7 @@ export const TodayBookingCard = ({ data }) => {
       <View className="flex-1 ">
         <Text
           className="text-[14px] font-nunitoMedium "
-          style={{ fontSize: RFValue(11) }}
+          style={{ fontSize: RFValue(10.5) }}
         >
           {data?.nurseName}
         </Text>

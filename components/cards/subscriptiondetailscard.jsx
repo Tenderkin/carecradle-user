@@ -45,7 +45,7 @@ export default function Subscriptiondetailscard({ previous = false, data }) {
         elevation: 10,
       }}
     >
-      <View className="flex flex-row justify-between items-start pt-5">
+      <View className="flex flex-row flex-wrap justify-between items-start pt-5">
         <View>
           <Text className="text-black text-[16px] font-nunitoBold">
             Care Plus Subscription
@@ -74,7 +74,7 @@ export default function Subscriptiondetailscard({ previous = false, data }) {
           )}
         </View>
         <View
-          className={`${previous ? "bg-gray-500" : "bg-green-400"} px-5 py-3 rounded-full`}
+          className={` ${previous ? "bg-gray-500" : "bg-green-400"} px-5 py-3 rounded-full`}
           style={{
             backgroundColor: previous ? "#6b7280" : "#189849",
             borderRadius: 50,
@@ -174,6 +174,7 @@ export default function Subscriptiondetailscard({ previous = false, data }) {
                   params: {
                     subscriptionId: data?.subscriptionId,
                     babyId: data?.babyId,
+                    endDate: data?.endDate,
                   },
                 })
               }

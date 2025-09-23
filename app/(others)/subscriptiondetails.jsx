@@ -4,6 +4,7 @@ import { ScrollView, Text, TouchableOpacity, View } from "react-native";
 import Subscriptiondetailscard from "../../components/cards/subscriptiondetailscard";
 import CustomHeader from "../../components/customHeader";
 import { SubscriptionDetailsApi } from "../../services/calls";
+import { RFValue } from "react-native-responsive-fontsize";
 
 // Empty State Component
 const NoSubscriptionState = ({ onExplorePressed }) => {
