@@ -122,6 +122,7 @@ function HomeScreen() {
     <ScrollView
       className="bg-[#f8f8ff] flex-1"
       contentContainerStyle={{ paddingBottom: 100 }}
+      showsVerticalScrollIndicator={false}
       refreshControl={
         <RefreshControl refreshing={isRefersh} onRefresh={RefetchHome} />
       }

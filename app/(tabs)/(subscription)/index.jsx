@@ -125,7 +125,7 @@ export default function Index() {
         }}
       />
       <TouchableOpacity
-        className="self-center my-3"
+        className="self-center my-3 mb-10"
         onPress={() => {
           if (profileData?.profile?.kycStatus !== "accepted") {
             showError("Yout KYC is not verified yet");

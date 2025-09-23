@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
-import { router, useFocusEffect } from "expo-router";
-import { useCallback, useState } from "react";
+import { router } from "expo-router";
+import { useState } from "react";
 import { ScrollView, View } from "react-native";
 import RazorpayCheckout from "react-native-razorpay";
 import CustomCalender from "../../components/calenders/customCalender";
@@ -160,13 +160,13 @@ export default function ChooseSubscription() {
 
   console.log("subscriptionPackage", subscriptionPackage);
 
-  useFocusEffect(
-    useCallback(() => {
-      return () => {
-        RemovePackageData();
-      };
-    }, [])
-  );
+  // useFocusEffect(
+  //   useCallback(() => {
+  //     return () => {
+  //       RemovePackageData();
+  //     };
+  //   }, [])
+  // );
   return (
     <ScrollView
       showsVerticalScrollIndicator={false}

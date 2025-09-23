@@ -36,7 +36,7 @@ export default function CustomModal({
             justifyContent: "center",
             alignItems: "center",
           }}
-          onPress={onclose}
+          // onPress={onclose}
         >
           <View
             className="bg-white mx-4 p-6 rounded-md "
