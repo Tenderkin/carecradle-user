@@ -10,6 +10,7 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
+import { RFValue } from "react-native-responsive-fontsize";
 import BabyIcon from "../../assets/svgs/baby";
 import images from "../../constants/images";
 import { useErrModal } from "../../context/errormodalcontext";
@@ -152,7 +153,10 @@ export const ActiveSubscriptionCard = ({ data }) => {
                   );
                 }}
               >
-                <Text className="text-red-500 text-center font-nunitoMedium">
+                <Text
+                  className="text-red-500 text-center font-nunitoMedium"
+                  style={{ fontSize: RFValue(11) }}
+                >
                   {data?.cancelRequest === "pending"
                     ? "Cancellation Pending"
                     : "Cancel Subscription"}
@@ -178,7 +182,10 @@ export const ActiveSubscriptionCard = ({ data }) => {
                   );
                 }}
               >
-                <Text className="font-nunitoMedium text-white text-center">
+                <Text
+                  className="font-nunitoMedium text-white text-center"
+                  style={{ fontSize: RFValue(11) }}
+                >
                   Upgrade Subscription
                 </Text>
               </TouchableOpacity>
@@ -259,7 +266,10 @@ export const ActiveSubscriptionCard = ({ data }) => {
                 );
               }}
             >
-              <Text className="text-primary text-center font-nunitoMedium">
+              <Text
+                className="text-primary text-center font-nunitoMedium"
+                style={{ fontSize: RFValue(11) }}
+              >
                 Pause Subscription
               </Text>
             </TouchableOpacity>
@@ -276,7 +286,10 @@ export const ActiveSubscriptionCard = ({ data }) => {
                 })
               }
             >
-              <Text className="font-nunitoMedium text-white text-center">
+              <Text
+                className="font-nunitoMedium text-white text-center"
+                style={{ fontSize: RFValue(11) }}
+              >
                 Video Consultation
               </Text>
             </TouchableOpacity>

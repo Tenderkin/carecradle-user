@@ -56,6 +56,22 @@ export default function Subscriptiondetailscard({ previous = false, data }) {
           <Text className="text-[14px] font-nunitoRegular">
             {data?.isTrial ? "Free Trail" : `₹${data?.price}/ Month`}
           </Text>
+          {!previous && (
+            <View className="flex flex-row items-center gap-x-2 mt-2">
+              <Text className="font-nunitoSemiBold">Start Date:</Text>
+              <Text className="text-[13px] font-nunitoMedium">
+                {formatDate(data?.startDate)}
+              </Text>
+            </View>
+          )}
+          {!previous && (
+            <View className="mt-2 flex flex-row items-center gap-x-2">
+              <Text className="font-nunitoSemiBold">End Date:</Text>
+              <Text className="text-[14px] font-nunitoMedium">
+                {formatDate(data?.endDate)}
+              </Text>
+            </View>
+          )}
         </View>
         <View
           className={`${previous ? "bg-gray-500" : "bg-green-400"} px-5 py-3 rounded-full`}
@@ -168,7 +184,7 @@ export default function Subscriptiondetailscard({ previous = false, data }) {
         )}
       {previous && (
         <Text className="text-[#252525] font-nunitoSemiBold">
-          Date: {formatDate(data?.endDate)}
+          End Date: {formatDate(data?.endDate)}
         </Text>
       )}
       {/**baby icon */}

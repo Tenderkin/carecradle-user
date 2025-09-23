@@ -10,10 +10,12 @@ import {
   View,
 } from "react-native";
 import MapView, { Marker } from "react-native-maps";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import CustomHeader from "../../components/customHeader";
 import { useAuth } from "../../context/authContext";
 
 export default function SelectAddressinMap() {
+  const inserts = useSafeAreaInsets();
   const [selectedLocation, setSelectedLocation] = useState(null);
   const [currentLocation, setCurrentLocation] = useState(null);
   const [address, setAddress] = useState("");
@@ -320,6 +322,7 @@ const styles = StyleSheet.create({
   },
   bottomContainer: {
     backgroundColor: "white",
+    paddingBottom: 50,
     padding: 20,
     borderTopWidth: 1,
     borderTopColor: "#E0E0E0",

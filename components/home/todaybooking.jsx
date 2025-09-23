@@ -9,6 +9,7 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
+import { RFValue } from "react-native-responsive-fontsize";
 import MingNurseIcon from "../../assets/svgs/mingcute_nurse";
 import NurseReviewModal from "../Modals/reviewModal";
 
@@ -40,20 +41,29 @@ export const TodayBookingCard = ({ data }) => {
         )}
       </View>
       <View className="flex-1 ">
-        <Text className="text-[14px] font-nunitoMedium ">
+        <Text
+          className="text-[14px] font-nunitoMedium "
+          style={{ fontSize: RFValue(11) }}
+        >
           {data?.nurseName}
         </Text>
-        <Text className="mt-3 text-gray-700 font-nunitoRegular">
+        <Text
+          className="mt-3 text-gray-700 font-nunitoRegular"
+          style={{ fontSize: RFValue(10) }}
+        >
           Service - {data?.service}
         </Text>
         <View className="flex flex-row items-center gap-x-3 mt-7">
           <MingNurseIcon />
-          <Text className="font-nunitoRegular">Exp: {data?.experience}</Text>
+          <Text className="font-nunitoRegular" style={{ fontSize: RFValue(9) }}>
+            Exp: {data?.experience}
+          </Text>
         </View>
       </View>
       <View>
         <TouchableOpacity className="bg-primary p-2 px-3 rounded-full mb-3">
           <Text
+            style={{ fontSize: RFValue(10) }}
             className={`text-white font-nunitoRegular text-center ${Platform.OS === "ios" && "text-sm"}`}
           >
             {data?.timeSlot}
@@ -89,6 +99,7 @@ export const TodayBookingCard = ({ data }) => {
           >
             <Text
               className={`text-primary font-nunitoRegular ${Platform.OS === "ios" && "text-md"}`}
+              style={{ fontSize: RFValue(11) }}
             >
               +91{data?.phone}
             </Text>

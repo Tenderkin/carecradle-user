@@ -1,6 +1,7 @@
 import { EvilIcons, Feather } from "@expo/vector-icons";
 import { useState } from "react";
 import {
+  Alert,
   Dimensions,
   Image,
   Linking,
@@ -8,6 +9,7 @@ import {
   TouchableOpacity,
   View,
 } from "react-native";
+import { RFValue } from "react-native-responsive-fontsize";
 import VideoIcon from "../../assets/svgs/videoicon";
 import images from "../../constants/images";
 
@@ -49,14 +51,23 @@ export const JoinYogaSession = ({ data, videocall = false }) => {
             )}
 
             <View>
-              <Text className="text-[16px] font-nunitoSemiBold">
+              <Text
+                className="text-[16px] font-nunitoSemiBold"
+                style={{ fontSize: RFValue(12) }}
+              >
                 {videocall ? data?.doctorName : data?.instructorName}
               </Text>
               <View className="mt-4 flex flex-row items-center flex-wrap gap-x-4">
-                <Text className="text-[15px] font-nunitoMedium">
+                <Text
+                  className="text-[15px] font-nunitoMedium"
+                  style={{ fontSize: RFValue(11) }}
+                >
                   Date: {data?.date}
                 </Text>
-                <Text className="text-[15px] font-nunitoMedium">
+                <Text
+                  className="text-[15px] font-nunitoMedium"
+                  style={{ fontSize: RFValue(11) }}
+                >
                   Time: {videocall ? data?.time : data?.startTime}
                 </Text>
               </View>
@@ -67,11 +78,24 @@ export const JoinYogaSession = ({ data, videocall = false }) => {
       {/*button*/}
       <TouchableOpacity
         onPress={() => {
+          const startDateTime = new Date(`${data.date}T${data.startTime}`);
+
+          const now = new Date();
+
+          if (now < startDateTime) {
+            Alert.alert("Not yet!", "The session has not started yet.");
+            return;
+          }
           Linking.openURL(data?.zoomLink);
         }}
         className="absolute bottom-4 right-6 bg-primary p-3 px-5 rounded-full flex flex-row items-center gap-x-3"
       >
-        <Text className="text-white font-nunitoMedium">Join Now</Text>
+        <Text
+          className="text-white font-nunitoMedium"
+          style={{ fontSize: RFValue(11) }}
+        >
+          Join Now
+        </Text>
         <View className="border-white border rounded-full p-1">
           <Feather name="arrow-right" size={17} color="white" />
         </View>

@@ -30,7 +30,7 @@ export default function PayFail() {
     <View className="flex-1 justify-center  bg-background">
       <Text className="text-2xl font-nunitoBold mb-10 text-center">
         {comingFrom === "logout"
-          ? "You are successfully logout!"
+          ? "You are successfully logged out!"
           : comingFrom === "delete"
             ? "Your Account is Successfully Deleted"
             : cancelled === "true"
@@ -42,11 +42,11 @@ export default function PayFail() {
       </View>
       <CustomButton
         label={
-          comingFrom === "logout" ||
-          cancelled === "true" ||
-          comingFrom === "delete"
+          comingFrom === "logout" || comingFrom === "delete"
             ? "Go to Login Screen"
-            : "Retry"
+            : cancelled === "true"
+              ? "Go to Home Screen"
+              : "Retry"
         }
         onPress={() => {
           if (comingFrom === "logout" || comingFrom === "delete") {

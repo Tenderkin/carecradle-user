@@ -52,7 +52,21 @@ export default function FreeTrailSub() {
         "Internal server error";
       // console.log(errorMsg);
       // setApiErr(errorMsg);
-      showError(errorMsg);
+      if (
+        errorMsg ===
+        "Your free trial has ended. Each user is entitled to only one free trial. Please subscribe to continue enjoying premium features"
+      ) {
+        ShowGlobalModal(
+          true, // show modal
+          errorMsg,
+          "",
+          () => router.replace("/(subscription)"),
+          "Subscribe Now",
+          false
+        );
+      } else {
+        showError(errorMsg);
+      }
     },
   });
 

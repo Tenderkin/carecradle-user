@@ -1,4 +1,4 @@
-import { AntDesign } from "@expo/vector-icons";
+import { AntDesign, Feather } from "@expo/vector-icons";
 import { router } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -259,7 +259,8 @@ const NotifyCard = ({ data, onDelete }) => {
             }
           }}
         >
-          <CalenderIcon />
+          {/* <CalenderIcon /> */}
+          <Feather name="check-circle" size={24} color="#5F47FF" />
           <View className="flex-1">
             <Text className="font-nunitoMedium mb-1">{data?.title}</Text>
             {/* <Text className="font-nunitoRegular text-[13px]">{data?.body}</Text> */}

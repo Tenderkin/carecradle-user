@@ -72,6 +72,8 @@ export default function InputControl({
                       fontWeight: "500",
                       color: "black",
                       marginRight: add ? 10 : 0,
+                      // borderRightWidth: 1,
+                      // paddingRight: 9,
                     }}
                   >
                     +91

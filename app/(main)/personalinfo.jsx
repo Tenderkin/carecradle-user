@@ -145,7 +145,7 @@ export default function Index() {
               add={true}
             />
             <Text className="font-nunitoRegular mx-5 mb-3">
-              *Your Register Phone Number Can’t be Changed.
+              *Your Registered Phone Number Can’t be Changed.
             </Text>
             <InputControl
               lableName="Emergency Contact Number "

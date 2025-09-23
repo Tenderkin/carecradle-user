@@ -62,7 +62,7 @@ export default function Updateslot() {
     onError: () => {
       const errorMsg =
         SlotUpdate.error?.response?.data.message || "Internal server error";
-      setApiErr(errorMsg);
+      // setApiErr(errorMsg);
       showError(errorMsg);
     },
   });

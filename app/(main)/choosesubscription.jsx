@@ -28,6 +28,9 @@ export default function ChooseSubscription() {
   const [selectedTimeSlot, setSelectedTimeSlot] = useState(null);
   const [orderId, setOrderId] = useState("");
   const [apierr, setApiErr] = useState("");
+
+  const [showLoadingModal, setShowLoadingModal] = useState(false);
+
   const { data } = useQuery({
     queryKey: ["allslots", subscriptionPackage?.id],
     queryFn: () => AllSlotsApi(subscriptionPackage?.id),
@@ -212,7 +215,9 @@ export default function ChooseSubscription() {
       <View className="mt-7 mx-5 mb-6">
         <Custombutton
           label={"Continue"}
-          loading={CreatOrderMutation?.isPending}
+          loading={
+            CreatOrderMutation?.isPending || VerifyOrderMutation?.isPending
+          }
           textstyle={"text-[15px]"}
           buttonstyles={"mx-5"}
           onPress={() => {
@@ -233,6 +238,7 @@ export default function ChooseSubscription() {
           }}
         />
       </View>
+      {/* <SpinnerModal loadingModalVisible={showLoadingModal} /> */}
     </ScrollView>
   );
 }
