@@ -4,7 +4,6 @@ import { ScrollView, Text, TouchableOpacity, View } from "react-native";
 import Subscriptiondetailscard from "../../components/cards/subscriptiondetailscard";
 import CustomHeader from "../../components/customHeader";
 import { SubscriptionDetailsApi } from "../../services/calls";
-import { RFValue } from "react-native-responsive-fontsize";
 
 // Empty State Component
 const NoSubscriptionState = ({ onExplorePressed }) => {
@@ -70,7 +69,7 @@ export default function Subscriptiondeatils() {
       ) : hasSubscriptions ? (
         <>
           <Text className="m-3 p-2 font-nunitoMedium text-[15px]">
-            Current Plan
+            Current Plans
           </Text>
           {subscriptions.map((item, index) => (
             <Subscriptiondetailscard

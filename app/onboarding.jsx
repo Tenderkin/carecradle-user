@@ -45,23 +45,25 @@ export default function Onboarding() {
           {options[index]?.description}
         </Text>
       </View>
-      <TouchableOpacity
-        className="absolute"
-        style={{
-          top: 50,
-          right: 30,
-        }}
-        onPress={handleLast}
-      >
-        <Text
-          className="underline text-white text-[23px] font-nunitoMedium"
+      {options.length !== 2 && (
+        <TouchableOpacity
+          className="absolute"
           style={{
-            fontSize: 18,
+            top: 50,
+            right: 30,
           }}
+          onPress={handleLast}
         >
-          Skip
-        </Text>
-      </TouchableOpacity>
+          <Text
+            className="underline text-white text-[23px] font-nunitoMedium"
+            style={{
+              fontSize: 18,
+            }}
+          >
+            Skip
+          </Text>
+        </TouchableOpacity>
+      )}
       <TouchableOpacity
         className="absolute bottom-14 right-10"
         style={{

@@ -1,4 +1,5 @@
 import { FontAwesome5 } from "@expo/vector-icons";
+import { useState } from "react";
 import { Text, View } from "react-native";
 import { TextInput } from "react-native-paper";
 
@@ -17,7 +18,9 @@ export default function InputControl({
   numberofline = { numberofline },
   add = false,
   RightIcon,
+  contentStyle,
 }) {
+  const [inputHeight, setInputHeight] = useState(50);
   return (
     <View style={{ marginVertical: 8 }} className="px-4">
       <Text className="font-nunitoMedium text-[14px] mb-2">
@@ -38,11 +41,12 @@ export default function InputControl({
         style={{
           borderWidth: 0,
           color: "black",
-          minHeight: 50, // 👈 ensures it starts small
+          minHeight: 50,
           maxHeight: 150,
           paddingLeft: add ? 10 : 0,
         }}
         onChangeText={onChangeText}
+        contentStyle={contentStyle}
         mode="outlined"
         disabled={disabled}
         maxLength={maxLength}

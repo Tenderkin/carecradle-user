@@ -73,6 +73,7 @@ export default function Index() {
     enableReinitialize: type === "update" ? true : false,
     validationSchema: KYCValidation,
     onSubmit: (values) => {
+      setApiErr("");
       Keyboard.dismiss();
       console.log("errors", errors);
       if (type !== "update" && !coards.lat && !coards.long) {
@@ -192,10 +193,11 @@ export default function Index() {
                 </TouchableOpacity>
               }
               important={true}
+              contentStyle={{ textAlignVertical: "center" }}
               value={values.address}
               onChangeText={(text) => setFieldValue("address", text)}
               error={errors.address}
-              multiline={Platform.OS === "ios" && true}
+              multiline
               numberofline={Platform.OS === "ios" && 4}
               RightIcon={
                 <TouchableOpacity
@@ -216,6 +218,7 @@ export default function Index() {
               important={true}
               value={values.emailID}
               onChangeText={(text) => {
+                setApiErr("");
                 const sanitizedEmail = text.replace(/\s/g, "").toLowerCase();
                 setFieldValue("emailID", sanitizedEmail);
               }}

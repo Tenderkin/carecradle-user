@@ -51,7 +51,7 @@ const NurseVisitCalender = ({ setSelectedKYCDate, startDate, endDate }) => {
               : new Date(startDate).toISOString().split("T")[0]
             : undefined
         }
-        maxDate={StopDate.toISOString().split("T")[0]}
+        // maxDate={StopDate.toISOString().split("T")[0]}
         disableAllTouchEventsForDisabledDays={true}
         theme={{
           todayTextColor: "#999", // today grayed out

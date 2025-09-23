@@ -250,12 +250,12 @@ export default function NurseReviewModal({
                               : reason,
                         };
 
+                        if (rating < 0) {
+                          showError("Please give rating");
+                        }
                         if (!reason) {
                           showError("Please specify the reason");
                           return;
-                        }
-                        if (rating >= 0) {
-                          showError("Please give rating");
                         }
 
                         AddReviewMutation.mutate({ id: dateId, data: data });

@@ -20,7 +20,7 @@ import { AllPackagesApi } from "../../../services/calls";
 export default function Index() {
   const { babyId } = useLocalSearchParams();
   const [selectedPackage, setSelectedPackage] = useState("");
-  const { profileData } = useAuth();
+  const { profileData, refetch: profileFetch } = useAuth();
   const { showError } = useErrModal();
   const { subscriptionPackage, RemovePackageData, storePackageData } =
     useSubContext();
@@ -49,9 +49,13 @@ export default function Index() {
 
   useFocusEffect(
     useCallback(() => {
-      return () => {
-        setSelectedPackage("");
-      };
+      async function fetchData() {
+        await profileFetch();
+        return () => {
+          setSelectedPackage("");
+        };
+      }
+      fetchData();
     }, [])
   );
 

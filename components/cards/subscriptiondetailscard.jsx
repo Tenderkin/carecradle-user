@@ -48,7 +48,7 @@ export default function Subscriptiondetailscard({ previous = false, data }) {
       <View className="flex flex-row flex-wrap justify-between items-start pt-5">
         <View>
           <Text className="text-black text-[16px] font-nunitoBold">
-            Care Plus Subscription
+            {data?.carePackage} Subscription
           </Text>
           <Text className="text-[14px] my-2 font-nunitoMedium">
             {data?.hours} Hours daily care
@@ -88,43 +88,49 @@ export default function Subscriptiondetailscard({ previous = false, data }) {
           </Text>
         </View>
       </View>
-      <View
-        className="flex-row items-stretch gap-x-3 my-5 mx-1"
-        style={{ flex: 1 }}
-      >
-        <View className="bg-[#ECEEFF] p-3 rounded-md px-7 flex-1">
-          <Text className="font-nunitoMedium text-[14px]">
-            {data?.daysLeft} days
-          </Text>
-          <Text className="font-nunitoMedium">Until next renewal</Text>
-          <Text className="text-[14px] font-nunitoMedium mt-7">
-            Remaining Days
-          </Text>
-          <Text className="text-[11px]"></Text>
-        </View>
+      {!data?.isTrial && (
+        <View
+          className="flex-row items-stretch gap-x-3 my-5 mx-1"
+          style={{ flex: 1 }}
+        >
+          <View className="bg-[#ECEEFF] p-3 rounded-md px-7 flex-1">
+            <Text className="font-nunitoMedium text-[14px]">
+              {data?.daysLeft} days
+            </Text>
+            <Text className="font-nunitoMedium">Until next renewal</Text>
+            <Text className="text-[14px] font-nunitoMedium mt-7">
+              Remaining Days
+            </Text>
+            <Text className="text-[11px]"></Text>
+          </View>
 
-        <View className="bg-[#ECEEFF] p-3 rounded-md px-7 flex-1">
-          <Text className="font-nunitoMedium text-[14px]">
-            {data?.daysPaused === 0
-              ? 3
-              : data?.daysPaused === 1
-                ? 2
-                : data?.daysPaused === 2
-                  ? 1
-                  : 0}{" "}
-            left
-          </Text>
-          <Text className="font-nunitoMedium">Until next renewal</Text>
-          {data?.pauseRanges?.length > 0 ? (
-            <View className="mt-7">
-              <Text className="text-[14px] font-nunitoMedium">Pause Days:</Text>
-              <Text className="text-[11px]">{data.pauseRanges.join(",")}</Text>
-            </View>
-          ) : (
-            <Text className="mt-12 font-nunitoMedium">No Pause dates</Text>
-          )}
+          <View className="bg-[#ECEEFF] p-3 rounded-md px-7 flex-1">
+            <Text className="font-nunitoMedium text-[14px]">
+              {data?.daysPaused === 0
+                ? 3
+                : data?.daysPaused === 1
+                  ? 2
+                  : data?.daysPaused === 2
+                    ? 1
+                    : 0}{" "}
+              left
+            </Text>
+            <Text className="font-nunitoMedium">Until next renewal</Text>
+            {data?.pauseRanges?.length > 0 ? (
+              <View className="mt-7">
+                <Text className="text-[14px] font-nunitoMedium">
+                  Pause Days:
+                </Text>
+                <Text className="text-[11px]">
+                  {data.pauseRanges.join(",")}
+                </Text>
+              </View>
+            ) : (
+              <Text className="mt-12 font-nunitoMedium">No Pause dates</Text>
+            )}
+          </View>
         </View>
-      </View>
+      )}
 
       {!previous &&
         data?.isTrial === false &&
@@ -184,7 +190,9 @@ export default function Subscriptiondetailscard({ previous = false, data }) {
           </View>
         )}
       {previous && (
-        <Text className="text-[#252525] font-nunitoSemiBold">
+        <Text
+          className={`text-[#252525] font-nunitoSemiBold ${data?.isTrial && "mt-7"}`}
+        >
           End Date: {formatDate(data?.endDate)}
         </Text>
       )}

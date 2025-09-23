@@ -1,5 +1,7 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import axios from "axios";
+import { router } from "expo-router";
+import { Alert } from "react-native";
 
 const api = axios.create({
   baseURL: process.env.EXPO_PUBLIC_BASEURL,
@@ -50,7 +52,20 @@ export const AxiosServices = {
       console.log("url", url);
       console.error("Request Failed:", error?.response?.status);
 
-      if (error?.response?.status === 502) {
+      if (
+        error?.response?.status === 502 &&
+        url === "/user/user-subscription-status"
+      ) {
+        Alert.alert("Server Error", "Bad Gateway. Please try again later.", [
+          { text: "OK" },
+        ]);
+      }
+
+      if (
+        error?.response?.data?.message === "User not found" &&
+        url === "/user/user-subscription-status"
+      ) {
+        router.replace("/(auth)");
       }
       throw error; // better to throw instead of returning error
     }
