@@ -41,6 +41,7 @@ export const ActiveSubscriptionCard = ({ data }) => {
   const { data: pauseddays } = useQuery({
     queryKey: ["pauseddays"],
     queryFn: () => GetPausedDatesApi(data?.subscriptionId),
+    enabled: !!data?.subscriptionId,
   });
   console.log("pauseddayspauseddayspauseddays", pauseddays);
   const CancelSubMutation = useCustomMutation(
@@ -342,7 +343,7 @@ export const ActiveSubscriptionCard = ({ data }) => {
               onStartShouldSetResponder={() => true} // <-- prevent clicks inside from closing
             >
               <Text className="text-[16px] font-nunitoMedium text-center mb-2">
-                Days Puased Details
+                Days Paused Details
               </Text>
               <Text className="text-[#5D5D5D] text-center">
                 {" "}

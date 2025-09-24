@@ -46,6 +46,7 @@ function HomeScreen() {
   const [isRefersh, setIsRefresh] = useState(false);
   const [showReminderModal, setShowReminderModal] = useState(false);
   const hasShownModal = useRef(false);
+  const today = new Date().toISOString().split("T")[0];
 
   console.log("pathname", pathname);
   const {
@@ -118,6 +119,7 @@ function HomeScreen() {
     fun();
   }, []);
 
+  console.log("videoss", videosessions?.data?.consultations);
   return (
     <ScrollView
       className="bg-[#f8f8ff] flex-1"
@@ -270,14 +272,16 @@ function HomeScreen() {
           </TouchableOpacity>
         </View>
 
-        {yogasessions?.data?.sessions.length > 0 &&
-          yogasessions?.data?.sessions.map((item, index) => {
-            return <JoinYogaSession key={index} data={item} />;
-          })}
-        {videosessions?.data?.consultations.length > 0 &&
-          videosessions?.data?.consultations.map((item, index) => {
-            return <JoinYogaSession key={index} data={item} videocall={true} />;
-          })}
+        {yogasessions?.data?.sessions
+          ?.filter((item) => item.date === today)
+          .map((item, index) => (
+            <JoinYogaSession key={index} data={item} />
+          ))}
+        {videosessions?.data?.consultations
+          ?.filter((item) => item.date === today)
+          .map((item, index) => (
+            <JoinYogaSession key={index} data={item} videocall={true} />
+          ))}
 
         {todaybookings?.data?.data?.length > 0 && (
           <YourTodayBokkings data={todaybookings?.data?.data} />

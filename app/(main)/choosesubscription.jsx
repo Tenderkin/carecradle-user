@@ -6,6 +6,7 @@ import RazorpayCheckout from "react-native-razorpay";
 import CustomCalender from "../../components/calenders/customCalender";
 import Custombutton from "../../components/custombutton";
 import CustomHeader from "../../components/customHeader";
+import SpinnerModal from "../../components/Modals/spinner";
 import { AllTimeSlots } from "../../components/subscription/AllTimeSlots";
 import { SelectSubPackageCard } from "../../components/subscription/selectsubpackagecard";
 import { useAuth } from "../../context/authContext";
@@ -160,13 +161,6 @@ export default function ChooseSubscription() {
 
   console.log("subscriptionPackage", subscriptionPackage);
 
-  // useFocusEffect(
-  //   useCallback(() => {
-  //     return () => {
-  //       RemovePackageData();
-  //     };
-  //   }, [])
-  // );
   return (
     <ScrollView
       showsVerticalScrollIndicator={false}
@@ -215,9 +209,7 @@ export default function ChooseSubscription() {
       <View className="mt-7 mx-5 mb-6">
         <Custombutton
           label={"Continue"}
-          loading={
-            CreatOrderMutation?.isPending || VerifyOrderMutation?.isPending
-          }
+          loading={CreatOrderMutation?.isPending}
           textstyle={"text-[15px]"}
           buttonstyles={"mx-5"}
           onPress={() => {
@@ -238,7 +230,7 @@ export default function ChooseSubscription() {
           }}
         />
       </View>
-      {/* <SpinnerModal loadingModalVisible={showLoadingModal} /> */}
+      <SpinnerModal loadingModalVisible={VerifyOrderMutation?.isPending} />
     </ScrollView>
   );
 }

@@ -35,7 +35,10 @@ export default function Selectdependent() {
     >
       <CustomHeader
         title="Select Dependent"
-        route={() => router.replace("/(subscription)")}
+        route={() => {
+          router.replace("/(subscription)");
+          RemovePackageData();
+        }}
       />
       <View className="p-3 m-3">
         <Text className="font-nunitoRegular">
@@ -44,7 +47,7 @@ export default function Selectdependent() {
       </View>
       {/* <Dependentcard /> */}
       {/**select dependent */}
-      <View className="mx-10 p-4 bg-white shadow-md rounded-md mt-10 ">
+      <View className="mx-10 p-4 bg-white shadow-md rounded-md mt-1 ">
         <Text className="font-nunitoMedium text-[14px]">Select Dependent</Text>
         <Text className="my-1 text-[11px] font-nunitoRegular">
           {ContentData.selectDependent}

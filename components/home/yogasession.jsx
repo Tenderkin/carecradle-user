@@ -78,7 +78,9 @@ export const JoinYogaSession = ({ data, videocall = false }) => {
       {/*button*/}
       <TouchableOpacity
         onPress={() => {
-          const startDateTime = new Date(`${data.date}T${data.startTime}`);
+          const startDateTime = videocall
+            ? new Date(`${data.date}T${data?.time}`)
+            : new Date(`${data.date}T${data.startTime}`);
 
           const now = new Date();
 
