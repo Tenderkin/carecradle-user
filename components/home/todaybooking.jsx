@@ -10,6 +10,7 @@ import {
   View,
 } from "react-native";
 import { RFValue } from "react-native-responsive-fontsize";
+import BabyIcon from "../../assets/svgs/baby";
 import MingNurseIcon from "../../assets/svgs/mingcute_nurse";
 import NurseReviewModal from "../Modals/reviewModal";
 
@@ -19,6 +20,7 @@ export const TodayBookingCard = ({ data }) => {
   const [showModal, setShowModal] = useState(false);
   const [image, setImage] = useState(data?.nurseImage);
   const [imageError, setImageError] = useState(false);
+  const rating = Number(data?.averageRating);
   return (
     <View
       className="bg-[#ECEEFF] p-4  mb-10 rounded-lg flex flex-row gap-x-2 justify-between relative"
@@ -53,13 +55,24 @@ export const TodayBookingCard = ({ data }) => {
         >
           Service - {data?.service}
         </Text>
-        <View className="flex flex-row items-center gap-x-3 mt-7">
+        <View className="flex flex-row items-center gap-x-3 mt-3">
           <MingNurseIcon />
           <Text className="font-nunitoRegular" style={{ fontSize: RFValue(9) }}>
             Exp: {data?.experience}
           </Text>
         </View>
       </View>
+      {data?.babyName && (
+        <View className="absolute bottom-3 left-3 flex flex-row items-center gap-x-1">
+          <BabyIcon />
+          <Text
+            className="font-nunitoRegular text-md text-primary"
+            style={{ fontSize: RFValue(10) }}
+          >
+            {data?.babyName}
+          </Text>
+        </View>
+      )}
       <View>
         <TouchableOpacity className="bg-primary p-2 px-3 rounded-full mb-3">
           <Text
@@ -106,7 +119,7 @@ export const TodayBookingCard = ({ data }) => {
           </TouchableOpacity>
         </View>
       </View>
-      {data?.averageRating !== "0.00" ||
+      {/* {data?.averageRating !== "0.00" ||
         (data?.averageRating !== "0" && (
           <View className="flex flex-row items-center absolute -top-3 px-2 -left-4 bg-[#C2C6FF] rounded-full gap-x-2 p-2 transform -rotate-12">
             <AntDesign name="star" size={15} color="black" />
@@ -116,7 +129,15 @@ export const TodayBookingCard = ({ data }) => {
                 : Number(data?.averageRating)}
             </Text>
           </View>
-        ))}
+        ))} */}
+      {rating > 0 && (
+        <View className="flex flex-row items-center absolute -top-3 px-2 -left-4 bg-[#C2C6FF] rounded-full gap-x-2 p-2 transform -rotate-12">
+          <AntDesign name="star" size={15} color="black" />
+          <Text className="font-nunitoBold text-black text-[12px]">
+            {Number.isInteger(rating) ? parseInt(rating, 10) : rating}
+          </Text>
+        </View>
+      )}
       <NurseReviewModal
         isModalVisible={showModal}
         onclose={() => setShowModal(false)}

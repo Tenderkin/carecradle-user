@@ -1,8 +1,10 @@
 import { ModalContextProvider } from "@/context/modalcontext";
+import { NetworkProvider } from "@/context/NetworkContext";
 import { useColorScheme } from "@/hooks/useColorScheme";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useFonts } from "expo-font";
 import { Stack } from "expo-router";
+import { StatusBar } from "expo-status-bar";
 import React from "react";
 import { Dimensions } from "react-native";
 import { PaperProvider } from "react-native-paper";
@@ -12,7 +14,6 @@ import { AuthProvider } from "../context/authContext";
 import { ErrModalProvider } from "../context/errormodalcontext";
 import { NotificationProvider } from "../context/notifications";
 import { SubscriptionProvider } from "../context/subscriptioncontext";
-import { NetworkProvider } from "@/context/NetworkContext";
 import "../global.css";
 export default function RootLayout() {
   const { width } = Dimensions.get("window");
@@ -97,7 +98,7 @@ export default function RootLayout() {
           </NetworkProvider>
         </ToastProvider>
       </PaperProvider>
-      {/* <StatusBar style="light" backgroundColor="green" /> */}
+      <StatusBar style="dark" backgroundColor="white" />
     </QueryClientProvider>
   );
 }

@@ -141,7 +141,7 @@ function HomeScreen() {
                 className="flex px-6 bg-[#f8f8ff] flex-row justify-between items-center pb-3"
               >
                 <View className="flex flex-row items-center gap-x-2">
-                  <View className="bg-primary px-3.5 py-2.5 rounded-full">
+                  <View className="bg-primary px-3.5 py-2 rounded-full">
                     {/* <FontAwesome5 name="user-alt" size={20} color="white" /> */}
                     <Text className="text-white font-nunitoBold ">
                       {profileData?.profile?.fullName
@@ -188,7 +188,7 @@ function HomeScreen() {
         }}
       />
       <View className="flex-1 mt-2">
-        <HomeCarousel banners={banners} />
+        {banners?.data?.length > 0 && <HomeCarousel banners={banners} />}
 
         <View>
           {subscriptionstatus?.data?.subscriptions.length > 0 &&
