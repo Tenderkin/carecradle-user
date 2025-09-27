@@ -17,9 +17,7 @@ import {
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import VerifiedIcon from "../../../assets/svgs/verified";
 import Homesectioncard from "../../../components/cards/homesectioncard";
-import { ActiveSubscriptionCard } from "../../../components/home/activesubscription";
 import HomeCarousel from "../../../components/home/banners";
-import { FreeTrailCard } from "../../../components/home/freetrailcard";
 import { KYCStatus } from "../../../components/home/KYCstatus";
 import { JoinYogaSession } from "../../../components/home/yogasession";
 import LoadingModal from "../../../components/Modals/initalloadingmodal";
@@ -28,6 +26,7 @@ import { useAuth } from "../../../context/authContext";
 import { useErrModal } from "../../../context/errormodalcontext";
 import { useModal } from "../../../context/modalcontext";
 import { useSubContext } from "../../../context/subscriptioncontext";
+import SubscriptionList from "../../../helpers/subscriptionlist";
 import { useDashboardData } from "../../../hooks/Dashboardapi";
 const CopilotText = walkthroughable(Text);
 function HomeScreen() {
@@ -191,7 +190,7 @@ function HomeScreen() {
         {banners?.data?.length > 0 && <HomeCarousel banners={banners} />}
 
         <View>
-          {subscriptionstatus?.data?.subscriptions.length > 0 &&
+          {/* {subscriptionstatus?.data?.subscriptions.length > 0 &&
             subscriptionstatus?.data?.subscriptions
               ?.filter((item) => item?.status !== "Expired") // remove expired
               .map((item, index) =>
@@ -200,7 +199,8 @@ function HomeScreen() {
                 ) : (
                   <FreeTrailCard key={index} data={item} />
                 )
-              )}
+              )} */}
+          <SubscriptionList subscriptionstatus={subscriptionstatus} />
         </View>
 
         {/* <FreeTrailCard /> */}

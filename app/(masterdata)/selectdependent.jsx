@@ -55,7 +55,7 @@ export default function Selectdependent() {
         <View>
           {Platform.OS === "android" ? (
             <View className="flex flex-row items-center gap-x-3">
-              <RadioButton
+              <RadioButton.Android
                 value="second"
                 status={
                   checked === "Add new dependents." ? "checked" : "unchecked"

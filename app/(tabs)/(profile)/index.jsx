@@ -49,11 +49,11 @@ export default function Index() {
       icon: <MaterialIcons name="privacy-tip" size={25} color="black" />,
       route: () => router.navigate("/privacy"),
     },
-    {
-      name: "Cancellation Policy",
-      icon: <MaterialIcons name="privacy-tip" size={25} color="black" />,
-      route: () => router.navigate("/cancellationpolicy"),
-    },
+    // {
+    //   name: "Cancellation Policy",
+    //   icon: <MaterialIcons name="privacy-tip" size={25} color="black" />,
+    //   route: () => router.navigate("/cancellationpolicy"),
+    // },
     {
       name: "About Us",
       icon: <AboutApp />,

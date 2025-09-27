@@ -82,7 +82,7 @@ export const ActiveSubscriptionCard = ({ data }) => {
               : width * 0.6
             : isTablet
               ? width * 0.25
-              : width * 0.5,
+              : width * 0.6,
         }}
       >
         <Image
@@ -240,66 +240,98 @@ export const ActiveSubscriptionCard = ({ data }) => {
             {/* )} */}
           </View>
         ) : (
-          <View className="absolute bottom-4 flex-1 w-full flex-row items-center justify-center self-center px-3 gap-x-2">
-            <TouchableOpacity
-              className={`border-[1px] border-primary p-3 w-1/2  rounded-md ${data?.daysPaused >= 3 && "opacity-40"} `}
-              disabled={data?.daysPaused >= 3}
-              onPress={() => {
-                if (!data?.isNurseAssigned) {
+          <View className="absolute bottom-4 w-full">
+            <View className=" flex-1 w-full flex-row items-center justify-center self-center px-3 gap-x-2">
+              <TouchableOpacity
+                className={`border-[1px] border-primary p-3 w-1/2  rounded-md ${data?.daysPaused >= 3 && "opacity-40"} `}
+                disabled={data?.daysPaused >= 3}
+                onPress={() => {
+                  if (!data?.isNurseAssigned) {
+                    ShowGlobalModal(
+                      true,
+                      "Nurse Not Assigned", // title
+                      "No nurse has been assigned yet for this visit.", // description
+                      () => {},
+                      "Ok",
+                      false
+                    );
+                    return;
+                  }
                   ShowGlobalModal(
+                    true, // show modal
+                    "Would you like to pause your care journey?", // title
+                    "We know motherhood can feel overwhelming. Pausing means taking a step back from the gentle guidance and support we’ve been sharing with you.", // description
+                    null, // event when pressing Yes,
+                    "Continue",
                     true,
-                    "Nurse Not Assigned", // title
-                    "No nurse has been assigned yet for this visit.", // description
-                    () => {},
-                    "Ok",
-                    false
+                    () => {
+                      router.navigate({
+                        pathname: "/pausesubscription",
+                        params: {
+                          id: data?.subscriptionId,
+                          endDate: data?.endDate,
+                        },
+                      });
+                    }
                   );
-                  return;
+                }}
+              >
+                <Text
+                  className="text-primary text-center font-nunitoMedium"
+                  style={{ fontSize: RFValue(11) }}
+                >
+                  Pause Subscription
+                </Text>
+              </TouchableOpacity>
+              <TouchableOpacity
+                className="bg-primary p-3 rounded-md  w-1/2"
+                onPress={() =>
+                  router.navigate({
+                    pathname: "/videoconsultation",
+                    params: {
+                      subscriptionId: data?.subscriptionId,
+                      babyId: data?.babyId,
+                      endDate: data?.endDate,
+                    },
+                  })
                 }
+              >
+                <Text
+                  className="font-nunitoMedium text-white text-center"
+                  style={{ fontSize: RFValue(11) }}
+                >
+                  Video Consultation
+                </Text>
+              </TouchableOpacity>
+            </View>
+            <TouchableOpacity
+              className={`border-[1px] border-red-500 p-3 rounded-md mx-2 mt-2 ${data?.cancelRequest === "pending" && "opacity-40"}`}
+              disabled={data?.cancelRequest === "pending"}
+              onPress={() => {
                 ShowGlobalModal(
                   true, // show modal
-                  "Would you like to pause your care journey?", // title
-                  "We know motherhood can feel overwhelming. Pausing means taking a step back from the gentle guidance and support we’ve been sharing with you.", // description
-                  null, // event when pressing Yes,
+                  "Do you wish to cancel your care with us?", // title
+                  "We’d be sad to see you go. Canceling means stepping away from the guidance and gentle support we provide for you and your little one. ", // description
+                  () => router.navigate("/paymentsuccess"), // event when pressing Yes,
                   "Continue",
                   true,
                   () => {
-                    router.navigate({
-                      pathname: "/pausesubscription",
-                      params: {
-                        id: data?.subscriptionId,
-                        endDate: data?.endDate,
-                      },
-                    });
+                    const payload = {
+                      subscriptionId: data?.subscriptionId, // <-- outer data
+                    };
+                    console.log(payload);
+                    CancelSubMutation.mutate(payload);
                   }
                 );
               }}
             >
               <Text
-                className="text-primary text-center font-nunitoMedium"
+                className="text-red-500 text-center font-nunitoMedium"
                 style={{ fontSize: RFValue(11) }}
               >
-                Pause Subscription
-              </Text>
-            </TouchableOpacity>
-            <TouchableOpacity
-              className="bg-primary p-3 rounded-md  w-1/2"
-              onPress={() =>
-                router.navigate({
-                  pathname: "/videoconsultation",
-                  params: {
-                    subscriptionId: data?.subscriptionId,
-                    babyId: data?.babyId,
-                    endDate: data?.endDate,
-                  },
-                })
-              }
-            >
-              <Text
-                className="font-nunitoMedium text-white text-center"
-                style={{ fontSize: RFValue(11) }}
-              >
-                Video Consultation
+                {data?.cancelRequest === "pending"
+                  ? "Cancellation Pending"
+                  : "Cancel Subscription"}
               </Text>
             </TouchableOpacity>
           </View>

@@ -30,10 +30,10 @@ export default function _layout() {
       <Stack.Screen name="cancellationpolicy" />
       <Stack.Screen
         name="selectaddressinmap"
-        // options={{
-        //   title: "Select Address",
-        //   headerShown: true,
-        // }}
+        options={{
+          title: "Select Address",
+          headerShown: true,
+        }}
       />
     </Stack>
   );

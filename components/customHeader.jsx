@@ -60,7 +60,11 @@ export default function CustomHeader({
                   className="relative"
                   onPress={() => router.navigate("/notifications")}
                 >
-                  <Ionicons name="notifications" size={24} color="black" />
+                  <Ionicons
+                    name="notifications-sharp"
+                    size={26}
+                    color="black"
+                  />
                   {notficationCount > 0 && (
                     <View
                       className="bg-gray-400  rounded-full absolute -top-2 p-0 right-0"

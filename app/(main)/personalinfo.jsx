@@ -32,6 +32,8 @@ export default function Index() {
   const [apiErr, setApiErr] = useState("");
   const [coardsError, setCoardsError] = useState(false);
 
+  console.log("profileData", profileData, type);
+
   const AddProfile = useCustomMutation(AddProfielApi, ["getProfile"]);
   useMutationEffect({
     isSuccess: AddProfile.isSuccess,
@@ -41,17 +43,20 @@ export default function Index() {
       const statusCode = AddProfile.status;
       console.log("Profile Added", successData);
       if (successData?.status === "success" || statusCode === 200) {
+        setCoardsError(false);
         if (type === "update") {
           await refetch();
           router.back();
           return;
         } else {
+          console.log("phoneNum", phoneNum);
           router.navigate({
             pathname: "/kycverification",
             params: { phoneNumber: phoneNum },
           });
-          await RemoveAddress();
+          // await RemoveAddress();
         }
+        AddProfile.reset();
       }
     },
     onError: () => {
@@ -73,6 +78,7 @@ export default function Index() {
     enableReinitialize: type === "update" ? true : false,
     validationSchema: KYCValidation,
     onSubmit: (values) => {
+      console.log("form values");
       setApiErr("");
       Keyboard.dismiss();
       console.log("errors", errors);
@@ -195,20 +201,23 @@ export default function Index() {
               important={true}
               contentStyle={{ textAlignVertical: "center" }}
               value={values.address}
+              disabled={profileData?.profile?.kycStatus === "accepted"}
               onChangeText={(text) => setFieldValue("address", text)}
               error={errors.address}
               multiline
               numberofline={Platform.OS === "ios" && 4}
               RightIcon={
-                <TouchableOpacity
-                  onPress={() => router.push("/selectaddressinmap")}
-                >
-                  <FontAwesome6
-                    name="map-location-dot"
-                    size={24}
-                    color={coardsError ? "red" : "#0000ff"}
-                  />
-                </TouchableOpacity>
+                profileData?.profile?.kycStatus === "accepted" ? null : (
+                  <TouchableOpacity
+                    onPress={() => router.push("/selectaddressinmap")}
+                  >
+                    <FontAwesome6
+                      name="map-location-dot"
+                      size={24}
+                      color={coardsError ? "red" : "#0000ff"}
+                    />
+                  </TouchableOpacity>
+                )
               }
             />
             <InputControl
@@ -216,6 +225,7 @@ export default function Index() {
               placeholder="Enter Email ID"
               icon={<FontAwesome name="envelope" size={20} color="black" />}
               important={true}
+              disabled={profileData?.profile?.kycStatus === "accepted"}
               value={values.emailID}
               onChangeText={(text) => {
                 setApiErr("");

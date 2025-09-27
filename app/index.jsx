@@ -91,11 +91,6 @@ export default function Index() {
         paddingHorizontal: 24,
       }}
     >
-      {/* <Image
-        source={images.logo}
-        resizeMode="cover"
-        style={{ width: width * 0.38, height: width * 0.4 }}
-      /> */}
       <LogoIcon />
       <ActivityIndicator color={"white"} />
     </LinearGradient>

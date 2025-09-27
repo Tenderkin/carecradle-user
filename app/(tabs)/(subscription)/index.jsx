@@ -124,7 +124,7 @@ export default function Index() {
           }
         }}
       />
-      <TouchableOpacity
+      {/* <TouchableOpacity
         className="self-center my-3  pb-10"
         onPress={() => {
           if (profileData?.profile?.kycStatus !== "accepted") {
@@ -141,7 +141,7 @@ export default function Index() {
           {" "}
           Start one day free trail
         </Text>
-      </TouchableOpacity>
+      </TouchableOpacity> */}
     </ScrollView>
   );
 }
