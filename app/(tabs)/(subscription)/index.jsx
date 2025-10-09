@@ -110,10 +110,10 @@ export default function Index() {
         disable={!selectedPackage}
         buttonColor={true}
         onPress={() => {
-          if (profileData?.profile?.kycStatus !== "accepted") {
-            showError("Yout KYC is not verified yet");
-            return;
-          }
+          // if (profileData?.profile?.kycStatus !== "accepted") {
+          //   showError("Yout KYC is not verified yet");
+          //   return;
+          // }
           if (subscriptionPackage?.babyId) {
             router.navigate("/choosesubscription");
           } else {

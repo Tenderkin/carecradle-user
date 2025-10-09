@@ -48,7 +48,7 @@ export default function Subscriptiondetailscard({ previous = false, data }) {
       <View className="flex flex-row flex-wrap justify-between items-start pt-5">
         <View>
           <Text className="text-black text-[16px] font-nunitoBold">
-            {data?.carePackage} Subscription
+            {data?.carePackage} Serive
           </Text>
           <Text className="text-[14px] my-2 font-nunitoMedium">
             {data?.hours} Hours daily care
@@ -172,7 +172,7 @@ export default function Subscriptiondetailscard({ previous = false, data }) {
               }}
             >
               <Text className="text-[#5F47FF] text-center font-nunitoRegular">
-                Pause Subscription
+                Pause Service
               </Text>
             </TouchableOpacity>
             <Custombutton

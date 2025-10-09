@@ -65,7 +65,7 @@ export default function Index() {
       route: () => router.navigate("/customersupport"),
     },
     {
-      name: "Subscription Details",
+      name: "Service Details",
       icon: <SubscriptionIcon color={"black"} size={18} />,
       route: () => router.navigate("/subscriptiondetails"),
     },

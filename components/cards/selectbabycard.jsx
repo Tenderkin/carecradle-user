@@ -19,7 +19,7 @@ export default function Selectbabycard({ data, isselectBaby, setSelectbaby }) {
           ShowGlobalModal(
             true, // show modal
             "Confirmation", // title
-            "Selected baby already has a subscription. Do you want to change it?",
+            "Selected baby already has a service. Do you want to change it?",
             null,
             "Continue",
             true,

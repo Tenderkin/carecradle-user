@@ -92,7 +92,7 @@ export const ActiveSubscriptionCard = ({ data }) => {
         />
         <View className="absolute  left-3" style={{ top: 24 }}>
           <Text className="font-nunitoMedium text-[16px] font-nunitoBold">
-            Active Subscription
+            Active Service
           </Text>
           <Text className="py-2 text-[14px] text-gray-700 font-nunitoMedium">
             {data?.carePackage}: {data?.hours} hrs
@@ -168,7 +168,7 @@ export const ActiveSubscriptionCard = ({ data }) => {
                 >
                   {data?.cancelRequest === "pending"
                     ? "Cancellation Pending"
-                    : "Cancel Subscription"}
+                    : "Cancel Service"}
                 </Text>
               </TouchableOpacity>
               <TouchableOpacity
@@ -176,7 +176,7 @@ export const ActiveSubscriptionCard = ({ data }) => {
                 onPress={() => {
                   ShowGlobalModal(
                     true, // show modal
-                    "Ready to Upgrade Your Subscription?", // title
+                    "Ready to Upgrade Your Service?", // title
                     "Upgrading means more support, more guidance, and more support for your motherhood journey.", // description
                     () => router.navigate("/paymentsuccess"), // event when pressing Yes,
                     "Continue",
@@ -195,7 +195,7 @@ export const ActiveSubscriptionCard = ({ data }) => {
                   className="font-nunitoMedium text-white text-center"
                   style={{ fontSize: RFValue(11) }}
                 >
-                  Upgrade Subscription
+                  Upgrade Service
                 </Text>
               </TouchableOpacity>
             </View>
@@ -234,7 +234,7 @@ export const ActiveSubscriptionCard = ({ data }) => {
               }}
             >
               <Text className="text-[#EF8323] text-center font-nunitoMedium">
-                Nurse Visit
+                Nurse Start Date
               </Text>
             </TouchableOpacity>
             {/* )} */}
@@ -280,7 +280,7 @@ export const ActiveSubscriptionCard = ({ data }) => {
                   className="text-primary text-center font-nunitoMedium"
                   style={{ fontSize: RFValue(11) }}
                 >
-                  Pause Subscription
+                  Pause Service
                 </Text>
               </TouchableOpacity>
               <TouchableOpacity
@@ -331,7 +331,7 @@ export const ActiveSubscriptionCard = ({ data }) => {
               >
                 {data?.cancelRequest === "pending"
                   ? "Cancellation Pending"
-                  : "Cancel Subscription"}
+                  : "Cancel Service"}
               </Text>
             </TouchableOpacity>
           </View>

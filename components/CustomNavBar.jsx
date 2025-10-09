@@ -72,7 +72,7 @@ const CustomNavBar = ({ state, descriptors, navigation }) => {
                 exiting={FadeOut.duration(200)}
                 style={styles.text}
               >
-                {label}
+                {label === "Subscription" ? "Services" : label}
               </Animated.Text>
             )}
           </AnimatedTouchableOpacity>
