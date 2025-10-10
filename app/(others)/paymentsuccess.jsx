@@ -42,7 +42,14 @@ export default function Paymentsuccess() {
       <CustomButton
         label="Go to Home Screen"
         onPress={() => {
-          router.replace("/(home)");
+          if (comingFrom === "Payment") {
+            router.replace({
+              pathname: "/(home)",
+              params: { comingFrom: "paymentSuccess" },
+            });
+          } else {
+            router.replace("/(home)");
+          }
         }}
         buttonstyles={"mx-10 mt-20 py-4"}
       />

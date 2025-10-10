@@ -188,7 +188,7 @@ export default function Selectdependent() {
         ) : (
           <Text className="text-center py-3 font-nunitoMedium text-primary">
             You don’t have any babies added yet. Please add a baby to take a
-            subscription.
+            service.
           </Text>
         )}
       </View>

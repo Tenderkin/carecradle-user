@@ -62,14 +62,17 @@ export const PackageCard = ({
         hideShowMore={hideShowMore}
       />
       <View className="text-center my-2 flex flex-row justify-center items-center gap-x-2">
-        <Text className="font-nunitoSemiBold">₹{data?.price}</Text>
-        <Text className="line-through font-nunitoRegular">
-          ₹{data?.originalPrice}
+        <Text className="font-nunitoSemiBold">₹{data?.perDayPrice}</Text>
+        <Text className="text-center text-[14px] font-nunitoSemiBold">
+          / per day
         </Text>
+        {/* <Text className="line-through font-nunitoRegular">
+          ₹{data?.originalPrice}
+        </Text> */}
       </View>
-      <Text className="text-center text-[12px] font-nunitoMedium">
+      {/* <Text className="text-center text-[12px] font-nunitoMedium">
         per month
-      </Text>
+      </Text> */}
       <View className="self-center border border-primary p-2 rounded-xl my-3 px-7">
         <Text
           className="text-primary text-center font-nunitoBold"

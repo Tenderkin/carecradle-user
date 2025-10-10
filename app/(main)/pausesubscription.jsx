@@ -107,7 +107,7 @@ export default function Pausesubscription() {
   console.log("alldates", alldates);
   return (
     <View className="flex-1 bg-background">
-      <CustomHeader title="Pause Subscription" />
+      <CustomHeader title="Pause Service" />
       <ScrollView
         contentContainerStyle={{ flex: 1 }}
         keyboardShouldPersistTaps="handled"

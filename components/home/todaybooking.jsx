@@ -63,7 +63,7 @@ export const TodayBookingCard = ({ data }) => {
         </View>
       </View>
       {data?.babyName && (
-        <View className="absolute bottom-3 left-3 flex flex-row items-center gap-x-1">
+        <View className="absolute bottom-1 left-3  flex flex-row items-center gap-x-1">
           <BabyIcon />
           <Text
             className="font-nunitoRegular text-md text-primary"

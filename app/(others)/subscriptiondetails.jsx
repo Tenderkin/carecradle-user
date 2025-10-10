@@ -16,13 +16,13 @@ const NoSubscriptionState = ({ onExplorePressed }) => {
 
       {/* Main Message */}
       <Text className="font-nunitoBold text-xl text-gray-900 text-center mb-3">
-        No Active Subscription
+        No Active Services
       </Text>
 
       {/* Description */}
       <Text className="font-nunitoRegular text-gray-600 text-center text-base leading-6 mb-8">
-        You don't have any active subscriptions yet. Explore our plans to find
-        the perfect fit for your needs.
+        You don't have any active services yet. Explore our plans to find the
+        perfect fit for your needs.
       </Text>
 
       {/* Action Button */}
@@ -55,11 +55,9 @@ export default function Subscriptiondeatils() {
   const subscriptions = subscriptionDetails?.data?.subscriptions || [];
   const hasSubscriptions = subscriptions.length > 0;
 
-  console.log("subscriptionDetails", subscriptions);
-
   return (
     <ScrollView style={{ paddingBottom: 100 }} className="flex-1 bg-background">
-      <CustomHeader title={"Subscription Details"} />
+      <CustomHeader title={"Service Details"} />
 
       {/* Show loading state if needed */}
       {isLoading ? (

@@ -146,10 +146,10 @@ export default function GenderAndWeight({
 
             {/* Weight Unit Switch */}
             <TouchableOpacity
-              onPress={toggleWeightUnit}
-              className="flex-row bg-gray-100 rounded-full p-1"
+              // onPress={toggleWeightUnit}
+              className="flex-row rounded-full "
             >
-              <View
+              {/* <View
                 style={{
                   borderRadius: weightUnit === "lb" && 50,
                 }}
@@ -160,15 +160,18 @@ export default function GenderAndWeight({
                 >
                   lb
                 </Text>
-              </View>
+              </View> */}
               <View
                 style={{
-                  borderRadius: weightUnit === "kg" && 50,
+                  borderRadius: 50,
                 }}
-                className={`px-3 py-1 rounded-full ${weightUnit === "kg" ? "bg-blue-500 rounded-full" : "bg-transparent"}`}
+                className={`px-3 py-1 l bg-blue-500 rounded-full }`}
               >
                 <Text
-                  className={`text-xs font-nunitoMedium ${weightUnit === "kg" ? "text-white" : "text-gray-600"}`}
+                  className={`text-xs font-nunitoMedium text-white}`}
+                  style={{
+                    color: "white",
+                  }}
                 >
                   kg
                 </Text>
@@ -206,10 +209,10 @@ export default function GenderAndWeight({
             />
 
             <TouchableOpacity
-              onPress={toggleHeightUnit}
-              className="flex-row bg-gray-100 rounded-full p-1"
+              // onPress={toggleHeightUnit}
+              className="flex-row  rounded-full p-1"
             >
-              <View
+              {/* <View
                 style={{
                   borderRadius: heightUnit === "ft" && 50,
                 }}
@@ -220,16 +223,14 @@ export default function GenderAndWeight({
                 >
                   ft
                 </Text>
-              </View>
+              </View> */}
               <View
                 style={{
-                  borderRadius: heightUnit === "cm" && 50,
+                  borderRadius: 50,
                 }}
-                className={`px-3 py-1  ${heightUnit === "cm" ? "bg-blue-500" : "bg-transparent"}`}
+                className={`px-3 py-1  bg-blue-500}`}
               >
-                <Text
-                  className={`text-xs font-nunitoMedium ${heightUnit === "cm" ? "text-white" : "text-gray-600"}`}
-                >
+                <Text className={`text-sm font-nunitoMedium text-white}`}>
                   cm
                 </Text>
               </View>

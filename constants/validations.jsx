@@ -108,10 +108,8 @@ export const BabyDataValidation = yup.object({
     .matches(/^[0-9]{12}$/, "Aadhar number must be a 12-digit number"),
   gender: yup.string().required("Gender is required"),
   birthWeight: yup.string().required("Birth weight is required"),
-  height: yup.string().required("Height is required"),
-  healthCircumference: yup
-    .string()
-    .required("Health circumference is required"),
-  vaccine: yup.string().required("Vaccine is required"),
+  height: yup.string(),
+  healthCircumference: yup.string(),
+  vaccine: yup.string(),
   notes: yup.string().nullable(),
 });

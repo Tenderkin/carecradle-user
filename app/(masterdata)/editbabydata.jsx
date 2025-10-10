@@ -169,11 +169,13 @@ export default function EditBabyData() {
           ? ""
           : String(babyData?.data?.baby?.birthWeight) || "",
       height:
-        babyData?.data?.baby?.height === undefined
+        babyData?.data?.baby?.height === undefined ||
+        babyData?.data?.baby?.height === null
           ? ""
           : String(babyData?.data?.baby?.height) || "",
       healthCircumference:
-        babyData?.data?.baby?.headCircumference === undefined
+        babyData?.data?.baby?.headCircumference === undefined ||
+        babyData?.data?.baby?.headCircumference === null
           ? ""
           : String(babyData?.data?.baby?.headCircumference) || "",
       vaccine: babyData?.data?.baby?.vaccine || "",
@@ -214,8 +216,8 @@ export default function EditBabyData() {
             });
       }
       formdata.append("birthWeightUnit", birthWeightUnit);
-      formdata.append("heightUnit", heightUnit);
-      formdata.append("headCircumferenceUnit", "cm");
+      // formdata.append("heightUnit", heightUnit);
+      // formdata.append("headCircumferenceUnit", "cm");
       console.log("baby data sendin g to backend", medicalHistoryFiles);
       if (babyId) {
         UpdateBaby.mutate({

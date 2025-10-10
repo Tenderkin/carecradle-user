@@ -65,6 +65,7 @@ export const AxiosServices = {
         error?.response?.data?.message === "User not found" &&
         url === "/user/user-subscription-status"
       ) {
+        await AsyncStorage.removeItem("token");
         router.replace("/(auth)");
       }
       throw error; // better to throw instead of returning error

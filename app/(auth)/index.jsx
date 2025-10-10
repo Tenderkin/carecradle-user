@@ -84,7 +84,8 @@ export default function Index() {
         phoneNumber: "",
       },
       validationSchema: LoginInYup,
-      onSubmit: () => {
+      onSubmit: async () => {
+        await AsyncStorage.removeItem("token");
         const formdata = new FormData();
         formdata.append("phoneNumber", values.phoneNumber);
         formdata.append("fcmToken", fcm);

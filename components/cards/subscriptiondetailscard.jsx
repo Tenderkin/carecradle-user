@@ -36,7 +36,6 @@ function formatDate(isoString) {
 }
 export default function Subscriptiondetailscard({ previous = false, data }) {
   const { ShowGlobalModal } = useModal();
-  console.log("susbcription details", data?.isNurseAssigned);
   return (
     <View
       className="bg-white  p-4 rounded-lg relative mb-10"

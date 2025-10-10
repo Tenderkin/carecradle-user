@@ -34,7 +34,7 @@ export default function PayFail() {
           : comingFrom === "delete"
             ? "Your Account is Successfully Deleted"
             : cancelled === "true"
-              ? "Your Subscription Cancelled"
+              ? "Your Service Cancelled"
               : "Payment Failed!"}
       </Text>
       <View className="self-center">

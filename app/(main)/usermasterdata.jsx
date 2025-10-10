@@ -82,7 +82,7 @@ export default function Usermasterdata() {
                 return;
               }
               if (!babySubscriptionId) {
-                setErr("This baby don't have active subscription");
+                setErr("This baby don't have active service");
                 return;
               }
               console.log("selected baby", selectedBaby, babySubscriptionId);

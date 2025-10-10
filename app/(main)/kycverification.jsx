@@ -18,7 +18,7 @@ import { useMutationEffect } from "../../hooks/ApiHook";
 import { useCustomMutation } from "../../hooks/customMutation";
 import { KYCSlot } from "../../services/calls";
 export default function Kycverification() {
-  const { phoneNumber } = useLocalSearchParams();
+  const { phoneNumber, startDate } = useLocalSearchParams();
   console.log("phoneNumber", phoneNumber);
   const { HandleLogin } = useAuth();
   const { showError } = useErrModal();
@@ -36,8 +36,10 @@ export default function Kycverification() {
       const successData = KYCSlotMutation;
       const statusCode = KYCSlotMutation.status;
       console.log("Profile Added", successData);
-      if (successData?.status === "success" || statusCode === 200) {
-        await HandleLogin(phoneNumber);
+      if (successData?.status === "success") {
+        {
+          phoneNumber && (await HandleLogin(phoneNumber));
+        }
         router.replace({
           pathname: "/(home)",
           params: { message: "KYC" },
@@ -58,6 +60,7 @@ export default function Kycverification() {
     await HandleLogin(phoneNumber);
     router.replace("/(home)");
   };
+  console.log("startDate", startDate);
   return (
     <View className="flex-1 bg-background">
       <CustomHeader
@@ -76,6 +79,7 @@ export default function Kycverification() {
           setSelectedDate(date);
           setErr("");
         }}
+        startDate={startDate}
       />
 
       <View

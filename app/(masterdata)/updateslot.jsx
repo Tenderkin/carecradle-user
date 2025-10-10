@@ -76,7 +76,7 @@ export default function Updateslot() {
         <Text>{ContentData.updateSlot}</Text>{" "}
       </View>
       <Dependentcard
-        title="Active Subscription"
+        title="Active Service"
         updateslot={true}
         data={subdetails}
         slot={subdetails?.timeSlot}

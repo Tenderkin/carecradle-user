@@ -30,7 +30,7 @@ import SubscriptionList from "../../../helpers/subscriptionlist";
 import { useDashboardData } from "../../../hooks/Dashboardapi";
 const CopilotText = walkthroughable(Text);
 function HomeScreen() {
-  const { message, ShowReminderModal } = useLocalSearchParams();
+  const { message, ShowReminderModal, comingFrom } = useLocalSearchParams();
   const { showError } = useErrModal();
   const { profileData, notficationCount } = useAuth();
   const insets = useSafeAreaInsets();
@@ -72,7 +72,7 @@ function HomeScreen() {
     ) {
       ShowGlobalModal(
         true,
-        `Your Subscription Ends in ${daysCount} Days`,
+        `Your Service Ends in ${daysCount} Days`,
         `Don’t worry, mama you still have ${daysCount} days of support left. Renew now to keep the care and guidance flowing without pause.`,
         () => {},
         "Ok",
@@ -88,12 +88,12 @@ function HomeScreen() {
       ) {
         ShowGlobalModal(
           true,
-          `Your Subscription Has Ended`,
+          `Your Service Has Ended`,
           `We’re grateful for the time you spent with us. Your journey of care and guidance doesn’t have to stop here—our gentle nurse support is always ready to bring warmth and comfort whenever you need. Renew now to continue receiving uninterrupted support and reassurance.`,
           () => {
             router.replace("/(subscription)");
           },
-          "Subscribe Now",
+          "Upgrade Service",
           false
         );
       }
@@ -118,7 +118,41 @@ function HomeScreen() {
     fun();
   }, []);
 
-  console.log("videoss", videosessions?.data?.consultations);
+  useEffect(() => {
+    async function TriggerKYCModal() {
+      if (
+        comingFrom === "paymentSuccess" &&
+        KYCStatusdata?.data?.message !== "Your KYC is Verified" &&
+        KYCStatusdata?.data?.message !== "Your KYC is requested" &&
+        message !== "KYC"
+      ) {
+        ShowGlobalModal(
+          true,
+          "KYC Not Verified Yet", // ✅ Updated title
+          "To continue using our services securely, please complete your KYC verification. It only takes a few moments and helps us keep your account safe and compliant.", // ✅ Updated description
+          () => {
+            const dateString =
+              subscriptionstatus?.data?.subscriptions?.[0]?.startDate;
+
+            const formattedDate = dateString
+              ? new Date(dateString).toISOString().split("T")[0]
+              : null;
+
+            router.navigate({
+              pathname: "/kycverification",
+              params: { startDate: formattedDate },
+            });
+          },
+          "Go to KYC Verification", // ✅ Updated button text
+          false
+        );
+      }
+    }
+    TriggerKYCModal();
+  }, [comingFrom, KYCStatusdata?.data]);
+
+  console.log("videoss", KYCStatusdata);
+
   return (
     <ScrollView
       className="bg-[#f8f8ff] flex-1"
@@ -188,7 +222,9 @@ function HomeScreen() {
       />
       <View className="flex-1 mt-2">
         {banners?.data?.length > 0 && <HomeCarousel banners={banners} />}
-
+        {KYCStatusdata?.data?.message !== "Your KYC is Verified" && (
+          <KYCStatus />
+        )}
         <View>
           {/* {subscriptionstatus?.data?.subscriptions.length > 0 &&
             subscriptionstatus?.data?.subscriptions
@@ -204,9 +240,7 @@ function HomeScreen() {
         </View>
 
         {/* <FreeTrailCard /> */}
-        {KYCStatusdata?.data?.message !== "Your KYC is Verified" && (
-          <KYCStatus />
-        )}
+
         <View
           className="flex-1 flex-row justify-center items-center mb-6 px-4 gap-x-5"
           style={{
@@ -261,12 +295,12 @@ function HomeScreen() {
               title={
                 subscriptionstatus?.data?.subscriptions.length > 0
                   ? "Update Time Slot"
-                  : "Subscriptions"
+                  : "Services"
               }
               subtitle={
                 subscriptionstatus?.data?.subscriptions.length > 0
                   ? "Care Packages"
-                  : "Take subscription"
+                  : "Take Service"
               }
             />
           </TouchableOpacity>

@@ -1,24 +1,53 @@
 import { FontAwesome, Ionicons } from "@expo/vector-icons";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Dimensions, StyleSheet, Text, View } from "react-native";
 import { Calendar } from "react-native-calendars";
 
-const CustomCalendar = ({ setSelectedKYCDate }) => {
+const CustomCalendar = ({ setSelectedKYCDate, startDate }) => {
   const [selectedDate, setSelectedDate] = useState(null);
   const [showDate, setShowDate] = useState(null);
   const { width } = Dimensions.get("window");
-  // Today
-  const today = new Date();
+  const [minDateStr, setMinDateStr] = useState("");
+  const [maxDateStr, setMaxDateStr] = useState("");
+  const [currentMonth, setCurrentMonth] = useState("");
+  const [calendarKey, setCalendarKey] = useState(0);
 
-  // Tomorrow = minDate
-  const minDateObj = new Date();
-  minDateObj.setDate(today.getDate() + 1);
-  const minDateStr = minDateObj.toISOString().split("T")[0];
+  useEffect(() => {
+    function CheckStartDate() {
+      let minDateObj, maxDateObj, currentDateObj;
 
-  // 3 days after today = maxDate
-  const maxDateObj = new Date();
-  maxDateObj.setDate(today.getDate() + 3);
-  const maxDateStr = maxDateObj.toISOString().split("T")[0];
+      if (startDate) {
+        currentDateObj = new Date(startDate);
+        currentDateObj.setDate(currentDateObj.getDate());
+
+        minDateObj = new Date(currentDateObj);
+        maxDateObj = new Date(currentDateObj);
+        maxDateObj.setDate(currentDateObj.getDate() + 2);
+      } else {
+        const today = new Date();
+        currentDateObj = new Date(today);
+        currentDateObj.setDate(today.getDate() + 1);
+
+        minDateObj = new Date(today);
+        minDateObj.setDate(today.getDate() + 1);
+
+        maxDateObj = new Date(today);
+        maxDateObj.setDate(today.getDate() + 3);
+      }
+
+      const currentMonthStr = currentDateObj.toISOString().split("T")[0];
+      const minDateStr = minDateObj.toISOString().split("T")[0];
+      const maxDateStr = maxDateObj.toISOString().split("T")[0];
+
+      setCurrentMonth(currentMonthStr);
+      setMinDateStr(minDateStr);
+      setMaxDateStr(maxDateStr);
+      // Force calendar to re-render with new month
+      setCalendarKey((prev) => prev + 1);
+    }
+
+    CheckStartDate();
+  }, [startDate]);
 
   const onDayPress = (day) => {
     const [year, month, dayOfMonth] = day.dateString.split("-");
@@ -28,51 +57,56 @@ const CustomCalendar = ({ setSelectedKYCDate }) => {
     setSelectedKYCDate(day.dateString);
   };
 
-  // Mark selected day
-  let markedDates = {};
-  if (selectedDate) {
-    markedDates[selectedDate] = {
-      selected: true,
-      selectedColor: "#ECEEFF",
-      selectedTextColor: "#0033cc",
-    };
-  }
+  const markedDates = selectedDate
+    ? {
+        [selectedDate]: {
+          selected: true,
+          selectedColor: "#ECEEFF",
+          selectedTextColor: "#0033cc",
+        },
+      }
+    : {};
 
   return (
     <View style={styles.container}>
       <View style={{ marginBottom: 10 }}>
         <Text className="text-[15px] font-nunitoMedium">Select Date</Text>
         <View
-          className="flex flex-row  items-center p-3 px-5 bg-white gap-x-3 rounded-lg"
+          className="flex flex-row items-center p-3 px-5 bg-white gap-x-3 rounded-lg"
           style={{ width: width * 0.4 }}
         >
           <Ionicons name="calendar-clear" size={24} color="black" />
-          <Text className="text-[15px] ">
+          <Text className="text-[15px]">
             {selectedDate ? showDate : "dd/mm/yyyy"}
           </Text>
         </View>
       </View>
 
-      <Calendar
-        onDayPress={onDayPress}
-        markedDates={markedDates}
-        minDate={minDateStr} // start from tomorrow
-        maxDate={maxDateStr} // up to 3 days from today
-        disableAllTouchEventsForDisabledDays={true}
-        theme={{
-          todayTextColor: "#999", // today grayed out
-          textSectionTitleColor: "#0033cc",
-          selectedDayBackgroundColor: "#ECEEFF",
-          arrowColor: "#0033cc",
-        }}
-        renderArrow={(direction) => (
-          <FontAwesome
-            name={direction === "left" ? "chevron-left" : "chevron-right"}
-            size={18}
-            color="#0033cc"
-          />
-        )}
-      />
+      {currentMonth && (
+        <Calendar
+          key={calendarKey}
+          current={currentMonth}
+          onDayPress={onDayPress}
+          markedDates={markedDates}
+          minDate={minDateStr}
+          maxDate={maxDateStr}
+          disableAllTouchEventsForDisabledDays={true}
+          hideArrows={true}
+          theme={{
+            todayTextColor: "#999",
+            textSectionTitleColor: "#0033cc",
+            selectedDayBackgroundColor: "#ECEEFF",
+            arrowColor: "#0033cc",
+          }}
+          renderArrow={(direction) => (
+            <FontAwesome
+              name={direction === "left" ? "chevron-left" : "chevron-right"}
+              size={18}
+              color="#0033cc"
+            />
+          )}
+        />
+      )}
     </View>
   );
 };
@@ -81,15 +115,4 @@ export default CustomCalendar;
 
 const styles = StyleSheet.create({
   container: { padding: 20 },
-  title: {
-    fontSize: 20,
-    fontWeight: "bold",
-    textAlign: "center",
-    marginBottom: 20,
-  },
-  selectedDatesContainer: {
-    marginTop: 20,
-    alignItems: "center",
-  },
-  dateText: { fontSize: 16, marginBottom: 10, color: "#0033cc" },
 });

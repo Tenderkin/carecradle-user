@@ -8,7 +8,6 @@ import Custombutton from "../../components/custombutton";
 import CustomHeader from "../../components/customHeader";
 import SpinnerModal from "../../components/Modals/spinner";
 import { AllTimeSlots } from "../../components/subscription/AllTimeSlots";
-import { SelectSubPackageCard } from "../../components/subscription/selectsubpackagecard";
 import { useAuth } from "../../context/authContext";
 import { useErrModal } from "../../context/errormodalcontext";
 import { useSubContext } from "../../context/subscriptioncontext";
@@ -29,6 +28,10 @@ export default function ChooseSubscription() {
   const [selectedTimeSlot, setSelectedTimeSlot] = useState(null);
   const [orderId, setOrderId] = useState("");
   const [apierr, setApiErr] = useState("");
+
+  const [SelectPackageFromDate, setSelectPackageFromdate] = useState(null);
+  const [SelectPackageEndDate, setSelectPackageEnddate] = useState(null);
+  const [packageDuration, setPcakgeDuration] = useState(null);
 
   const [showLoadingModal, setShowLoadingModal] = useState(false);
 
@@ -78,7 +81,7 @@ export default function ChooseSubscription() {
         await RemovePackageData();
         router.replace({
           pathname: "/paymentsuccess",
-          params: { reqId: orderId },
+          params: { reqId: orderId, comingFrom: "Payment" },
         });
       }
     },
@@ -92,21 +95,14 @@ export default function ChooseSubscription() {
     },
   });
   const HandleSubscription = () => {
-    if (!packageStartdate) {
-      setApiErr("Please select date");
-      return;
-    }
-    if (!selectedTimeSlot) {
-      setApiErr("Please select the time slot");
-      return;
-    }
     const data = {
       carePackageId: subscriptionPackage?.id,
       selectedTimeSlot: selectedTimeSlot,
-      startDate: packageStartdate,
+      startDate: SelectPackageFromDate,
+      endDate: SelectPackageEndDate,
       babyId: subscriptionPackage?.babyId,
       isTrial: false,
-      duration: selectedPackage,
+      duration: packageDuration,
     };
     console.log("980998096879068095860", data);
     CreatOrderMutation.mutate(data);
@@ -159,7 +155,12 @@ export default function ChooseSubscription() {
       });
   };
 
-  console.log("subscriptionPackage", subscriptionPackage);
+  console.log(
+    "subscriptionPackage",
+    SelectPackageFromDate,
+    SelectPackageEndDate,
+    packageDuration
+  );
 
   return (
     <ScrollView
@@ -169,7 +170,7 @@ export default function ChooseSubscription() {
     >
       <CustomHeader title={"Select Date and Slot"} />
       <View className="flex flex-row items-center justify-center gap-x-3 mt-9 ">
-        <SelectSubPackageCard
+        {/* <SelectSubPackageCard
           setSelectedPackage={setSelectedPackage}
           selectedPackage={selectedPackage}
           name={subscriptionPackage?.name}
@@ -182,18 +183,28 @@ export default function ChooseSubscription() {
           name={subscriptionPackage?.name}
           amount={subscriptionPackage?.amount}
           days={30}
-        />
+        /> */}
       </View>
       <CustomCalender
-        count={selectedPackage}
-        noselect={!selectedPackage}
-        setPacakgeStartdate={(date) => {
-          if (!selectedPackage) {
-            showError("Please Select Above Pacakge");
+        // count={selectedPackage}
+        // noselect={!selectedPackage}
+        // setPcakgeDuration={setPcakgeDuration}
+        // setPacakgeStartdate={(date) => {}}
+        setPacakgeStartdate={(start) => {
+          setSelectPackageFromdate(start);
+        }}
+        setPcakgeDuration={(duration) => {
+          setPcakgeDuration(duration);
 
-            return;
+          // if duration available, calculate end date and store
+          if (SelectPackageFromDate && duration) {
+            const start = new Date(SelectPackageFromDate);
+            const end = new Date(start);
+            end.setDate(start.getDate() + duration);
+            const endStr = end.toISOString().split("T")[0];
+            setSelectPackageEnddate(endStr);
           } else {
-            setPacakgeStartdate(date);
+            setSelectPackageEnddate(null);
           }
         }}
       />
@@ -213,13 +224,7 @@ export default function ChooseSubscription() {
           textstyle={"text-[15px]"}
           buttonstyles={"mx-5"}
           onPress={() => {
-            console.log(
-              "pacakge to order",
-              subscriptionPackage,
-              packageStartdate,
-              selectedTimeSlot
-            );
-            if (!packageStartdate) {
+            if (!SelectPackageFromDate) {
               showError("Please select startdate");
               return;
             } else if (!selectedTimeSlot) {

@@ -9,6 +9,7 @@ export default function AllPackagesFlatList({
   selectedPackage,
   vertical = false, // 👈 add toggle (true = vertical scrolling)
 }) {
+  console.log("packages---", packages);
   const { width, height } = Dimensions.get("window");
   const isTablet = width >= 768;
   const flatListRef = useRef(null);

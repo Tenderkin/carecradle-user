@@ -23,7 +23,6 @@ const formatTime = (time) => {
 export default function Videoconsultation() {
   const { showError } = useErrModal();
   const { babyId, subscriptionId, endDate } = useLocalSearchParams();
-  console.log(subscriptionId, babyId);
   const { ShowGlobalModal } = useModal();
   const [isCalendarVisible, setIsCalendarVisible] = useState(false);
   const [selectedDate, setSelectedDate] = useState(null);
