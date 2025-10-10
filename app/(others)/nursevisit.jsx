@@ -67,7 +67,7 @@ export default function NurseVisit() {
   });
   return (
     <View className="flex-1 bg-background">
-      <CustomHeader title="Nurse Visit" />
+      <CustomHeader title="Nurse Start Date" />
       <ScrollView contentContainerStyle={{ paddingBottom: 40 }}>
         <View className="px-5 m-3 mt-7">
           <Text className="font-nunitoMedium text-[15px]">

@@ -35,6 +35,7 @@ function formatDate(isoString) {
   return `${parts[0]} ${day}${suffix}, ${parts[2]}`;
 }
 export default function Subscriptiondetailscard({ previous = false, data }) {
+  console.log("service details", data);
   const { ShowGlobalModal } = useModal();
   return (
     <View
@@ -164,6 +165,7 @@ export default function Subscriptiondetailscard({ previous = false, data }) {
                         id: data?.subscriptionId,
                         babyId: data?.babyId,
                         endDate: data?.endDate,
+                        pauseCount: data?.pauseCount,
                       },
                     });
                   }

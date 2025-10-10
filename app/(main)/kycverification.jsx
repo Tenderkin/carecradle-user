@@ -57,7 +57,9 @@ export default function Kycverification() {
   });
 
   const SkipKYC = async () => {
-    await HandleLogin(phoneNumber);
+    {
+      phoneNumber && (await HandleLogin(phoneNumber));
+    }
     router.replace("/(home)");
   };
   console.log("startDate", startDate);

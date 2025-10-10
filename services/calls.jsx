@@ -260,3 +260,8 @@ export const LogoutApi = async () => {
   const res = await AxiosServices.request(`/user/logout`, "POST");
   return res;
 };
+//type of consulation
+export const TypeOfConsulationsApi = async (id) => {
+  const res = await AxiosServices.request(`/user/care-package/${id}`, "GET");
+  return res;
+};

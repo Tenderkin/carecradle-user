@@ -4,13 +4,18 @@ import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
 import { Modal, ScrollView, Text, TouchableOpacity, View } from "react-native";
 import { Calendar } from "react-native-calendars";
+import { Dropdown } from "react-native-element-dropdown";
 import CustomHeader from "../../components/customHeader";
 import CustomButton from "../../components/custombutton";
 import { useErrModal } from "../../context/errormodalcontext";
 import { useModal } from "../../context/modalcontext";
 import { useMutationEffect } from "../../hooks/ApiHook";
 import { useCustomMutation } from "../../hooks/customMutation";
-import { EnrollVideoApi, VideoCallSlotsApi } from "../../services/calls";
+import {
+  EnrollVideoApi,
+  TypeOfConsulationsApi,
+  VideoCallSlotsApi,
+} from "../../services/calls";
 
 const formatTime = (time) => {
   if (!time) return "";
@@ -22,12 +27,15 @@ const formatTime = (time) => {
 
 export default function Videoconsultation() {
   const { showError } = useErrModal();
-  const { babyId, subscriptionId, endDate } = useLocalSearchParams();
+  const { babyId, subscriptionId, endDate, carePackageId } =
+    useLocalSearchParams();
   const { ShowGlobalModal } = useModal();
   const [isCalendarVisible, setIsCalendarVisible] = useState(false);
   const [selectedDate, setSelectedDate] = useState(null);
   const [selectedTime, setSelectedTime] = useState("");
   const [slotsForDate, setSlotsForDate] = useState([]);
+  const [value, setValue] = useState(null);
+  const [consulationId, setConsulationId] = useState("");
   const today = new Date().toISOString().split("T")[0];
   const StopDate = new Date(endDate);
 
@@ -35,7 +43,12 @@ export default function Videoconsultation() {
     queryKey: ["videoslots"],
     queryFn: VideoCallSlotsApi,
   });
-  console.log(" all slots ", allslots?.data);
+  const { data: TypeOfConsultations } = useQuery({
+    queryKey: ["TypeOfConsultations"],
+    queryFn: () => TypeOfConsulationsApi(carePackageId),
+    enabled: !!carePackageId,
+  });
+  console.log(" all slots ", TypeOfConsultations?.data?.specializations);
 
   const EnrollMutation = useCustomMutation(EnrollVideoApi, "videosessions");
   useMutationEffect({
@@ -103,8 +116,41 @@ export default function Videoconsultation() {
   };
   return (
     <ScrollView className="flex-1 bg-background p-3">
-      <CustomHeader title={"Scheduled Video Consultantion"} />
+      <CustomHeader title={"Scheduled Video Consultation"} />
       <View className="p-3 m-3">
+        <Text className="font-nunitoMedium text-[18px]">
+          Type Of Consultations
+        </Text>
+        <View className="my-3">
+          <Dropdown
+            data={
+              TypeOfConsultations?.data?.specializations?.map((item) => ({
+                label: item.specializationName,
+                value: item._id,
+              })) || []
+            }
+            labelField="label"
+            valueField="value"
+            placeholder="Select Consultation Type"
+            search
+            maxHeight={300}
+            searchPlaceholder="Search..."
+            value={value}
+            onChange={(item) => {
+              console.log("090", item);
+              setValue(item.value);
+              setConsulationId(item.value);
+            }}
+            style={{
+              borderWidth: 1,
+              borderColor: "#000",
+              borderRadius: 8,
+              padding: 10,
+            }}
+            placeholderStyle={{ color: "#888", fontFamily: "nunitoRegular" }}
+            selectedTextStyle={{ color: "#000", fontFamily: "nunitoRegular" }}
+          />
+        </View>
         <Text className="font-nunitoMedium text-[18px]">Select Date</Text>
         <TouchableOpacity
           onPress={openCalendar}
@@ -153,7 +199,9 @@ export default function Videoconsultation() {
         buttonstyles={"mx-5"}
         loading={EnrollMutation.isPending}
         onPress={() => {
-          if (!selectedDate) {
+          if (!consulationId) {
+            showError("Please Select Type of Consultation");
+          } else if (!selectedDate) {
             showError("Please select date");
             return;
           } else if (!selectedTime) {
@@ -165,7 +213,10 @@ export default function Videoconsultation() {
               babyId: babyId,
               date: selectedDate,
               time: selectedTime,
+              specializationId: consulationId,
             };
+
+            console.log(data);
             EnrollMutation.mutate(data);
             console.log(data);
           }

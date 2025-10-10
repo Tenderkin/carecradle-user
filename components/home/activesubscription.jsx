@@ -69,7 +69,7 @@ export const ActiveSubscriptionCard = ({ data }) => {
       showError(errorMsg);
     },
   });
-  console.log("data?.startDate", data?.endDate);
+
   return (
     <View className="self-center my-3 mb-4 relative">
       <View
@@ -138,7 +138,7 @@ export const ActiveSubscriptionCard = ({ data }) => {
           </View>
         </View>
 
-        {isFutureDate(data?.startDate) ? (
+        {!isFutureDate(data?.startDate) ? (
           <View className="absolute bottom-4 w-full">
             <View className="flex-1 flex-row w-full items-center justify-center self-center px-3 gap-x-2">
               <TouchableOpacity
@@ -270,6 +270,7 @@ export const ActiveSubscriptionCard = ({ data }) => {
                         params: {
                           id: data?.subscriptionId,
                           endDate: data?.endDate,
+                          pauseCount: data?.pauseCount,
                         },
                       });
                     }
@@ -292,6 +293,7 @@ export const ActiveSubscriptionCard = ({ data }) => {
                       subscriptionId: data?.subscriptionId,
                       babyId: data?.babyId,
                       endDate: data?.endDate,
+                      carePackageId: data?.carePackageId,
                     },
                   })
                 }

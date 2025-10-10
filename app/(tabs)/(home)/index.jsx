@@ -131,16 +131,23 @@ function HomeScreen() {
           "KYC Not Verified Yet", // ✅ Updated title
           "To continue using our services securely, please complete your KYC verification. It only takes a few moments and helps us keep your account safe and compliant.", // ✅ Updated description
           () => {
-            const dateString =
-              subscriptionstatus?.data?.subscriptions?.[0]?.startDate;
+            // const dateString =
+            //   subscriptionstatus?.data?.subscriptions?.[0]?.startDate;
 
-            const formattedDate = dateString
-              ? new Date(dateString).toISOString().split("T")[0]
+            // const formattedDate = dateString
+            //   ? new Date(dateString).toISOString().split("T")[0]
+            //   : null;
+            const subscriptions = subscriptionstatus?.data?.subscriptions || [];
+
+            const minStartDate = subscriptions.length
+              ? subscriptions
+                  .map((sub) => sub.startDate.split("T")[0]) // get YYYY-MM-DD
+                  .sort()[0] // first in sorted order = earliest
               : null;
 
             router.navigate({
               pathname: "/kycverification",
-              params: { startDate: formattedDate },
+              params: { startDate: minStartDate },
             });
           },
           "Go to KYC Verification", // ✅ Updated button text

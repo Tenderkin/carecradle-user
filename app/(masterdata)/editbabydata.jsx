@@ -374,7 +374,7 @@ export default function EditBabyData() {
               setAllDocs={setAllDocs}
             />
             <CustomTextInput
-              label={"Note"}
+              label={"Notes"}
               imp={false}
               placeholder="Enter notes"
               multiline={true}

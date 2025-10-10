@@ -24,10 +24,9 @@ import { useModal } from "../../context/modalcontext";
 import { useMutationEffect } from "../../hooks/ApiHook";
 import { useCustomMutation } from "../../hooks/customMutation";
 import { PauseSubscriptionApi } from "../../services/calls";
-import ContentData from "../../utlis/content";
 
 export default function Pausesubscription() {
-  const { id, endDate } = useLocalSearchParams();
+  const { id, endDate, pauseCount } = useLocalSearchParams();
   const { showError } = useErrModal();
   const [isCalendarVisible, setIsCalendarVisible] = useState(false);
   const [selectedDate, setSelectedDate] = useState(null);
@@ -117,10 +116,12 @@ export default function Pausesubscription() {
         >
           <View className="m-3 p-2">
             <Text className="font-nunitoMedium">
-              {ContentData.pauseSubscription}
+              {/* {ContentData.pauseSubscription} */}
+              You can pause your service for up-to {pauseCount} days. These days
+              will be added to your Service end date.
             </Text>
             <Text className="font-nunitoMedium text-[15px] my-3">
-              Select upto 3 dates
+              Select upto {pauseCount} dates
             </Text>
             <View className="flex flex-row items-center justify-between gap-x-4">
               <TouchableOpacity
@@ -138,8 +139,8 @@ export default function Pausesubscription() {
                   }
                   if (alldates.length === 0) {
                     setAlldates([selectedDate]);
-                  } else if (alldates.length === 3) {
-                    showError("You can select up to 3 dates only");
+                  } else if (alldates.length === Number(pauseCount)) {
+                    showError(`You can select up to ${pauseCount} dates only`);
                     return;
                   } else {
                     setAlldates((prev) => [
@@ -207,7 +208,7 @@ export default function Pausesubscription() {
                   reason: reason,
                 };
                 if (reason.length < 3) {
-                  showError("Please should be at least 3 characters");
+                  showError("Reason should be at least 3 characters");
                   return;
                 }
                 if (reason.length > 100) {
