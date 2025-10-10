@@ -48,7 +48,7 @@ export default function Subscriptiondetailscard({ previous = false, data }) {
       <View className="flex flex-row flex-wrap justify-between items-start pt-5">
         <View>
           <Text className="text-black text-[16px] font-nunitoBold">
-            {data?.carePackage} Serive
+            {data?.carePackage} Service
           </Text>
           <Text className="text-[14px] my-2 font-nunitoMedium">
             {data?.hours} Hours daily care
@@ -134,7 +134,7 @@ export default function Subscriptiondetailscard({ previous = false, data }) {
 
       {!previous &&
         data?.isTrial === false &&
-        isSubscriptionStarted(data?.startDate) && (
+        !isSubscriptionStarted(data?.startDate) && (
           <View className="flex w-full flex-row items-center gap-x-3 justify-center mt-4">
             <TouchableOpacity
               className={`border border-[#5F47FF] rounded-lg p-3 w-1/2  ${data?.pauseButton ? "" : "opacity-50"}`}
@@ -186,6 +186,7 @@ export default function Subscriptiondetailscard({ previous = false, data }) {
                     subscriptionId: data?.subscriptionId,
                     babyId: data?.babyId,
                     endDate: data?.endDate,
+                    carePackageId: data?.carePackageId,
                   },
                 })
               }
