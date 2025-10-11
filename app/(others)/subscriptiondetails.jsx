@@ -21,7 +21,7 @@ const NoSubscriptionState = ({ onExplorePressed }) => {
 
       {/* Description */}
       <Text className="font-nunitoRegular text-gray-600 text-center text-base leading-6 mb-8">
-        You don't have any active services yet. Explore our plans to find the
+        You don't have any active services yet. Explore our services to find the
         perfect fit for your needs.
       </Text>
 
@@ -31,7 +31,7 @@ const NoSubscriptionState = ({ onExplorePressed }) => {
         onPress={onExplorePressed}
       >
         <Text className="font-nunitoMedium text-white text-base">
-          Explore Plans
+          Explore Services
         </Text>
       </TouchableOpacity>
     </View>
