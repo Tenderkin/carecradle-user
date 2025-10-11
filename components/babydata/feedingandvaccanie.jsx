@@ -72,7 +72,7 @@ export default function FeedingandVaccine({
         </View>
 
         <View className="flex-1">
-          <Text className="font-nunitoMedium text-[14px]">Last Vaccine *</Text>
+          <Text className="font-nunitoMedium text-[14px]">Last Vaccine </Text>
           <View
             className="bg-white  mt-2 rounded-lg flex flex-row items-center gap-x-2"
             style={{

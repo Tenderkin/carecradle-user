@@ -78,7 +78,7 @@ export default function Index() {
     return (
       <View className="flex-1 justify-center items-center">
         <ActivityIndicator color={"#5F47FF"} />
-        <Text className="font-interMedium text-black">Loading Packages...</Text>
+        <Text className="font-interMedium text-black">Loading Services...</Text>
       </View>
     );
   }
@@ -97,7 +97,7 @@ export default function Index() {
       }}
     >
       <Text className="font-semibold text-[20px] text-center my-2 mb-6">
-        Our care packages
+        Our Care Services
       </Text>
       <AllPackagesCarosual
         packages={data?.data}

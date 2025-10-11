@@ -67,7 +67,7 @@ export default function Subscriptiondeatils() {
       ) : hasSubscriptions ? (
         <>
           <Text className="m-3 p-2 font-nunitoMedium text-[15px]">
-            Current Plans
+            Current Services
           </Text>
           {subscriptions.map((item, index) => (
             <Subscriptiondetailscard
