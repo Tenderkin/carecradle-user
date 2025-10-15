@@ -230,7 +230,29 @@ function HomeScreen() {
       <View className="flex-1 mt-2">
         {banners?.data?.length > 0 && <HomeCarousel banners={banners} />}
         {KYCStatusdata?.data?.message !== "Your KYC is Verified" && (
-          <KYCStatus />
+          <KYCStatus
+            onPress={() => {
+              const subscriptions =
+                subscriptionstatus?.data?.subscriptions || [];
+
+              const minStartDate = subscriptions.length
+                ? subscriptions
+                    .map((sub) => sub.startDate.split("T")[0]) // get YYYY-MM-DD
+                    .sort()[0] // first in sorted order = earliest
+                : null;
+
+              router.navigate({
+                pathname: "/kycverification",
+                params: { startDate: minStartDate },
+              });
+            }}
+            disable={KYCStatusdata?.data?.message === "Your KYC is requested"}
+            message={
+              KYCStatusdata?.data?.message === "Your KYC is requested"
+                ? "Your KYC is under verification "
+                : "Your KYC is not verified yet!"
+            }
+          />
         )}
         <View>
           {/* {subscriptionstatus?.data?.subscriptions.length > 0 &&

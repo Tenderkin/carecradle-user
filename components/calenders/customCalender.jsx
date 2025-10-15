@@ -1,14 +1,16 @@
 import { FontAwesome } from "@expo/vector-icons";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { useState } from "react";
-import { Alert, Text, TouchableOpacity, View } from "react-native";
+import { Text, TouchableOpacity, View } from "react-native";
 import { Calendar } from "react-native-calendars";
+import { useErrModal } from "../../context/errormodalcontext";
 
 const CustomCalender = ({
   setPacakgeStartdate,
   setPcakgeDuration,
   noselect,
 }) => {
+  const { showError } = useErrModal();
   const [startDate, setStartDate] = useState(null);
   const [endDate, setEndDate] = useState(null);
 
@@ -45,12 +47,14 @@ const CustomCalender = ({
       const duration = calculateDuration(startDate, selectedDate);
 
       if (new Date(selectedDate) <= new Date(startDate)) {
-        Alert.alert("Invalid selection", "End date must be after start date.");
+        showError("End date must be after start date.");
+        // Alert.alert("Invalid selection", "");
         return;
       }
 
       if (duration < 7) {
-        Alert.alert("Invalid duration", "Minimum duration should be 7 days.");
+        showError("Minimum duration should be 7 days.");
+        // Alert.alert("Invalid duration", "");
         return;
       }
 

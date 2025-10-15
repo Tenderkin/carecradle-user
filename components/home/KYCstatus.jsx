@@ -1,18 +1,20 @@
-import { Text, View } from "react-native";
+import { Text, TouchableOpacity } from "react-native";
 import DangerIcon from "../../assets/svgs/danger";
 
-export const KYCStatus = () => {
+export const KYCStatus = ({ onPress, message, disable }) => {
   return (
-    <View
+    <TouchableOpacity
+      disabled={disable}
       className="flex flex-row items-center bg-[#FFCACA] mx-8  p-2 gap-x-3 px-4 mb-3"
       style={{
         borderRadius: 5,
       }}
+      onPress={onPress}
     >
       <DangerIcon />
       <Text className="font-nunitoMedium text-[#ED0000] text-md">
-        Your KYC is not verified yet!
+        {message}
       </Text>
-    </View>
+    </TouchableOpacity>
   );
 };
