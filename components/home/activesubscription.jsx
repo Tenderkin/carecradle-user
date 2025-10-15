@@ -82,7 +82,7 @@ export const ActiveSubscriptionCard = ({ data }) => {
               : width * 0.6
             : isTablet
               ? width * 0.25
-              : width * 0.6,
+              : width * 0.5,
         }}
       >
         <Image
@@ -306,7 +306,7 @@ export const ActiveSubscriptionCard = ({ data }) => {
                 </Text>
               </TouchableOpacity>
             </View>
-            <TouchableOpacity
+            {/* <TouchableOpacity
               className={`border-[1px] border-red-500 p-3 rounded-md mx-2 mt-2 ${data?.cancelRequest === "pending" && "opacity-40"}`}
               disabled={data?.cancelRequest === "pending"}
               onPress={() => {
@@ -335,7 +335,7 @@ export const ActiveSubscriptionCard = ({ data }) => {
                   ? "Cancellation Pending"
                   : "Cancel Service"}
               </Text>
-            </TouchableOpacity>
+            </TouchableOpacity> */}
           </View>
         )}
       </View>
