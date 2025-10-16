@@ -40,7 +40,7 @@ export default function Index() {
     useAuth();
   const [items] = useState([
     {
-      name: "Terms & Condition",
+      name: "Terms & Conditions",
       icon: <Foundation name="info" size={26} color="black" />,
       route: () => router.navigate("/tandc"),
     },

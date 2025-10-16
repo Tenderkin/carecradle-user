@@ -158,7 +158,7 @@ function HomeScreen() {
     TriggerKYCModal();
   }, [comingFrom, KYCStatusdata?.data]);
 
-  console.log("videoss", KYCStatusdata);
+  console.log("videoss", videosessions);
 
   return (
     <ScrollView
@@ -252,6 +252,7 @@ function HomeScreen() {
                 ? "Your KYC is under verification "
                 : "Your KYC is not verified yet!"
             }
+            clickHere={KYCStatusdata?.data?.message !== "Your KYC is requested"}
           />
         )}
         <View>
@@ -341,7 +342,7 @@ function HomeScreen() {
             <JoinYogaSession key={index} data={item} />
           ))}
         {videosessions?.data?.consultations
-          ?.filter((item) => item.date === today)
+          ?.filter((item) => item.date !== today)
           .map((item, index) => (
             <JoinYogaSession key={index} data={item} videocall={true} />
           ))}

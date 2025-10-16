@@ -19,7 +19,12 @@ export const JoinYogaSession = ({ data, videocall = false }) => {
   return (
     <View
       className="self-center mb-7 rounded-lg relative"
-      style={{ width: width - 30, height: width * 0.45 }}
+      style={{
+        width: width - 30,
+        height: data?.doctorId?.specialization?.specializationName
+          ? width * 0.5
+          : width * 0.45,
+      }}
     >
       <Image
         source={videocall ? images.video : images.videocall}
@@ -51,13 +56,36 @@ export const JoinYogaSession = ({ data, videocall = false }) => {
             )}
 
             <View>
-              <Text
-                className="text-[16px] font-nunitoSemiBold"
-                style={{ fontSize: RFValue(12) }}
+              <View className="flex flex-row items-center gap-x-2">
+                <Text
+                  className="text-[16px] font-nunitoSemiBold"
+                  style={{ fontSize: RFValue(12) }}
+                >
+                  {videocall ? data?.doctorName : data?.instructorName}
+                </Text>
+                {data?.doctorId?.experience && (
+                  <Text
+                    style={{
+                      fontSize: RFValue(10),
+                    }}
+                  >
+                    (Exp: {data?.doctorId?.experience}Y)
+                  </Text>
+                )}
+              </View>
+              {data?.doctorId?.specialization?.specializationName && (
+                <Text
+                  className="text-[16px] font-nunitoMedium my-2"
+                  style={{ fontSize: RFValue(11) }}
+                >
+                  Speclization :{" "}
+                  {data?.doctorId?.specialization?.specializationName}
+                </Text>
+              )}
+
+              <View
+                className={`${!data?.doctorId?.specialization?.specializationName && "mt-4"} flex flex-row items-center flex-wrap gap-x-4`}
               >
-                {videocall ? data?.doctorName : data?.instructorName}
-              </Text>
-              <View className="mt-4 flex flex-row items-center flex-wrap gap-x-4">
                 <Text
                   className="text-[15px] font-nunitoMedium"
                   style={{ fontSize: RFValue(11) }}
@@ -75,6 +103,7 @@ export const JoinYogaSession = ({ data, videocall = false }) => {
           </View>
         </View>
       </View>
+
       {/*button*/}
       <TouchableOpacity
         onPress={() => {

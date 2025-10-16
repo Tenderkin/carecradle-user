@@ -39,7 +39,7 @@ export const ActiveSubscriptionCard = ({ data }) => {
   const isTablet = width >= 768;
   const [shoModal, setShoModal] = useState(false);
   const { data: pauseddays } = useQuery({
-    queryKey: ["pauseddays"],
+    queryKey: ["pauseddays", data?.subscriptionId],
     queryFn: () => GetPausedDatesApi(data?.subscriptionId),
     enabled: !!data?.subscriptionId,
   });
@@ -145,11 +145,22 @@ export const ActiveSubscriptionCard = ({ data }) => {
                 className={`border-[1px] border-red-500 p-3 rounded-md w-1/2 ${data?.cancelRequest === "pending" && "opacity-40"}`}
                 disabled={data?.cancelRequest === "pending"}
                 onPress={() => {
+                  if (data?.isNurseAssigned) {
+                    ShowGlobalModal(
+                      true,
+                      "Your nurse already assigned",
+                      "",
+                      () => {},
+                      "Ok",
+                      false
+                    );
+                    return;
+                  }
                   ShowGlobalModal(
-                    true, // show modal
-                    "Do you wish to cancel your care with us?", // title
-                    "We’d be sad to see you go. Canceling means stepping away from the guidance and gentle support we provide for you and your little one. ", // description
-                    () => router.navigate("/paymentsuccess"), // event when pressing Yes,
+                    true,
+                    "Do you wish to cancel your care with us?",
+                    "We’d be sad to see you go. Canceling means stepping away from the guidance and gentle support we provide for you and your little one. ",
+                    () => router.navigate("/paymentsuccess"),
                     "Continue",
                     true,
                     () => {
@@ -175,10 +186,10 @@ export const ActiveSubscriptionCard = ({ data }) => {
                 className="bg-primary p-3 rounded-md w-1/2"
                 onPress={() => {
                   ShowGlobalModal(
-                    true, // show modal
-                    "Ready to Upgrade Your Service?", // title
-                    "Upgrading means more support, more guidance, and more support for your motherhood journey.", // description
-                    () => router.navigate("/paymentsuccess"), // event when pressing Yes,
+                    true,
+                    "Ready to Upgrade Your Service?",
+                    "Upgrading means more support, more guidance, and more support for your motherhood journey.",
+                    () => router.navigate("/paymentsuccess"),
                     "Continue",
                     true,
                     () => {
@@ -213,10 +224,10 @@ export const ActiveSubscriptionCard = ({ data }) => {
               onPress={() => {
                 if (data?.isNurseAssigned) {
                   ShowGlobalModal(
-                    true, // show modal
-                    "Nurse Already Allocated", // title
-                    "You cannot change the nurse visit once a nurse has been assigned.", // description
-                    () => {}, // event when pressing Yes,
+                    true,
+                    "Nurse Already Allocated",
+                    "You cannot change the nurse visit once a nurse has been assigned.",
+                    () => {},
                     "Ok",
                     false
                   );
@@ -249,8 +260,8 @@ export const ActiveSubscriptionCard = ({ data }) => {
                   if (!data?.isNurseAssigned) {
                     ShowGlobalModal(
                       true,
-                      "Nurse Not Assigned", // title
-                      "No nurse has been assigned yet for this visit.", // description
+                      "Nurse Not Assigned",
+                      "No nurse has been assigned yet for this visit.",
                       () => {},
                       "Ok",
                       false
@@ -258,10 +269,10 @@ export const ActiveSubscriptionCard = ({ data }) => {
                     return;
                   }
                   ShowGlobalModal(
-                    true, // show modal
-                    "Would you like to pause your care journey?", // title
-                    "We know motherhood can feel overwhelming. Pausing means taking a step back from the gentle guidance and support we’ve been sharing with you.", // description
-                    null, // event when pressing Yes,
+                    true,
+                    "Would you like to pause your care journey?",
+                    "We know motherhood can feel overwhelming. Pausing means taking a step back from the gentle guidance and support we’ve been sharing with you.",
+                    null,
                     "Continue",
                     true,
                     () => {
@@ -311,10 +322,10 @@ export const ActiveSubscriptionCard = ({ data }) => {
               disabled={data?.cancelRequest === "pending"}
               onPress={() => {
                 ShowGlobalModal(
-                  true, // show modal
-                  "Do you wish to cancel your care with us?", // title
-                  "We’d be sad to see you go. Canceling means stepping away from the guidance and gentle support we provide for you and your little one. ", // description
-                  () => router.navigate("/paymentsuccess"), // event when pressing Yes,
+                  true, 
+                  "Do you wish to cancel your care with us?", 
+                  "We’d be sad to see you go. Canceling means stepping away from the guidance and gentle support we provide for you and your little one. ", 
+                  () => router.navigate("/paymentsuccess"), 
                   "Continue",
                   true,
                   () => {
