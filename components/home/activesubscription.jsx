@@ -254,8 +254,8 @@ export const ActiveSubscriptionCard = ({ data }) => {
           <View className="absolute bottom-4 w-full">
             <View className=" flex-1 w-full flex-row items-center justify-center self-center px-3 gap-x-2">
               <TouchableOpacity
-                className={`border-[1px] border-primary p-3 w-1/2  rounded-md ${data?.daysPaused >= 3 && "opacity-40"} `}
-                disabled={data?.daysPaused >= 3}
+                className={`border-[1px] border-primary p-3 w-1/2  rounded-md ${data?.daysPaused >= Number(data?.pauseCount) && "opacity-40"} `}
+                disabled={data?.daysPaused >= Number(data?.pauseCount)}
                 onPress={() => {
                   if (!data?.isNurseAssigned) {
                     ShowGlobalModal(

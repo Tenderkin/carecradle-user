@@ -106,14 +106,7 @@ export default function Subscriptiondetailscard({ previous = false, data }) {
 
           <View className="bg-[#ECEEFF] p-3 rounded-md px-7 flex-1">
             <Text className="font-nunitoMedium text-[14px]">
-              {data?.daysPaused === 0
-                ? 3
-                : data?.daysPaused === 1
-                  ? 2
-                  : data?.daysPaused === 2
-                    ? 1
-                    : 0}{" "}
-              left
+              {data?.pauseCount - data?.daysPaused} left
             </Text>
             <Text className="font-nunitoMedium">Until next renewal</Text>
             {data?.pauseRanges?.length > 0 ? (

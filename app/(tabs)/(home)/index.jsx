@@ -342,7 +342,7 @@ function HomeScreen() {
             <JoinYogaSession key={index} data={item} />
           ))}
         {videosessions?.data?.consultations
-          ?.filter((item) => item.date !== today)
+          ?.filter((item) => item.date === today)
           .map((item, index) => (
             <JoinYogaSession key={index} data={item} videocall={true} />
           ))}

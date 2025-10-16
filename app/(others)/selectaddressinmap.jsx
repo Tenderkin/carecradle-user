@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import {
   ActivityIndicator,
   Alert,
+  Linking,
+  Platform,
   StyleSheet,
   Text,
   TouchableOpacity,
@@ -44,8 +46,21 @@ export default function SelectAddressinMap() {
       const { status } = await Location.requestForegroundPermissionsAsync();
       if (status !== "granted") {
         Alert.alert(
-          "Permission denied",
-          "Location permission is required to show your current location"
+          "Permission Denied",
+          "Location permission is required to show your current location",
+          [
+            {
+              text: "Go to Settings",
+              onPress: () => {
+                if (Platform.OS === "ios") {
+                  Linking.openURL("app-settings:"); // iOS opens app settings
+                } else {
+                  Linking.openSettings(); // Android opens app settings
+                }
+              },
+            },
+          ],
+          { cancelable: false }
         );
         setInitialLoading(false);
         return;
