@@ -124,7 +124,8 @@ function HomeScreen() {
         comingFrom === "paymentSuccess" &&
         KYCStatusdata?.data?.message !== "Your KYC is Verified" &&
         KYCStatusdata?.data?.message !== "Your KYC is requested" &&
-        message !== "KYC"
+        message !== "KYC" &&
+        pathname === "/"
       ) {
         ShowGlobalModal(
           true,

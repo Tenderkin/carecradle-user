@@ -42,6 +42,7 @@ export const ActiveSubscriptionCard = ({ data }) => {
     queryKey: ["pauseddays", data?.subscriptionId],
     queryFn: () => GetPausedDatesApi(data?.subscriptionId),
     enabled: !!data?.subscriptionId,
+    refetchOnMount: true,
   });
   console.log("pauseddayspauseddayspauseddays", pauseddays);
   const CancelSubMutation = useCustomMutation(
