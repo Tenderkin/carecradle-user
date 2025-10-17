@@ -8,6 +8,7 @@ import Custombutton from "../../components/custombutton";
 import CustomHeader from "../../components/customHeader";
 import SpinnerModal from "../../components/Modals/spinner";
 import { AllTimeSlots } from "../../components/subscription/AllTimeSlots";
+import { PaymentSummaryModal } from "../../components/subscription/finalamountcard";
 import { useAuth } from "../../context/authContext";
 import { useErrModal } from "../../context/errormodalcontext";
 import { useSubContext } from "../../context/subscriptioncontext";
@@ -34,6 +35,9 @@ export default function ChooseSubscription() {
   const [packageDuration, setPcakgeDuration] = useState(null);
 
   const [showLoadingModal, setShowLoadingModal] = useState(false);
+  const [details, setDetails] = useState(null);
+  const [VerifyOrderId, setVerifyOrderid] = useState("");
+  const [VerifyKeyId, setVerifykeyid] = useState("");
 
   const { data } = useQuery({
     queryKey: ["allslots", subscriptionPackage?.id],
@@ -53,11 +57,14 @@ export default function ChooseSubscription() {
       );
       const statusCode = CreatOrderMutation.status;
       if (successData?.status === "success" || statusCode === 200) {
-        console.log("sdfdfddf");
-        handlePayment(
-          successData?.data?.data?.orderId,
-          successData?.data?.data?.key_id
-        );
+        console.log("sdfdfddf", successData);
+        setVerifyOrderid(successData?.data?.data?.orderId);
+        setVerifykeyid(successData?.data?.data?.key_id);
+        setDetails(successData?.data?.data?.details);
+        // handlePayment(
+        //   successData?.data?.data?.orderId,
+        //   successData?.data?.data?.key_id
+        // );
       }
     },
     onError: () => {
@@ -78,6 +85,9 @@ export default function ChooseSubscription() {
       const successData = VerifyOrderMutation;
       const statusCode = VerifyOrderMutation.status;
       if (successData?.status === "success" || statusCode === 200) {
+        setVerifyOrderid("");
+        setVerifykeyid("");
+        setDetails(null);
         await RemovePackageData();
         router.replace({
           pathname: "/paymentsuccess",
@@ -89,6 +99,8 @@ export default function ChooseSubscription() {
       const errorMsg =
         VerifyOrderMutation.error?.response?.data?.message ||
         "Internal server error";
+      setVerifyOrderid("");
+      setVerifykeyid("");
       router.replace("/paymentfailed");
       console.log(errorMsg);
       //   setApiErr(errorMsg);
@@ -105,6 +117,8 @@ export default function ChooseSubscription() {
       duration: packageDuration,
     };
     console.log("980998096879068095860", data);
+    setVerifyOrderid("");
+    setVerifykeyid("");
     CreatOrderMutation.mutate(data);
   };
 
@@ -115,7 +129,6 @@ export default function ChooseSubscription() {
       image: "https://i.imgur.com/3g7nmJC.jpg",
       currency: "INR",
       key: key, // 🔑 Replace with your Razorpay Key ID
-      amount: "5000", // 💰 Amount in paise (5000 paise = ₹50)
       name: "Cradlewell",
       order_id: orderId, // 🧾 Must be generated from your backend using Razorpay Orders API
       prefill: {
@@ -124,7 +137,7 @@ export default function ChooseSubscription() {
         name: profileData?.profile?.fullName,
       },
       theme: {
-        color: "#53a20e",
+        color: "#5F47FF",
       },
     };
 
@@ -217,6 +230,18 @@ export default function ChooseSubscription() {
           //   selectedTimeSlot={selectedTimeSlot}
         />
       </View>
+      {details && (
+        <View className="mt-6 mx-5">
+          <PaymentSummaryModal
+            pricePerDay={details?.perDayPrice}
+            numberOfDays={details?.duration}
+            gstPercentage={details?.gstPercent}
+            gstAmount={details?.gstAmount}
+            baseAmount={details?.baseAmount}
+            totalAmount={details?.totalAmount}
+          />
+        </View>
+      )}
       <View className="mt-7 mx-5 mb-6">
         <Custombutton
           label={"Continue"}
@@ -231,7 +256,11 @@ export default function ChooseSubscription() {
               showError("Please select timeslot");
               return;
             }
-            HandleSubscription();
+            if (VerifyOrderApi && VerifyKeyId && details) {
+              handlePayment(VerifyOrderId, VerifyKeyId);
+            } else {
+              HandleSubscription();
+            }
           }}
         />
       </View>

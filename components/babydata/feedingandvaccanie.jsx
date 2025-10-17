@@ -87,6 +87,9 @@ export default function FeedingandVaccine({
               onChangeText={setVaccinevalue}
             />
           </View>
+          <Text className="text-xs pt-1 font-nunitoRegular">
+            * Enter vachine name with date
+          </Text>
           {vaccineerr ? (
             <Text className="text-red-500 text-xs mt-1 font-nunitoMedium">
               {vaccineerr}

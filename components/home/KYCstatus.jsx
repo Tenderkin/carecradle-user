@@ -20,7 +20,7 @@ export const KYCStatus = ({ onPress, message, disable, clickHere }) => {
       {clickHere && (
         <View>
           <Text
-            className="text-[#ED0000] font-nunitoMedium"
+            className="text-primary underline font-nunitoMedium"
             style={{
               fontSize: 11,
             }}
