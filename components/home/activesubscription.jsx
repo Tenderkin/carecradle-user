@@ -105,7 +105,7 @@ export const ActiveSubscriptionCard = ({ data }) => {
         <View className="absolute top-2 right-3 flex flex-col items-end">
           {data?.daysPaused > 0 && (
             <TouchableOpacity onPress={() => setShoModal(true)}>
-              <Text className="text-[14px] underline font-nunitoRegular">
+              <Text className="text-[14px] underline text-primary font-nunitoRegular">
                 Days Paused
               </Text>
             </TouchableOpacity>

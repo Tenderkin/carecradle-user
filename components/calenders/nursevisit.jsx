@@ -25,7 +25,10 @@ const NurseVisitCalender = ({ setSelectedKYCDate, startDate, endDate }) => {
       selectedTextColor: "#0033cc",
     };
   }
-
+  const formatDate = (dateStr) => {
+    const [year, month, day] = dateStr.split("-");
+    return `${day}/${month}/${year}`;
+  };
   return (
     <View style={styles.container}>
       <View style={{ marginBottom: 10 }}>
@@ -36,7 +39,7 @@ const NurseVisitCalender = ({ setSelectedKYCDate, startDate, endDate }) => {
         >
           <Ionicons name="calendar-clear" size={24} color="black" />
           <Text className="text-[15px] ">
-            {selectedDate ? selectedDate : "yyyy/mm/dd"}
+            {selectedDate ? formatDate(selectedDate) : "dd/mm/yyyy"}
           </Text>
         </View>
       </View>
