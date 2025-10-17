@@ -178,7 +178,7 @@ export default function Pausesubscription() {
                 })}
             </View>
             <Text className="font-nunitoMedium text-[15px] my-3">
-              Reason for pause
+              Reason for pause *
             </Text>
             <View className="bg-white p-2 mt-2 rounded-lg">
               <TextInput

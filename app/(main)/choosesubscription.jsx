@@ -205,6 +205,8 @@ export default function ChooseSubscription() {
         // setPacakgeStartdate={(date) => {}}
         setPacakgeStartdate={(start) => {
           setSelectPackageFromdate(start);
+          setDetails(null);
+          setSelectedTimeSlot(null);
         }}
         setPcakgeDuration={(duration) => {
           setPcakgeDuration(duration);
