@@ -47,20 +47,20 @@ export const PackageCard = ({
           className="w-10 h-10"
         />
       </View>
-      {/* <Text
+      <Text
         className="font-nunitoBold text-[17px] text-center flex-1"
         style={{
           fontFamily: "InterBold",
         }}
       >
         {data?.name}
-      </Text> */}
-      <ReadMoreText
+      </Text>
+      {/* <ReadMoreText
         text={data?.name}
         fontName="nunitoBold"
         styles={"font-nunitoBold text-[17px] text-center flex-1"}
-        hideShowMore={hideShowMore}
-      />
+        // hideShowMore={hideShowMore}
+      /> */}
       <View className="text-center my-2 flex flex-row justify-center items-center gap-x-2">
         <Text className="font-nunitoSemiBold">₹{data?.perDayPrice}</Text>
         <Text className="text-center text-[14px] font-nunitoSemiBold">
