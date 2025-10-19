@@ -17,6 +17,7 @@ export default function CustomModal({
   isTwoButtons,
   secondbuttonaction,
   isLoading = false,
+  note
 }) {
   return (
     <Modal
@@ -36,7 +37,7 @@ export default function CustomModal({
             justifyContent: "center",
             alignItems: "center",
           }}
-          // onPress={onclose}
+        // onPress={onclose}
         >
           <View
             className="bg-white mx-4 p-6 rounded-md "
@@ -53,6 +54,17 @@ export default function CustomModal({
                 {description}
               </Text>
             )}
+            {
+              note &&
+              <View className="flex flex-row items-center mt-2">
+                <Text className="font-nunitoMedium text-[14px]">
+                  Note :{" "}
+                </Text>
+                <Text className="font-nunitoRegular text-[#5D5D5D]">
+                  {note}
+                </Text>
+              </View>
+            }
             {!isTwoButtons ? (
               <TouchableOpacity
                 onPress={() => {
