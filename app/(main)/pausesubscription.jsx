@@ -137,7 +137,13 @@ export default function Pausesubscription() {
                   if (!selectedDate) {
                     return;
                   }
+                  if (alldates.includes(selectedDate)) {
+                    showError("You already selected this date");
+                      setSelectedDate("");
+                    return;
+                  }
                   if (alldates.length === 0) {
+                     setSelectedDate("");
                     setAlldates([selectedDate]);
                   } else if (alldates.length === Number(pauseCount)) {
                     showError(`You can select up to ${pauseCount} dates only`);
@@ -242,12 +248,12 @@ export default function Pausesubscription() {
               markedDates={
                 selectedDate
                   ? {
-                      [selectedDate]: {
-                        selected: true,
-                        selectedColor: "#5F47FF",
-                        selectedTextColor: "#ffffff",
-                      },
-                    }
+                    [selectedDate]: {
+                      selected: true,
+                      selectedColor: "#5F47FF",
+                      selectedTextColor: "#ffffff",
+                    },
+                  }
                   : {}
               }
               minDate={tomorrowStr}

@@ -82,7 +82,9 @@ export default function Index() {
           true,
           () => {
             router.navigate("/deleteaccount");
-          }
+          },
+          false,
+          "Your active services will also be removed."
         );
       },
     },
