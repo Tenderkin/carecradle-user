@@ -252,6 +252,7 @@ export default function NurseReviewModal({
 
                         if (rating < 0) {
                           showError("Please give rating");
+                          return;
                         }
                         if (!reason) {
                           showError("Please specify the reason");
