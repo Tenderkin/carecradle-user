@@ -170,12 +170,12 @@ export default function EditBabyData() {
           : String(babyData?.data?.baby?.birthWeight) || "",
       height:
         babyData?.data?.baby?.height === undefined ||
-        babyData?.data?.baby?.height === null
+          babyData?.data?.baby?.height === null
           ? ""
           : String(babyData?.data?.baby?.height) || "",
       healthCircumference:
         babyData?.data?.baby?.headCircumference === undefined ||
-        babyData?.data?.baby?.headCircumference === null
+          babyData?.data?.baby?.headCircumference === null
           ? ""
           : String(babyData?.data?.baby?.headCircumference) || "",
       vaccine: babyData?.data?.baby?.vaccine || "",
@@ -208,12 +208,12 @@ export default function EditBabyData() {
         babyId
           ? formdata.append("medicalHistoryFiles", medicalHistoryFiles)
           : medicalHistoryFiles.forEach((file) => {
-              formdata.append("medicalHistoryFiles", {
-                uri: file,
-                name: file.split("/").pop(),
-                type: "image/jpeg", // or "application/pdf" dynamically
-              });
+            formdata.append("medicalHistoryFiles", {
+              uri: file,
+              name: file.split("/").pop(),
+              type: "image/jpeg", // or "application/pdf" dynamically
             });
+          });
       }
       formdata.append("birthWeightUnit", birthWeightUnit);
       // formdata.append("heightUnit", heightUnit);
@@ -329,18 +329,16 @@ export default function EditBabyData() {
                           : [...prev, option] // select
                     );
                   }}
-                  className={`p-3 rounded-full mb-2 ${
-                    healthStatus.includes(option)
+                  className={`p-3 rounded-full mb-2 ${healthStatus.includes(option)
                       ? "bg-primary"
                       : "bg-[#ECEEFF]"
-                  }`}
+                    }`}
                 >
                   <Text
-                    className={`text-center  ${
-                      healthStatus.includes(option)
+                    className={`text-center  ${healthStatus.includes(option)
                         ? "text-white"
                         : "text-[#252525]"
-                    } font-nunitoMedium`}
+                      } font-nunitoMedium`}
                   >
                     {option}
                   </Text>
@@ -409,24 +407,13 @@ export default function EditBabyData() {
               </TouchableOpacity>
               <Custombutton
                 label={
-                  AddBaby.isPending || UpdateBaby.isPending ? (
-                    <View
-                      className="self-center"
-                      style={{
-                        alignSelf: "center",
-                      }}
-                    >
-                      <ActivityIndicator
-                        color={"#ffff"}
-                        className="self-center"
-                      />
-                    </View>
-                  ) : babyId ? (
+                  babyId ? (
                     "Update"
                   ) : (
                     "Submit"
                   )
                 }
+                loading={AddBaby.isPending || UpdateBaby.isPending}
                 onPress={handleSubmit}
                 buttonstyles={"flex-1"}
                 textstyle={"text-white"}

@@ -128,7 +128,7 @@ export default function GenderAndWeight({
           <View
             className="bg-white px-2  mt-2 rounded-lg flex flex-row items-center gap-x-2"
             style={{
-              padding: Platform.OS === "ios" && 7,
+              padding: Platform.OS === "ios" && 11,
             }}
           >
             <TextInput
@@ -230,7 +230,7 @@ export default function GenderAndWeight({
                 }}
                 className={`px-3 py-1  bg-blue-500}`}
               >
-                <Text className={`text-sm font-nunitoMedium text-white}`}>
+                <Text className={` font-nunitoMedium text-white}`}>
                   cm
                 </Text>
               </View>
@@ -252,7 +252,7 @@ export default function GenderAndWeight({
           <View
             className="bg-white p-2 mt-2 rounded-lg flex flex-row items-center gap-x-2"
             style={{
-              padding: Platform.OS === "ios" && 12,
+              padding: Platform.OS === "ios" && 14,
             }}
           >
             <TextInput
