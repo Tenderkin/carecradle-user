@@ -2,7 +2,7 @@
   "expo": {
     "name": "Cradlewell",
     "slug": "carecardle",
-    "version": "1.0.3",
+    "version": "1.0.4",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "carecardle",
@@ -88,6 +88,6 @@
         "projectId": "8661f4df-a0a5-4cdc-bb53-f4f89e59d028"
       }
     },
-    "owner": "carecradle"
+    "owner": "ccnew"
   }
 }
