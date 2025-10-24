@@ -43,7 +43,7 @@ export default function InputControl({
           color: "black",
           minHeight: 50,
           maxHeight: 150,
-          paddingLeft: add ? 10 : 0,
+          paddingLeft: add ? 15 : 0,
         }}
         onChangeText={onChangeText}
         contentStyle={contentStyle}

@@ -60,12 +60,12 @@ export const NotificationProvider = ({ children }) => {
             const data = response?.notification?.request?.content?.data;
             if (token) {
               if (data?.type === "give-review") {
-                router.replace({
+                router.navigate({
                   pathname: "/nursereview",
                   params: { dateId: data?.dateId },
                 });
               } else {
-                router.replace("/notifications");
+                router.navigate("/notifications");
               }
             } else {
               router.replace("/(auth)");
@@ -75,12 +75,12 @@ export const NotificationProvider = ({ children }) => {
               response?.notification?.request?.trigger?.payload;
             if (token) {
               if (responseData?.type === "give-review") {
-                router.replace({
+                router.navigate({
                   pathname: "/nursereview",
                   params: { dateId: responseData?.dateId },
                 });
               } else {
-                router.replace("/notifications");
+                router.navigate("/notifications");
               }
             } else {
               router.replace("/(auth)");
