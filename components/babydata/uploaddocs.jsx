@@ -114,7 +114,7 @@ export default function UploadDocs({
             </Text>
           </View>
           <Text className="text-[#5D5D5D] text-sm text-center my-2 font-nunitoMedium">
-            Format: PNG & JPG
+            Format: PNG , JPG , PDF & Docs 
           </Text>
         </TouchableOpacity>
       )}

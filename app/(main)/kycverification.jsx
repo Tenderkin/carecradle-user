@@ -23,7 +23,7 @@ export default function Kycverification() {
   const { HandleLogin } = useAuth();
   const { showError } = useErrModal();
   const [selectedDate, setSelectedDate] = useState("");
-  const [selectedTimeSlot, setSelectedTimeSlot] = useState("9:00AM - 11:00AM");
+  const [selectedTimeSlot, setSelectedTimeSlot] = useState("");
   const [err, setErr] = useState("");
   const { width } = Dimensions.get("window");
 
@@ -190,7 +190,11 @@ export default function Kycverification() {
           buttonstyles={"mt-10"}
           onPress={() => {
             if (!selectedDate) {
-              setErr("Please select the date");
+              showError("Please select the date");
+              return;
+            }
+            if (!selectedTimeSlot) {
+              showError("Please select the timeslot");
               return;
             }
             const data = {

@@ -74,9 +74,9 @@ export default function CustomDateandAge({
           className="bg-white p-3 mt-2 rounded-lg flex flex-row items-center gap-x-2"
           onPress={() => setIsCalendarVisible(true)}
         >
-          <Ionicons name="calendar-clear" size={20} color="black" />
+          <Ionicons name="calendar-clear" size={20} color="#5F47FF" />
           <Text className={selectedDate ? "text-black" : "text-gray-500"}>
-            {selectedDate ? formatDate(selectedDate) : "Select Date"}
+            {selectedDate && date ? formatDate(selectedDate) : "Select Date"}
           </Text>
         </TouchableOpacity>
         {err && !date && !date ? (

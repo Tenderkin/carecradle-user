@@ -395,6 +395,7 @@ export default function EditBabyData() {
                     setHealthStatus([]);
                     setOtherStatusTag("");
                     setApierr("");
+                    setAllDocs([])
                     resetForm();
                   } else {
                     router.back();
