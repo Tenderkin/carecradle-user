@@ -98,7 +98,7 @@ export const TodayBookingCard = ({ data }) => {
             }}
             // disabled={data?.checkOutOtp === undefined}
           >
-            <Text className=" font-nunitoRegular text-center underline text-black">
+            <Text className=" font-nunitoRegular  text-center underline text-[#0000ff]">
               Checkout
             </Text>
           </TouchableOpacity>
