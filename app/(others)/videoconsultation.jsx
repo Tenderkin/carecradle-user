@@ -160,7 +160,7 @@ export default function Videoconsultation() {
             {" "}
             {formatDate(selectedDate)}
           </Text>
-          <FontAwesome5 name="calendar-day" size={22} color="black" />
+          <FontAwesome5 name="calendar-day" size={22} color="#5F47FF" />
         </TouchableOpacity>
         <Text className="text-[#454545] text-sm font-nunitoSemiBold">
           * Video Consultation will be for 45 min.

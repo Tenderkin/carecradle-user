@@ -54,7 +54,7 @@ export default function Subscriptiondetailscard({ previous = false, data }) {
             {data?.hours} Hours daily care
           </Text>
           <Text className="text-[14px] font-nunitoRegular">
-            {data?.isTrial ? "Free Trail" : `₹${data?.price}/ Month`}
+            {data?.isTrial ? "Free Trail" : `₹${data?.price} (Total Amount)`}
           </Text>
           {!previous && (
             <View className="flex flex-row items-center gap-x-2 mt-2">

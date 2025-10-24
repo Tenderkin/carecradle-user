@@ -72,18 +72,17 @@ export default function SubscriptionList({ subscriptionstatus }) {
     <View style={styles.container}>
       {/* Cards with navigation buttons */}
       <View style={styles.carouselContainer}>
-        {/* Previous Button */}
-
-        {/* FlatList */}
         <Animated.FlatList
           ref={flatListRef}
           data={subscriptions}
+          scrollEnabled={true} // Enable manual scrolling
           renderItem={renderItem}
           keyExtractor={(_, index) => index.toString()}
           horizontal
           showsHorizontalScrollIndicator={false}
-          pagingEnabled
-          snapToAlignment="center"
+          pagingEnabled={false} // Disable pagingEnabled when using snapToInterval
+          snapToAlignment="start"
+          snapToInterval={width * 0.9} // Add snap interval
           decelerationRate="fast"
           contentContainerStyle={{
             paddingHorizontal: (width - width * 0.9) / 2,
@@ -122,7 +121,6 @@ export default function SubscriptionList({ subscriptionstatus }) {
           >
             <Feather name="arrow-left" size={24} color="#5F47FF" />
           </TouchableOpacity>
-          {/* Next Button */}
           <TouchableOpacity
             style={[
               styles.navButton,
@@ -152,10 +150,7 @@ const styles = StyleSheet.create({
     position: "relative",
   },
   navButton: {
-    // position: "absolute",
-    // top: "50%",
     zIndex: 2,
-    // backgroundColor: "white",
     borderWidth: 1,
     borderColor: "#5F47FF",
     borderRadius: 20,
@@ -169,11 +164,8 @@ const styles = StyleSheet.create({
       height: 2,
     },
     shadowOpacity: 0.25,
-    // shadowRadius: 3.84,
-    // elevation: 5,
-    transform: [{ translateY: -20 }], // Center vertically
+    transform: [{ translateY: -20 }],
   },
-
   dotsContainer: {
     flexDirection: "row",
     justifyContent: "center",

@@ -2,6 +2,7 @@ import { FontAwesome, Ionicons } from "@expo/vector-icons";
 import DateTimePicker from "@react-native-community/datetimepicker";
 import { useEffect, useState } from "react";
 import {
+  Modal,
   Platform,
   Text,
   TextInput,
@@ -73,12 +74,12 @@ export default function CustomDateandAge({
           className="bg-white p-3 mt-2 rounded-lg flex flex-row items-center gap-x-2"
           onPress={() => setIsCalendarVisible(true)}
         >
-          <Ionicons name="calendar-clear" size={20} color="black" />
+          <Ionicons name="calendar-clear" size={20} color="#5F47FF" />
           <Text className={selectedDate ? "text-black" : "text-gray-500"}>
-            {selectedDate ? formatDate(selectedDate) : "Select Date"}
+            {selectedDate && date ? formatDate(selectedDate) : "Select Date"}
           </Text>
         </TouchableOpacity>
-        {err ? (
+        {err && !date && !date ? (
           <Text className="text-red-500 text-xs mt-1 font-nunitoMedium">
             {err}
           </Text>
@@ -118,14 +119,50 @@ export default function CustomDateandAge({
 
       {/* Date Picker Modal */}
       {isCalendarVisible && (
-        <DateTimePicker
-          value={selectedDate || new Date()}
-          mode="date"
-          display={Platform.OS === "ios" ? "spinner" : "default"}
-          maximumDate={new Date()} // block future DOB
-          onChange={onDateChange}
-        />
+        Platform.OS === "ios" ? (
+          <Modal transparent animationType="slide">
+            <View className="flex-1 justify-end bg-black/40">
+              <View className="bg-white p-4 rounded-t-2xl">
+                {/* Header (Cancel / Done buttons) */}
+                <View className="flex flex-row justify-between items-center mb-2">
+                  <TouchableOpacity onPress={() => setIsCalendarVisible(false)}>
+                    <Text className="text-primary text-sm font-medium">Cancel</Text>
+                  </TouchableOpacity>
+
+                  <TouchableOpacity
+                    onPress={() => {
+                      setIsCalendarVisible(false);
+                      // Optional: trigger confirm logic here
+                    }}
+                  >
+                    <Text className="text-primary text-sm font-medium">Done</Text>
+                  </TouchableOpacity>
+                </View>
+
+                {/* Date Picker */}
+                <DateTimePicker
+                  value={selectedDate || new Date()}
+                  mode="date"
+                  display="spinner"
+                  maximumDate={new Date()} // Prevent future DOB
+                  onChange={(event, date) => {
+                    if (date) onDateChange(event, date);
+                  }}
+                />
+              </View>
+            </View>
+          </Modal>
+        ) : (
+          <DateTimePicker
+            value={selectedDate || new Date()}
+            mode="date"
+            display="default"
+            maximumDate={new Date()} // Prevent future DOB
+            onChange={onDateChange}
+          />
+        )
       )}
+
     </View>
   );
 }

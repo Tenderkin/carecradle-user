@@ -1,6 +1,6 @@
 import { Ionicons } from "@expo/vector-icons";
-import { router, Stack, useLocalSearchParams, usePathname } from "expo-router";
-import { useEffect, useRef, useState } from "react";
+import { router, Stack, useFocusEffect, useLocalSearchParams, usePathname } from "expo-router";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   Dimensions,
   RefreshControl,
@@ -46,6 +46,7 @@ function HomeScreen() {
   const [showReminderModal, setShowReminderModal] = useState(false);
   const hasShownModal = useRef(false);
   const today = new Date().toISOString().split("T")[0];
+  const kycModalShown = useRef(false);
 
   console.log("pathname", pathname);
   const {
@@ -74,7 +75,7 @@ function HomeScreen() {
         true,
         `Your Service Ends in ${daysCount} Days`,
         `Don’t worry, mama you still have ${daysCount} days of support left. Renew now to keep the care and guidance flowing without pause.`,
-        () => {},
+        () => { },
         "Ok",
         false
       );
@@ -109,7 +110,7 @@ function HomeScreen() {
           true, // show modal
           "Your KYC Under Verification ", // title
           "Our Security Person Will be there to verify your kyc.", // description
-          () => {}, // event when pressing Yes,
+          () => { }, // event when pressing Yes,
           "Ok",
           false
         );
@@ -117,33 +118,30 @@ function HomeScreen() {
     }
     fun();
   }, []);
-
-  useEffect(() => {
-    async function TriggerKYCModal() {
+  
+  useFocusEffect(
+    useCallback(() => {
+      // Only trigger if coming from payment AND modal hasn't been shown yet
       if (
+        !kycModalShown.current &&
         comingFrom === "paymentSuccess" &&
         KYCStatusdata?.data?.message !== "Your KYC is Verified" &&
         KYCStatusdata?.data?.message !== "Your KYC is requested" &&
-        message !== "KYC" &&
-        pathname === "/"
+        message !== "KYC"
       ) {
+        kycModalShown.current = true; // mark as shown
+
         ShowGlobalModal(
           true,
-          "KYC Not Verified Yet", // ✅ Updated title
-          "To continue using our services securely, please complete your KYC verification. It only takes a few moments and helps us keep your account safe and compliant.", // ✅ Updated description
+          "KYC Not Verified Yet",
+          "To continue using our services securely, please complete your KYC verification. It only takes a few moments and helps us keep your account safe and compliant.",
           () => {
-            // const dateString =
-            //   subscriptionstatus?.data?.subscriptions?.[0]?.startDate;
-
-            // const formattedDate = dateString
-            //   ? new Date(dateString).toISOString().split("T")[0]
-            //   : null;
             const subscriptions = subscriptionstatus?.data?.subscriptions || [];
 
             const minStartDate = subscriptions.length
               ? subscriptions
-                  .map((sub) => sub.startDate.split("T")[0]) // get YYYY-MM-DD
-                  .sort()[0] // first in sorted order = earliest
+                .map((sub) => sub.startDate.split("T")[0])
+                .sort()[0]
               : null;
 
             router.navigate({
@@ -151,13 +149,26 @@ function HomeScreen() {
               params: { startDate: minStartDate },
             });
           },
-          "Go to KYC Verification", // ✅ Updated button text
-          false
+          "Go to KYC Verification",
+          true,
+          () => {
+            const subscriptions = subscriptionstatus?.data?.subscriptions || [];
+
+            const minStartDate = subscriptions.length
+              ? subscriptions
+                .map((sub) => sub.startDate.split("T")[0])
+                .sort()[0]
+              : null;
+
+            router.navigate({
+              pathname: "/kycverification",
+              params: { startDate: minStartDate },
+            });
+          }
         );
       }
-    }
-    TriggerKYCModal();
-  }, [comingFrom, KYCStatusdata?.data]);
+    }, [comingFrom, KYCStatusdata?.data])
+  );
 
   console.log("videoss", videosessions);
 
@@ -238,8 +249,8 @@ function HomeScreen() {
 
               const minStartDate = subscriptions.length
                 ? subscriptions
-                    .map((sub) => sub.startDate.split("T")[0]) // get YYYY-MM-DD
-                    .sort()[0] // first in sorted order = earliest
+                  .map((sub) => sub.startDate.split("T")[0]) // get YYYY-MM-DD
+                  .sort()[0] // first in sorted order = earliest
                 : null;
 
               router.navigate({

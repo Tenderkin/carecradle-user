@@ -1,4 +1,4 @@
-import { Dimensions, Image, Text, TouchableOpacity, View } from "react-native";
+import { Dimensions, Image, Platform, Text, TouchableOpacity, View } from "react-native";
 import BabyIcon from "../../assets/svgs/baby";
 import images from "../../constants/images";
 import { useModal } from "../../context/modalcontext";
@@ -41,7 +41,7 @@ export default function Selectbabycard({ data, isselectBaby, setSelectbaby }) {
           resizeMode="cover"
         />
       )}
-      <View className="absolute top-2 p-3">
+      <View className={`absolute ${Platform.OS==="ios"?"top-0" :"top-2"} p-3`}>
         <BabyIcon />
         <Text
           className={`${!isselectBaby ? "text-black" : "text-white"} text-[14px] pt-2 pb-5 font-nunitoMedium`}
@@ -49,12 +49,12 @@ export default function Selectbabycard({ data, isselectBaby, setSelectbaby }) {
           {data?.name}
         </Text>
         <Text
-          className={`${!isselectBaby ? "text-black" : "text-white"} text-[13px]`}
+          className={`${!isselectBaby ? "text-black" : "text-white"} text-[13px] font-nunitoMedium`}
         >
           DOB - {formatDate(data?.dob)}
         </Text>
         <Text
-          className={`${!isselectBaby ? "text-black" : "text-white"} text-[13px]`}
+          className={`${!isselectBaby ? "text-black" : "text-white"} text-[13px] font-nunitoMedium`}
         >
           AGE - {data?.age} Months Old
         </Text>

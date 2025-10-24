@@ -39,10 +39,14 @@ export default function GenderAndWeight({
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [selectGender, setselectetedGender] = useState("");
 
+
+
   useEffect(() => {
-    setHeightUnit(heightUnitValue);
-    setWeightUnit(weightUnitValue);
-  }, [heightUnitValue, weightUnitValue]);
+    // setHeightUnit(heightUnitValue);
+    // setWeightUnit(weightUnitValue);
+    setWeight(weightvalue)
+    setHeight(heightvalue)
+  }, [ heightvalue, weightvalue]);
 
   const toggleWeightUnit = () => {
     setWeightUnit(weightUnit === "kg" ? "lb" : "kg");
@@ -73,7 +77,7 @@ export default function GenderAndWeight({
     }
   };
 
-  const GenderOptions = ["Male", "Female", "Other"];
+  const GenderOptions = ["Male", "Female"];
 
   const handleFeedingSelect = (gender) => {
     let value = "";
@@ -128,7 +132,7 @@ export default function GenderAndWeight({
           <View
             className="bg-white px-2  mt-2 rounded-lg flex flex-row items-center gap-x-2"
             style={{
-              padding: Platform.OS === "ios" && 7,
+              padding: Platform.OS === "ios" && 11,
             }}
           >
             <TextInput
@@ -230,7 +234,7 @@ export default function GenderAndWeight({
                 }}
                 className={`px-3 py-1  bg-blue-500}`}
               >
-                <Text className={`text-sm font-nunitoMedium text-white}`}>
+                <Text className={` font-nunitoMedium text-white}`}>
                   cm
                 </Text>
               </View>
@@ -252,7 +256,7 @@ export default function GenderAndWeight({
           <View
             className="bg-white p-2 mt-2 rounded-lg flex flex-row items-center gap-x-2"
             style={{
-              padding: Platform.OS === "ios" && 12,
+              padding: Platform.OS === "ios" && 14,
             }}
           >
             <TextInput
@@ -298,18 +302,16 @@ export default function GenderAndWeight({
               <TouchableOpacity
                 key={index}
                 onPress={() => handleFeedingSelect(item)}
-                className={`p-3 rounded-lg mb-2 ${
-                  selectGender === item || value === item
+                className={`p-3 rounded-lg mb-2 ${selectGender === item || value === item
                     ? "bg-third"
                     : "bg-gray-100"
-                }`}
+                  }`}
               >
                 <Text
-                  className={`text-center font-nunitoMedium ${
-                    selectGender === item || value === item
+                  className={`text-center font-nunitoMedium ${selectGender === item || value === item
                       ? "text-blue-600"
                       : "text-gray-700"
-                  }`}
+                    }`}
                 >
                   {item}
                 </Text>

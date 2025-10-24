@@ -34,6 +34,7 @@ export default function NurseReviewModal({
   const [rating, setRating] = useState(-1);
   const [imageError, setImageError] = useState(false);
   const { showError } = useErrModal();
+  const [err, setErr] = useState("")
   const options = [
     "User behavior was good.",
     "Language beerier.",
@@ -51,6 +52,7 @@ export default function NurseReviewModal({
   ];
   const [reason, setReason] = useState("");
   const [otherReason, setOtherReason] = useState("");
+  const [otherText, setOtherText] = useState("")
 
   const AddReviewMutation = useCustomMutation(AddReviewApi, "todaybookings");
   useMutationEffect({
@@ -73,7 +75,7 @@ export default function NurseReviewModal({
         AddReviewMutation.error?.response?.data?.message ||
         "Internal server error";
       // setApiErr(errorMsg);
-      showError(errorMsg);
+      setErr(errorMsg);
     },
   });
   return (
@@ -90,7 +92,7 @@ export default function NurseReviewModal({
         <Pressable onPress={onclose} className="absolute w-full h-full" />
 
         {/* Modal content */}
-        <Pressable onPress={() => {}} className="w-[95%]">
+        <Pressable onPress={() => { }} className="w-[95%]">
           <View
             className="bg-white mx-4 p-6 rounded-md "
             style={{
@@ -129,7 +131,11 @@ export default function NurseReviewModal({
                         {Array.from({ length: 5 }).map((_, index) => (
                           <TouchableOpacity
                             key={index}
-                            onPress={() => setRating(index)}
+                            onPress={() => {
+                              setRating(index)
+                              setErr("")
+                            }
+                            }
                           >
                             <StarIcon
                               color={index <= rating ? "#5F47FF" : "#D1D1D1"}
@@ -158,14 +164,20 @@ export default function NurseReviewModal({
                     options.map((item, index) => {
                       return (
                         <TouchableOpacity
-                          onPress={() => setReason(item)}
+                          onPress={() => {
+                            setReason(item)
+                            setErr("")
+                          }}
                           key={index}
                           className="flex flex-row items-center gap-x-4"
                         >
                           <RadioButton
                             value="first"
                             status={reason === item ? "checked" : "unchecked"}
-                            onPress={() => setReason(item)}
+                            onPress={() => {
+                              setReason(item)
+                              setErr("")
+                            }}
                           />
                           <Text>{item}</Text>
                         </TouchableOpacity>
@@ -180,7 +192,10 @@ export default function NurseReviewModal({
                       }}
                       name="reason"
                       selected={reason}
-                      onSelected={(value) => setReason(value)}
+                      onSelected={(value) => {
+                        setReason(value)
+                        setErr("")
+                      }}
                       radioBackground="#5F47FF"
                     >
                       {options.map((item, index) => (
@@ -199,8 +214,8 @@ export default function NurseReviewModal({
                           radioInnerStyle={{
                             borderRadius: 10, // inner dot
                           }}
-                          // OR if you want custom label styling:
-                          // label={<Text style={{ marginLeft: 10 }}>{item}</Text>}
+                        // OR if you want custom label styling:
+                        // label={<Text style={{ marginLeft: 10 }}>{item}</Text>}
                         />
                       ))}
                     </RadioButtonGroup>
@@ -212,7 +227,11 @@ export default function NurseReviewModal({
                           <TouchableOpacity
                             key={index}
                             className={`${otherReason === item ? "bg-primary border-primary" : "bg-[#ECEEFF]"} rounded-full p-3 mb-2`}
-                            onPress={() => setOtherReason(item)}
+                            onPress={() => {
+                              setOtherReason(item)
+                              setErr("")
+                            }
+                            }
                           >
                             <Text
                               className={`${otherReason === item ? "text-white" : "text-black"}`}
@@ -235,8 +254,16 @@ export default function NurseReviewModal({
                       multiline
                       textAlignVertical="top"
                       placeholder="Type something..."
+                      value={otherText}
+                      onChangeText={(val) => {
+                        setOtherText(val)
+                        setErr("")
+                      }}
                     />
                   </View>
+                  {
+                    err && <Text className="text-red-500 self-center font-nunitoMedium">{err}</Text>
+                  }
                   <View className="mt-7 w-full self-center">
                     <Custombutton
                       label={"Submit"}
@@ -246,15 +273,17 @@ export default function NurseReviewModal({
                           rating: rating + 1,
                           reviewText:
                             reason === "Other (please specify)"
-                              ? otherReason
+                              ? otherReason ? otherReason : otherText
                               : reason,
                         };
+                        console.log(data)
 
                         if (rating < 0) {
-                          showError("Please give rating");
+                          setErr("Please give rating");
+                          return;
                         }
                         if (!reason) {
-                          showError("Please specify the reason");
+                          setErr("Please specify the reason");
                           return;
                         }
 

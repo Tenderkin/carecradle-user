@@ -133,7 +133,7 @@ export default function Index() {
               Login
             </Text>
             <Text className="font-nunitoRegular text-[#252525] text-[17px] mt-3">
-              Mobile number
+              Mobile Number
             </Text>
             <View className="mt-2  flex-row items-center p-3 bg-[#FFFFFF]">
               <View>

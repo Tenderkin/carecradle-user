@@ -107,12 +107,14 @@ export default function Pausesubscription() {
   return (
     <View className="flex-1 bg-background">
       <CustomHeader title="Pause Service" />
-      <ScrollView
-        contentContainerStyle={{ flex: 1 }}
-        keyboardShouldPersistTaps="handled"
+      <KeyboardAvoidingView
+        style={{ flex: 1 }}
+        behavior={Platform.OS === "ios" ? "padding" : "height"}
+        keyboardVerticalOffset={80}
       >
-        <KeyboardAvoidingView
-          behavior={Platform.OS === "ios" ? "padding" : undefined}
+        <ScrollView
+          contentContainerStyle={{ paddingBottom:10 }}
+          keyboardShouldPersistTaps="handled"
         >
           <View className="m-3 p-2">
             <Text className="font-nunitoMedium">
@@ -129,7 +131,7 @@ export default function Pausesubscription() {
                 className="border-[1px]  border-[#5D5D5D] p-3 px-4 rounded-xl flex-1 flex-row items-center justify-between"
               >
                 <Text>{formatDate(selectedDate) || "dd - mm - yyyy"} </Text>
-                <FontAwesome5 name="calendar-day" size={24} color="black" />
+                <FontAwesome5 name="calendar-day" size={24} color="#5F47FF" />
               </TouchableOpacity>
               <TouchableOpacity
                 className="bg-primary p-3 rounded-lg px-10"
@@ -139,11 +141,11 @@ export default function Pausesubscription() {
                   }
                   if (alldates.includes(selectedDate)) {
                     showError("You already selected this date");
-                      setSelectedDate("");
+                    setSelectedDate("");
                     return;
                   }
                   if (alldates.length === 0) {
-                     setSelectedDate("");
+                    setSelectedDate("");
                     setAlldates([selectedDate]);
                   } else if (alldates.length === Number(pauseCount)) {
                     showError(`You can select up to ${pauseCount} dates only`);
@@ -225,8 +227,8 @@ export default function Pausesubscription() {
               }}
             />
           </View>
-        </KeyboardAvoidingView>
-      </ScrollView>
+        </ScrollView>
+      </KeyboardAvoidingView>
 
       <Modal
         visible={isCalendarVisible}
