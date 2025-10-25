@@ -8,6 +8,7 @@ import {
   TextInput,
   TouchableOpacity,
   View,
+  Pressable
 } from "react-native";
 
 // ✅ Safe date formatter
@@ -120,44 +121,64 @@ export default function CustomDateandAge({
       {/* Date Picker Modal */}
       {isCalendarVisible && (
         Platform.OS === "ios" ? (
-          <Modal transparent animationType="slide">
-            <View className="flex-1 justify-end bg-black/40">
-              <View className="bg-white p-4 rounded-t-2xl">
-                {/* Header (Cancel / Done buttons) */}
-                <View className="flex flex-row justify-between items-center mb-2">
-                  <TouchableOpacity onPress={() => setIsCalendarVisible(false)}>
-                    <Text className="text-primary text-sm font-medium">Cancel</Text>
-                  </TouchableOpacity>
+          <Modal
+            transparent
+            animationType="slide"
+            visible={isCalendarVisible}
+            onRequestClose={() => setIsCalendarVisible(false)}
+            supportedOrientations={['portrait', 'landscape']} // Add this
+          >
+            <Pressable
+              onPress={() => setIsCalendarVisible(false)}
+              className="flex-1 justify-end bg-black/40"
+            >
+              <Pressable>
+                <View className="bg-white rounded-t-3xl">
+                  {/* Header */}
+                  <View className="flex-row justify-between items-center px-5 py-4 border-b border-gray-200">
+                    <TouchableOpacity onPress={() => setIsCalendarVisible(false)}>
+                      <Text className="text-[#007AFF] text-[17px]">Cancel</Text>
+                    </TouchableOpacity>
 
-                  <TouchableOpacity
-                    onPress={() => {
-                      setIsCalendarVisible(false);
-                      // Optional: trigger confirm logic here
-                    }}
-                  >
-                    <Text className="text-primary text-sm font-medium">Done</Text>
-                  </TouchableOpacity>
+                    <Text className="text-[17px] font-semibold text-gray-800">Select Date</Text>
+
+                    <TouchableOpacity onPress={() => setIsCalendarVisible(false)}>
+                      <Text className="text-[#007AFF] text-[17px] font-semibold">Done</Text>
+                    </TouchableOpacity>
+                  </View>
+
+                  {/* Date Picker */}
+                  <View className="bg-white"> {/* Wrap in View for better rendering */}
+                    <DateTimePicker
+                      value={selectedDate || new Date()}
+                      mode="date"
+                      display="spinner"
+                      maximumDate={new Date()}
+                      onChange={(event, date) => {
+                        if (date) onDateChange(event, date);
+                      }}
+                      style={{
+                        height: 260,
+                        width: '100%',
+                        backgroundColor: 'white'
+                      }}
+                      textColor="#000000"
+                      themeVariant="light"
+                    />
+                  </View>
+
+                  {/* Bottom Safe Area */}
+                  <View className="h-8 bg-white" />
                 </View>
-
-                {/* Date Picker */}
-                <DateTimePicker
-                  value={selectedDate || new Date()}
-                  mode="date"
-                  display="spinner"
-                  maximumDate={new Date()} // Prevent future DOB
-                  onChange={(event, date) => {
-                    if (date) onDateChange(event, date);
-                  }}
-                />
-              </View>
-            </View>
+              </Pressable>
+            </Pressable>
           </Modal>
         ) : (
           <DateTimePicker
             value={selectedDate || new Date()}
             mode="date"
             display="default"
-            maximumDate={new Date()} // Prevent future DOB
+            maximumDate={new Date()}
             onChange={onDateChange}
           />
         )

@@ -55,10 +55,10 @@ export const JoinYogaSession = ({ data, videocall = false }) => {
               />
             )}
 
-            <View>
-              <View className="flex flex-row items-center gap-x-2">
+            <View className="">
+              <View className="flex-1 flex-row items-center gap-x-2">
                 <Text
-                  className="text-[16px] font-nunitoSemiBold"
+                  className=" text-[16px] font-nunitoSemiBold"
                   style={{ fontSize: RFValue(12) }}
                 >
                   {videocall ? data?.doctorName : data?.instructorName}
@@ -75,11 +75,14 @@ export const JoinYogaSession = ({ data, videocall = false }) => {
               </View>
               {data?.doctorId?.specialization?.specializationName && (
                 <Text
-                  className="text-[16px] font-nunitoMedium my-2"
+                  className="text-[16px] flex-1 text-wrap  font-nunitoMedium my-2"
                   style={{ fontSize: RFValue(11) }}
+                  numberOfLines={1}
+
+                  ellipsizeMode="tail"
                 >
                   Speclization :{" "}
-                  {data?.doctorId?.specialization?.specializationName}
+                  {data?.doctorId?.specialization?.specializationName.length > 30 ? data?.doctorId?.specialization?.specializationName.slice(0, 30) + "..." : data?.doctorId?.specialization?.specializationName}
                 </Text>
               )}
 
