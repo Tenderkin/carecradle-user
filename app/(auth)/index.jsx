@@ -188,7 +188,7 @@ export default function Index() {
                   <Text
                     className={`font-nunitoMedium underline ${err ? "text-red-500" : "text-primary "} text-[13px]`}
                   >
-                    Terms & Condition
+                    Terms & Conditions
                   </Text>
                 </TouchableOpacity>
               </View>

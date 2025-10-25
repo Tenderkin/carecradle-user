@@ -15,6 +15,7 @@ import images from "../../constants/images";
 
 export const JoinYogaSession = ({ data, videocall = false }) => {
   const { width } = Dimensions.get("window");
+  console.log("doctor image", data?.doctorImage)
   const [imageError, setImageError] = useState(false);
   return (
     <View
@@ -22,7 +23,7 @@ export const JoinYogaSession = ({ data, videocall = false }) => {
       style={{
         width: width - 30,
         height: data?.doctorId?.specialization?.specializationName
-          ? width * 0.5
+          ? width * 0.54
           : width * 0.45,
       }}
     >
@@ -31,7 +32,7 @@ export const JoinYogaSession = ({ data, videocall = false }) => {
         className="w-full h-full rounded-lg"
         resizeMode="cover"
       />
-      <View className="absolute flex flex-row items-start top-3 left-3 gap-x-3">
+      <View className="absolute flex flex-row items-start  top-3 left-3 gap-x-3">
         <VideoIcon />
         <View>
           <Text className="text-[15px] font-nunitoMedium">
@@ -39,21 +40,25 @@ export const JoinYogaSession = ({ data, videocall = false }) => {
               ? "Your Video Consultation Is Scheduled"
               : "Join Our Yoga Session"}
           </Text>
-          <View className="flex flex-row items-start gap-x-4 mt-6">
-            {imageError ? (
-              <EvilIcons name="user" size={32} color="black" />
-            ) : (
-              <Image
-                source={{
-                  uri: videocall
-                    ? `${process.env.EXPO_PUBLIC_BASEURL}${data?.doctorImage}`
-                    : `${process.env.EXPO_PUBLIC_BASEURL}${data?.instructorImage}`,
-                }}
-                className="w-7 h-7 rounded-lg"
-                resizeMode="cover"
-                onError={() => setImageError(true)}
-              />
-            )}
+          <View className="flex flex-row  items-start gap-x-4 mt-6">
+            <View className="w-10 h-7">
+
+              {imageError ? (
+                <EvilIcons name="user" size={32} color="black" />
+              ) : (
+                <Image
+                  source={{
+                    uri: videocall
+                      ? `${process.env.EXPO_PUBLIC_BASEURL}${data?.doctorImage}`
+                      : `${process.env.EXPO_PUBLIC_BASEURL}${data?.instructorImage}`,
+                  }}
+                  className="w-7 h-7 rounded-lg"
+                  resizeMode="cover"
+                  onError={() => setImageError(true)}
+                />
+              )}
+            </View>
+
 
             <View className="">
               <View className="flex-1 flex-row items-center gap-x-2">
@@ -74,19 +79,31 @@ export const JoinYogaSession = ({ data, videocall = false }) => {
                 )}
               </View>
               {data?.doctorId?.specialization?.specializationName && (
-                <Text
-                  className="text-[16px] flex-1 text-wrap  font-nunitoMedium my-2"
-                  style={{ fontSize: RFValue(11) }}
-                  numberOfLines={1}
+                <>
+                  <Text
+                    className="text-[16px]  text-wrap word-wrap   font-nunitoMedium mt-2"
+                    style={{ fontSize: RFValue(11) }}
+                    numberOfLines={2}
 
-                  ellipsizeMode="tail"
-                >
-                  Speclization :{" "}
-                  {data?.doctorId?.specialization?.specializationName.length > 30 ? data?.doctorId?.specialization?.specializationName.slice(0, 30) + "..." : data?.doctorId?.specialization?.specializationName}
-                </Text>
+                    ellipsizeMode="tail"
+                  >
+                    Speclization :{" "}
+                  </Text>
+                  <Text
+                    className="text-[16px] flex-1 text-wrap word-wrap   font-nunitoMedium my-2"
+                    style={{ fontSize: RFValue(11) }}
+                    numberOfLines={2}
+
+                    ellipsizeMode="tail"
+                  >
+              
+                    {data?.doctorId?.specialization?.specializationName}
+                  </Text>
+                </>
               )}
 
               <View
+
                 className={`${!data?.doctorId?.specialization?.specializationName && "mt-4"} flex flex-row items-center flex-wrap gap-x-4`}
               >
                 <Text
