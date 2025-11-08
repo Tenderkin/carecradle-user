@@ -12,8 +12,11 @@ import {
 import { RFValue } from "react-native-responsive-fontsize";
 import VideoIcon from "../../assets/svgs/videoicon";
 import images from "../../constants/images";
+import { useModal } from "../../context/modalcontext";
 
-export const JoinYogaSession = ({ data, videocall = false }) => {
+export const JoinYogaSession = ({ data, videocall = false, completed }) => {
+  const { ShowGlobalModal } = useModal();
+
   const { width } = Dimensions.get("window");
   console.log("doctor image", data?.doctorImage)
   const [imageError, setImageError] = useState(false);
@@ -23,7 +26,7 @@ export const JoinYogaSession = ({ data, videocall = false }) => {
       style={{
         width: width - 30,
         height: data?.doctorId?.specialization?.specializationName
-          ? width * 0.54
+          ? width * 0.56
           : width * 0.45,
       }}
     >
@@ -96,7 +99,7 @@ export const JoinYogaSession = ({ data, videocall = false }) => {
 
                     ellipsizeMode="tail"
                   >
-              
+
                     {data?.doctorId?.specialization?.specializationName}
                   </Text>
                 </>
@@ -125,32 +128,61 @@ export const JoinYogaSession = ({ data, videocall = false }) => {
       </View>
 
       {/*button*/}
-      <TouchableOpacity
-        onPress={() => {
-          const startDateTime = videocall
-            ? new Date(`${data.date}T${data?.time}`)
-            : new Date(`${data.date}T${data.startTime}`);
 
-          const now = new Date();
-
-          if (now < startDateTime) {
-            Alert.alert("Not yet!", "The session has not started yet.");
-            return;
-          }
-          Linking.openURL(data?.zoomLink);
-        }}
-        className="absolute bottom-4 right-6 bg-primary p-3 px-5 rounded-full flex flex-row items-center gap-x-3"
+      {!completed && <View
+        className={`absolute w-full bottom-3 left-0 flex flex-row px-3 ${videocall ? "justify-between" : "justify-end"
+          }`}
       >
-        <Text
-          className="text-white font-nunitoMedium"
-          style={{ fontSize: RFValue(11) }}
+
+        {videocall && <TouchableOpacity onPress={() => {
+          ShowGlobalModal(
+            true, // show modal
+            "Are You Sure Want To Cancel the Appointment ? ", // title
+            "", // description
+            () => { }, // event when pressing Yes,
+            "Ok",
+            true,
+            () => { },
+          );
+        }} className=" bg-[#FF3B30] p-3 self-center rounded-full">
+          <Text className="text-white  font-nunitoMedium">Cancel Consulation </Text>
+        </TouchableOpacity>}
+        <TouchableOpacity
+          onPress={() => {
+            const startDateTime = videocall
+              ? new Date(`${data.date}T${data?.time}`)
+              : new Date(`${data.date}T${data.startTime}`);
+
+            const now = new Date();
+
+            if (now < startDateTime) {
+              Alert.alert("Not yet!", "The session has not started yet.");
+              return;
+            }
+            Linking.openURL(data?.zoomLink);
+          }}
+          className={` bg-primary p-3 px-5 rounded-full flex flex-row items-center gap-x-3`}
         >
-          Join Now
-        </Text>
-        <View className="border-white border rounded-full p-1">
-          <Feather name="arrow-right" size={17} color="white" />
-        </View>
-      </TouchableOpacity>
+          <Text
+            className="text-white font-nunitoMedium"
+            style={{ fontSize: RFValue(11) }}
+          >
+            Join Now
+          </Text>
+          <View className="border-white border rounded-full p-1">
+            <Feather name="arrow-right" size={17} color="white" />
+          </View>
+        </TouchableOpacity>
+      </View>}
+
+      {completed && videocall && <View
+        className={`absolute w-full bottom-3 left-0 flex flex-row px-3 justify-end`}
+      >
+        <Text className="bg-green-500 text-white p-3 rounded-full font-nunitoMedium">Completed</Text>
+      </View>}
+
+
+
     </View>
   );
 };

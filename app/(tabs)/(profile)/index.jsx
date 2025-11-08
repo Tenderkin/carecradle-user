@@ -70,6 +70,11 @@ export default function Index() {
       route: () => router.navigate("/subscriptiondetails"),
     },
     {
+      name: "Video Consultations",
+      icon: <SubscriptionIcon color={"black"} size={18} />,
+      route: () => router.navigate("/allconsulations"),
+    },
+    {
       name: "Delete Account",
       icon: <MaterialIcons name="delete" size={26} color="black" />,
       route: () => {

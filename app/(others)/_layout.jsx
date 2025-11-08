@@ -28,6 +28,7 @@ export default function _layout() {
       <Stack.Screen name="notifications" />
       <Stack.Screen name="nursevisit" />
       <Stack.Screen name="cancellationpolicy" />
+      <Stack.Screen name="allconsulations" />
       <Stack.Screen
         name="selectaddressinmap"
         options={{

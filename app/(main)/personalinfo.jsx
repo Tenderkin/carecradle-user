@@ -32,7 +32,6 @@ export default function Index() {
   const [apiErr, setApiErr] = useState("");
   const [coardsError, setCoardsError] = useState(false);
 
-  console.log("profileData", profileData, type);
 
   const AddProfile = useCustomMutation(AddProfielApi, ["getProfile"]);
   useMutationEffect({
@@ -116,12 +115,12 @@ export default function Index() {
           }
         }}
       />
-      <SafeAreaView className="flex-1 bg-background" edges={["bottom"]}>
+      <SafeAreaView className="flex-1 bg-background" edges={["right", "left"]}>
         <KeyboardAvoidingView
-          style={{ flex: 1, backgroundColor: "#f8f8ff", paddingBottom: 60 }}
+          style={{ flex: 1, backgroundColor: "#f8f8ff", paddingBottom: 20 }}
           className="bg-background"
           behavior={Platform.OS === "ios" ? "padding" : "height"}
-          keyboardVerticalOffset={40}
+          keyboardVerticalOffset={10}
         >
           <ScrollView
             contentContainerStyle={{
