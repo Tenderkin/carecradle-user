@@ -34,6 +34,8 @@ export default function Index() {
 
 
   const AddProfile = useCustomMutation(AddProfielApi, ["getProfile"]);
+
+  
   useMutationEffect({
     isSuccess: AddProfile.isSuccess,
     isError: AddProfile.isError,
