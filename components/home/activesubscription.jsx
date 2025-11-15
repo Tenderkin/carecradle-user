@@ -114,7 +114,7 @@ export const ActiveSubscriptionCard = ({ data }) => {
               <Text className="text-[#4225AE] font-bold font-nunitoMedium">
                 {data?.daysPaused}
               </Text>
-              {}{" "}
+              { }{" "}
               <TouchableOpacity>
                 <Text
                   className="text-[12px] font-nunitoMedium"
@@ -138,7 +138,7 @@ export const ActiveSubscriptionCard = ({ data }) => {
           </View>
         </View>
 
-        {isFutureDate(data?.startDate) ? (
+        {!isFutureDate(data?.startDate) ? (
           <View className="absolute bottom-4 w-full">
             <View className="flex-1 flex-row w-full items-center justify-center self-center px-3 gap-x-2">
               <TouchableOpacity
@@ -150,7 +150,7 @@ export const ActiveSubscriptionCard = ({ data }) => {
                       true,
                       "Your nurse already assigned",
                       "",
-                      () => {},
+                      () => { },
                       "Ok",
                       false
                     );
@@ -212,11 +212,10 @@ export const ActiveSubscriptionCard = ({ data }) => {
             </View>
             {/* {data?.canUpdateNurseVisit && ( */}
             <TouchableOpacity
-              className={`border border-[#EF8323] rounded-lg p-2 my-2 ${
-                data?.isNurseAssigned || !data?.canUpdateNurseVisit
-                  ? "opacity-45"
-                  : ""
-              }`}
+              className={`border border-[#EF8323] rounded-lg p-2 my-2 ${data?.isNurseAssigned || !data?.canUpdateNurseVisit
+                ? "opacity-45"
+                : ""
+                }`}
               style={{
                 marginHorizontal: 10,
               }}
@@ -227,7 +226,7 @@ export const ActiveSubscriptionCard = ({ data }) => {
                     true,
                     "Nurse Already Allocated",
                     "You cannot change the nurse visit once a nurse has been assigned.",
-                    () => {},
+                    () => { },
                     "Ok",
                     false
                   );
@@ -262,7 +261,7 @@ export const ActiveSubscriptionCard = ({ data }) => {
                       true,
                       "Nurse Not Assigned",
                       "No nurse has been assigned yet for this visit.",
-                      () => {},
+                      () => { },
                       "Ok",
                       false
                     );
@@ -297,7 +296,31 @@ export const ActiveSubscriptionCard = ({ data }) => {
               </TouchableOpacity>
               <TouchableOpacity
                 className="bg-primary p-3 rounded-md  w-1/2"
-                onPress={() =>
+                onPress={() => {
+                  if (data?.videoConsultationAllowed === 0) {
+                    ShowGlobalModal(
+                      true,
+                      "Video Consultation Isn’t Included in Your Plan",
+                      "We want to support you better! Video consultations are available on higher plans. Upgrade your subscription to unlock this feature.",
+                      () => { },
+                      "Ok",
+                      false,
+
+                    );
+                    return;
+                  }
+                  if (data?.videoConsultationAllowed === data?.videoConsultationsUsed) {
+                    ShowGlobalModal(
+                      true,
+                      "You've Used All Your Video Consultations",
+                      "",
+                      () => { },
+                      "Ok",
+                      false,
+
+                    );
+                    return;
+                  }
                   router.navigate({
                     pathname: "/videoconsultation",
                     params: {
@@ -305,8 +328,9 @@ export const ActiveSubscriptionCard = ({ data }) => {
                       babyId: data?.babyId,
                       endDate: data?.endDate,
                       carePackageId: data?.carePackageId,
-                    },
+                    }
                   })
+                }
                 }
               >
                 <Text

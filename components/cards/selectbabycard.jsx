@@ -42,7 +42,7 @@ export default function Selectbabycard({ data, isselectBaby, setSelectbaby }) {
           resizeMode="cover"
         />
       )}
-      <View className={`absolute ${Platform.OS==="ios"?"top-0" :"top-2"} p-3`}>
+      <View className={`absolute ${Platform.OS==="ios"?"top-0" :"top-0"} p-3`}>
         <BabyIcon />
         <Text
           className={`${!isselectBaby ? "text-black" : "text-white"} text-[14px] pt-2 pb-5 font-nunitoMedium`}
@@ -55,9 +55,9 @@ export default function Selectbabycard({ data, isselectBaby, setSelectbaby }) {
           DOB - {formatDate(data?.dob)}
         </Text>
         <Text
-          className={`${!isselectBaby ? "text-black" : "text-white"} text-[13px] font-nunitoMedium`}
+          className={` ${!isselectBaby ? "text-black" : "text-white"} text-[13px] font-nunitoMedium`}
         >
-          AGE - {data?.age} Months Old
+          AGE - {data?.age} Old 
         </Text>
       </View>
     </TouchableOpacity>

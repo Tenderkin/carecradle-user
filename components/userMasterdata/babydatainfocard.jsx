@@ -76,16 +76,16 @@ export default function Babydatainfocard({
             >
               {data?.name}
             </Text>
-            <View className="pt-2">
+            <View className="pt-2 ">
               <Text
                 className={`${selectedBaby !== data?._id ? "text-[#4F4F4F]" : "text-white"} font-nunitoRegular`}
               >
                 Date Of Birth - {formatDate(data?.dob)}
               </Text>
               <Text
-                className={`${selectedBaby !== data?._id ? "text-[#4F4F4F]" : "text-white"} my-1 font-nunitoRegular`}
+                className={`w-[90%] ${selectedBaby !== data?._id ? "text-[#4F4F4F]" : "text-white"} my-1 font-nunitoRegular`}
               >
-                Gestational Age - {data?.age} Months Old
+                Gestational Age - {data?.age} Old 
               </Text>
               <Text
                 className={`${selectedBaby !== data?._id ? "text-[#4F4F4F]" : "text-white"} font-nunitoRegular`}

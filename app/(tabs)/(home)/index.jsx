@@ -109,7 +109,7 @@ function HomeScreen() {
         ShowGlobalModal(
           true, // show modal
           "Your KYC Under Verification ", // title
-          "Our Security Person Will be there to verify your kyc.", // description
+          "Our Security Person Will verify your kyc.", // description
           () => { }, // event when pressing Yes,
           "Ok",
           false

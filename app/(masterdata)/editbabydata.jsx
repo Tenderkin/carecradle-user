@@ -3,13 +3,12 @@ import { router, useLocalSearchParams } from "expo-router";
 import { useFormik } from "formik";
 import { useEffect, useState } from "react";
 import {
-  ActivityIndicator,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
   Text,
   TouchableOpacity,
-  View,
+  View
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import CustomDateandAge from "../../components/babydata/dateandage";
@@ -153,6 +152,7 @@ export default function EditBabyData() {
     handleSubmit,
     setFieldValue,
     errors,
+    touched,
     resetForm,
   } = useFormik({
     initialValues: {
@@ -255,7 +255,7 @@ export default function EditBabyData() {
               value={values.name}
               name="name"
               onChangeText={(txt) => setFieldValue("name", txt)}
-              err={errors.name}
+              err={errors.name && touched?.name ?errors?.name:""}
             />
 
             <CustomDateandAge
@@ -266,7 +266,7 @@ export default function EditBabyData() {
               nameforage="age"
               agevalue={values.age}
               setAgevalue={(age) => setFieldValue("age", age)}
-              ageerr={errors.age}
+              ageerr={errors.age && touched?.age ?errors?.age:""}
             />
 
             <CustomTextInput
@@ -284,21 +284,21 @@ export default function EditBabyData() {
               name="gender"
               value={values.gender}
               setValue={(gender) => setFieldValue("gender", gender)}
-              err={errors.gender}
+              err={errors.gender && touched?.gender ?errors?.gender:""}
               nameforweight="birthWeight"
               weightvalue={values.birthWeight}
               setWeightvalue={(weight) => setFieldValue("birthWeight", weight)}
-              weighterr={errors.birthWeight}
+              weighterr={errors.birthWeight && touched?.birthWeight ? errors?.birthWeight:""}
               nameforheight="height"
               heightvalue={values.height}
               setHeightvalue={(height) => setFieldValue("height", height)}
-              heighterr={errors.height}
+              heighterr={errors.height && touched?.height ?errors?.height:""}
               nameforcircumference="healthCircumference"
               circumferencevalue={values.healthCircumference}
               setCircumferencevalue={(circumference) =>
                 setFieldValue("healthCircumference", circumference)
               }
-              circumferenceerr={errors.healthCircumference}
+              circumferenceerr={errors.healthCircumference && touched?.healthCircumference?errors?.healthCircumference:""}
               setBirthWeightUnit={setBirthWeightUnit}
               setheightUnit={setheightUnit}
               heightUnitValue={heightUnit}
@@ -312,7 +312,7 @@ export default function EditBabyData() {
               nameforvaccine="vaccine"
               vaccinevalue={values.vaccine}
               setVaccinevalue={(vaccine) => setFieldValue("vaccine", vaccine)}
-              vaccineerr={errors.vaccine}
+              vaccineerr={errors.vaccine && touched?.vaccine?errors?.vaccine:""}
             />
             {/*heath status*/}
             <Text className="font-nunitoMedium px-4 mb-3">Health Status *</Text>

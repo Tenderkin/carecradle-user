@@ -4,11 +4,11 @@ import { useEffect, useState } from "react";
 import {
   Modal,
   Platform,
+  Pressable,
   Text,
   TextInput,
   TouchableOpacity,
-  View,
-  Pressable
+  View
 } from "react-native";
 
 // ✅ Safe date formatter
@@ -24,16 +24,33 @@ const formatDate = (date) => {
 // ✅ Age in months calculator
 const calculateAgeInMonths = (dob) => {
   const today = new Date();
-  let months = (today.getFullYear() - dob.getFullYear()) * 12;
-  months += today.getMonth() - dob.getMonth();
 
-  // adjust if day hasn’t reached yet
-  if (today.getDate() < dob.getDate()) {
+  let years = today.getFullYear() - dob.getFullYear();
+  let months = today.getMonth() - dob.getMonth();
+  let days = today.getDate() - dob.getDate();
+
+  // Adjust months and days
+  if (days < 0) {
+    // borrow days from previous month
+    const prevMonth = new Date(today.getFullYear(), today.getMonth(), 0);
+    days += prevMonth.getDate();
     months -= 1;
   }
 
-  return months >= 0 ? months : 0;
+  if (months < 0) {
+    months += 12;
+    years -= 1;
+  }
+
+  // convert years to months
+  months += years * 12;
+
+  return `${months} month${months !== 1 ? "s" : ""} ${days} day${days !== 1 ? "s" : ""}`;
 };
+
+
+
+
 
 export default function CustomDateandAge({
   namefordate,
@@ -91,7 +108,7 @@ export default function CustomDateandAge({
 
       {/* Age */}
       <View className="flex-1">
-        <Text className="font-nunitoMedium text-[14px]">Age (months) *</Text>
+        <Text className="font-nunitoMedium text-[14px]">Age *</Text>
         <View
           className="bg-white p-1 mt-2 px-3 rounded-lg flex flex-row items-center gap-x-2"
           style={{

@@ -86,6 +86,9 @@ export default function Updateslot() {
       <Text className="m-2 px-6 text-sm font-nunitoMedium">
         *Heads up! You’re allowed to update your slots up to 2 times only.
       </Text>
+       <Text className="mx-2 mb-2 px-6 text-sm font-nunitoMedium">
+        *Updates may take up to 48 hours to reflect.
+      </Text>
       <AllTimeSlots
         title="Update Time Slots"
         desc={ContentData?.timeslot}

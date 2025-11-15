@@ -205,7 +205,7 @@ const CustomCalender = ({
             setActiveField("start");
             setCalendarVisible(true);
           }} className="flex-row gap-x-3 items-start shadow-sm mb-4 bg-white p-3 rounded-lg px-3">
-            <Ionicons name="calendar-clear" size={24} color="black" />
+            <Ionicons name="calendar-clear" size={24} color="#5F47FF" />
             <Text className="text-lg font-nunitoBold">
               {startDate ? formatDate(startDate) : "dd/mm/yyyy"}
             </Text>
@@ -224,7 +224,7 @@ const CustomCalender = ({
             setActiveField("end");
             setCalendarVisible(true);
           }} className="flex-row gap-x-3 items-start shadow-sm mb-4 bg-white p-3 rounded-lg px-5">
-            <Ionicons name="calendar-clear" size={24} color="black" />
+            <Ionicons name="calendar-clear" size={24} color="#5F47FF" />
             <Text className="text-lg font-nunitoBold">
               {endDate ? formatDate(endDate) : "dd/mm/yyyy"}
             </Text>
