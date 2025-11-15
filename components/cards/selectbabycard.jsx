@@ -4,6 +4,7 @@ import images from "../../constants/images";
 import { useModal } from "../../context/modalcontext";
 import { useSubContext } from "../../context/subscriptioncontext";
 import { formatDate } from "../../helpers/dateformate";
+import { isSubscriptionEnded } from "../../helpers/isSubscriptionend";
 
 export default function Selectbabycard({ data, isselectBaby, setSelectbaby }) {
   const { storePackageData } = useSubContext();
@@ -15,7 +16,7 @@ export default function Selectbabycard({ data, isselectBaby, setSelectbaby }) {
       className="relative self-center rounded-lg mt-2 bg-[#ECEEFF]"
       onPress={() => {
         console.log("ssss", data);
-        if (data?.subscriptionId) {
+        if (data?.subscriptionId && !isSubscriptionEnded(data?.subscriptionEndDate)) {
           ShowGlobalModal(
             true, // show modal
             "Confirmation", // title

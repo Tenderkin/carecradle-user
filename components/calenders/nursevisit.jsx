@@ -29,6 +29,17 @@ const NurseVisitCalender = ({ setSelectedKYCDate, startDate, endDate }) => {
     const [year, month, day] = dateStr.split("-");
     return `${day}/${month}/${year}`;
   };
+
+  const isTomorrow = (dateStr) => {
+    const selected = new Date(dateStr);
+    const today = new Date();
+
+    const tomorrow = new Date();
+    tomorrow.setDate(today.getDate() + 1);
+
+    return selected.toDateString() === tomorrow.toDateString();
+  };
+
   return (
     <View style={styles.container}>
       <View style={{ marginBottom: 10 }}>
@@ -47,13 +58,25 @@ const NurseVisitCalender = ({ setSelectedKYCDate, startDate, endDate }) => {
       <Calendar
         onDayPress={onDayPress}
         markedDates={markedDates}
+        // minDate={
+        //   startDate
+        //     ? typeof startDate === "string"
+        //       ? startDate
+        //       : new Date(startDate).toISOString().split("T")[0]
+        //     : undefined
+        // }
         minDate={
           startDate
-            ? typeof startDate === "string"
-              ? startDate
-              : new Date(startDate).toISOString().split("T")[0]
+            ? isTomorrow(startDate)
+              ? (() => {
+                const d = new Date(startDate);
+                d.setDate(d.getDate() + 1);
+                return d.toISOString().split("T")[0];
+              })()
+              : startDate
             : undefined
         }
+
         // maxDate={StopDate.toISOString().split("T")[0]}
         disableAllTouchEventsForDisabledDays={true}
         theme={{

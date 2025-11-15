@@ -39,6 +39,8 @@ export default function ChooseSubscription() {
   const [VerifyOrderId, setVerifyOrderid] = useState("");
   const [VerifyKeyId, setVerifykeyid] = useState("");
 
+  console.log("subscriptionPackage--selected",subscriptionPackage)
+
   const { data } = useQuery({
     queryKey: ["allslots", subscriptionPackage?.id],
     queryFn: () => AllSlotsApi(subscriptionPackage?.id),
@@ -208,6 +210,7 @@ export default function ChooseSubscription() {
           setDetails(null);
           setSelectedTimeSlot(null);
         }}
+        minDays={subscriptionPackage?.minDays}
         setPcakgeDuration={(duration) => {
           setPcakgeDuration(duration);
 
@@ -254,7 +257,11 @@ export default function ChooseSubscription() {
             if (!SelectPackageFromDate) {
               showError("Please select startdate");
               return;
-            } else if (!selectedTimeSlot) {
+            } else if(!packageDuration)
+              {
+                   showError("Please select enddate");
+              return;
+              } else if (!selectedTimeSlot) {
               showError("Please select timeslot");
               return;
             }

@@ -44,7 +44,6 @@ export const ActiveSubscriptionCard = ({ data }) => {
     enabled: !!data?.subscriptionId,
     refetchOnMount: true,
   });
-  console.log("pauseddayspauseddayspauseddays", pauseddays);
   const CancelSubMutation = useCustomMutation(
     CancelSubscriptionApi,
     "subscriptionstatus"

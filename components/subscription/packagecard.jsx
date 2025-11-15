@@ -28,6 +28,7 @@ export const PackageCard = ({
           id: data?._id,
           name: data?.name,
           amount: data?.price,
+          minDays:data?.minDays
         });
         setSelectedPackage(data?._id);
       }}

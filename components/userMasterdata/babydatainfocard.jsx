@@ -6,6 +6,7 @@ import BabyIcon from "../../assets/svgs/baby";
 import images from "../../constants/images";
 import { useModal } from "../../context/modalcontext";
 import { formatDate } from "../../helpers/dateformate";
+import { isSubscriptionEnded } from "../../helpers/isSubscriptionend";
 import { useMutationEffect } from "../../hooks/ApiHook";
 import { useCustomMutation } from "../../hooks/customMutation";
 import { DeleteBaby } from "../../services/calls";
@@ -45,8 +46,11 @@ export default function Babydatainfocard({
     <TouchableOpacity
       onPress={() => {
         setSelectedbaby(data?._id);
-        setBabySubscriptionId(data?.subscriptionId);
-        setPackageid(data?.packageId);
+        if (!isSubscriptionEnded(data?.subscriptionEndDate)) {
+          setBabySubscriptionId(data?.subscriptionId);
+          setPackageid(data?.packageId);
+        }
+
         setDropdown(false);
       }}
       className="w-full bg-[#ECEEFF] rounded-lg relative mb-10"
@@ -186,7 +190,7 @@ export default function Babydatainfocard({
         </View>
       )}
 
-      {data?.subscribedPackageName && (
+      {data?.subscribedPackageName && !isSubscriptionEnded(data?.subscriptionEndDate) && (
         <View
           className="bg-white shadow-xl absolute -bottom-2 right-0 p-2 px-3 rounded-full flex flex-row items-center gap-x-3"
           style={{

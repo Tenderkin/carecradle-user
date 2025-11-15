@@ -34,7 +34,7 @@ export default function Pausesubscription() {
   const [reason, setreason] = useState("");
   const today = new Date();
   const tomorrow = new Date(today);
-  tomorrow.setDate(today.getDate() + 1);
+  tomorrow.setDate(today.getDate() + 2);
   const tomorrowStr = tomorrow.toISOString().split("T")[0];
   const StopDate = new Date(endDate);
   StopDate.setDate(StopDate.getDate());

@@ -265,3 +265,8 @@ export const TypeOfConsulationsApi = async (id) => {
   const res = await AxiosServices.request(`/user/care-package/${id}`, "GET");
   return res;
 };
+
+export const CancelConsulationApi=async(data)=>{
+  const res=await AxiosServices.request("/user/cancel-videoconsultation","POST",data)
+  return res;
+}
