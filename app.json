@@ -21,7 +21,10 @@
         "NSDocumentsFolderUsageDescription": "We need access to your documents so you can upload your baby's medical records securely.",
         "NSLocationWhenInUseUsageDescription": "We need your location to let you select your address or find your current location on the map.",
         "NSUserNotificationUsageDescription": "We use notifications to help you connect with nurses, receive OTPs for checkouts, and get reminders for yoga sessions.",
-        "UIBackgroundModes": ["remote-notification"]
+        "UIBackgroundModes": [
+          "remote-notification",
+          "remote-notification"
+        ]
       },
       "googleServicesFile": "./GoogleService-Info.plist",
       "config": {
@@ -40,7 +43,13 @@
         "googleMaps": {
           "apiKey": "AIzaSyDH80SrnSb-5sJcQHbuuAGQWA8PU6PVKsM"
         }
-      }
+      },
+      "permissions": [
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION",
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION"
+      ]
     },
     "web": {
       "bundler": "metro",
@@ -88,6 +97,12 @@
         "projectId": "8661f4df-a0a5-4cdc-bb53-f4f89e59d028"
       }
     },
-    "owner": "ccnew"
+    "owner": "ccnew",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/8661f4df-a0a5-4cdc-bb53-f4f89e59d028"
+    }
   }
 }

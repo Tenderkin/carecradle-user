@@ -1,7 +1,7 @@
 import { Entypo, MaterialIcons } from "@expo/vector-icons";
 import * as DocumentPicker from "expo-document-picker";
 import { useEffect, useState } from "react";
-import { Platform, Text, TouchableOpacity, View } from "react-native";
+import { Text, TouchableOpacity, View } from "react-native";
 import { useErrModal } from "../../context/errormodalcontext";
 export default function UploadDocs({
   hasMedicalHistory,
@@ -58,50 +58,7 @@ export default function UploadDocs({
   return (
     <View className="m-3">
       <Text className="font-nunitoMedium">Significant Medical History *</Text>
-      <View
-        className={`flex-row w-44 ${
-          Platform.OS === "ios" ? "bg-[#DDECFF]" : "bg-gray-300"
-        } my-3 rounded-full p-1`}
-        style={{ width: 140 }}
-      >
-        {/* Yes Button */}
-        <TouchableOpacity
-          onPress={() => {
-            setSelected("yes");
-            setHasMedicalHistory(true);
-          }}
-          className={`flex-1 items-center px-3 py-1 rounded-full ${
-            selected === "yes" ? "bg-blue-500" : "bg-transparent"
-          }`}
-        >
-          <Text
-            className={`font-nunitoMedium ${
-              selected === "yes" ? "text-white" : "text-gray-600"
-            }`}
-          >
-            Yes
-          </Text>
-        </TouchableOpacity>
-
-        {/* No Button */}
-        <TouchableOpacity
-          onPress={() => {
-            setSelected("no");
-            setHasMedicalHistory(false);
-          }}
-          className={`flex-1 items-center px-3 py-1 rounded-full ${
-            selected === "no" ? "bg-blue-500" : "bg-transparent"
-          }`}
-        >
-          <Text
-            className={`font-nunitoMedium ${
-              selected === "no" ? "text-white" : "text-gray-600"
-            }`}
-          >
-            No
-          </Text>
-        </TouchableOpacity>
-      </View>
+   
       {selected === "yes" && (
         <TouchableOpacity
           onPress={pickDocument}

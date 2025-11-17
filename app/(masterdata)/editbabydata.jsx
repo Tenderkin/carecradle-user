@@ -35,7 +35,7 @@ export default function EditBabyData() {
   console.log("babyId 👼", babyId);
   const [healthStatus, setHealthStatus] = useState([]);
   const [feeding, setFeeding] = useState("");
-  const [hasMedicalHistory, setHasMedicalHistory] = useState(false);
+  const [hasMedicalHistory, setHasMedicalHistory] = useState(true);
   const [medicalHistoryFiles, setMedicalHistoryFiles] = useState([]);
   const [allDocs, setAllDocs] = useState([]);
   const [birthWeightUnit, setBirthWeightUnit] = useState("kg");
@@ -141,9 +141,9 @@ export default function EditBabyData() {
   const healthOptions = [
     "Full-term healthy baby",
     "Preterm healthy baby",
-    "Low birth weight baby",
-    "Normal birth weight baby",
-    "Preterm baby",
+    // "Low birth weight baby",
+    // "Normal birth weight baby",
+    // "Preterm baby",
     "Other+",
   ];
   const {
