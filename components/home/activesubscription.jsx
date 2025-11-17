@@ -138,7 +138,7 @@ export const ActiveSubscriptionCard = ({ data }) => {
           </View>
         </View>
 
-        {!isFutureDate(data?.startDate) ? (
+        {isFutureDate(data?.startDate) ? (
           <View className="absolute bottom-4 w-full">
             <View className="flex-1 flex-row w-full items-center justify-center self-center px-3 gap-x-2">
               <TouchableOpacity

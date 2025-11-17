@@ -1,22 +1,19 @@
 import { router, useLocalSearchParams } from "expo-router";
 import { useState } from "react";
-import { Text, TextInput, TouchableOpacity, View } from "react-native";
+import { KeyboardAvoidingView, Platform, ScrollView, Text, TextInput, TouchableOpacity, View } from "react-native";
 import { RadioButton } from "react-native-paper";
 import Custombutton from "../../components/custombutton";
 import CustomHeader from "../../components/customHeader";
+import { useErrModal } from "../../context/errormodalcontext";
 import { useMutationEffect } from "../../hooks/ApiHook";
 import { useCustomMutation } from "../../hooks/customMutation";
 import { AddReviewApi } from "../../services/calls";
-import { KeyboardAvoidingView } from "react-native";
-import { ScrollView } from "react-native";
-import { Platform } from "react-native";
-import { useErrModal } from "../../context/errormodalcontext"
 export default function Nursereview() {
   const { dateId } = useLocalSearchParams();
   const { showError } = useErrModal()
 
   const options = [
-    "User behavior was good.",
+    "Nurse behavior was good.",
     "Language beerier.",
     "Not following instructions.",
     "Bad behavior",
