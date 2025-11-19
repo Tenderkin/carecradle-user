@@ -140,7 +140,7 @@ export default function EditBabyData() {
   });
   const healthOptions = [
     "Full-term healthy baby",
-    "Preterm healthy baby",
+    "Pre-term healthy baby",
     // "Low birth weight baby",
     // "Normal birth weight baby",
     // "Preterm baby",

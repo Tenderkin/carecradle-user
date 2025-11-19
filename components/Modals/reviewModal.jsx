@@ -36,7 +36,7 @@ export default function NurseReviewModal({
   const { showError } = useErrModal();
   const [err, setErr] = useState("")
   const options = [
-    "User behavior was good.",
+    "Nurse behavior was good.",
     "Language beerier.",
     "Not following instructions.",
     "Bad behavior",

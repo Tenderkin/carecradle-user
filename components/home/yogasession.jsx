@@ -208,7 +208,7 @@ export const JoinYogaSession = ({ data, videocall = false, completed }) => {
                   }
                 );
               }}
-              className=" bg-red-600 p-3 self-center rounded-full"
+              className=" bg-red-500 p-3 self-center rounded-full"
             >
               <Text className="text-white  font-nunitoMedium">
                 Cancel Consulation{" "}
