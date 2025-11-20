@@ -33,7 +33,7 @@ export default function EditBabyData() {
   const { babyId } = useLocalSearchParams();
   const { refetch } = useAuth();
   console.log("babyId 👼", babyId);
-  const [healthStatus, setHealthStatus] = useState([]);
+  const [healthStatus, setHealthStatus] = useState("");
   const [feeding, setFeeding] = useState("");
   const [hasMedicalHistory, setHasMedicalHistory] = useState(true);
   const [medicalHistoryFiles, setMedicalHistoryFiles] = useState([]);
@@ -57,27 +57,14 @@ export default function EditBabyData() {
       setFeeding(babyData.data.baby.feeding);
       setheightUnit(babyData?.data?.baby?.heightUnit);
       setBirthWeightUnit(babyData?.data?.baby?.birthWeightUnit);
-      if (babyData?.data?.baby?.healthStatus?.length > 0) {
-        const raw = babyData.data.baby.healthStatus;
-
-        let parsed;
-
-        if (raw.length === 1 && raw[0].includes(",")) {
-          // case: backend sent one string with commas
-          parsed = raw[0].split(",").map((s) => s.trim());
-        } else {
-          // case: backend already sent array of strings
-          parsed = raw.map((s) => s.trim());
-        }
-
-        const unique = [...new Set(parsed)];
-
-        const known = unique.filter((item) => healthOptions.includes(item));
-        const others = unique.filter((item) => !healthOptions.includes(item));
-
-        setHealthStatus(known);
-        // if only one custom tag → store as string
-        setOtherStatusTag(others.length ? others[others.length - 1] : "");
+      // console.log("ststua",babyData)
+      if(healthOptions.includes(babyData?.data?.baby?.healthStatus))
+      {
+      setHealthStatus(babyData?.data?.baby?.healthStatus)
+      }
+      else{
+        setHealthStatus("Other+")
+        setOtherStatusTag(babyData?.data?.baby?.healthStatus)
       }
       if (babyData.data.baby.medicalHistoryFiles?.length > 0) {
         setMedicalHistoryFiles(babyData.data.baby.medicalHistoryFiles);
@@ -200,7 +187,7 @@ export default function EditBabyData() {
       formdata.append("feeding", feeding);
       formdata.append("vaccine", values.vaccine);
       // healthStatus.map((item, _) => formdata.append("healthStatus", item));
-      formdata.append("healthStatus", healthStatus);
+      formdata.append("healthStatus", healthStatus === "Other+" ? otherStatusTag : healthStatus);
       formdata.append("hasMedicalHistory", hasMedicalHistory);
       formdata.append("note", values.notes);
       formdata.append("aadharNumber", values.aadharNumber);
@@ -255,7 +242,7 @@ export default function EditBabyData() {
               value={values.name}
               name="name"
               onChangeText={(txt) => setFieldValue("name", txt)}
-              err={errors.name && touched?.name ?errors?.name:""}
+              err={errors.name && touched?.name ? errors?.name : ""}
             />
 
             <CustomDateandAge
@@ -266,7 +253,7 @@ export default function EditBabyData() {
               nameforage="age"
               agevalue={values.age}
               setAgevalue={(age) => setFieldValue("age", age)}
-              ageerr={errors.age && touched?.age ?errors?.age:""}
+              ageerr={errors.age && touched?.age ? errors?.age : ""}
             />
 
             <CustomTextInput
@@ -284,21 +271,21 @@ export default function EditBabyData() {
               name="gender"
               value={values.gender}
               setValue={(gender) => setFieldValue("gender", gender)}
-              err={errors.gender && touched?.gender ?errors?.gender:""}
+              err={errors.gender && touched?.gender ? errors?.gender : ""}
               nameforweight="birthWeight"
               weightvalue={values.birthWeight}
               setWeightvalue={(weight) => setFieldValue("birthWeight", weight)}
-              weighterr={errors.birthWeight && touched?.birthWeight ? errors?.birthWeight:""}
+              weighterr={errors.birthWeight && touched?.birthWeight ? errors?.birthWeight : ""}
               nameforheight="height"
               heightvalue={values.height}
               setHeightvalue={(height) => setFieldValue("height", height)}
-              heighterr={errors.height && touched?.height ?errors?.height:""}
+              heighterr={errors.height && touched?.height ? errors?.height : ""}
               nameforcircumference="healthCircumference"
               circumferencevalue={values.healthCircumference}
               setCircumferencevalue={(circumference) =>
                 setFieldValue("healthCircumference", circumference)
               }
-              circumferenceerr={errors.healthCircumference && touched?.healthCircumference?errors?.healthCircumference:""}
+              circumferenceerr={errors.healthCircumference && touched?.healthCircumference ? errors?.healthCircumference : ""}
               setBirthWeightUnit={setBirthWeightUnit}
               setheightUnit={setheightUnit}
               heightUnitValue={heightUnit}
@@ -312,7 +299,7 @@ export default function EditBabyData() {
               nameforvaccine="vaccine"
               vaccinevalue={values.vaccine}
               setVaccinevalue={(vaccine) => setFieldValue("vaccine", vaccine)}
-              vaccineerr={errors.vaccine && touched?.vaccine?errors?.vaccine:""}
+              vaccineerr={errors.vaccine && touched?.vaccine ? errors?.vaccine : ""}
             />
             {/*heath status*/}
             <Text className="font-nunitoMedium px-4 mb-3">Health Status *</Text>
@@ -322,22 +309,23 @@ export default function EditBabyData() {
                   key={index}
                   onPress={() => {
                     setApierr("");
-                    setHealthStatus(
-                      (prev) =>
-                        prev.includes(option)
-                          ? prev.filter((item) => item !== option) // deselect
-                          : [...prev, option] // select
-                    );
+                    setHealthStatus(option)
+                    // setHealthStatus(
+                    //   (prev) =>
+                    //     prev.includes(option)
+                    //       ? prev.filter((item) => item !== option) // deselect
+                    //       : [...prev, option] // select
+                    // );
                   }}
                   className={`p-3 rounded-full mb-2 ${healthStatus.includes(option)
-                      ? "bg-primary"
-                      : "bg-[#ECEEFF]"
+                    ? "bg-primary"
+                    : "bg-[#ECEEFF]"
                     }`}
                 >
                   <Text
                     className={`text-center  ${healthStatus.includes(option)
-                        ? "text-white"
-                        : "text-[#252525]"
+                      ? "text-white"
+                      : "text-[#252525]"
                       } font-nunitoMedium`}
                   >
                     {option}
@@ -345,21 +333,22 @@ export default function EditBabyData() {
                 </TouchableOpacity>
               ))}
             </View>
-            {healthStatus.includes("Other+") && (
+            {healthStatus === "Other+" && (
               <CustomTextInput
                 placeholder="Enter other health status"
                 multiline={true}
                 value={otherStatusTag}
                 onChangeText={(text) => {
                   setOtherStatusTag(text);
+                  // setHealthStatus(text)
 
-                  setHealthStatus((prev) => {
-                    // add text only if not empty and not already included
-                    if (text && !prev.includes(text)) {
-                      return [...prev, text];
-                    }
-                    return prev;
-                  });
+                  // setHealthStatus((prev) => {
+                  //   // add text only if not empty and not already included
+                  //   if (text && !prev.includes(text)) {
+                  //     return [...prev, text];
+                  //   }
+                  //   return prev;
+                  // });
                 }}
               />
             )}
@@ -392,7 +381,7 @@ export default function EditBabyData() {
                   if (!babyId) {
                     setMedicalHistoryFiles([]);
                     setFeeding("");
-                    setHealthStatus([]);
+                    setHealthStatus("");
                     setOtherStatusTag("");
                     setApierr("");
                     setAllDocs([])

@@ -113,7 +113,7 @@ export default function Pausesubscription() {
         keyboardVerticalOffset={80}
       >
         <ScrollView
-          contentContainerStyle={{ paddingBottom:10 }}
+          contentContainerStyle={{ paddingBottom: 10 }}
           keyboardShouldPersistTaps="handled"
         >
           <View className="m-3 p-2">
@@ -170,7 +170,10 @@ export default function Pausesubscription() {
                       key={index}
                       className="bg-[#ECEEFF] p-3 px-10 flex flex-row justify-between items-center mb-1"
                     >
-                      <Text>{item}</Text>
+                      <Text>
+                        {item.split("-").reverse().join("-")}
+                      </Text>
+
                       <TouchableOpacity
                         onPress={() => {
                           const res = alldates.filter(

@@ -24,13 +24,20 @@ import { CancelConsulationApi } from "../../services/calls";
 
 export const JoinYogaSession = ({ data, videocall = false, completed }) => {
   const { ShowGlobalModal } = useModal();
-  const {showError}=useErrModal()
+  const { showError } = useErrModal()
 
   const { width } = Dimensions.get("window");
   const [imageError, setImageError] = useState(false);
   const [showCancelModal, setShowCancelModal] = useState(false);
   const [cancelReason, setCancelReason] = useState("");
 
+
+  const startDateTime = videocall
+    ? new Date(`${data?.date}T${data?.time}`)
+    : new Date(`${data?.date}T${data.startTime}`);
+
+  const now = new Date();
+  const isVideoStarted = now > startDateTime
 
 
   const CancelMutation = useCustomMutation(CancelConsulationApi, ["videosessions"]);
@@ -59,6 +66,11 @@ export const JoinYogaSession = ({ data, videocall = false, completed }) => {
     Keyboard.dismiss()
     if (!cancelReason.trim()) {
       Alert.alert("Required", "Please provide a reason for cancellation");
+      return;
+    }
+
+    if (cancelReason.length < 3) {
+      Alert.alert("Too short", "Reason must be at least 3 characters long");
       return;
     }
 
@@ -208,7 +220,9 @@ export const JoinYogaSession = ({ data, videocall = false, completed }) => {
                   }
                 );
               }}
-              className=" bg-red-500 p-3 self-center rounded-full"
+              className={`bg-primary p-3 self-center rounded-full ${isVideoStarted && "opacity-45"}`}
+              disabled={isVideoStarted}
+
             >
               <Text className="text-white  font-nunitoMedium">
                 Cancel Consulation{" "}
@@ -280,6 +294,7 @@ export const JoinYogaSession = ({ data, videocall = false, completed }) => {
               placeholder="Please provide a reason for cancelling the consultation..."
               value={cancelReason}
               onChangeText={setCancelReason}
+
             />
 
             <View className="flex-row justify-end gap-x-3">

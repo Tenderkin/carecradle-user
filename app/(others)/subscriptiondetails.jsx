@@ -48,6 +48,7 @@ export default function Subscriptiondeatils() {
     queryFn: SubscriptionDetailsApi,
   });
 
+  console.log("subs",subscriptionDetails)
   const handleExplorePlans = () => {
     router.replace("/(subscription)");
   };

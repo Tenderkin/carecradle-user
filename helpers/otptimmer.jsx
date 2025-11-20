@@ -92,7 +92,7 @@ const styles = StyleSheet.create({
   otptxt: {
     fontSize: 16,
     fontWeight: "500",
-    color: "#333",
+    color: "#5F47FF",
     fontFamily: "nunitoBold",
   },
 });

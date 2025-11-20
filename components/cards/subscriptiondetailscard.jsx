@@ -138,7 +138,7 @@ export default function Subscriptiondetailscard({ previous = false, data }) {
                     true,
                     "Nurse Not Assigned", // title
                     "No nurse has been assigned yet for this visit.", // description
-                    () => {},
+                    () => { },
                     "Ok",
                     false
                   );
@@ -172,7 +172,31 @@ export default function Subscriptiondetailscard({ previous = false, data }) {
             <Custombutton
               label={"Video Consultation"}
               // onPress={handleSubmit}
-              onPress={() =>
+              onPress={() => {
+                if (data?.videoConsultationAllowed === 0) {
+                  ShowGlobalModal(
+                    true,
+                    "Video Consultation Isn’t Included in Your Plan",
+                    "We want to support you better! Video consultations are available on higher plans. Upgrade your subscription to unlock this feature.",
+                    () => { },
+                    "Ok",
+                    false,
+
+                  );
+                  return;
+                }
+                if (data?.videoConsultationAllowed === data?.videoConsultationsUsed) {
+                  ShowGlobalModal(
+                    true,
+                    "You've Used All Your Video Consultations",
+                    "",
+                    () => { },
+                    "Ok",
+                    false,
+
+                  );
+                  return;
+                }
                 router.navigate({
                   pathname: "/videoconsultation",
                   params: {
@@ -182,7 +206,7 @@ export default function Subscriptiondetailscard({ previous = false, data }) {
                     carePackageId: data?.carePackageId,
                   },
                 })
-              }
+              }}
               buttonstyles={"w-1/2"}
               textstyle={"text-white"}
             />
