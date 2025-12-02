@@ -182,7 +182,7 @@ export const CancelSubscriptionApi = async (payload) => {
 export const VideoCallSlotsApi = async () => {
   const res = await AxiosServices.request(
     `/user/video-consultation-slots`,
-    "GET"
+    "POST"
   );
   return res;
 };

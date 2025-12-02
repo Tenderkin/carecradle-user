@@ -1,7 +1,7 @@
 import { FontAwesome, FontAwesome5, Ionicons } from "@expo/vector-icons";
 import { useQuery } from "@tanstack/react-query";
 import { router, useLocalSearchParams } from "expo-router";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Modal, ScrollView, Text, TouchableOpacity, View } from "react-native";
 import { Calendar } from "react-native-calendars";
 import { Dropdown } from "react-native-element-dropdown";
@@ -16,6 +16,7 @@ import {
   TypeOfConsulationsApi,
   VideoCallSlotsApi,
 } from "../../services/calls";
+import { AxiosServices } from "../../services/mainApicall";
 
 const formatTime = (time) => {
   if (!time) return "";
@@ -38,19 +39,44 @@ export default function Videoconsultation() {
   const [consulationId, setConsulationId] = useState("");
   const today = new Date().toISOString().split("T")[0];
   const StopDate = new Date(endDate);
+  const [allslots,setAllSlots] = useState([])
 
-  const { data: allslots } = useQuery({
-    queryKey: ["videoslots"],
-    queryFn: VideoCallSlotsApi,
-  });
+  // const { data: allslots } = useQuery({
+  //   queryKey: ["videoslots"],
+  //   queryFn: VideoCallSlotsApi,
+  // });
   const { data: TypeOfConsultations } = useQuery({
     queryKey: ["TypeOfConsultations"],
     queryFn: () => TypeOfConsulationsApi(carePackageId),
     enabled: !!carePackageId,
   });
-  console.log(" all slots ", TypeOfConsultations?.data?.specializations);
+
+  const GetSlots = useCustomMutation(VideoCallSlotsApi)
+
+
+  useMutationEffect({
+    isSuccess: GetSlots.isSuccess,
+    isError: GetSlots.isError,
+    onSuccess: async () => {
+      const successData = GetSlots;
+      console.log("success ", successData?.data?.data?.otp);
+      const statusCode = GetSlots.status;
+      if (successData?.status === "success" || statusCode === 200) {
+        console.log("slots--", GetSlots)
+      }
+    },
+    onError: () => {
+      const errorMsg =
+        GetSlots.error?.response?.data?.message ||
+        "Internal server error";
+      // setApiErr(errorMsg);
+      showError(errorMsg);
+    },
+  });
 
   const EnrollMutation = useCustomMutation(EnrollVideoApi, "videosessions");
+
+
   useMutationEffect({
     isSuccess: EnrollMutation.isSuccess,
     isError: EnrollMutation.isError,
@@ -79,23 +105,31 @@ export default function Videoconsultation() {
     },
   });
 
-  useEffect(() => {
-    if (selectedDate && allslots?.data?.length > 0) {
-      const slots = allslots?.data?.find((item) => {
-        const itemDate = new Date(item.date).toISOString().split("T")[0]; // "2025-08-29"
-        return itemDate === selectedDate;
-      });
 
-      console.log("picked slots", slots);
-      setSlotsForDate(slots ? slots.timeSlots : []);
-    } else {
-      setSlotsForDate([]);
-    }
-  }, [selectedDate, allslots]);
-
-  const onDateSelect = (day) => {
+  const onDateSelect = async (day) => {
     setSelectedDate(day.dateString);
     setIsCalendarVisible(false);
+    console.log(day.dateString, consulationId)
+
+    const formData = new FormData()
+    formData.append("date", day.dateString)
+    formData.append("specializationId", consulationId)
+    // GetSlots.mutate(formData)
+    try {
+      const res = await AxiosServices.request(
+        `/user/video-consultation-slots`,
+        "POST",
+        formData
+      );
+      console.log("res",res)
+      setAllSlots(res?.data[0]?.timeSlots||[])
+    } catch (error) {
+      const err = error?.response?.data?.message
+      showError(err || "Internal Server Error")
+
+    }
+
+   
   };
 
   const openCalendar = () => {
@@ -114,6 +148,8 @@ export default function Videoconsultation() {
       year: "numeric",
     });
   };
+
+  console.log("allslots",allslots)
   return (
     <ScrollView className="flex-1 bg-background p-3">
       <CustomHeader title={"Scheduled Video Consultation"} />
@@ -167,27 +203,40 @@ export default function Videoconsultation() {
         </Text>
         <Text className="font-nunitoMedium text-[18px] mt-7">Select Time</Text>
         <View className="flex-1 flex-row flex-wrap justify-start items-center gap-x-2 p-3 ">
-          {slotsForDate.length > 0 ? (
-            slotsForDate.map((item, index) => {
-              return (
-                <TouchableOpacity
-                  key={index}
-                  className={`${selectedTime === item?.startTime ? "bg-[#DDE0FF] border-[1px] border-primary" : "bg-white"} rounded-lg px-6 mb-2 py-3`}
-                  onPress={() => setSelectedTime(item?.startTime)}
-                >
-                  <Text
-                    className={`${selectedTime === item?.startTime ? "text-primary" : "text-black"}`}
+          {allslots.length > 0 ? (
+            allslots
+              .map((item, index) => {
+                return (
+                  <TouchableOpacity
+                    key={index}
+                    className={`${selectedTime === item?.
+                      startTime
+
+                      ? "bg-[#DDE0FF] border-[1px] border-primary" : "bg-white"} rounded-lg px-6 mb-2 py-3`}
+                    onPress={() => setSelectedTime(item?.
+                      startTime
+
+                    )}
                   >
-                    {formatTime(item?.startTime)}
-                  </Text>
-                </TouchableOpacity>
-              );
-            })
+                    <Text
+                      className={`${selectedTime === item?.
+                        startTime
+
+                        ? "text-primary" : "text-black"}`}
+                    >
+                      {formatTime(item?.
+                        startTime
+
+                      )}
+                    </Text>
+                  </TouchableOpacity>
+                );
+              })
           ) : (
             <View className="bg-white rounded-lg p-3  w-full px-5">
               <Text className="text-center text-[15px] font-nunitoMedium">
                 {!selectedDate
-                  ? "Select date to get slots"
+                  ? "Select type of consultation and date to get slots"
                   : "No Slots available on this date"}
               </Text>
             </View>
@@ -242,12 +291,12 @@ export default function Videoconsultation() {
               markedDates={
                 selectedDate
                   ? {
-                      [selectedDate]: {
-                        selected: true,
-                        selectedColor: "#5F47FF",
-                        selectedTextColor: "#ffffff",
-                      },
-                    }
+                    [selectedDate]: {
+                      selected: true,
+                      selectedColor: "#5F47FF",
+                      selectedTextColor: "#ffffff",
+                    },
+                  }
                   : {}
               }
               minDate={today}
