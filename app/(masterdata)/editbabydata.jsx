@@ -43,6 +43,7 @@ export default function EditBabyData() {
   const [apiErr, setApierr] = useState("");
   const [otherStatusTag, setOtherStatusTag] = useState("");
   const { ShowGlobalModal } = useModal();
+  const [feedError,setFeedError]=useState("")
 
   // get baby api
   const { data: babyData } = useQuery({
@@ -175,6 +176,11 @@ export default function EditBabyData() {
         setApierr("Health Status is required");
         return;
       }
+      if(!feeding)
+      {
+        setFeedError("Feeding is required")
+        return;
+      }
       setApierr("");
       const formdata = new FormData();
       formdata.append("name", values.name);
@@ -295,7 +301,7 @@ export default function EditBabyData() {
               name="feeding"
               value={feeding}
               setValue={(feeding) => setFeeding(feeding)}
-              err={!feeding && "Feeding is required"}
+              err={!feeding && feedError}
               nameforvaccine="vaccine"
               vaccinevalue={values.vaccine}
               setVaccinevalue={(vaccine) => setFieldValue("vaccine", vaccine)}

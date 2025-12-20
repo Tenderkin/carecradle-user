@@ -360,7 +360,7 @@ function HomeScreen() {
           ))}
 
         {todaybookings?.data?.data?.length > 0 && (
-          <YourTodayBokkings data={todaybookings?.data?.data} />
+          <YourTodayBokkings data={todaybookings?.data?.data} onPress={RefetchHome}/>
         )}
       </View>
     </ScrollView>

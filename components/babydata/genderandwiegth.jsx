@@ -318,14 +318,14 @@ export default function GenderAndWeight({
               </TouchableOpacity>
             ))}
 
-            <TouchableOpacity
+            {/* <TouchableOpacity
               onPress={closeModal}
               className="mt-4 p-3 bg-gray-200 rounded-lg"
             >
               <Text className="text-center font-nunitoMedium text-gray-700">
                 Cancel
               </Text>
-            </TouchableOpacity>
+            </TouchableOpacity> */}
           </TouchableOpacity>
         </TouchableOpacity>
       </Modal>

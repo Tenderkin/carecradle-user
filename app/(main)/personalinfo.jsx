@@ -67,7 +67,7 @@ export default function Index() {
       setApiErr(errorMsg);
     },
   });
-  const { values, handleSubmit, setFieldValue, errors, resetForm } = useFormik({
+  const { values, handleSubmit, setFieldValue, errors, resetForm,touched } = useFormik({
     initialValues: {
       fullName: profileData?.profile?.fullName || "",
       emergencyContactNumber:
@@ -139,7 +139,7 @@ export default function Index() {
               important={true}
               value={values.fullName}
               onChangeText={(text) => setFieldValue("fullName", text)}
-              error={errors.fullName}
+              error={errors.fullName && touched?.fullName ? errors?.fullName:"" }
             />
             <InputControl
               lableName="Phone Number"
@@ -156,7 +156,7 @@ export default function Index() {
               *Your Registered Phone Number Can’t be Changed.
             </Text>
             <InputControl
-              lableName="Emergency Contact Number "
+              lableName="Emergency Phone Number "
               placeholder="Enter Phone Number"
               icon={<MaterialIcons name="phone" size={20} color="black" />}
               value={values.emergencyContactNumber}
@@ -167,7 +167,7 @@ export default function Index() {
               }}
               keyboardType="phone-pad"
               maxLength={10}
-              error={errors.emergencyContactNumber}
+              error={errors.emergencyContactNumber && touched?.emergencyContactNumber ? errors?.emergencyContactNumber:""}
               add={true}
             />
             <InputControl
@@ -189,11 +189,11 @@ export default function Index() {
               }}
               // keyboardType="number-pad"
               maxLength={12}
-              error={errors.aadhaarCard}
+              error={errors.aadhaarCard && touched?.aadhaarCard ? errors?.aadhaarCard :""}
             />
             <InputControl
               lableName="Address"
-              placeholder="Enter Address"
+              placeholder="Tap the map icon to select address"
               icon={
                 <TouchableOpacity>
                   <Entypo name="location-pin" size={24} color="black" />
@@ -204,7 +204,7 @@ export default function Index() {
               value={values.address}
               disabled={profileData?.profile?.kycStatus === "accepted"}
               onChangeText={(text) => setFieldValue("address", text)}
-              error={errors.address}
+              error={errors.address &&touched?.address ? errors?.address :""}
               multiline
               numberofline={Platform.OS === "ios" && 4}
               RightIcon={
@@ -233,7 +233,7 @@ export default function Index() {
                 const sanitizedEmail = text.replace(/\s/g, "").toLowerCase();
                 setFieldValue("emailID", sanitizedEmail);
               }}
-              error={errors.emailID}
+              error={errors.emailID && touched?.emailID ? errors?.emailID:""}
             />
             {apiErr && (
               <Text className="text-red-500 text-center mt-2">{apiErr}</Text>

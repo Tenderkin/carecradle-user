@@ -23,7 +23,7 @@ export default function InputControl({
   const [inputHeight, setInputHeight] = useState(50);
   return (
     <View style={{ marginVertical: 8 }} className="px-4">
-      <Text className="font-nunitoMedium text-[14px] mb-2">
+      <Text className="font-nunitoBold text-[14px] mb-2 ">
         {lableName} {important && "*"}
       </Text>
       <TextInput

@@ -77,7 +77,7 @@ export default function Timer({
         </Pressable>
       ) : (
         <Text style={styles.otptxt}>
-          0:{seconds < 10 ? `0${seconds}` : seconds} sec
+          {seconds < 10 ? `0${seconds}` : seconds} sec
         </Text>
       )}
     </View>
