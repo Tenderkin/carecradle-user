@@ -59,6 +59,7 @@ function HomeScreen() {
     showLoading,
     RefetchHome,
     banners,
+    loading
   } = useDashboardData();
   useEffect(() => {
     const daysCount = remainderdays?.data?.daysCount;
@@ -360,7 +361,7 @@ function HomeScreen() {
           ))}
 
         {todaybookings?.data?.data?.length > 0 && (
-          <YourTodayBokkings data={todaybookings?.data?.data} onPress={RefetchHome}/>
+          <YourTodayBokkings data={todaybookings?.data?.data} onPress={RefetchHome} loading={loading}/>
         )}
       </View>
     </ScrollView>

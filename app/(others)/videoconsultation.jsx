@@ -149,6 +149,25 @@ export default function Videoconsultation() {
     });
   };
 
+  const handleApi=async(id)=>{
+     const formData = new FormData()
+    formData.append("date", selectedDate)
+    formData.append("specializationId", id)
+    // GetSlots.mutate(formData)
+    try {
+      const res = await AxiosServices.request(
+        `/user/video-consultation-slots`,
+        "POST",
+        formData
+      );
+      console.log("res",res)
+      setAllSlots(res?.data[0]?.timeSlots||[])
+    } catch (error) {
+      const err = error?.response?.data?.message
+      showError(err || "Internal Server Error")
+
+    }
+  }
   console.log("allslots",allslots)
   return (
     <ScrollView className="flex-1 bg-background p-3">
@@ -176,6 +195,10 @@ export default function Videoconsultation() {
               console.log("090", item);
               setValue(item.value);
               setConsulationId(item.value);
+              if(selectedDate)
+              {
+                 handleApi(item.value)
+              }
             }}
             style={{
               borderWidth: 1,

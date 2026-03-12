@@ -128,5 +128,6 @@ export function useDashboardData() {
     showLoading,
     RefetchHome,
     banners,
+    loading:load3
   };
 }

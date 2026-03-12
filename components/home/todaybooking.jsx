@@ -1,6 +1,7 @@
 import { AntDesign, EvilIcons, FontAwesome } from "@expo/vector-icons";
 import { useState } from "react";
 import {
+  ActivityIndicator,
   Dimensions,
   Image,
   Linking,
@@ -14,7 +15,7 @@ import BabyIcon from "../../assets/svgs/baby";
 import MingNurseIcon from "../../assets/svgs/mingcute_nurse";
 import NurseReviewModal from "../Modals/reviewModal";
 
-export const TodayBookingCard = ({ data }) => {
+export const TodayBookingCard = ({ data, onPress, loading }) => {
   const { width } = Dimensions.get("window");
   console.log("TOODAY BOKKING ", data);
   const [showModal, setShowModal] = useState(false);
@@ -92,15 +93,23 @@ export const TodayBookingCard = ({ data }) => {
         {!data?.isCheckoutCompleted && data?.isCheckInCompleted && (
           <TouchableOpacity
             className=" p-2 px-3 rounded-full"
-            onPress={() => {
+            onPress={async () => {
+              await onPress()
               setShowModal(true);
               setImage(data?.nurseImage);
             }}
-            // disabled={data?.checkOutOtp === undefined}
+          // disabled={data?.checkOutOtp === undefined}
           >
-            <Text className=" font-nunitoRegular  text-center underline text-[#0000ff]">
-              Checkout
-            </Text>
+            {
+              loading ?
+                <ActivityIndicator size={"small"} color={"#5F47FF"} />
+                :
+                <Text className=" font-nunitoRegular  text-center underline text-[#0000ff]">
+                  Checkout
+                </Text>
+
+            }
+
           </TouchableOpacity>
         )}
         <View className="flex flex-row items-center gap-x-1 absolute bottom-0 right-3">

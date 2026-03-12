@@ -106,7 +106,7 @@ export default function Index() {
       />
       <Custombutton
         label="Select to continue"
-        buttonstyles={`mx-10 mt-7 mb-4 ${selectedPackage ? "bg-primary" : "bg-gray-400"}`}
+        buttonstyles={`mx-10 mt-7 mb-10 ${selectedPackage ? "bg-primary" : "bg-gray-400"}`}
         disable={!selectedPackage}
         buttonColor={true}
         onPress={() => {
