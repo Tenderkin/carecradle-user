@@ -103,7 +103,7 @@ export default function ChooseSubscription() {
       startDate: packageStartdate,
       babyId: subscriptionPackage?.babyId,
       isTrial: false,
-      duration: selectedDuration.durationHours,
+      duration: selectedDuration.duration,
     };
     console.log("booking data", data);
     CreatOrderMutation.mutate(data);
@@ -171,10 +171,10 @@ export default function ChooseSubscription() {
               setSelectedTimeSlot(null);
             }}
             style={{ width: width / 2.5, height: width * 0.35 }}
-            className={`rounded-lg bg-white items-center justify-center ${selectedDuration?.durationHours === d.durationHours ? "border border-primary" : "border border-gray-200"}`}
+            className={`rounded-lg bg-white items-center justify-center ${selectedDuration?.duration === d.duration ? "border border-primary" : "border border-gray-200"}`}
           >
             <Text className="text-lg font-nunitoSemiBold text-primary">
-              {d.durationHours} hrs / day
+              {d.duration} hrs / day
             </Text>
             <Text className="font-nunitoMedium text-gray-600 mt-1">
               ₹{d.perDayPrice} / day

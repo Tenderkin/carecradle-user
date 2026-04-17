@@ -67,7 +67,7 @@ export const PackageCard = ({
           }}
         >
           {data?.durations?.length
-            ? data.durations.map((d) => d.durationHours + "hrs").join(" / ")
+            ? data.durations.map((d) => d.duration + "hrs").join(" / ")
             : data?.duration + " Hours Daily"}
         </Text>
       </View>
