@@ -25,7 +25,7 @@ export const PackageCard = ({
         storePackageData({
           id: data?._id,
           name: data?.name,
-          amount: data?.price,
+          amount: data?.durations?.[0]?.perDayPrice ?? data?.price,
         });
         setSelectedPackage(data?._id);
       }}
@@ -49,7 +49,9 @@ export const PackageCard = ({
         {data?.name}
       </Text>
       <View className="text-center my-2 flex flex-row justify-center items-center gap-x-2">
-        <Text className="font-nunitoSemiBold">₹{data?.price}</Text>
+        <Text className="font-nunitoSemiBold">
+          ₹{data?.durations?.[0]?.perDayPrice ?? data?.price} / day
+        </Text>
         <Text className="line-through font-nunitoRegular">
           ₹{data?.originalPrice}
         </Text>
@@ -64,7 +66,9 @@ export const PackageCard = ({
             fontFamily: "InterBold",
           }}
         >
-          {data?.duration} Hours Daily
+          {data?.durations?.length
+            ? data.durations.map((d) => d.durationHours + "hrs").join(" / ")
+            : data?.duration + " Hours Daily"}
         </Text>
       </View>
       <Text className="text-center px-10 text-[#252525] font-nunitoMedium">
@@ -79,7 +83,10 @@ export const PackageCard = ({
         Available Time slots
       </Text>
       <View className="flex flex-row flex-wrap  justify-center items-start gap-x-5 mt-3">
-        {data?.timeSlots.map((slot, index) => (
+        {(data?.durations?.length
+          ? [...new Set(data.durations.flatMap((d) => d.timeSlots || []))]
+          : data?.timeSlots || []
+        ).map((slot, index) => (
           <Text
             key={index}
             className="text-[#252525] mb-6 font-nunitoRegular border p-2 rounded-xl border-gray-600"

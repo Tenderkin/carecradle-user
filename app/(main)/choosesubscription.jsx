@@ -1,13 +1,12 @@
 import { useQuery } from "@tanstack/react-query";
 import { router, useFocusEffect } from "expo-router";
 import { useCallback, useState } from "react";
-import { ScrollView, View } from "react-native";
+import { Dimensions, ScrollView, Text, TouchableOpacity, View } from "react-native";
 import RazorpayCheckout from "react-native-razorpay";
 import CustomCalender from "../../components/calenders/customCalender";
 import Custombutton from "../../components/custombutton";
 import CustomHeader from "../../components/customHeader";
 import { AllTimeSlots } from "../../components/subscription/AllTimeSlots";
-import { SelectSubPackageCard } from "../../components/subscription/selectsubpackagecard";
 import { useAuth } from "../../context/authContext";
 import { useErrModal } from "../../context/errormodalcontext";
 import { useSubContext } from "../../context/subscriptioncontext";
@@ -24,14 +23,16 @@ export default function ChooseSubscription() {
   const { profileData } = useAuth();
   const { subscriptionPackage, RemovePackageData } = useSubContext();
   const [packageStartdate, setPacakgeStartdate] = useState("");
-  const [selectedPackage, setSelectedPackage] = useState(0);
+  const [selectedDuration, setSelectedDuration] = useState(null);
   const [selectedTimeSlot, setSelectedTimeSlot] = useState(null);
   const [apierr, setApiErr] = useState("");
+  const { width } = Dimensions.get("window");
   const { data } = useQuery({
     queryKey: ["allslots", subscriptionPackage?.id],
     queryFn: () => AllSlotsApi(subscriptionPackage?.id),
     enabled: !!subscriptionPackage?.id,
   });
+  const durations = data?.data?.durations || [];
   const CreatOrderMutation = useCustomMutation(CrateOrderApi);
   useMutationEffect({
     isSuccess: CreatOrderMutation.isSuccess,
@@ -84,6 +85,10 @@ export default function ChooseSubscription() {
     },
   });
   const HandleSubscription = () => {
+    if (!selectedDuration) {
+      setApiErr("Please select a duration");
+      return;
+    }
     if (!packageStartdate) {
       setApiErr("Please select date");
       return;
@@ -98,9 +103,9 @@ export default function ChooseSubscription() {
       startDate: packageStartdate,
       babyId: subscriptionPackage?.babyId,
       isTrial: false,
-      duration: selectedPackage,
+      duration: selectedDuration.durationHours,
     };
-    console.log("980998096879068095860", data);
+    console.log("booking data", data);
     CreatOrderMutation.mutate(data);
   };
 
@@ -157,29 +162,35 @@ export default function ChooseSubscription() {
       contentContainerStyle={{ paddingBottom: 100 }}
     >
       <CustomHeader />
-      <View className="flex flex-row items-center justify-center gap-x-3 mt-9 ">
-        <SelectSubPackageCard
-          setSelectedPackage={setSelectedPackage}
-          selectedPackage={selectedPackage}
-          name={subscriptionPackage?.name}
-          amount={subscriptionPackage?.amount / 2}
-          days={15}
-        />
-        <SelectSubPackageCard
-          setSelectedPackage={setSelectedPackage}
-          selectedPackage={selectedPackage}
-          name={subscriptionPackage?.name}
-          amount={subscriptionPackage?.amount}
-          days={30}
-        />
+      <View className="flex flex-row flex-wrap items-center justify-center gap-x-3 gap-y-3 mt-9 px-4">
+        {durations.map((d, index) => (
+          <TouchableOpacity
+            key={index}
+            onPress={() => {
+              setSelectedDuration(d);
+              setSelectedTimeSlot(null);
+            }}
+            style={{ width: width / 2.5, height: width * 0.35 }}
+            className={`rounded-lg bg-white items-center justify-center ${selectedDuration?.durationHours === d.durationHours ? "border border-primary" : "border border-gray-200"}`}
+          >
+            <Text className="text-lg font-nunitoSemiBold text-primary">
+              {d.durationHours} hrs / day
+            </Text>
+            <Text className="font-nunitoMedium text-gray-600 mt-1">
+              ₹{d.perDayPrice} / day
+            </Text>
+            {d.shift ? (
+              <Text className="text-xs text-gray-400 mt-1 capitalize">{d.shift}</Text>
+            ) : null}
+          </TouchableOpacity>
+        ))}
       </View>
       <CustomCalender
-        count={selectedPackage}
-        noselect={!selectedPackage}
+        count={selectedDuration ? 30 : 0}
+        noselect={!selectedDuration}
         setPacakgeStartdate={(date) => {
-          if (!selectedPackage) {
-            showError("Please Select Pacakge");
-
+          if (!selectedDuration) {
+            showError("Please select a duration first");
             return;
           } else {
             setPacakgeStartdate(date);
@@ -188,11 +199,9 @@ export default function ChooseSubscription() {
       />
       <View className="mt-6">
         <AllTimeSlots
-          slots={data?.data?.timeSlots}
+          slots={selectedDuration?.timeSlots || data?.data?.timeSlots}
           setSelectedTimeSlot={setSelectedTimeSlot}
           selectedTimeSlot={selectedTimeSlot}
-          //   setSelectedTimeSlot={setSelectedTimeSlot}
-          //   selectedTimeSlot={selectedTimeSlot}
         />
       </View>
       <View className="mt-7 mx-5 mb-6">
